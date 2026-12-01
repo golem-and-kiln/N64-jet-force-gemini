@@ -1,0 +1,37 @@
+{
+  "file": "<path/to/Nintedo> 64\\Jet Force Gemini\\Jet Force Gemini (U) [!].v64",
+  "filename": "Jet Force Gemini (U) [!].v64",
+  "format": "v64 (byte-swapped)",
+  "rom_bytes": 33554432,
+  "rom_mb": 32.0,
+  "z64_sha1": "493ced9008dbe932d6e91179b68e8630cf23a023",
+  "z64_md5": "772cc6eab2620d2d3cdc17bbc26c4f68",
+  "title": "JET FORCE GEMINI",
+  "game_id": "NJFE",
+  "revision": "1.0",
+  "entry_pc": "0x80000400",
+  "release": "0x00001447",
+  "clock_rate": "0x0000000F",
+  "pi_bsd_dom1": "0x80371240",
+  "crc1": "0x8A6009B6",
+  "crc2": "0x94ACE150",
+  "cic": "CIC-6105 / 7105",
+  "text_kb": 1375,
+  "prologs_nonleaf": 2011,
+  "jr_ra_count": 2923,
+  "compiler_guess": "IDO",
+  "markers": [],
+  "rsp_ucodes": [],
+  "code_regions": [
+    {
+      "start": "0x001000",
+      "end": "0x09E604",
+      "size_kb": 630
+    },
+    {
+      "start": "0x1ED3B20",
+      "end": "0x1FEADE8",
+      "size_kb": 832
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+# splat64 configuration (S2 Semantic Decomp) — Jet Force Gemini (NJFE)
+name: jet_force_gemini
+sha1: 493ced9008dbe932d6e91179b68e8630cf23a023
+options:
+  basename: jet_force_gemini
+  target_path: baserom/jet_force_gemini.z64
+  base_path: ..
+  platform: n64
+  compiler: IDO
+  find_file_boundaries: True
+  disassemble_all: True
+  use_legacy_include_asm: False
+  ld_script_path: build/jet_force_gemini.ld
+  symbol_addrs_path: config/symbol_addrs.txt
+  undefined_funcs_auto_path: config/undefined_funcs_auto.txt
+  undefined_syms_auto_path: config/undefined_syms_auto.txt
+  asm_path: asm
+  src_path: src
+  asset_path: assets
+  build_path: build
+
+segments:
+  - name: header
+    type: header
+    start: 0x0
+  - name: boot
+    type: bin
+    start: 0x40
+  - name: main
+    type: code
+    start: 0x1000
+    vram: 0x80000400
+    subsegments:
+      - [0x1000, asm]
+  - [0x9E400, bin, rom_data_and_overlays]
+  # Future code/overlay region: 0x1ED3C00..0x1EECC00 (100 KB)
+  # Future code/overlay region: 0x1EF6000..0x1F11800 (110 KB)
+  # Future code/overlay region: 0x1F13C00..0x1F1B800 (31 KB)
+  # Future code/overlay region: 0x1F1E000..0x1F25400 (29 KB)
+  # Future code/overlay region: 0x1F27C00..0x1F36000 (57 KB)
+  # Future code/overlay region: 0x1F3A000..0x1F9EC00 (403 KB)
+  # Future code/overlay region: 0x1FA3400..0x1FEA000 (283 KB)
+  - [0x2000000]
