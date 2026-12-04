@@ -5727,63 +5727,63 @@
       "size": 24
     },
     {
-      "name": "boot_helper_1",
+      "name": "scMain",
       "addr": "0x8004F978",
       "vram": "0x8004F978",
       "rom": "0x050578",
       "size": 440
     },
     {
-      "name": "boot_helper_2",
+      "name": "scHandleAudioStart",
       "addr": "0x8004FB30",
       "vram": "0x8004FB30",
       "rom": "0x050730",
       "size": 168
     },
     {
-      "name": "boot_helper_3",
+      "name": "scGetTaskTypeLabel",
       "addr": "0x8004FBD8",
       "vram": "0x8004FBD8",
       "rom": "0x0507D8",
       "size": 140
     },
     {
-      "name": "boot_helper_4",
+      "name": "scLogTaskCrashStub",
       "addr": "0x8004FC64",
       "vram": "0x8004FC64",
       "rom": "0x050864",
       "size": 8
     },
     {
-      "name": "boot_helper_5",
+      "name": "scBisectCrashedDisplayList",
       "addr": "0x8004FC6C",
       "vram": "0x8004FC6C",
       "rom": "0x05086C",
       "size": 760
     },
     {
-      "name": "boot_helper_6",
+      "name": "scDiagnoseCrashedTask",
       "addr": "0x8004FF64",
       "vram": "0x8004FF64",
       "rom": "0x050B64",
       "size": 496
     },
     {
-      "name": "boot_helper_7",
+      "name": "scHandleRetrace",
       "addr": "0x80050154",
       "vram": "0x80050154",
       "rom": "0x050D54",
       "size": 1700
     },
     {
-      "name": "boot_helper_8",
+      "name": "scHandleRSP",
       "addr": "0x800507F8",
       "vram": "0x800507F8",
       "rom": "0x0513F8",
       "size": 300
     },
     {
-      "name": "boot_helper_9",
+      "name": "scHandleRDP",
       "addr": "0x80050924",
       "vram": "0x80050924",
       "rom": "0x051524",
@@ -5797,35 +5797,35 @@
       "size": 88
     },
     {
-      "name": "boot_helper_10",
+      "name": "scNotifyTaskDone",
       "addr": "0x80050A08",
       "vram": "0x80050A08",
       "rom": "0x051608",
       "size": 256
     },
     {
-      "name": "boot_helper_11",
+      "name": "scAppendTask",
       "addr": "0x80050B08",
       "vram": "0x80050B08",
       "rom": "0x051708",
       "size": 104
     },
     {
-      "name": "boot_helper_12",
+      "name": "scExecuteTasks",
       "addr": "0x80050B70",
       "vram": "0x80050B70",
       "rom": "0x051770",
       "size": 204
     },
     {
-      "name": "boot_helper_13",
+      "name": "scYieldGfxTask",
       "addr": "0x80050C3C",
       "vram": "0x80050C3C",
       "rom": "0x05183C",
       "size": 84
     },
     {
-      "name": "boot_helper_14",
+      "name": "scScheduleTaskAbi",
       "addr": "0x80050C90",
       "vram": "0x80050C90",
       "rom": "0x051890",

@@ -4110,80 +4110,80 @@ void recomp_rcpTileWriteX(uint8_t *rdram, RecompCtx *ctx);
 void rcpTileWriteX(void * p_arg_0, void * p_arg_1, float p_arg_2, float p_arg_3);
 void bridge_rcpTileWriteX(uint8_t *rdram, RecompCtx *ctx);
 
-/* Oracle & Semantic declarations for boot_helper_1 (0x8004F978) */
+/* Oracle & Semantic declarations for scMain (0x8004F978) */
 void recomp_boot_helper_1(uint8_t *rdram, RecompCtx *ctx);
-void boot_helper_1(void * p_arg_0);
-void bridge_boot_helper_1(uint8_t *rdram, RecompCtx *ctx);
+void scMain(void * p_arg_0);
+void bridge_scMain(uint8_t *rdram, RecompCtx *ctx);
 
-/* Oracle & Semantic declarations for boot_helper_2 (0x8004FB30) */
+/* Oracle & Semantic declarations for scHandleAudioStart (0x8004FB30) */
 void recomp_boot_helper_2(uint8_t *rdram, RecompCtx *ctx);
-void boot_helper_2(void * p_arg_0);
-void bridge_boot_helper_2(uint8_t *rdram, RecompCtx *ctx);
+void scHandleAudioStart(void * p_arg_0);
+void bridge_scHandleAudioStart(uint8_t *rdram, RecompCtx *ctx);
 
-/* Oracle & Semantic declarations for boot_helper_3 (0x8004FBD8) */
+/* Oracle & Semantic declarations for scGetTaskTypeLabel (0x8004FBD8) */
 void recomp_boot_helper_3(uint8_t *rdram, RecompCtx *ctx);
-void * boot_helper_3(int32_t p_arg_0);
-void bridge_boot_helper_3(uint8_t *rdram, RecompCtx *ctx);
+void * scGetTaskTypeLabel(int32_t p_arg_0);
+void bridge_scGetTaskTypeLabel(uint8_t *rdram, RecompCtx *ctx);
 
-/* Oracle & Semantic declarations for boot_helper_4 (0x8004FC64) */
+/* Oracle & Semantic declarations for scLogTaskCrashStub (0x8004FC64) */
 void recomp_boot_helper_4(uint8_t *rdram, RecompCtx *ctx);
-void boot_helper_4(void * p_arg_0);
-void bridge_boot_helper_4(uint8_t *rdram, RecompCtx *ctx);
+void scLogTaskCrashStub(void * p_arg_0);
+void bridge_scLogTaskCrashStub(uint8_t *rdram, RecompCtx *ctx);
 
-/* Oracle & Semantic declarations for boot_helper_5 (0x8004FC6C) */
+/* Oracle & Semantic declarations for scBisectCrashedDisplayList (0x8004FC6C) */
 void recomp_boot_helper_5(uint8_t *rdram, RecompCtx *ctx);
-void * boot_helper_5(void * p_arg_0, int32_t p_arg_1, void * p_arg_2, void * p_arg_3);
-void bridge_boot_helper_5(uint8_t *rdram, RecompCtx *ctx);
+void * scBisectCrashedDisplayList(void * p_arg_0, int32_t p_arg_1, void * p_arg_2, void * p_arg_3);
+void bridge_scBisectCrashedDisplayList(uint8_t *rdram, RecompCtx *ctx);
 
-/* Oracle & Semantic declarations for boot_helper_6 (0x8004FF64) */
+/* Oracle & Semantic declarations for scDiagnoseCrashedTask (0x8004FF64) */
 void recomp_boot_helper_6(uint8_t *rdram, RecompCtx *ctx);
-void * boot_helper_6(void * p_arg_0, void * p_arg_1, void * p_arg_2, void * p_arg_3);
-void bridge_boot_helper_6(uint8_t *rdram, RecompCtx *ctx);
+void * scDiagnoseCrashedTask(void * p_arg_0, void * p_arg_1, void * p_arg_2, void * p_arg_3);
+void bridge_scDiagnoseCrashedTask(uint8_t *rdram, RecompCtx *ctx);
 
-/* Oracle & Semantic declarations for boot_helper_7 (0x80050154) */
+/* Oracle & Semantic declarations for scHandleRetrace (0x80050154) */
 void recomp_boot_helper_7(uint8_t *rdram, RecompCtx *ctx);
-void boot_helper_7(void * p_arg_0);
-void bridge_boot_helper_7(uint8_t *rdram, RecompCtx *ctx);
+void scHandleRetrace(void * p_arg_0);
+void bridge_scHandleRetrace(uint8_t *rdram, RecompCtx *ctx);
 
-/* Oracle & Semantic declarations for boot_helper_8 (0x800507F8) */
+/* Oracle & Semantic declarations for scHandleRSP (0x800507F8) */
 void recomp_boot_helper_8(uint8_t *rdram, RecompCtx *ctx);
-void boot_helper_8(void * p_arg_0);
-void bridge_boot_helper_8(uint8_t *rdram, RecompCtx *ctx);
+void scHandleRSP(void * p_arg_0);
+void bridge_scHandleRSP(uint8_t *rdram, RecompCtx *ctx);
 
-/* Oracle & Semantic declarations for boot_helper_9 (0x80050924) */
+/* Oracle & Semantic declarations for scHandleRDP (0x80050924) */
 void recomp_boot_helper_9(uint8_t *rdram, RecompCtx *ctx);
-void boot_helper_9(void * p_arg_0);
-void bridge_boot_helper_9(uint8_t *rdram, RecompCtx *ctx);
+void scHandleRDP(void * p_arg_0);
+void bridge_scHandleRDP(uint8_t *rdram, RecompCtx *ctx);
 
 /* Oracle & Semantic declarations for __scTaskReady (0x800509B0) */
 void recomp___scTaskReady(uint8_t *rdram, RecompCtx *ctx);
 void * __scTaskReady(void * p_arg_0);
 void bridge___scTaskReady(uint8_t *rdram, RecompCtx *ctx);
 
-/* Oracle & Semantic declarations for boot_helper_10 (0x80050A08) */
+/* Oracle & Semantic declarations for scNotifyTaskDone (0x80050A08) */
 void recomp_boot_helper_10(uint8_t *rdram, RecompCtx *ctx);
-int32_t boot_helper_10(void * p_arg_0, void * p_arg_1);
-void bridge_boot_helper_10(uint8_t *rdram, RecompCtx *ctx);
+int32_t scNotifyTaskDone(void * p_arg_0, void * p_arg_1);
+void bridge_scNotifyTaskDone(uint8_t *rdram, RecompCtx *ctx);
 
-/* Oracle & Semantic declarations for boot_helper_11 (0x80050B08) */
+/* Oracle & Semantic declarations for scAppendTask (0x80050B08) */
 void recomp_boot_helper_11(uint8_t *rdram, RecompCtx *ctx);
-void boot_helper_11(void * p_arg_0, void * p_arg_1);
-void bridge_boot_helper_11(uint8_t *rdram, RecompCtx *ctx);
+void scAppendTask(void * p_arg_0, void * p_arg_1);
+void bridge_scAppendTask(uint8_t *rdram, RecompCtx *ctx);
 
-/* Oracle & Semantic declarations for boot_helper_12 (0x80050B70) */
+/* Oracle & Semantic declarations for scExecuteTasks (0x80050B70) */
 void recomp_boot_helper_12(uint8_t *rdram, RecompCtx *ctx);
-void boot_helper_12(void * p_arg_0, void * p_arg_1, void * p_arg_2);
-void bridge_boot_helper_12(uint8_t *rdram, RecompCtx *ctx);
+void scExecuteTasks(void * p_arg_0, void * p_arg_1, void * p_arg_2);
+void bridge_scExecuteTasks(uint8_t *rdram, RecompCtx *ctx);
 
-/* Oracle & Semantic declarations for boot_helper_13 (0x80050C3C) */
+/* Oracle & Semantic declarations for scYieldGfxTask (0x80050C3C) */
 void recomp_boot_helper_13(uint8_t *rdram, RecompCtx *ctx);
-void boot_helper_13(void * p_arg_0);
-void bridge_boot_helper_13(uint8_t *rdram, RecompCtx *ctx);
+void scYieldGfxTask(void * p_arg_0);
+void bridge_scYieldGfxTask(uint8_t *rdram, RecompCtx *ctx);
 
-/* Oracle & Semantic declarations for boot_helper_14 (0x80050C90) */
+/* Oracle & Semantic declarations for scScheduleTaskAbi (0x80050C90) */
 void recomp_boot_helper_14(uint8_t *rdram, RecompCtx *ctx);
-int32_t boot_helper_14(void * p_arg_0, int32_t p_arg_3, void * p_arg_1, void * p_arg_2);
-void bridge_boot_helper_14(uint8_t *rdram, RecompCtx *ctx);
+int32_t scScheduleTaskAbi(void * p_arg_0, int32_t p_arg_3, void * p_arg_1, void * p_arg_2);
+void bridge_scScheduleTaskAbi(uint8_t *rdram, RecompCtx *ctx);
 
 /* Oracle & Semantic declarations for segSetBase (0x80050E90) */
 void recomp_segSetBase(uint8_t *rdram, RecompCtx *ctx);

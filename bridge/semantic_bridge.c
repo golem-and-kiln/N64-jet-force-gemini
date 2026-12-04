@@ -6923,36 +6923,36 @@ void bridge_rcpTileWriteX(uint8_t *rdram, RecompCtx *ctx) {
     rcpTileWriteX(p_arg_0, p_arg_1, p_arg_2, p_arg_3);
 }
 
-void bridge_boot_helper_1(uint8_t *rdram, RecompCtx *ctx) {
+void bridge_scMain(uint8_t *rdram, RecompCtx *ctx) {
     (void)rdram;
     uint32_t guest_ptr_0 = (uint32_t)(ctx->r4);
     void * p_arg_0 = (guest_ptr_0 != 0u) ? (void *)(rdram + (guest_ptr_0 & SEMANTIC_RDRAM_MASK)) : NULL;
-    boot_helper_1(p_arg_0);
+    scMain(p_arg_0);
 }
 
-void bridge_boot_helper_2(uint8_t *rdram, RecompCtx *ctx) {
+void bridge_scHandleAudioStart(uint8_t *rdram, RecompCtx *ctx) {
     (void)rdram;
     uint32_t guest_ptr_0 = (uint32_t)(ctx->r4);
     void * p_arg_0 = (guest_ptr_0 != 0u) ? (void *)(rdram + (guest_ptr_0 & SEMANTIC_RDRAM_MASK)) : NULL;
-    boot_helper_2(p_arg_0);
+    scHandleAudioStart(p_arg_0);
 }
 
-void bridge_boot_helper_3(uint8_t *rdram, RecompCtx *ctx) {
+void bridge_scGetTaskTypeLabel(uint8_t *rdram, RecompCtx *ctx) {
     (void)rdram;
     int32_t p_arg_0 = (int32_t)(ctx->r4);
-    void * ret = boot_helper_3(p_arg_0);
+    void * ret = scGetTaskTypeLabel(p_arg_0);
     uint32_t ret_guest = semantic_ptr_to_guest(rdram, ret);
     ctx->r2 = (ret_guest != 0u) ? (uint64_t)(int64_t)(int32_t)(0x80000000u | ret_guest) : 0u;
 }
 
-void bridge_boot_helper_4(uint8_t *rdram, RecompCtx *ctx) {
+void bridge_scLogTaskCrashStub(uint8_t *rdram, RecompCtx *ctx) {
     (void)rdram;
     uint32_t guest_ptr_0 = (uint32_t)(ctx->r4);
     void * p_arg_0 = (guest_ptr_0 != 0u) ? (void *)(rdram + (guest_ptr_0 & SEMANTIC_RDRAM_MASK)) : NULL;
-    boot_helper_4(p_arg_0);
+    scLogTaskCrashStub(p_arg_0);
 }
 
-void bridge_boot_helper_5(uint8_t *rdram, RecompCtx *ctx) {
+void bridge_scBisectCrashedDisplayList(uint8_t *rdram, RecompCtx *ctx) {
     (void)rdram;
     uint32_t guest_ptr_0 = (uint32_t)(ctx->r4);
     void * p_arg_0 = (guest_ptr_0 != 0u) ? (void *)(rdram + (guest_ptr_0 & SEMANTIC_RDRAM_MASK)) : NULL;
@@ -6961,12 +6961,12 @@ void bridge_boot_helper_5(uint8_t *rdram, RecompCtx *ctx) {
     void * p_arg_2 = (guest_ptr_2 != 0u) ? (void *)(rdram + (guest_ptr_2 & SEMANTIC_RDRAM_MASK)) : NULL;
     uint32_t guest_ptr_3 = (uint32_t)(ctx->r7);
     void * p_arg_3 = (guest_ptr_3 != 0u) ? (void *)(rdram + (guest_ptr_3 & SEMANTIC_RDRAM_MASK)) : NULL;
-    void * ret = boot_helper_5(p_arg_0, p_arg_1, p_arg_2, p_arg_3);
+    void * ret = scBisectCrashedDisplayList(p_arg_0, p_arg_1, p_arg_2, p_arg_3);
     uint32_t ret_guest = semantic_ptr_to_guest(rdram, ret);
     ctx->r2 = (ret_guest != 0u) ? (uint64_t)(int64_t)(int32_t)(0x80000000u | ret_guest) : 0u;
 }
 
-void bridge_boot_helper_6(uint8_t *rdram, RecompCtx *ctx) {
+void bridge_scDiagnoseCrashedTask(uint8_t *rdram, RecompCtx *ctx) {
     (void)rdram;
     uint32_t guest_ptr_0 = (uint32_t)(ctx->r4);
     void * p_arg_0 = (guest_ptr_0 != 0u) ? (void *)(rdram + (guest_ptr_0 & SEMANTIC_RDRAM_MASK)) : NULL;
@@ -6976,30 +6976,30 @@ void bridge_boot_helper_6(uint8_t *rdram, RecompCtx *ctx) {
     void * p_arg_2 = (guest_ptr_2 != 0u) ? (void *)(rdram + (guest_ptr_2 & SEMANTIC_RDRAM_MASK)) : NULL;
     uint32_t guest_ptr_3 = (uint32_t)(ctx->r7);
     void * p_arg_3 = (guest_ptr_3 != 0u) ? (void *)(rdram + (guest_ptr_3 & SEMANTIC_RDRAM_MASK)) : NULL;
-    void * ret = boot_helper_6(p_arg_0, p_arg_1, p_arg_2, p_arg_3);
+    void * ret = scDiagnoseCrashedTask(p_arg_0, p_arg_1, p_arg_2, p_arg_3);
     uint32_t ret_guest = semantic_ptr_to_guest(rdram, ret);
     ctx->r2 = (ret_guest != 0u) ? (uint64_t)(int64_t)(int32_t)(0x80000000u | ret_guest) : 0u;
 }
 
-void bridge_boot_helper_7(uint8_t *rdram, RecompCtx *ctx) {
+void bridge_scHandleRetrace(uint8_t *rdram, RecompCtx *ctx) {
     (void)rdram;
     uint32_t guest_ptr_0 = (uint32_t)(ctx->r4);
     void * p_arg_0 = (guest_ptr_0 != 0u) ? (void *)(rdram + (guest_ptr_0 & SEMANTIC_RDRAM_MASK)) : NULL;
-    boot_helper_7(p_arg_0);
+    scHandleRetrace(p_arg_0);
 }
 
-void bridge_boot_helper_8(uint8_t *rdram, RecompCtx *ctx) {
+void bridge_scHandleRSP(uint8_t *rdram, RecompCtx *ctx) {
     (void)rdram;
     uint32_t guest_ptr_0 = (uint32_t)(ctx->r4);
     void * p_arg_0 = (guest_ptr_0 != 0u) ? (void *)(rdram + (guest_ptr_0 & SEMANTIC_RDRAM_MASK)) : NULL;
-    boot_helper_8(p_arg_0);
+    scHandleRSP(p_arg_0);
 }
 
-void bridge_boot_helper_9(uint8_t *rdram, RecompCtx *ctx) {
+void bridge_scHandleRDP(uint8_t *rdram, RecompCtx *ctx) {
     (void)rdram;
     uint32_t guest_ptr_0 = (uint32_t)(ctx->r4);
     void * p_arg_0 = (guest_ptr_0 != 0u) ? (void *)(rdram + (guest_ptr_0 & SEMANTIC_RDRAM_MASK)) : NULL;
-    boot_helper_9(p_arg_0);
+    scHandleRDP(p_arg_0);
 }
 
 void bridge___scTaskReady(uint8_t *rdram, RecompCtx *ctx) {
@@ -7011,26 +7011,26 @@ void bridge___scTaskReady(uint8_t *rdram, RecompCtx *ctx) {
     ctx->r2 = (ret_guest != 0u) ? (uint64_t)(int64_t)(int32_t)(0x80000000u | ret_guest) : 0u;
 }
 
-void bridge_boot_helper_10(uint8_t *rdram, RecompCtx *ctx) {
+void bridge_scNotifyTaskDone(uint8_t *rdram, RecompCtx *ctx) {
     (void)rdram;
     uint32_t guest_ptr_0 = (uint32_t)(ctx->r4);
     void * p_arg_0 = (guest_ptr_0 != 0u) ? (void *)(rdram + (guest_ptr_0 & SEMANTIC_RDRAM_MASK)) : NULL;
     uint32_t guest_ptr_1 = (uint32_t)(ctx->r5);
     void * p_arg_1 = (guest_ptr_1 != 0u) ? (void *)(rdram + (guest_ptr_1 & SEMANTIC_RDRAM_MASK)) : NULL;
-    int32_t ret = boot_helper_10(p_arg_0, p_arg_1);
+    int32_t ret = scNotifyTaskDone(p_arg_0, p_arg_1);
     ctx->r2 = (uint64_t)(int64_t)ret;
 }
 
-void bridge_boot_helper_11(uint8_t *rdram, RecompCtx *ctx) {
+void bridge_scAppendTask(uint8_t *rdram, RecompCtx *ctx) {
     (void)rdram;
     uint32_t guest_ptr_0 = (uint32_t)(ctx->r4);
     void * p_arg_0 = (guest_ptr_0 != 0u) ? (void *)(rdram + (guest_ptr_0 & SEMANTIC_RDRAM_MASK)) : NULL;
     uint32_t guest_ptr_1 = (uint32_t)(ctx->r5);
     void * p_arg_1 = (guest_ptr_1 != 0u) ? (void *)(rdram + (guest_ptr_1 & SEMANTIC_RDRAM_MASK)) : NULL;
-    boot_helper_11(p_arg_0, p_arg_1);
+    scAppendTask(p_arg_0, p_arg_1);
 }
 
-void bridge_boot_helper_12(uint8_t *rdram, RecompCtx *ctx) {
+void bridge_scExecuteTasks(uint8_t *rdram, RecompCtx *ctx) {
     (void)rdram;
     uint32_t guest_ptr_0 = (uint32_t)(ctx->r4);
     void * p_arg_0 = (guest_ptr_0 != 0u) ? (void *)(rdram + (guest_ptr_0 & SEMANTIC_RDRAM_MASK)) : NULL;
@@ -7038,17 +7038,17 @@ void bridge_boot_helper_12(uint8_t *rdram, RecompCtx *ctx) {
     void * p_arg_1 = (guest_ptr_1 != 0u) ? (void *)(rdram + (guest_ptr_1 & SEMANTIC_RDRAM_MASK)) : NULL;
     uint32_t guest_ptr_2 = (uint32_t)(ctx->r6);
     void * p_arg_2 = (guest_ptr_2 != 0u) ? (void *)(rdram + (guest_ptr_2 & SEMANTIC_RDRAM_MASK)) : NULL;
-    boot_helper_12(p_arg_0, p_arg_1, p_arg_2);
+    scExecuteTasks(p_arg_0, p_arg_1, p_arg_2);
 }
 
-void bridge_boot_helper_13(uint8_t *rdram, RecompCtx *ctx) {
+void bridge_scYieldGfxTask(uint8_t *rdram, RecompCtx *ctx) {
     (void)rdram;
     uint32_t guest_ptr_0 = (uint32_t)(ctx->r4);
     void * p_arg_0 = (guest_ptr_0 != 0u) ? (void *)(rdram + (guest_ptr_0 & SEMANTIC_RDRAM_MASK)) : NULL;
-    boot_helper_13(p_arg_0);
+    scYieldGfxTask(p_arg_0);
 }
 
-void bridge_boot_helper_14(uint8_t *rdram, RecompCtx *ctx) {
+void bridge_scScheduleTaskAbi(uint8_t *rdram, RecompCtx *ctx) {
     (void)rdram;
     uint32_t guest_ptr_0 = (uint32_t)(ctx->r4);
     void * p_arg_0 = (guest_ptr_0 != 0u) ? (void *)(rdram + (guest_ptr_0 & SEMANTIC_RDRAM_MASK)) : NULL;
@@ -7057,7 +7057,7 @@ void bridge_boot_helper_14(uint8_t *rdram, RecompCtx *ctx) {
     void * p_arg_1 = (guest_ptr_2 != 0u) ? (void *)(rdram + (guest_ptr_2 & SEMANTIC_RDRAM_MASK)) : NULL;
     uint32_t guest_ptr_3 = (uint32_t)(ctx->r7);
     void * p_arg_2 = (guest_ptr_3 != 0u) ? (void *)(rdram + (guest_ptr_3 & SEMANTIC_RDRAM_MASK)) : NULL;
-    int32_t ret = boot_helper_14(p_arg_0, p_arg_3, p_arg_1, p_arg_2);
+    int32_t ret = scScheduleTaskAbi(p_arg_0, p_arg_3, p_arg_1, p_arg_2);
     ctx->r2 = (uint64_t)(int64_t)ret;
 }
 

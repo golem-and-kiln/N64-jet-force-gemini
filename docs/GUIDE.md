@@ -4,7 +4,7 @@ A plain-English map of the **Jet Force Gemini (N64)** semantic C99 codebase for 
 
 ## Quick Stats
 
-- **Source Units:** `443` C99 files (`148,789` lines, `0` readability lint findings)
+- **Source Units:** `443` C99 files (`148,786` lines, `0` readability lint findings)
 - **Functions & Symbols:** `2,663` lifted functions / `2,923` named symbols
 - **Recovered Types:** `3,213` structs, `25,101` named fields, `5,425` named globals
 
@@ -14,7 +14,7 @@ A plain-English map of the **Jet Force Gemini (N64)** semantic C99 codebase for 
 |---|---:|---|---|
 | [`ai/`](../src/game/ai/) | 9 | Enemy/NPC behavior states, pathing, and encounter drops | `ai_helper_1`, `wakeSetupRipple`, `ai_helper_2` |
 | [`audio/`](../src/game/audio/) | 12 | Sound banks, N64 audio/AL channels, voice streams, and music playback | `amCalcSfxStereo`, `amSndPlayXYZ`, `amSndSetVolXYZ` |
-| [`boot/`](../src/game/boot/) | 5 | Main loop, RDP/RSP/VI DMA setup, display buffers, and scene submission | `boot`, `bootCheckStack`, `boot_helper_1` |
+| [`boot/`](../src/game/boot/) | 5 | Main loop, RDP/RSP/VI DMA setup, display buffers, and scene submission | `boot`, `bootCheckStack`, `scMain` |
 | [`camera/`](../src/game/camera/) | 12 | Camera projection, target tracking, and viewport math | `camlightInit`, `camlightFlush`, `camlightAdd` |
 | [`core/`](../src/game/core/) | 6 | Core engine tasks, draw slots, overlays, and mesh submission | `mainLoadGlobalFlags`, `mainSaveGlobalFlags`, `mainPauseDisable` |
 | [`hud/`](../src/game/hud/) | 11 | HUD, on-screen text, and instrument overlays | `hud_helper_34`, `hud_helper_35`, `cpuXYPrintf` |

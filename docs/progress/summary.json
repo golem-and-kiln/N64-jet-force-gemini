@@ -4,7 +4,7 @@
  "platform": "n64",
  "mode": "semantic",
  "verify": "Semantic C99 + Oracle",
- "generated": "2026-12-01",
+ "generated": "2026-12-04",
  "measures": {
   "complete_code": 1411716,
   "complete_code_percent": 100.0,
@@ -82,7 +82,7 @@
  ],
  "authored_c": {
   "files": 443,
-  "lines": 148789,
+  "lines": 148786,
   "functions": 2663,
   "code_bytes": 1411716,
   "clean_files": 443,
@@ -119,9 +119,9 @@
   "named_globals": 5425
  },
  "polish": {
-  "percent": 80.0,
-  "ready": false,
-  "gates_passed": 4,
+  "percent": 100.0,
+  "ready": true,
+  "gates_passed": 5,
   "gates_total": 5,
   "hex_globals": 0,
   "hex_func_refs": 0,
@@ -129,7 +129,7 @@
   "oversized_files": 0,
   "max_file_lines": 1343,
   "c_file_count": 443,
-  "export_ready": false,
+  "export_ready": true,
   "export_dir": "<path/to/jet-force-gemini-u-decomp>",
   "hex_globals_sample": []
  },

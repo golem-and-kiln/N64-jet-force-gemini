@@ -14541,7 +14541,7 @@
       ]
     },
     {
-      "name": "boot_helper_1",
+      "name": "scMain",
       "address": "0x8004F978",
       "oracle_symbol": "recomp_boot_helper_1",
       "return_type": "void",
@@ -14555,7 +14555,7 @@
       ]
     },
     {
-      "name": "boot_helper_2",
+      "name": "scHandleAudioStart",
       "address": "0x8004FB30",
       "oracle_symbol": "recomp_boot_helper_2",
       "return_type": "void",
@@ -14569,7 +14569,7 @@
       ]
     },
     {
-      "name": "boot_helper_3",
+      "name": "scGetTaskTypeLabel",
       "address": "0x8004FBD8",
       "oracle_symbol": "recomp_boot_helper_3",
       "return_type": "ptr",
@@ -14583,7 +14583,7 @@
       ]
     },
     {
-      "name": "boot_helper_4",
+      "name": "scLogTaskCrashStub",
       "address": "0x8004FC64",
       "oracle_symbol": "recomp_boot_helper_4",
       "return_type": "void",
@@ -14597,7 +14597,7 @@
       ]
     },
     {
-      "name": "boot_helper_5",
+      "name": "scBisectCrashedDisplayList",
       "address": "0x8004FC6C",
       "oracle_symbol": "recomp_boot_helper_5",
       "return_type": "ptr",
@@ -14626,7 +14626,7 @@
       ]
     },
     {
-      "name": "boot_helper_6",
+      "name": "scDiagnoseCrashedTask",
       "address": "0x8004FF64",
       "oracle_symbol": "recomp_boot_helper_6",
       "return_type": "ptr",
@@ -14655,7 +14655,7 @@
       ]
     },
     {
-      "name": "boot_helper_7",
+      "name": "scHandleRetrace",
       "address": "0x80050154",
       "oracle_symbol": "recomp_boot_helper_7",
       "return_type": "void",
@@ -14669,7 +14669,7 @@
       ]
     },
     {
-      "name": "boot_helper_8",
+      "name": "scHandleRSP",
       "address": "0x800507F8",
       "oracle_symbol": "recomp_boot_helper_8",
       "return_type": "void",
@@ -14683,7 +14683,7 @@
       ]
     },
     {
-      "name": "boot_helper_9",
+      "name": "scHandleRDP",
       "address": "0x80050924",
       "oracle_symbol": "recomp_boot_helper_9",
       "return_type": "void",
@@ -14711,7 +14711,7 @@
       ]
     },
     {
-      "name": "boot_helper_10",
+      "name": "scNotifyTaskDone",
       "address": "0x80050A08",
       "oracle_symbol": "recomp_boot_helper_10",
       "return_type": "s32",
@@ -14730,7 +14730,7 @@
       ]
     },
     {
-      "name": "boot_helper_11",
+      "name": "scAppendTask",
       "address": "0x80050B08",
       "oracle_symbol": "recomp_boot_helper_11",
       "return_type": "void",
@@ -14749,7 +14749,7 @@
       ]
     },
     {
-      "name": "boot_helper_12",
+      "name": "scExecuteTasks",
       "address": "0x80050B70",
       "oracle_symbol": "recomp_boot_helper_12",
       "return_type": "void",
@@ -14773,7 +14773,7 @@
       ]
     },
     {
-      "name": "boot_helper_13",
+      "name": "scYieldGfxTask",
       "address": "0x80050C3C",
       "oracle_symbol": "recomp_boot_helper_13",
       "return_type": "void",
@@ -14787,7 +14787,7 @@
       ]
     },
     {
-      "name": "boot_helper_14",
+      "name": "scScheduleTaskAbi",
       "address": "0x80050C90",
       "oracle_symbol": "recomp_boot_helper_14",
       "return_type": "s32",

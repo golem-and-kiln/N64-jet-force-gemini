@@ -26,7 +26,7 @@ void bootCheckStack(void) {
     bottom->low = next_bottom_low;
 }
 
-void boot_helper_1(BytePtr *sched_raw) {
+void scMain(BytePtr *sched_raw) {
     OpaquePtr sched_opaque = sched_raw;
     JfgScheduler *sched = sched_opaque;
     OpaquePtr cmd_q = &sched->cmd_queue;
@@ -37,20 +37,20 @@ void boot_helper_1(BytePtr *sched_raw) {
 
         switch (msg) {
             case JFG_SCHED_MSG_AUDIO_START:
-                boot_helper_2(sched_raw);
+                scHandleAudioStart(sched_raw);
                 break;
 
             case JFG_SCHED_MSG_VI_RETRACE:
-                boot_helper_7(sched_raw);
-                gEngineDataVar_304 += 1;
+                scHandleRetrace(sched_raw);
+                gScViRetraceCount += 1;
                 break;
 
             case JFG_SCHED_MSG_SP_DONE:
-                boot_helper_8(sched_raw);
+                scHandleRSP(sched_raw);
                 break;
 
             case JFG_SCHED_MSG_DP_DONE:
-                boot_helper_9(sched_raw);
+                scHandleRDP(sched_raw);
                 break;
 
             case JFG_SCHED_MSG_CLIENT_TICK: {
@@ -68,13 +68,13 @@ void boot_helper_1(BytePtr *sched_raw) {
                 JfgScTask *next_rdp = NULL;
                 s32 avail;
 
-                boot_helper_11(sched_raw, task_opaque);
+                scAppendTask(sched_raw, task_opaque);
                 avail = (((sched->cur_rsp_task == NULL) ? 1 : 0) << 1) |
                         ((sched->cur_rdp_task == NULL) ? 1 : 0);
                 if (scScheduleTask(sched, &next_rsp, &next_rdp, avail) != avail) {
                     OpaquePtr next_rsp_raw = next_rsp;
                     OpaquePtr next_rdp_raw = next_rdp;
-                    boot_helper_12(sched_raw, next_rsp_raw, next_rdp_raw);
+                    scExecuteTasks(sched_raw, next_rsp_raw, next_rdp_raw);
                 }
                 break;
             }
@@ -82,7 +82,7 @@ void boot_helper_1(BytePtr *sched_raw) {
     }
 }
 
-void boot_helper_2(BytePtr *sched_raw) {
+void scHandleAudioStart(BytePtr *sched_raw) {
     OpaquePtr sched_opaque = sched_raw;
     JfgScheduler *sched = sched_opaque;
     JfgScTask *next_rsp = NULL;
@@ -94,7 +94,7 @@ void boot_helper_2(BytePtr *sched_raw) {
     }
 
     if ((sched->do_audio != 0) && (sched->cur_rsp_task != NULL)) {
-        boot_helper_13(sched_raw);
+        scYieldGfxTask(sched_raw);
         return;
     }
 
@@ -103,39 +103,36 @@ void boot_helper_2(BytePtr *sched_raw) {
     if (scScheduleTask(sched, &next_rsp, &next_rdp, avail) != avail) {
         OpaquePtr next_rsp_raw = next_rsp;
         OpaquePtr next_rdp_raw = next_rdp;
-        boot_helper_12(sched_raw, next_rsp_raw, next_rdp_raw);
+        scExecuteTasks(sched_raw, next_rsp_raw, next_rdp_raw);
     }
 }
 
-s32 * boot_helper_3(s32 task_id) {
+s32 * scGetTaskTypeLabel(s32 task_id) {
     switch (task_id) {
-        case JFG_CRASH_TASK_1:
-            return &gEngineDataVar_796;
-        case JFG_CRASH_TASK_2:
-            return &gEngineDataVar_797;
-        case JFG_CRASH_TASK_3:
-            return &gEngineDataVar_798;
-        case JFG_CRASH_TASK_4:
-            return &gEngineDataVar_799;
-        case JFG_CRASH_TASK_5:
-            return &gEngineDataVar_800;
-        case JFG_CRASH_TASK_6:
-            return &gEngineDataVar_801;
-        case JFG_CRASH_TASK_7: {
-            /* TODO: gEngineDataVar_802 is typed as u32 in game_api.h; it is an s32* crash label entry. */
-            OpaquePtr entry_raw = &gEngineDataVar_802;
-            return entry_raw;
-        }
+        case JFG_CRASH_TASK_AUDIO:
+            return &sScTaskLabelAudio;
+        case JFG_CRASH_TASK_GAME:
+            return &sScTaskLabelGame;
+        case JFG_CRASH_TASK_DI:
+            return &sScTaskLabelDi;
+        case JFG_CRASH_TASK_DI_BENCH:
+            return &sScTaskLabelDiBench;
+        case JFG_CRASH_TASK_CLONE:
+            return &sScTaskLabelClone;
+        case JFG_CRASH_TASK_REFRACT:
+            return &sScTaskLabelRefract;
+        case JFG_CRASH_TASK_BLUR:
+            return &sScTaskLabelBlur;
         default:
-            return &gEngineDataVar_803;
+            return &sScTaskLabelUnknown;
     }
 }
 
-void boot_helper_4(OpaquePtr task_raw) {
+void scLogTaskCrashStub(OpaquePtr task_raw) {
     (void)task_raw;
 }
 
-s32 * boot_helper_5(BytePtr *sched_raw, s32 cmd_count, s32 *dl_mid_raw, BytePtr *msg_q_raw, s32 dl_start_addr) {
+s32 * scBisectCrashedDisplayList(BytePtr *sched_raw, s32 cmd_count, s32 *dl_mid_raw, BytePtr *msg_q_raw, s32 dl_start_addr) {
     OpaquePtr sched_opaque = sched_raw;
     OpaquePtr dl_mid_opaque = dl_mid_raw;
     OpaquePtr msg_q_opaque = msg_q_raw;
@@ -217,7 +214,7 @@ s32 * boot_helper_5(BytePtr *sched_raw, s32 cmd_count, s32 *dl_mid_raw, BytePtr 
                 sub_dl_raw = sub_dl;
                 sub_mid_raw = sub_mid;
                 diRcpPrintDL(sub_dl_raw, (s32)(intptr_t)sub_mid, 0xA0);
-                return boot_helper_5(sched_raw, mid_step, sub_mid_raw, msg_q_raw, (s32)(intptr_t)sub_dl);
+                return scBisectCrashedDisplayList(sched_raw, mid_step, sub_mid_raw, msg_q_raw, (s32)(intptr_t)sub_dl);
             } else {
                 OpaquePtr result_raw = dl_mid;
                 return result_raw;
@@ -234,7 +231,7 @@ s32 * boot_helper_5(BytePtr *sched_raw, s32 cmd_count, s32 *dl_mid_raw, BytePtr 
     }
 }
 
-s32 * boot_helper_6(BytePtr *sched_raw, s32 *out_sp_a, s32 *out_sp_b, s32 *out_sp_c, s32 *out_dp_a, s32 *out_dp_b, s32 *out_dp_c) {
+s32 * scDiagnoseCrashedTask(BytePtr *sched_raw, s32 *out_sp_a, s32 *out_sp_b, s32 *out_sp_c, s32 *out_dp_a, s32 *out_dp_b, s32 *out_dp_c) {
     OpaquePtr sched_opaque = sched_raw;
     JfgScheduler *sched = sched_opaque;
     JfgScTask *task = sched->cur_rsp_task;
@@ -263,7 +260,7 @@ s32 * boot_helper_6(BytePtr *sched_raw, s32 *out_sp_a, s32 *out_sp_b, s32 *out_s
     osSetEventMesg(JFG_OS_EVENT_DP, dbg_queue, JFG_SCHED_MSG_DP_DONE);
     osViSetEvent(dbg_q_raw, JFG_SCHED_MSG_VI_RETRACE, 1);
 
-    fault_raw = boot_helper_5(
+    fault_raw = scBisectCrashedDisplayList(
         sched_raw,
         (s32)half_cmds,
         mid_dl_raw,
@@ -306,7 +303,7 @@ s32 * boot_helper_6(BytePtr *sched_raw, s32 *out_sp_a, s32 *out_sp_b, s32 *out_s
     return fault_raw;
 }
 
-void boot_helper_7(BytePtr *sched_raw) {
+void scHandleRetrace(BytePtr *sched_raw) {
     OpaquePtr sched_opaque = sched_raw;
     JfgScheduler *sched = sched_opaque;
     s32 *rsp_fault_dl = NULL;
@@ -324,15 +321,15 @@ void boot_helper_7(BytePtr *sched_raw) {
     u32 next_frames_low;
 
     if (sched->cur_rsp_task != NULL) {
-        gEngineDataVar_301 += 1;
+        gScSpWatchdogTicks += 1;
     }
     if (sched->cur_rdp_task != NULL) {
-        gEngineDataVar_302 += 1;
+        gScDpWatchdogTicks += 1;
     }
 
     rsp_task = sched->cur_rsp_task;
-    if ((gEngineDataVar_301 >= 11) && (rsp_task != NULL)) {
-        if (gEngineStateVar_322 != 0) {
+    if ((gScSpWatchdogTicks >= JFG_SC_WATCHDOG_TIMEOUT_VIS) && (rsp_task != NULL)) {
+        if (gScSpCrashCheckArmed != 0) {
             s32 sp_a = 0;
             s32 sp_b = 0;
             s32 sp_c = 0;
@@ -340,26 +337,26 @@ void boot_helper_7(BytePtr *sched_raw) {
             s32 dp_b = 0;
             s32 dp_c = 0;
 
-            boot_helper_3(rsp_task->task_id);
-            boot_helper_4(rsp_task);
+            scGetTaskTypeLabel(rsp_task->task_id);
+            scLogTaskCrashStub(rsp_task);
             if (sched->cur_rsp_task->ostask.type == JFG_SC_TASK_TYPE_GFX) {
-                rsp_fault_dl = boot_helper_6(sched_raw, &sp_a, &sp_b, &sp_c, &dp_a, &dp_b, &dp_c);
+                rsp_fault_dl = scDiagnoseCrashedTask(sched_raw, &sp_a, &sp_b, &sp_c, &dp_a, &dp_b, &dp_c);
             }
-            gEngineStateVar_322 = 0;
+            gScSpCrashCheckArmed = 0;
         }
-        gEngineDataVar_301 = 0;
+        gScSpWatchdogTicks = 0;
         clear_rsp = 1;
         __osSpSetStatus(JFG_SP_CLEAR_INTR_STATUS);
     } else if (rsp_task != NULL) {
-        gEngineStateVar_322 = 1;
+        gScSpCrashCheckArmed = 1;
     }
 
     rdp_task = sched->cur_rdp_task;
-    if ((gEngineDataVar_302 >= 11) && (rdp_task != NULL)) {
+    if ((gScDpWatchdogTicks >= JFG_SC_WATCHDOG_TIMEOUT_VIS) && (rdp_task != NULL)) {
         if (rdp_task->msg_mode == 0) {
-            osSendMesg(rdp_task->msg_q, &gEngineDataVar_300, 1);
+            osSendMesg(rdp_task->msg_q, &gScDpTimeoutMsg, 1);
         }
-        if (gEngineStateVar_323 != 0) {
+        if (gScDpCrashCheckArmed != 0) {
             s32 sp_a = 0;
             s32 sp_b = 0;
             s32 sp_c = 0;
@@ -367,20 +364,20 @@ void boot_helper_7(BytePtr *sched_raw) {
             s32 dp_b = 0;
             s32 dp_c = 0;
 
-            boot_helper_3(sched->cur_rdp_task->task_id);
-            boot_helper_4(sched->cur_rdp_task);
+            scGetTaskTypeLabel(sched->cur_rdp_task->task_id);
+            scLogTaskCrashStub(sched->cur_rdp_task);
             if (sched->cur_rdp_task->ostask.type == JFG_SC_TASK_TYPE_GFX) {
-                rdp_fault_dl = boot_helper_6(sched_raw, &sp_a, &sp_b, &sp_c, &dp_a, &dp_b, &dp_c);
+                rdp_fault_dl = scDiagnoseCrashedTask(sched_raw, &sp_a, &sp_b, &sp_c, &dp_a, &dp_b, &dp_c);
             }
-            gEngineStateVar_323 = 0;
+            gScDpCrashCheckArmed = 0;
         }
         clear_rdp = 1U;
         sched->cur_rdp_frames = 0U;
-        gEngineDataVar_302 = 0;
+        gScDpWatchdogTicks = 0;
         __osSpSetStatus(JFG_SP_CLEAR_INTR_STATUS);
         osDpSetStatus(JFG_DP_CLEAR_STATUS);
     } else if (rdp_task != NULL) {
-        gEngineStateVar_323 = 1;
+        gScDpCrashCheckArmed = 1;
     }
 
     if ((rsp_fault_dl != NULL) || (rdp_fault_dl != NULL)) {
@@ -392,13 +389,13 @@ void boot_helper_7(BytePtr *sched_raw) {
         BytePtr dl_cursor;
         OpaquePtr cur_screen_raw = currentScreen;
         BytePtr cur_screen_bytes = cur_screen_raw;
-        OpaquePtr fmt_805 = &gEngineDataVar_805;
-        OpaquePtr fmt_806 = &gEngineDataVar_806;
-        OpaquePtr fmt_807 = &gEngineDataVar_807;
-        OpaquePtr fmt_808 = &gEngineDataVar_808;
-        OpaquePtr fmt_809 = &gEngineDataVar_809;
-        OpaquePtr fmt_810 = &gEngineDataVar_810;
-        OpaquePtr fmt_811 = &gEngineDataVar_811;
+        OpaquePtr fmt_sp_crashed = &sScFmtSpCrashed;     /* "SP CRASHED, gfx=%x\n" */
+        OpaquePtr fmt_dp_crashed = &sScFmtDpCrashed;     /* "DP CRASHED, gfx=%x\n" */
+        OpaquePtr fmt_gfx_overflow = &sScFmtGfxOverflow; /* "** GFX overflow **\n" */
+        OpaquePtr fmt_mtx_overflow = &sScFmtMtxOverflow; /* "** MTX overflow **\n" */
+        OpaquePtr fmt_vtx_overflow = &sScFmtVtxOverflow; /* "** VTX overflow **\n" */
+        OpaquePtr fmt_pol_overflow = &sScFmtPolOverflow; /* "** POL overflow **\n" */
+        OpaquePtr fmt_version = &sScFmtVersion;          /* "Version %s\n" (sScBuildVersionStr = "9.6") */
         s32 y_pos = 0x6E;
         s32 final_y;
         OpaquePtr fullsync_raw;
@@ -420,36 +417,36 @@ void boot_helper_7(BytePtr *sched_raw) {
 
         if (rsp_fault_dl != NULL) {
             diPrintfSetXY(0x1E, 0x1E);
-            diPrintf(fmt_805, (s32)(intptr_t)rsp_fault_dl, 0, 0);
+            diPrintf(fmt_sp_crashed, (s32)(intptr_t)rsp_fault_dl, 0, 0);
         }
         if (rdp_fault_dl != NULL) {
             diPrintfSetXY(0x1E, 0x46);
-            diPrintf(fmt_806, (s32)(intptr_t)rdp_fault_dl, 0, 0);
+            diPrintf(fmt_dp_crashed, (s32)(intptr_t)rdp_fault_dl, 0, 0);
         }
-        if (gEngineDataVar_231 != 0U) {
+        if (gScGfxOverflowFlag != 0U) {
             diPrintfSetXY(0x1E, 0x6E);
-            diPrintf(fmt_807, 0, 0, 0);
+            diPrintf(fmt_gfx_overflow, 0, 0, 0);
             y_pos = 0x78;
         }
-        if (gEngineDataVar_232 != 0U) {
+        if (gScMtxOverflowFlag != 0U) {
             diPrintfSetXY(0x1E, (s8)y_pos);
-            diPrintf(fmt_808, 0, 0, 0);
+            diPrintf(fmt_mtx_overflow, 0, 0, 0);
             y_pos += 0xA;
         }
-        if (gEngineDataVar_233 != 0U) {
+        if (gScVtxOverflowFlag != 0U) {
             diPrintfSetXY(0x1E, (s8)y_pos);
-            diPrintf(fmt_809, 0, 0, 0);
+            diPrintf(fmt_vtx_overflow, 0, 0, 0);
             y_pos += 0xA;
         }
         final_y = y_pos + 0xA;
-        if (gEngineDataVar_234 != 0U) {
+        if (gScPolOverflowFlag != 0U) {
             diPrintfSetXY(0x1E, (s8)y_pos);
-            diPrintf(fmt_810, 0, 0, 0);
+            diPrintf(fmt_pol_overflow, 0, 0, 0);
             final_y = y_pos + 0x14;
         }
 
         diPrintfSetXY(0x1E, (s8)final_y);
-        diPrintf(fmt_811, (s32)(intptr_t)&gEngineDataVar_804, 0, 0);
+        diPrintf(fmt_version, (s32)(intptr_t)&sScBuildVersionStr, 0, 0);
         diPrintfAll(&dl_cursor);
 
         __osSpSetStatus(JFG_SP_CLEAR_INTR_STATUS);
@@ -483,7 +480,7 @@ void boot_helper_7(BytePtr *sched_raw) {
         while (osRecvMesg(intr_q, &msg, 0) != -1) {
             JfgScTask *queued_task = (JfgScTask *)(intptr_t)msg;
             OpaquePtr queued_opaque = queued_task;
-            boot_helper_11(sched_raw, queued_opaque);
+            scAppendTask(sched_raw, queued_opaque);
         }
     }
 
@@ -492,18 +489,18 @@ void boot_helper_7(BytePtr *sched_raw) {
     if (scScheduleTask(sched, &next_rsp, &next_rdp, avail) != avail) {
         OpaquePtr next_rsp_raw = next_rsp;
         OpaquePtr next_rdp_raw = next_rdp;
-        boot_helper_12(sched_raw, next_rsp_raw, next_rdp_raw);
+        scExecuteTasks(sched_raw, next_rsp_raw, next_rdp_raw);
     }
 
-    next_frames_low = (u32)gEngineDataVar_306 + 1U;
-    gEngineDataVar_305 += (next_frames_low == 0U) ? 1 : 0;
-    gEngineDataVar_306 = (s32)next_frames_low;
+    next_frames_low = (u32)gScTotalFramesLow + 1U;
+    gScTotalFramesHigh += (next_frames_low == 0U) ? 1 : 0;
+    gScTotalFramesLow = (s32)next_frames_low;
 
     pending_task = sched->pending_notify_task;
     sched->cur_rdp_frames += 1U;
     if ((pending_task != NULL) && (sched->cur_rdp_frames >= 2U)) {
         if (pending_task->msg_q != 0) {
-            OpaquePtr default_msg = &gEngineDataVar_299;
+            OpaquePtr default_msg = &gScDefaultDoneMsg;
             OpaquePtr notify_msg = ((pending_task->msg_mode != 0) || (pending_task->msg != NULL))
                 ? pending_task->msg
                 : default_msg;
@@ -515,13 +512,13 @@ void boot_helper_7(BytePtr *sched_raw) {
 
     for (client = sched->client_list; client != NULL; client = client->next) {
         if (client->type == 1U) {
-            gEngineDataVar_303 -= 1;
-            if (gEngineDataVar_303 <= 0) {
+            gScAudioFrameCountdown -= 1;
+            if (gScAudioFrameCountdown <= 0) {
                 osSendMesg(client->msg_q, sched_raw, 0);
                 if (sched->audio_list_head != NULL) {
-                    boot_helper_2(sched_raw);
+                    scHandleAudioStart(sched_raw);
                 }
-                gEngineDataVar_303 = (s8)amAudioMgrGetNextFrameCount();
+                gScAudioFrameCountdown = (s8)amAudioMgrGetNextFrameCount();
             }
         } else if (client->type == 2U) {
             osSendMesg(client->msg_q, sched_raw, 0);
@@ -529,7 +526,7 @@ void boot_helper_7(BytePtr *sched_raw) {
     }
 }
 
-void boot_helper_8(BytePtr *sched_raw) {
+void scHandleRSP(BytePtr *sched_raw) {
     OpaquePtr sched_opaque = sched_raw;
     JfgScheduler *sched = sched_opaque;
     JfgScTask *task = sched->cur_rsp_task;
@@ -553,7 +550,7 @@ void boot_helper_8(BytePtr *sched_raw) {
         }
     } else {
         task->state &= ~JFG_SC_STATE_SP_BUSY;
-        boot_helper_10(sched_raw, task);
+        scNotifyTaskDone(sched_raw, task);
     }
 
     avail = (((sched->cur_rsp_task == NULL) ? 1 : 0) << 1) |
@@ -561,6 +558,6 @@ void boot_helper_8(BytePtr *sched_raw) {
     if (scScheduleTask(sched, &next_rsp, &next_rdp, avail) != avail) {
         OpaquePtr next_rsp_raw = next_rsp;
         OpaquePtr next_rdp_raw = next_rdp;
-        boot_helper_12(sched_raw, next_rsp_raw, next_rdp_raw);
+        scExecuteTasks(sched_raw, next_rsp_raw, next_rdp_raw);
     }
 }

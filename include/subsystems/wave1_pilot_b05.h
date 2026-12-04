@@ -32,6 +32,9 @@
 #define JFG_SC_AVAIL_RSP           0x02
 #define JFG_SC_AVAIL_BOTH          0x03
 
+/* Number of consecutive 60 Hz VI retraces (~183 ms) before the RCP watchdog declares a crash. */
+#define JFG_SC_WATCHDOG_TIMEOUT_VIS 11
+
 typedef enum JfgSchedMsgId {
     JFG_SCHED_MSG_AUDIO_START = 0x63,
     JFG_SCHED_MSG_VI_RETRACE  = 0x29A,
@@ -51,13 +54,13 @@ typedef enum JfgScTaskMode {
 } JfgScTaskMode;
 
 typedef enum JfgCrashTaskId {
-    JFG_CRASH_TASK_1 = 1,
-    JFG_CRASH_TASK_2 = 2,
-    JFG_CRASH_TASK_3 = 3,
-    JFG_CRASH_TASK_4 = 4,
-    JFG_CRASH_TASK_5 = 5,
-    JFG_CRASH_TASK_6 = 6,
-    JFG_CRASH_TASK_7 = 7
+    JFG_CRASH_TASK_AUDIO    = 1, /* "(Audio task)" */
+    JFG_CRASH_TASK_GAME     = 2, /* "(Game task)" */
+    JFG_CRASH_TASK_DI       = 3, /* "(DI task)\n" */
+    JFG_CRASH_TASK_DI_BENCH = 4, /* "(DI benchmark test)\n" */
+    JFG_CRASH_TASK_CLONE    = 5, /* "(Clone task)\n" */
+    JFG_CRASH_TASK_REFRACT  = 6, /* "(Refract task)\n" */
+    JFG_CRASH_TASK_BLUR     = 7  /* "(Blur task)\n" */
 } JfgCrashTaskId;
 
 /* 64-bit canary word pair checked at both ends of the main thread stack. */
@@ -134,7 +137,7 @@ typedef struct JfgScheduler {
     s32 do_audio;                     /* 0x304 */
 } JfgScheduler;
 
-/* Typed scheduler dispatch helper matching the binary ABI of boot_helper_14. */
+/* Typed scheduler dispatch helper matching the binary ABI of scScheduleTaskAbi. */
 s32 scScheduleTask(JfgScheduler *sched, JfgScTask **out_rsp, JfgScTask **out_rdp, s32 avail_mask);
 
 #endif /* SUBSYSTEMS_WAVE1_PILOT_B05_H */

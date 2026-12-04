@@ -310,10 +310,10 @@ extern s8 gEngineDataVar_228;
 extern s32 gEngineDataVar_229;
 extern s32 dayfactor;
 extern s32 gEngineDataVar_230;
-extern u8 gEngineDataVar_231;
-extern u8 gEngineDataVar_232;
-extern u8 gEngineDataVar_233;
-extern u8 gEngineDataVar_234;
+extern u8 gScGfxOverflowFlag; /* "** GFX overflow **" */
+extern u8 gScMtxOverflowFlag; /* "** MTX overflow **" */
+extern u8 gScVtxOverflowFlag; /* "** VTX overflow **" */
+extern u8 gScPolOverflowFlag; /* "** POL overflow **" */
 extern s32 gEngineDataVar_235;
 extern s32 gEngineDataVar_236;
 extern s32 gEngineDataVar_237;
@@ -384,14 +384,14 @@ extern s32 gEngineDataVar_295;
 extern s32 gEngineDataVar_296;
 extern s32 gEngineDataVar_297;
 extern s32 gEngineDataVar_298;
-extern u32 gEngineDataVar_299;
-extern u32 gEngineDataVar_300;
-extern s32 gEngineDataVar_301;
-extern s32 gEngineDataVar_302;
-extern s8 gEngineDataVar_303;
-extern s32 gEngineDataVar_304;
-extern s32 gEngineDataVar_305;
-extern s32 gEngineDataVar_306;
+extern u32 gScDefaultDoneMsg;
+extern u32 gScDpTimeoutMsg;
+extern s32 gScSpWatchdogTicks;
+extern s32 gScDpWatchdogTicks;
+extern s8 gScAudioFrameCountdown;
+extern s32 gScViRetraceCount;
+extern s32 gScTotalFramesHigh;
+extern s32 gScTotalFramesLow;
 extern s32 BaddyDataArray;
 extern BytePtr * gEngineDataVar_307;
 extern s32 gEngineDataVar_308;
@@ -961,22 +961,22 @@ extern f32 gEngineDataVar_792;
 extern f32 gEngineDataVar_793;
 extern f32 gEngineDataVar_794;
 extern f32 gEngineDataVar_795;
-extern s32 gEngineDataVar_796;
-extern s32 gEngineDataVar_797;
-extern s32 gEngineDataVar_798;
-extern s32 gEngineDataVar_799;
-extern s32 gEngineDataVar_800;
-extern s32 gEngineDataVar_801;
-extern u32 gEngineDataVar_802;
-extern s32 gEngineDataVar_803;
-extern s32 gEngineDataVar_804;
-extern s32 gEngineDataVar_805;
-extern s32 gEngineDataVar_806;
-extern s32 gEngineDataVar_807;
-extern s32 gEngineDataVar_808;
-extern s32 gEngineDataVar_809;
-extern s32 gEngineDataVar_810;
-extern s32 gEngineDataVar_811;
+extern s32 sScTaskLabelAudio;    /* "(Audio task)" */
+extern s32 sScTaskLabelGame;     /* "(Game task)" */
+extern s32 sScTaskLabelDi;       /* "(DI task)\n" */
+extern s32 sScTaskLabelDiBench;  /* "(DI benchmark test)\n" */
+extern s32 sScTaskLabelClone;    /* "(Clone task)\n" */
+extern s32 sScTaskLabelRefract;  /* "(Refract task)\n" */
+extern s32 sScTaskLabelBlur;     /* "(Blur task)\n" */
+extern s32 sScTaskLabelUnknown;  /* "(Unknown task type %d)\n" */
+extern s32 sScBuildVersionStr;   /* "9.6" */
+extern s32 sScFmtSpCrashed;      /* "SP CRASHED, gfx=%x\n" */
+extern s32 sScFmtDpCrashed;      /* "DP CRASHED, gfx=%x\n" */
+extern s32 sScFmtGfxOverflow;    /* "** GFX overflow **\n" */
+extern s32 sScFmtMtxOverflow;    /* "** MTX overflow **\n" */
+extern s32 sScFmtVtxOverflow;    /* "** VTX overflow **\n" */
+extern s32 sScFmtPolOverflow;    /* "** POL overflow **\n" */
+extern s32 sScFmtVersion;        /* "Version %s\n" */
 extern u32 gEngineDataVar_812;
 extern u32 gEngineDataVar_813;
 extern u32 gEngineDataVar_814;
@@ -1680,10 +1680,10 @@ extern s32 refractDoneMsgQueue;
 extern s32 gEngineStateVar_319;
 extern s32 gEngineStateVar_320;
 extern s32 gEngineStateVar_321;
-extern s32 gEngineStateVar_322;
-extern s32 gEngineStateVar_323;
-extern u32 gEngineStateVar_324;
-extern u32 gEngineStateVar_325;
+extern s32 gScSpCrashCheckArmed;
+extern s32 gScDpCrashCheckArmed;
+extern u32 gScYieldTimestampLow;
+extern u32 gScYieldTimestampHigh;
 extern s32 gEngineStateVar_326;
 extern BytePtr * DisactivatedSquaddies;
 extern s32 gEngineStateVar_327;
@@ -3223,21 +3223,21 @@ void rcpMosaicClear(BytePtr *);
 void rcpCheckClear(BytePtr *);
 void rcpTileWrite(BytePtr *, BytePtr *, s32, s32, u8, u8, u8, u8);
 void rcpTileWriteX(BytePtr *, BytePtr *, f32, f32, f32, f32, s32, s32);
-void boot_helper_1(BytePtr *);
-void boot_helper_2(BytePtr *);
-s32 * boot_helper_3(s32);
-void boot_helper_4(OpaquePtr);
-s32 * boot_helper_5(BytePtr *, s32, s32 *, BytePtr *, s32);
-s32 * boot_helper_6(BytePtr *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *);
-void boot_helper_7(BytePtr *);
-void boot_helper_8(BytePtr *);
-void boot_helper_9(BytePtr *);
+void scMain(BytePtr *);
+void scHandleAudioStart(BytePtr *);
+s32 * scGetTaskTypeLabel(s32);
+void scLogTaskCrashStub(OpaquePtr);
+s32 * scBisectCrashedDisplayList(BytePtr *, s32, s32 *, BytePtr *, s32);
+s32 * scDiagnoseCrashedTask(BytePtr *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *);
+void scHandleRetrace(BytePtr *);
+void scHandleRSP(BytePtr *);
+void scHandleRDP(BytePtr *);
 s32 * __scTaskReady(s32 *);
-s32 boot_helper_10(BytePtr *, OpaquePtr);
-void boot_helper_11(BytePtr *, s32 *);
-void boot_helper_12(BytePtr *, s32 *, s32 *);
-void boot_helper_13(BytePtr *);
-s32 boot_helper_14(BytePtr *, s32, BytePtr *, BytePtr *);
+s32 scNotifyTaskDone(BytePtr *, OpaquePtr);
+void scAppendTask(BytePtr *, s32 *);
+void scExecuteTasks(BytePtr *, s32 *, s32 *);
+void scYieldGfxTask(BytePtr *);
+s32 scScheduleTaskAbi(BytePtr *, s32, BytePtr *, BytePtr *);
 void segSetBase(BytePtr *, s32, s32);
 s32 squadsIsTribal(s32);
 BytePtr * squadsGetSquadronList(s32 *);

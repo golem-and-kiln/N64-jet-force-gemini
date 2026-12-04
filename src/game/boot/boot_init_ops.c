@@ -4,7 +4,7 @@
 #include "game_api.h"
 #include "subsystems/wave1_pilot_b05.h"
 
-void boot_helper_9(BytePtr *sched_raw) {
+void scHandleRDP(BytePtr *sched_raw) {
     OpaquePtr sched_opaque = sched_raw;
     JfgScheduler *sched = sched_opaque;
     JfgScTask *task = sched->cur_rdp_task;
@@ -14,14 +14,14 @@ void boot_helper_9(BytePtr *sched_raw) {
 
     sched->cur_rdp_task = NULL;
     task->state &= ~JFG_SC_STATE_DP_BUSY;
-    boot_helper_10(sched_raw, task);
+    scNotifyTaskDone(sched_raw, task);
 
     avail = (((sched->cur_rsp_task == NULL) ? 1 : 0) << 1) |
             ((sched->cur_rdp_task == NULL) ? 1 : 0);
     if (scScheduleTask(sched, &next_rsp, &next_rdp, avail) != avail) {
         OpaquePtr next_rsp_raw = next_rsp;
         OpaquePtr next_rdp_raw = next_rdp;
-        boot_helper_12(sched_raw, next_rsp_raw, next_rdp_raw);
+        scExecuteTasks(sched_raw, next_rsp_raw, next_rdp_raw);
     }
 }
 
@@ -36,7 +36,7 @@ s32 * __scTaskReady(s32 *task_raw) {
     return NULL;
 }
 
-s32 boot_helper_10(BytePtr *sched_raw, OpaquePtr task_raw) {
+s32 scNotifyTaskDone(BytePtr *sched_raw, OpaquePtr task_raw) {
     OpaquePtr sched_opaque = sched_raw;
     JfgScheduler *sched = sched_opaque;
     JfgScTask *task = task_raw;
@@ -46,7 +46,7 @@ s32 boot_helper_10(BytePtr *sched_raw, OpaquePtr task_raw) {
     }
 
     if (task->msg_q != 0) {
-        OpaquePtr default_msg = &gEngineDataVar_299;
+        OpaquePtr default_msg = &gScDefaultDoneMsg;
         OpaquePtr notify_msg = ((task->msg_mode != 0) || (task->msg != NULL)) ? task->msg : default_msg;
 
         if ((task->flags & JFG_SC_FLAG_DEFER_NOTIFY) != 0U) {
@@ -64,7 +64,7 @@ s32 boot_helper_10(BytePtr *sched_raw, OpaquePtr task_raw) {
     return 1;
 }
 
-void boot_helper_11(BytePtr *sched_raw, s32 *task_raw) {
+void scAppendTask(BytePtr *sched_raw, s32 *task_raw) {
     OpaquePtr sched_opaque = sched_raw;
     OpaquePtr task_opaque = task_raw;
     JfgScheduler *sched = sched_opaque;
@@ -90,7 +90,7 @@ void boot_helper_11(BytePtr *sched_raw, s32 *task_raw) {
     task->state = task->flags & (JFG_SC_STATE_DP_BUSY | JFG_SC_STATE_SP_BUSY);
 }
 
-void boot_helper_12(BytePtr *sched_raw, s32 *sp_task_raw, s32 *dp_task_raw) {
+void scExecuteTasks(BytePtr *sched_raw, s32 *sp_task_raw, s32 *dp_task_raw) {
     OpaquePtr sched_opaque = sched_raw;
     OpaquePtr sp_opaque = sp_task_raw;
     OpaquePtr dp_opaque = dp_task_raw;
@@ -105,8 +105,8 @@ void boot_helper_12(BytePtr *sched_raw, s32 *sp_task_raw, s32 *dp_task_raw) {
         sp_task->state &= ~(JFG_SC_STATE_YIELDING | JFG_SC_STATE_YIELDED);
         osSpTaskLoad(&sp_task->ostask, sp_task_raw);
         osSpTaskStartGo(&sp_task->ostask);
-        gEngineDataVar_301 = 0;
-        gEngineDataVar_302 = 0;
+        gScSpWatchdogTicks = 0;
+        gScDpWatchdogTicks = 0;
         sched->cur_rsp_task = sp_task;
         if (sp_task == dp_task) {
             sched->cur_rdp_task = dp_task;
@@ -120,7 +120,7 @@ void boot_helper_12(BytePtr *sched_raw, s32 *sp_task_raw, s32 *dp_task_raw) {
     }
 }
 
-void boot_helper_13(BytePtr *sched_raw) {
+void scYieldGfxTask(BytePtr *sched_raw) {
     OpaquePtr sched_opaque = sched_raw;
     JfgScheduler *sched = sched_opaque;
     JfgScTask *task = sched->cur_rsp_task;
@@ -128,8 +128,8 @@ void boot_helper_13(BytePtr *sched_raw) {
     if (task->ostask.type == JFG_SC_TASK_TYPE_GFX) {
         task->state |= JFG_SC_STATE_YIELDING;
         /* TODO: osGetTime returns 64-bit OSTime ($v0:$v1) in binary; game_api.h types return as u32. */
-        gEngineStateVar_324 = osGetTime();
-        gEngineStateVar_325 = 0U;
+        gScYieldTimestampLow = osGetTime();
+        gScYieldTimestampHigh = 0U;
         osSpTaskYield();
     }
 }
@@ -226,7 +226,7 @@ s32 scScheduleTask(JfgScheduler *sched, JfgScTask **out_rsp, JfgScTask **out_rdp
     }
 }
 
-s32 boot_helper_14(BytePtr *sched_raw, s32 out_rsp_addr, BytePtr *out_rdp_raw, BytePtr *avail_raw) {
+s32 scScheduleTaskAbi(BytePtr *sched_raw, s32 out_rsp_addr, BytePtr *out_rdp_raw, BytePtr *avail_raw) {
     /* TODO: game_api.h swaps (out_rsp, out_rdp, avail_mask) parameters; callers use scScheduleTask. */
     (void)sched_raw;
     (void)out_rsp_addr;
