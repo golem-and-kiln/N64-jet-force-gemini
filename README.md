@@ -56,6 +56,8 @@ Compiled Windows/Linux PC port builds and mods for **Jet Force Gemini** will be 
 
 ## Legal & Clean-Room Notice
 
+This is an unofficial clean-room project and is not affiliated with or endorsed by the original publisher or rights holders.
+
 This repository contains **no copyrighted game assets, retail binaries, raw disassembly, static recompilation output, or console SDK files**.
 
 To verify or build locally, supply your own legally dumped copy of **Jet Force Gemini (U) [!]** (`jet_force_gemini.z64`):
