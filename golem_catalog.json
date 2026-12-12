@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "gameId": "n64-jet-force-gemini-u",
+  "gameKey": "jet-force-gemini-u",
+  "displayTitle": "Jet Force Gemini",
+  "platform": "n64",
+  "platformLabel": "Nintendo 64",
+  "releaseDate": "1999-10-11",
+  "releaseYear": "1999",
+  "developer": "Rare",
+  "publisher": "Rare",
+  "genre": "Third-person shooter",
+  "summary": "Jet Force Gemini is a 1999 third-person sci-fi shooter developed by Rare for the Nintendo 64, starring Juno, Vela, and Lupus rescuing Tribals across Mizar's galaxy.",
+  "libretroSystem": "Nintendo_-_Nintendo_64",
+  "libretroName": "Jet Force Gemini (USA)",
+  "wikipediaSlug": "Jet_Force_Gemini",
+  "steamGridDbGameId": 12854
+}
