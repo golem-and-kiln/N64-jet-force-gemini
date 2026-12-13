@@ -10,7 +10,7 @@
 
 ---
 
-**`jfg64-golem`** is the Golem repository for **Jet Force Gemini** (NTSC-U) — housing its clean-room semantic C99 decompilation, recovered type definitions, symbol maps, hardware docs, PC port builds, and mods for **Golem Play**.
+**`jfg64-golem`** is the Golem repository for **Jet Force Gemini** (NTSC-U) — housing its clean-room semantic C99 decompilation, recovered type definitions, symbol maps, hardware docs, PC port builds, and mods for **Golem**.
 
 > **Start Here:** New to this codebase? Read the plain-English **[Explorer's Guide (`docs/GUIDE.md`)](docs/GUIDE.md)** to jump straight to gameplay, combat, menu, audio, or save code.
 
@@ -50,9 +50,9 @@
 - `docs/` — Explorer's Guide (`GUIDE.md`), architecture notes, hardware atlases, and progress badges
 - `bridge/` — Auto-generated ABI glue connecting C99 units to a local recompiler (no manual editing needed)
 
-## PC Port & Golem Play Releases
+## PC Port & Golem Releases
 
-Compiled Windows/Linux PC port builds and mods for **Jet Force Gemini** will be published via this repository's GitHub Releases for automatic installation and updates in **Golem Play** (paired with your own legally dumped NTSC-U `.z64` ROM).
+Compiled Windows/Linux PC port builds and mods for **Jet Force Gemini** will be published via this repository's GitHub Releases for automatic installation and updates in **Golem** (paired with your own legally dumped NTSC-U `.z64` ROM).
 
 ## Legal & Clean-Room Notice
 
