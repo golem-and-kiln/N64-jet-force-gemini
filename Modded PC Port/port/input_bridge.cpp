@@ -1,0 +1,113 @@
+#include "port/controls.h"
+#include "port/menu_mouse.h"
+
+#include <ultramodern/input.hpp>
+
+#include <atomic>
+#include <cstring>
+
+namespace {
+std::atomic<bool> g_rumble_allowed{true};
+std::atomic<uint8_t *> g_runtime_rdram{nullptr};
+std::atomic<bool> g_runtime_widescreen{true};
+std::atomic<bool> g_runtime_overlay_open{false};
+JfgControlConfig g_active_cfg;
+bool g_cfg_initialized = false;
+} // namespace
+
+void JfgInputBridge_SetConfig(const JfgControlConfig *cfg) {
+    if (cfg) {
+        g_active_cfg = *cfg;
+        g_cfg_initialized = true;
+        g_rumble_allowed.store(cfg->rumble_enabled);
+    }
+}
+
+void JfgInputBridge_SetRuntimeState(uint8_t *rdram, bool widescreen, bool overlay_open) {
+    g_runtime_rdram.store(rdram, std::memory_order_release);
+    g_runtime_widescreen.store(widescreen, std::memory_order_release);
+    g_runtime_overlay_open.store(overlay_open, std::memory_order_release);
+}
+
+static void bridge_poll_input(void) {
+    if (!g_cfg_initialized) {
+        JfgControls_InitDefaultConfig(&g_active_cfg);
+        g_cfg_initialized = true;
+    }
+    JfgControls_Poll(&g_active_cfg);
+}
+
+static bool bridge_get_input(int controller_num, uint16_t *buttons, float *x, float *y) {
+    if (controller_num < 0 || controller_num >= JFG_MAX_PADS) {
+        return false;
+    }
+    JfgN64Pad pad{};
+    JfgControls_GetN64Pad(controller_num, &pad);
+    if (pad.errnum != 0) {
+        return false;
+    }
+    if (g_runtime_overlay_open.load(std::memory_order_acquire)) {
+        *buttons = 0;
+        *x = 0.0f;
+        *y = 0.0f;
+        return true;
+    }
+    uint16_t out_btns = pad.buttons;
+    float out_x = static_cast<float>(pad.stick_x) / static_cast<float>(JFG_N64_STICK_MAX);
+    float out_y = static_cast<float>(pad.stick_y) / static_cast<float>(JFG_N64_STICK_MAX);
+
+    if (controller_num == 0) {
+        JfgMenuMouse_ApplyToPad(
+            g_runtime_rdram.load(std::memory_order_acquire),
+            g_runtime_widescreen.load(std::memory_order_acquire),
+            g_runtime_overlay_open.load(std::memory_order_acquire),
+            &out_btns,
+            &out_x,
+            &out_y);
+    }
+
+    if (buttons) *buttons = out_btns;
+    if (x) *x = out_x;
+    if (y) *y = out_y;
+    return true;
+}
+
+static void bridge_set_rumble(int controller_num, bool rumble) {
+    if (!g_rumble_allowed.load() || g_runtime_overlay_open.load(std::memory_order_acquire)) {
+        JfgControls_SetRumble(controller_num, 0.0f, 0.0f, 0);
+        return;
+    }
+    if (rumble) {
+        JfgControls_SetRumble(controller_num, 0.55f, 0.70f, 150);
+    } else {
+        JfgControls_SetRumble(controller_num, 0.0f, 0.0f, 0);
+    }
+}
+
+static ultramodern::input::connected_device_info_t bridge_get_connected_device_info(int controller_num) {
+    ultramodern::input::connected_device_info_t info{};
+    if (controller_num == 0) {
+        info.connected_device = ultramodern::input::Device::Controller;
+        info.connected_pak = ultramodern::input::Pak::ControllerAndRumblePak;
+    } else {
+        JfgN64Pad pad{};
+        JfgControls_GetN64Pad(controller_num, &pad);
+        if (pad.errnum == 0) {
+            info.connected_device = ultramodern::input::Device::Controller;
+            info.connected_pak = ultramodern::input::Pak::ControllerAndRumblePak;
+        } else {
+            info.connected_device = ultramodern::input::Device::None;
+            info.connected_pak = ultramodern::input::Pak::None;
+        }
+    }
+    return info;
+}
+
+ultramodern::input::callbacks_t jfg_get_input_callbacks(void) {
+    ultramodern::input::callbacks_t cb{};
+    cb.poll_input = bridge_poll_input;
+    cb.get_input = bridge_get_input;
+    cb.set_rumble = bridge_set_rumble;
+    cb.get_connected_device_info = bridge_get_connected_device_info;
+    return cb;
+}
