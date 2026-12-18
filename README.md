@@ -18,7 +18,7 @@
 
 ---
 
-> **Start Here:** New to the decompilation? Read the **[Explorer's Guide (`Kiln Decomp/docs/GUIDE.md`)](Kiln%20Decomp/docs/GUIDE.md)** to jump straight to gameplay, combat, menu, audio, or save code.
+> **Start Here:** New to the decompilation? Read the **[Explorer's Guide (`kiln_decomp/docs/GUIDE.md`)](kiln_decomp/docs/GUIDE.md)** to jump straight to gameplay, combat, menu, audio, or save code.
 
 ## Kiln Decomp Progress
 
@@ -28,23 +28,23 @@
 
 | Folder | Files | Purpose |
 |---|---:|---|
-| [`Kiln Decomp/src/game/ai/`](Kiln%20Decomp/src/game/ai/) | 9 | Enemy/NPC behavior states, pathing, and encounter drops |
-| [`Kiln Decomp/src/game/audio/`](Kiln%20Decomp/src/game/audio/) | 12 | Sound banks, audio mixer channels, voice streams, and music playback |
-| [`Kiln Decomp/src/game/boot/`](Kiln%20Decomp/src/game/boot/) | 5 | Main loop, display setup, DMA, and scene submission |
-| [`Kiln Decomp/src/game/camera/`](Kiln%20Decomp/src/game/camera/) | 12 | Camera projection, target tracking, and viewport math |
-| [`Kiln Decomp/src/game/core/`](Kiln%20Decomp/src/game/core/) | 6 | Core engine tasks, draw slots, overlays, and mesh submission |
-| [`Kiln Decomp/src/game/hud/`](Kiln%20Decomp/src/game/hud/) | 11 | Hud subsystem routines and state |
-| [`Kiln Decomp/src/game/level/`](Kiln%20Decomp/src/game/level/) | 14 | Level loading, streaming, and stage state |
-| [`Kiln Decomp/src/game/math/`](Kiln%20Decomp/src/game/math/) | 2 | Vector, matrix, interpolation, and math helpers |
-| [`Kiln Decomp/src/game/memory/`](Kiln%20Decomp/src/game/memory/) | 8 | Memory subsystem routines and state |
-| [`Kiln Decomp/src/game/menu/`](Kiln%20Decomp/src/game/menu/) | 19 | Pause menus, inventory UI, status screens, and dialog panels |
-| [`Kiln Decomp/src/game/modules/`](Kiln%20Decomp/src/game/modules/) | 252 | Modules subsystem routines and state |
-| [`Kiln Decomp/src/game/objects/`](Kiln%20Decomp/src/game/objects/) | 37 | Objects subsystem routines and state |
-| [`Kiln Decomp/src/game/player/`](Kiln%20Decomp/src/game/player/) | 25 | Player state machine, actions, and movement physics |
-| [`Kiln Decomp/src/game/render/`](Kiln%20Decomp/src/game/render/) | 22 | Scene rendering, particle emitters, lighting, and draw queues |
-| [`Kiln Decomp/src/game/runlink/`](Kiln%20Decomp/src/game/runlink/) | 3 | Runlink subsystem routines and state |
-| [`Kiln Decomp/src/game/save/`](Kiln%20Decomp/src/game/save/) | 3 | Save state serialization and memory card integration |
-| [`Kiln Decomp/src/game/weapons/`](Kiln%20Decomp/src/game/weapons/) | 3 | Weapons subsystem routines and state |
+| [`kiln_decomp/src/game/ai/`](kiln_decomp/src/game/ai/) | 9 | Enemy/NPC behavior states, pathing, and encounter drops |
+| [`kiln_decomp/src/game/audio/`](kiln_decomp/src/game/audio/) | 12 | Sound banks, audio mixer channels, voice streams, and music playback |
+| [`kiln_decomp/src/game/boot/`](kiln_decomp/src/game/boot/) | 5 | Main loop, display setup, DMA, and scene submission |
+| [`kiln_decomp/src/game/camera/`](kiln_decomp/src/game/camera/) | 12 | Camera projection, target tracking, and viewport math |
+| [`kiln_decomp/src/game/core/`](kiln_decomp/src/game/core/) | 6 | Core engine tasks, draw slots, overlays, and mesh submission |
+| [`kiln_decomp/src/game/hud/`](kiln_decomp/src/game/hud/) | 11 | Hud subsystem routines and state |
+| [`kiln_decomp/src/game/level/`](kiln_decomp/src/game/level/) | 14 | Level loading, streaming, and stage state |
+| [`kiln_decomp/src/game/math/`](kiln_decomp/src/game/math/) | 2 | Vector, matrix, interpolation, and math helpers |
+| [`kiln_decomp/src/game/memory/`](kiln_decomp/src/game/memory/) | 8 | Memory subsystem routines and state |
+| [`kiln_decomp/src/game/menu/`](kiln_decomp/src/game/menu/) | 19 | Pause menus, inventory UI, status screens, and dialog panels |
+| [`kiln_decomp/src/game/modules/`](kiln_decomp/src/game/modules/) | 252 | Modules subsystem routines and state |
+| [`kiln_decomp/src/game/objects/`](kiln_decomp/src/game/objects/) | 37 | Objects subsystem routines and state |
+| [`kiln_decomp/src/game/player/`](kiln_decomp/src/game/player/) | 25 | Player state machine, actions, and movement physics |
+| [`kiln_decomp/src/game/render/`](kiln_decomp/src/game/render/) | 22 | Scene rendering, particle emitters, lighting, and draw queues |
+| [`kiln_decomp/src/game/runlink/`](kiln_decomp/src/game/runlink/) | 3 | Runlink subsystem routines and state |
+| [`kiln_decomp/src/game/save/`](kiln_decomp/src/game/save/) | 3 | Save state serialization and memory card integration |
+| [`kiln_decomp/src/game/weapons/`](kiln_decomp/src/game/weapons/) | 3 | Weapons subsystem routines and state |
 
 ## Legal & Clean-Room Notice
 
