@@ -285,11 +285,16 @@ private:
 };
 } // namespace
 
+extern "C" void jfg_host_set_fov(float fov_y);
+
 void JfgRenderer_SetVideoSettings(const JfgVideoSettings *vs) {
     if (!vs) return;
-    std::lock_guard<std::mutex> lock(g_vs_mutex);
-    g_vs = *vs;
-    g_vs_set = true;
+    {
+        std::lock_guard<std::mutex> lock(g_vs_mutex);
+        g_vs = *vs;
+        g_vs_set = true;
+    }
+    jfg_host_set_fov((vs->fov >= 45.0f && vs->fov <= 90.0f) ? vs->fov : 60.0f);
 }
 
 void JfgRenderer_SetDataDir(const char *dir) {

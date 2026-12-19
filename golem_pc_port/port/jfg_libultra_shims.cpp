@@ -2,11 +2,34 @@
 #include "librecomp_funcs.h"
 #include "port/savestate.h"
 
+#include <algorithm>
 #include <atomic>
+#include <cmath>
+#include <cstring>
 
 extern "C" {
 
 static std::atomic<bool> g_jfg_widescreen{true};
+static std::atomic<float> g_jfg_user_fov{60.0f};
+
+void jfg_host_set_fov(float fov_y) {
+    g_jfg_user_fov.store(std::clamp(fov_y, 45.0f, 90.0f), std::memory_order_relaxed);
+}
+
+void jfg_hook_gu_perspective_fov(uint8_t *rdram, recomp_context *ctx) {
+    (void)rdram;
+    if (!ctx) return;
+    const float user_fov = g_jfg_user_fov.load(std::memory_order_relaxed);
+    if (std::fabs(user_fov - 60.0f) < 0.05f) return;
+    const uint32_t raw_bits = static_cast<uint32_t>(ctx->r6);
+    float orig_fov = 0.0f;
+    std::memcpy(&orig_fov, &raw_bits, sizeof(orig_fov));
+    if (!std::isfinite(orig_fov) || orig_fov < 15.0f || orig_fov > 110.0f) return;
+    const float eff_fov = std::clamp(orig_fov * (user_fov / 60.0f), 15.0f, 115.0f);
+    uint32_t out_bits = 0u;
+    std::memcpy(&out_bits, &eff_fov, sizeof(out_bits));
+    ctx->r6 = static_cast<int32_t>(out_bits);
+}
 
 void JfgShims_SetWidescreen(bool widescreen) {
     g_jfg_widescreen.store(widescreen);
