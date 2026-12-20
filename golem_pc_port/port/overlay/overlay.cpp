@@ -251,6 +251,8 @@ void close_overlay_internal(void) {
     }
 }
 
+static bool g_pending_toggle_ff = false;
+
 void sync_state_from_port(JfgPortSettings *settings,
                           const JfgOverlayStats *stats,
                           const char *settings_path,
@@ -262,7 +264,7 @@ void sync_state_from_port(JfgPortSettings *settings,
     g_state.host.renderer_name = (stats && stats->graphics_api) ? stats->graphics_api : "RT64 Vulkan";
     g_state.host.port_version = "Unified Port";
     g_state.host.allow_presentation_toggle = false;
-    g_state.host.show_fast_forward_btn = false;
+    g_state.host.show_fast_forward_btn = true;
     g_state.host.show_bug_report_btn = true;
     g_state.host.presentation_mode = GolemPresentationMode::PopOutWindow;
     g_state.host.pause_while_open = settings->pause_while_open;
@@ -287,6 +289,8 @@ void sync_state_from_port(JfgPortSettings *settings,
     d.fov_default = 60.0f;
     d.has_fov = true;
     d.show_hfov_calc = true;
+    d.has_first_person = true;
+    d.first_person = settings->video.first_person;
     d.enhanced_visuals = settings->video.enhanced_visuals;
     d.enhanced_visuals_label = "Enhanced Visuals (32-bit Color / Hi-Res)";
     d.vsync = settings->video.vsync;
@@ -302,6 +306,11 @@ void sync_state_from_port(JfgPortSettings *settings,
     a.queued_calls = stats ? stats->audio_calls : 0;
     a.fast_forward_speed = settings->fast_forward_speed;
     a.fast_forward_active = stats ? stats->fast_forward : false;
+    g_state.hud.fast_forward_speed = a.fast_forward_speed;
+    g_state.hud.fast_forward_active = a.fast_forward_active;
+    a.on_toggle_fast_forward = [](bool) {
+        g_pending_toggle_ff = true;
+    };
 
     /* Controls */
     auto &c = g_state.controls;
@@ -352,14 +361,15 @@ void sync_state_from_port(JfgPortSettings *settings,
             c.mapping_bullets.push_back(buf);
         }
     } else {
-        c.controller_mapping_title = "Modern Twin-Stick Shooter Mapping";
-        c.mapping_bullets.push_back("Left Stick: Move  |  Right Stick: C-Buttons / Camera Strafe & Pitch");
-        c.mapping_bullets.push_back("RT: Z Trigger (Fire)  |  LT: R Shoulder (Manual Aim)  |  LB: L (Jetpack / Swap)");
-        c.mapping_bullets.push_back("A: A Button (Jump/Action)  |  B: B Button  |  D-Pad: D-Pad  |  Start: Start");
+        c.controller_mapping_title = "Modern Twin-Stick Camera & Combat Mapping";
+        c.mapping_bullets.push_back("Left Stick: Move / Strafe (including while Aiming)  |  Right Stick: 360 Orbit & Aim");
+        c.mapping_bullets.push_back("RT: Fire (Z)  |  LT: Manual Aim (R)  |  A/X: Jump / Action  |  B: Crouch / Roll / Hover");
+        c.mapping_bullets.push_back("LB/RB: Prev / Next Weapon  |  R3: Recenter Camera  |  D-Pad: Quick Weapons  |  Start: Pause");
     }
     c.mkb_mapping_bullets.clear();
-    c.mkb_mapping_bullets.push_back("WASD: Analog Stick  |  Arrow Keys: D-Pad  |  Enter: A + Start");
-    c.mkb_mapping_bullets.push_back("Space: Jump (A)  |  F: Secondary (B)  |  LMB: Fire (Z)  |  RMB: Aim (R)");
+    c.mkb_mapping_bullets.push_back("WASD: Move / Strafe  |  Mouse: 1:1 3rd-Person Orbit & Aim  |  R / MMB: Recenter Camera");
+    c.mkb_mapping_bullets.push_back("LMB: Fire (Z)  |  RMB: Aim (R)  |  Space: Jump  |  C/LCtrl: Crouch / Hover  |  F: Action");
+    c.mkb_mapping_bullets.push_back("Q / E or Wheel: Prev / Next Weapon (Wheel Zooms Sniper)  |  1-4: Quick Weapons  |  Esc: Pause");
 
     int cap_idx = -1;
     bool capturing = JfgControls_IsCapturing(&cap_idx);
@@ -390,6 +400,8 @@ void sync_state_from_port(JfgPortSettings *settings,
     if (xb.rb) lp.buttons_mask |= (1u << 5);
     if (xb.back_select) lp.buttons_mask |= (1u << 6);
     if (xb.start) lp.buttons_mask |= (1u << 7);
+    if (xb.l3) lp.buttons_mask |= (1u << 8);
+    if (xb.r3) lp.buttons_mask |= (1u << 9);
     if (xb.dpad_up) lp.buttons_mask |= (1u << 10);
     if (xb.dpad_down) lp.buttons_mask |= (1u << 11);
     if (xb.dpad_left) lp.buttons_mask |= (1u << 12);
@@ -402,10 +414,10 @@ void sync_state_from_port(JfgPortSettings *settings,
     /* Hotkeys */
     if (g_state.hotkeys.entries.empty()) {
         g_state.hotkeys.entries = {
-            {"overlay",    "Settings Menu",     "Toggle F1 settings window",            "F1",  "F1",  false},
-            {"quicksave",  "Quick Save",        "Save slot 0 RAM + overlay snapshot",   "F5",  "F5",  false},
-            {"fastfwd",    "Fast-Forward",      "Toggle speed multiplier",              "F8",  "F8",  false},
-            {"quickload",  "Quick Load",        "Restore slot 0 RAM + overlay snapshot","F9",  "F9",  false},
+            {"overlay",    "Settings Menu",     "Toggle F1 settings window",            "F1 / Select+Start", "F1 / Select+Start", false},
+            {"quicksave",  "Quick Save",        "Save slot 0 RAM + overlay snapshot",   "F5 / Select+R1",    "F5 / Select+R1",    false},
+            {"fastfwd",    "Fast-Forward",      "Toggle speed multiplier",              "F8 / Select+R3",    "F8 / Select+R3",    false},
+            {"quickload",  "Quick Load",        "Restore slot 0 RAM + overlay snapshot","F9 / Select+L1",    "F9 / Select+L1",    false},
             {"fullscreen", "Toggle Fullscreen", "Switch Windowed / Borderless",         "F11", "F11", false},
         };
         if (GolemOverlay_IsBugReportingEnabled()) {
@@ -501,6 +513,7 @@ void sync_state_back_to_port(JfgPortSettings *settings) {
     settings->video.texture_filter = d.texture_filter;
     settings->video.sharpen = d.sharpen;
     settings->video.fov = (d.fov >= 45.0f && d.fov <= 90.0f) ? d.fov : 60.0f;
+    settings->video.first_person = d.first_person;
 
     const auto &a = g_state.audio;
     settings->audio.master_volume = a.master_volume;
@@ -800,6 +813,11 @@ unsigned JfgOverlay_Render(JfgPortSettings *settings,
     SDL_RendererInfo rinfo{};
     if (SDL_GetRendererInfo(g_ovl_renderer, &rinfo) == 0 && (rinfo.flags & SDL_RENDERER_SOFTWARE)) {
         SDL_Delay(15);
+    }
+
+    if (g_pending_toggle_ff) {
+        g_pending_toggle_ff = false;
+        port_flags |= 256u;
     }
 
     return port_flags;

@@ -3,6 +3,7 @@
 #include "port/overlay.h"
 #include "port/savestate.h"
 #include "port/menu_mouse.h"
+#include "port/modern_camera.h"
 #include "port/cursor.h"
 #include "port/hotkeys.h"
 #include "port/bug_media.h"
@@ -95,13 +96,20 @@ bool g_test_file_select = false;
 bool g_test_enter_name = false;
 bool g_test_intro_and_typing = false;
 bool g_test_opening_cutscene = false;
+bool g_test_start_screen = false;
+bool g_test_gameplay_pause = false;
+int g_cli_win_w = 0;
+int g_cli_win_h = 0;
 bool g_ss_saved = false;
 bool g_ss_loaded = false;
 bool g_bug_saved = false;
 bool g_menu_mouse_ok = false;
 bool g_intro_typing_ok = false;
 bool g_opening_cutscene_ok = false;
+bool g_start_screen_ok = false;
+bool g_gameplay_pause_ok = false;
 std::string g_shot_tag = "run";
+std::string g_shot_dir;
 std::string g_cli_rom_override;
 std::chrono::steady_clock::time_point g_boot_time;
 
@@ -418,6 +426,13 @@ static void apply_window_mode(void) {
     int desk_w = 1280, desk_h = 720;
     resolve_desktop_display_mode(0, &desk_w, &desk_h);
 
+    if (g_cli_win_w > 0 && g_cli_win_h > 0) {
+        SDL_SetWindowFullscreen(g_window, 0);
+        SDL_SetWindowBordered(g_window, SDL_TRUE);
+        SDL_SetWindowSize(g_window, g_cli_win_w, g_cli_win_h);
+        SDL_SetWindowPosition(g_window, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
+        return;
+    }
     if (g_settings.video.display_mode == 2) {
         SDL_SetWindowFullscreen(g_window, SDL_WINDOW_FULLSCREEN_DESKTOP);
     } else if (g_settings.video.display_mode == 1) {
@@ -487,13 +502,15 @@ static ultramodern::renderer::WindowHandle jfg_create_window(void *gfx_data) {
     int desk_w = 1280, desk_h = 720;
     resolve_desktop_display_mode(0, &desk_w, &desk_h);
 
-    int win_w = (!g_settings.video.native_res && g_settings.video.width > 0) ? g_settings.video.width : desk_w;
-    int win_h = (!g_settings.video.native_res && g_settings.video.height > 0) ? g_settings.video.height : desk_h;
+    int win_w = (g_cli_win_w > 0) ? g_cli_win_w : ((!g_settings.video.native_res && g_settings.video.width > 0) ? g_settings.video.width : desk_w);
+    int win_h = (g_cli_win_h > 0) ? g_cli_win_h : ((!g_settings.video.native_res && g_settings.video.height > 0) ? g_settings.video.height : desk_h);
     Uint32 flags = SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE;
-    if (g_settings.video.display_mode == 1) {
-        flags |= SDL_WINDOW_BORDERLESS;
-    } else if (g_settings.video.display_mode == 2) {
-        flags |= SDL_WINDOW_FULLSCREEN_DESKTOP;
+    if (g_cli_win_w <= 0 || g_cli_win_h <= 0) {
+        if (g_settings.video.display_mode == 1) {
+            flags |= SDL_WINDOW_BORDERLESS;
+        } else if (g_settings.video.display_mode == 2) {
+            flags |= SDL_WINDOW_FULLSCREEN_DESKTOP;
+        }
     }
 
     g_window = SDL_CreateWindow("Jet Force Gemini (U) [!] — PC Port",
@@ -534,13 +551,14 @@ static void save_diag_jpeg(const char *tag, const char *stage) {
         fprintf(stderr, "[SmokeCutscene] Screenshot capture failed (%s_%s)\n", tag, stage);
         return;
     }
-    const char *dir = "R:/" ".application/Antigravity/Data/.gemini/antigravity/brain/5ef2560a-260c-46c9-abe8-eaca98894884/scratch";
+    const char *dir = !g_shot_dir.empty() ? g_shot_dir.c_str() : g_reports_dir.c_str();
     port_ensure_dir(dir);
     char path[512]{};
     snprintf(path, sizeof(path), "%s/cutscene_%s_%s.jpg", dir, tag, stage);
     int ok = port_bug_write_jpeg(path, reinterpret_cast<const uint32_t *>(shot_rgba.data()),
                                  static_cast<uint32_t>(sw), static_cast<uint32_t>(sh),
-                                 1280u, 720u, 92, 2u * 1024u * 1024u);
+                                 static_cast<uint32_t>(sw), static_cast<uint32_t>(sh),
+                                 92, 2u * 1024u * 1024u);
     fprintf(stderr, "[SmokeCutscene] Saved %s (%dx%d, ok=%d)\n", path, sw, sh, ok);
 }
 
@@ -701,14 +719,15 @@ static void jfg_update_gfx(void *gfx_data) {
         } else if (ev.type == SDL_MOUSEMOTION) {
             int ww = 1280, wh = 720;
             get_window_client_size(g_window, &ww, &wh);
-            if (std::abs(ev.motion.xrel) > 1 || std::abs(ev.motion.yrel) > 1) {
+            const bool rel_now = (SDL_GetRelativeMouseMode() == SDL_TRUE);
+            if (!rel_now && (std::abs(ev.motion.xrel) > 1 || std::abs(ev.motion.yrel) > 1)) {
                 JfgCursor_NoteActivity();
             }
             JfgControls_FeedMouseMotion(static_cast<float>(ev.motion.xrel),
                                         static_cast<float>(ev.motion.yrel),
                                         (ww > 0) ? static_cast<float>(ev.motion.x) / ww : 0.5f,
                                         (wh > 0) ? static_cast<float>(ev.motion.y) / wh : 0.5f);
-            if (!JfgOverlay_IsOpen()) {
+            if (!JfgOverlay_IsOpen() && !rel_now) {
                 JfgMenuMouse_OnMotion(static_cast<float>(ev.motion.x),
                                       static_cast<float>(ev.motion.y), ww, wh);
             }
@@ -716,17 +735,23 @@ static void jfg_update_gfx(void *gfx_data) {
             const bool down = (ev.type == SDL_MOUSEBUTTONDOWN);
             int ww = 1280, wh = 720;
             get_window_client_size(g_window, &ww, &wh);
-            JfgCursor_NoteActivity();
+            const bool rel_now = (SDL_GetRelativeMouseMode() == SDL_TRUE);
+            if (!rel_now) {
+                JfgCursor_NoteActivity();
+            }
             JfgControls_FeedMouseButton(ev.button.button, down);
-            if (!JfgOverlay_IsOpen()) {
+            if (!JfgOverlay_IsOpen() && !rel_now) {
                 JfgMenuMouse_OnButton(ev.button.button, down,
                                       static_cast<float>(ev.button.x),
                                       static_cast<float>(ev.button.y), ww, wh);
             }
         } else if (ev.type == SDL_MOUSEWHEEL) {
-            JfgCursor_NoteActivity();
+            const bool rel_now = (SDL_GetRelativeMouseMode() == SDL_TRUE);
+            if (!rel_now) {
+                JfgCursor_NoteActivity();
+            }
             JfgControls_FeedMouseWheel(ev.wheel.y);
-            if (!JfgOverlay_IsOpen()) {
+            if (!JfgOverlay_IsOpen() && !rel_now) {
                 JfgMenuMouse_OnWheel(ev.wheel.y);
             }
         }
@@ -737,6 +762,19 @@ static void jfg_update_gfx(void *gfx_data) {
     if (!JfgControls_IsCapturing(nullptr) && JfgControls_CheckQuickMenuChord()) {
         toggle_ovl = true;
     }
+    if (!JfgControls_IsCapturing(nullptr) && !JfgOverlay_IsOpen()) {
+        if (JfgControls_CheckFastForwardChord()) {
+            toggle_ff = true;
+        }
+        if (JfgControls_CheckSaveStateChord()) {
+            JfgSaveState_RequestSave();
+            snprintf(g_status_msg, sizeof(g_status_msg), "%s", "Quicksave requested (Select+R1)...");
+        }
+        if (JfgControls_CheckLoadStateChord()) {
+            JfgSaveState_RequestLoad();
+            snprintf(g_status_msg, sizeof(g_status_msg), "%s", "Quickload requested (Select+L1)...");
+        }
+    }
 
     if (toggle_ovl) {
         JfgOverlay_SetOpen(!JfgOverlay_IsOpen());
@@ -746,6 +784,10 @@ static void jfg_update_gfx(void *gfx_data) {
         g_fast_forward.store(ff);
         const uint32_t mult = ff ? static_cast<uint32_t>(std::max(2.0f, g_settings.fast_forward_speed)) : 1u;
         ultramodern::set_speed_multiplier(mult);
+        JfgRenderer_SetFastForward(ff);
+        sync_ultramodern_gfx_config();
+        ultramodern::trigger_config_action();
+        fprintf(stderr, "[FastForward] %s (%ux)\n", ff ? "ON" : "OFF", mult);
     }
     if (toggle_fs) {
         g_settings.video.display_mode = (g_settings.video.display_mode == 2) ? 0 : 2;
@@ -791,10 +833,32 @@ static void jfg_update_gfx(void *gfx_data) {
     }
     s_prev_typing_mode = typing_mode_now;
     const bool in_menu = JfgMenuMouse_IsInMenu(runtime_rdram);
+    const bool in_gameplay = JfgMenuMouse_IsInGameplay(runtime_rdram);
     JfgControls_SetMenuMode(in_menu);
     JfgInputBridge_SetRuntimeState(runtime_rdram, g_settings.video.widescreen, ovl_open);
-    const bool mkb = (JfgControls_GetEffectiveProfile(&g_settings.controls) == JFG_PROFILE_MKB);
-    JfgCursor_Update(g_window, mkb, ovl_open, in_menu);
+
+    const JfgControlProfile cur_prof = JfgControls_GetEffectiveProfile(&g_settings.controls);
+    const Uint32 win_flags = g_window ? SDL_GetWindowFlags(g_window) : 0u;
+    const bool window_focused = (((win_flags & SDL_WINDOW_INPUT_FOCUS) != 0u) && ((win_flags & SDL_WINDOW_MINIMIZED) == 0u)) || g_test_gameplay_pause;
+    const bool want_relative = JfgControls_ShouldCaptureRelativeMouse(cur_prof, ovl_open, window_focused, in_gameplay, in_menu);
+
+    static bool s_prev_want_relative = false;
+    if (want_relative != s_prev_want_relative) {
+        s_prev_want_relative = want_relative;
+        if (want_relative) {
+            JfgControls_FlushMouseDelta();
+            JfgControls_OnGameplayResume();
+        } else if (g_window) {
+            int mx = 0, my = 0, ww = 1280, wh = 720;
+            SDL_GetMouseState(&mx, &my);
+            get_window_client_size(g_window, &ww, &wh);
+            JfgMenuMouse_OnMotion(static_cast<float>(mx), static_cast<float>(my), ww, wh);
+        }
+    }
+
+    JfgModernCamera_SetRuntimeState(ovl_open, want_relative);
+    JfgModernCamera_SetInGameplay(in_gameplay);
+    JfgCursor_Update(g_window, want_relative, in_menu || ovl_open);
 
     if (JfgOverlay_IsOpen()) {
         JfgOverlayStats stats{};
@@ -813,9 +877,12 @@ static void jfg_update_gfx(void *gfx_data) {
         if (rflags & 1u) {
             JfgAudio_SetControls(g_settings.audio.master_volume, g_settings.audio.mute);
             JfgInputBridge_SetConfig(&g_settings.controls);
+            JfgModernCamera_SetConfig(&g_settings.controls);
+            JfgModernCamera_SetFirstPerson(g_settings.video.first_person);
             port_settings_save(g_settings_path.c_str(), &g_settings);
         }
         if (rflags & 2u) {
+            JfgModernCamera_SetFirstPerson(g_settings.video.first_person);
             JfgRenderer_SetVideoSettings(&g_settings.video);
             JfgShims_SetTargetFps(g_settings.video.fps_cap);
             JfgShims_SetWidescreen(g_settings.video.widescreen);
@@ -845,6 +912,16 @@ static void jfg_update_gfx(void *gfx_data) {
             ultramodern::set_paused(false);
             JfgAudio_SetPaused(false);
             ultramodern::quit();
+        }
+        if (rflags & 256u) {
+            const bool ff = !g_fast_forward.load();
+            g_fast_forward.store(ff);
+            const uint32_t mult = ff ? static_cast<uint32_t>(std::max(2.0f, g_settings.fast_forward_speed)) : 1u;
+            ultramodern::set_speed_multiplier(mult);
+            JfgRenderer_SetFastForward(ff);
+            sync_ultramodern_gfx_config();
+            ultramodern::trigger_config_action();
+            fprintf(stderr, "[FastForward] %s (%ux)\n", ff ? "ON" : "OFF", mult);
         }
     }
 
@@ -880,7 +957,7 @@ static void jfg_update_gfx(void *gfx_data) {
                 g_ss_loaded = true;
             }
         }
-        if ((g_test_menu_mouse || g_test_file_select || g_test_enter_name || g_test_intro_and_typing || g_test_opening_cutscene) && rdram != nullptr) {
+        if ((g_test_menu_mouse || g_test_file_select || g_test_enter_name || g_test_intro_and_typing || g_test_opening_cutscene || g_test_start_screen || g_test_gameplay_pause) && rdram != nullptr) {
             static int s_mm_stage = 0;
             static bool s_hover_opts_ok = false;
             static bool s_opened_opts_ok = false;
@@ -1068,6 +1145,468 @@ static void jfg_update_gfx(void *gfx_data) {
                     }
                 }
                 g_intro_typing_ok = s_seg1_ok && s_seg2_ok && s_seg3_ok && s_typing_ok && s_esc_ok;
+            } else if (g_test_gameplay_pause) {
+                static int s_gp_stage = 0;
+                static double s_gp_ts = 0.0;
+                static double s_gp_last_log = 0.0;
+                static double s_pause_press_t = 0.0;
+                static double s_pause_open_t = 0.0;
+                static double s_unpause_press_t = 0.0;
+                static double s_unpause_done_t = 0.0;
+                static int s_start_hold_ticks = 0;
+                static int s_esc_hold_ticks = 0;
+                static int s_a_hold_ticks = 0;
+                static int16_t s_cam_rx_before = 0;
+                static int16_t s_cam_ry_before = 0;
+                static bool s_mouse_look_ok = false;
+                static bool s_jump_ok = false;
+                static bool s_crouch_ok = false;
+                static bool s_strafe_ok = false;
+                static bool s_ff_ok = false;
+                static bool s_pause_opened_ok = false;
+                static bool s_pause_closed_ok = false;
+                static float s_y_base = 0.0f, s_y_max = -99999.0f;
+                static bool s_saw_jump_ms = false, s_saw_crouch_ms = false;
+                static float s_sx0 = 0.0f, s_sz0 = 0.0f;
+                static int16_t s_sfy0 = 0, s_cfy0 = 0;
+                static int s_strafe_yaw_max_err = 0;
+                static float s_disp_a = 0.0f, s_disp_d = 0.0f, s_disp_s = 0.0f;
+                static uint32_t s_ff_base_u = 0u, s_ff_on_u = 0u;
+                static uint32_t s_ff_start_u = 0u;
+                static double s_ff_t0 = 0.0;
+
+                auto rd_u32 = [&](uint32_t va) -> uint32_t {
+                    uint32_t v = 0;
+                    memcpy(&v, rdram + (va - 0x80000000u), 4);
+                    return v;
+                };
+                auto rd_s32 = [&](uint32_t va) -> int32_t {
+                    return static_cast<int32_t>(rd_u32(va));
+                };
+                auto rd_f32 = [&](uint32_t va) -> float {
+                    uint32_t u = rd_u32(va);
+                    float f = 0.0f;
+                    memcpy(&f, &u, 4);
+                    return f;
+                };
+                auto rd_s16 = [&](uint32_t va) -> int16_t {
+                    uint16_t u = 0;
+                    memcpy(&u, rdram + ((va - 0x80000000u) ^ 2u), 2);
+                    return static_cast<int16_t>(u);
+                };
+                auto rd_u8 = [&](uint32_t va) -> uint8_t {
+                    return rdram[(va - 0x80000000u) ^ 3u];
+                };
+                auto rd_s8 = [&](uint32_t va) -> int8_t {
+                    return static_cast<int8_t>(rd_u8(va));
+                };
+
+                if (s_start_hold_ticks > 0) {
+                    s_start_hold_ticks--;
+                    JfgControls_SetKeyboardBit(JFG_KB_START, s_start_hold_ticks > 0);
+                    JfgControls_SetKeyScancode(SDL_SCANCODE_RETURN, s_start_hold_ticks > 0);
+                }
+                if (s_esc_hold_ticks > 0) {
+                    s_esc_hold_ticks--;
+                    JfgControls_SetKeyScancode(SDL_SCANCODE_ESCAPE, s_esc_hold_ticks > 0);
+                }
+                if (s_a_hold_ticks > 0) {
+                    s_a_hold_ticks--;
+                    JfgControls_SetKeyboardBit(JFG_KB_A, s_a_hold_ticks > 0);
+                    JfgControls_SetKeyScancode(SDL_SCANCODE_SPACE, s_a_hold_ticks > 0);
+                }
+
+                const uint8_t fm = rd_u8(0x800A51B0u);
+                const int8_t pm = rd_s8(0x800FD7BDu);
+                const uint32_t ram057 = jfg_overlays_find_ram_by_rom(0x01F77270u);
+                int32_t st057 = ram057 ? rd_s32(ram057 + 0x09B8u) : 0;
+                const uint32_t ram063 = jfg_overlays_find_ram_by_rom(0x01F84448u);
+                int32_t st063 = ram063 ? rd_s32(ram063 + 0x0ECCu) : -1;
+                int32_t dm063 = ram063 ? rd_s32(ram063 + 0x0ED0u) : -1;
+                const uint32_t ram042 = jfg_overlays_find_ram_by_rom(0x01F5F0C8u);
+                const uint8_t mstate042 = ram042 ? rd_u8(ram042 + 0x2FA0u) : 255u;
+                const int16_t cur_lvl = rd_s16(0x800A323Cu);
+                const bool gp_now = JfgMenuMouse_IsInGameplay(rdram);
+                const bool menu_now = JfgMenuMouse_IsInMenu(rdram);
+
+                if (s_gp_stage == 0 && ram057 != 0u && st057 >= 1 && st057 <= 4 && elapsed >= 1.5) {
+                    s_gp_stage = 1; s_gp_ts = elapsed;
+                    JfgMenuMouse_OnKey(SDL_SCANCODE_SPACE, false);
+                } else if (s_gp_stage == 1 && st057 == 5 && elapsed >= s_gp_ts + 0.6) {
+                    s_gp_stage = 2; s_gp_ts = elapsed;
+                    JfgMenuMouse_OnKey(SDL_SCANCODE_SPACE, false);
+                } else if (s_gp_stage == 2 && st057 == 6 && elapsed >= s_gp_ts + 0.6) {
+                    s_gp_stage = 3; s_gp_ts = elapsed;
+                    JfgMenuMouse_OnKey(SDL_SCANCODE_SPACE, false);
+                } else if (s_gp_stage == 3 && fm == 3u && ram063 != 0u && st063 >= 1 && elapsed >= s_gp_ts + 0.8) {
+                    s_gp_stage = 4; s_gp_ts = elapsed;
+                    float mx = 0.0f, my = 0.0f; int ww = 0, wh = 0;
+                    n64_to_win(160.0f, 190.0f, mx, my, ww, wh);
+                    JfgMenuMouse_OnButton(SDL_BUTTON_LEFT, true, mx, my, ww, wh);
+                    JfgMenuMouse_OnButton(SDL_BUTTON_LEFT, false, mx, my, ww, wh);
+                } else if (s_gp_stage == 4 && st063 == 2 && dm063 == 1 && elapsed >= s_gp_ts + 0.6) {
+                    s_gp_stage = 5; s_gp_ts = elapsed;
+                    float mx = 0.0f, my = 0.0f; int ww = 0, wh = 0;
+                    n64_to_win(88.0f, 190.0f, mx, my, ww, wh);
+                    JfgMenuMouse_OnMotion(mx, my, ww, wh);
+                    JfgMenuMouse_OnButton(SDL_BUTTON_LEFT, true, mx, my, ww, wh);
+                    JfgMenuMouse_OnButton(SDL_BUTTON_LEFT, false, mx, my, ww, wh);
+                } else if (s_gp_stage == 4 && elapsed >= s_gp_ts + 2.0 && st063 == 1) {
+                    s_gp_ts = elapsed;
+                    float mx = 0.0f, my = 0.0f; int ww = 0, wh = 0;
+                    n64_to_win(160.0f, 190.0f, mx, my, ww, wh);
+                    JfgMenuMouse_OnButton(SDL_BUTTON_LEFT, true, mx, my, ww, wh);
+                    JfgMenuMouse_OnButton(SDL_BUTTON_LEFT, false, mx, my, ww, wh);
+                } else if (s_gp_stage == 5 && fm == 24u && ram042 != 0u && mstate042 == 0u && elapsed >= s_gp_ts + 1.0) {
+                    const int8_t slot0_en = rd_s8(ram042 + 0x4F01u);
+                    if (slot0_en != 0) {
+                        s_gp_stage = 6; s_gp_ts = elapsed;
+                        float mx = 0.0f, my = 0.0f; int ww = 0, wh = 0;
+                        n64_to_win(88.0f, 185.0f, mx, my, ww, wh);
+                        JfgMenuMouse_OnMotion(mx, my, ww, wh);
+                        JfgMenuMouse_OnButton(SDL_BUTTON_LEFT, true, mx, my, ww, wh);
+                        JfgMenuMouse_OnButton(SDL_BUTTON_LEFT, false, mx, my, ww, wh);
+                        fprintf(stderr, "[SmokeGP] t=%.2fs LMB Slot 1\n", elapsed);
+                    }
+                } else if (s_gp_stage == 6 && mstate042 == 1u) {
+                    s_gp_stage = 7; s_gp_ts = elapsed;
+                    static const SDL_Scancode kSeq[] = {
+                        SDL_SCANCODE_J, SDL_SCANCODE_F, SDL_SCANCODE_G, SDL_SCANCODE_RETURN
+                    };
+                    for (SDL_Scancode k : kSeq) JfgMenuMouse_OnKey(static_cast<int>(k), false);
+                    fprintf(stderr, "[SmokeGP] t=%.2fs Empty slot -> JFG<ENTER>\n", elapsed);
+                } else if (s_gp_stage == 6 && mstate042 == 4u && elapsed >= s_gp_ts + 0.6) {
+                    s_gp_stage = 7; s_gp_ts = elapsed;
+                    /* Existing save: press Return/A to launch slot 1 */
+                    s_start_hold_ticks = 6;
+                    fprintf(stderr, "[SmokeGP] t=%.2fs Existing save -> press Start/Return\n", elapsed);
+                } else if (s_gp_stage == 7) {
+                    if (gp_now) {
+                        s_gp_stage = 8; s_gp_ts = elapsed;
+                        JfgControls_SetActiveInputDevice(JFG_INPUT_DEVICE_MKB);
+                        JfgControls_SetKeyScancode(SDL_SCANCODE_E, true);
+                        fprintf(stderr, "[SmokeGP] t=%.2fs ENTERED GAMEPLAY! lvl=0x%X fm=%u pm=%d\n",
+                                elapsed, static_cast<unsigned>(cur_lvl), static_cast<unsigned>(fm), pm);
+                    } else if (elapsed >= s_gp_ts + 1.8) {
+                        s_gp_ts = elapsed;
+                        if (fm == 24u && mstate042 == 4u) {
+                            s_start_hold_ticks = 6;
+                        } else if (cur_lvl == 0x142) {
+                            s_a_hold_ticks = 6;
+                        } else if (cur_lvl != 0x5C || rd_s32(0x800F2D10u) < 1) {
+                            s_start_hold_ticks = 6;
+                        }
+                        if (elapsed >= s_gp_last_log + 2.0) {
+                            s_gp_last_log = elapsed;
+                            const uint32_t plp = rd_u32(0x800F2D0Cu);
+                            const uint32_t p0 = (plp >= 0x80000000u && plp < 0x80800000u) ? rd_u32(plp) : 0u;
+                            const uint32_t p0_ctrl = (p0 >= 0x80000000u && p0 < 0x80800000u) ? rd_u32(p0 + 0x68u) : 0u;
+                            const uint32_t p0_hit = (p0 >= 0x80000000u && p0 < 0x80800000u) ? rd_u32(p0 + 0x4Cu) : 0u;
+                            const int16_t h06 = (p0_hit >= 0x80000000u && p0_hit < 0x80800000u) ? rd_s16(p0_hit + 0x06u) : -1;
+                            const uint32_t lptr = rd_u32(0x800FB118u);
+                            const int8_t ltype = (lptr >= 0x80000000u && lptr < 0x80800000u) ? rd_s8(lptr + 0x6Cu) : -99;
+                            static constexpr uint32_t kNonGp[] = {
+                                0x01F765F8u, 0x01F77270u, 0x01F84448u, 0x01F5F0C8u, 0x01F562D0u,
+                                0x01F782B0u, 0x01F79D50u, 0x01F7FCE0u, 0x01F59BC0u, 0x01F2F9D8u,
+                                0x01F39F30u, 0x01F00DD8u, 0x01FD0488u,
+                            };
+                            uint32_t bad_ovl = 0u;
+                            for (uint32_t r : kNonGp) {
+                                if (jfg_overlays_find_ram_by_rom(r) != 0u) { bad_ovl = r; break; }
+                            }
+                            fprintf(stderr, "[SmokeGP] WAIT t=%.2fs lvl=0x%X fm=%u pm=%d mm=%d v242=%d demo=%d arc=%u ltype=%d badovl=0x%X anim0=0x%X v311=%d pcnt=%d p0=0x%X h06=%d ms=%u\n",
+                                    elapsed, static_cast<unsigned>(cur_lvl), static_cast<unsigned>(fm), pm,
+                                    rd_s32(0x800FD7C4u), rd_s32(0x800A3328u), rd_s32(0x800A32B0u), rd_u32(0x800A32B8u),
+                                    static_cast<int>(ltype), bad_ovl,
+                                    rd_u32(0x801045B8u), rd_s32(0x800A38FCu), rd_s32(0x800F2D10u), p0, h06,
+                                    p0_ctrl ? static_cast<unsigned>(rd_u8(p0_ctrl + 0x568u)) : 255u);
+                        }
+                    }
+                } else if (s_gp_stage == 8) {
+                    if (elapsed >= s_gp_ts + 0.15) JfgControls_SetKeyScancode(SDL_SCANCODE_E, false);
+                    if (elapsed >= s_gp_ts + 0.8) {
+                        s_gp_stage = 9; s_gp_ts = elapsed;
+                        const uint32_t cam = rd_u32(0x800F6DC0u);
+                        const uint32_t plp = rd_u32(0x800F2D0Cu);
+                        const uint32_t p0 = (plp >= 0x80000000u && plp < 0x80800000u) ? rd_u32(plp) : 0u;
+                        s_cam_rx_before = cam ? rd_s16(cam + 0x00u) : 0;
+                        s_cam_ry_before = cam ? rd_s16(cam + 0x02u) : 0;
+                        fprintf(stderr, "[SmokeGP] STATE gp=%d menu=%d rel=%d sdl_rel=%d dev=%d obj=(%.1f,%.1f,%.1f) cam=(%.1f,%.1f,%.1f) rot=(%d,%d) fov=%.2f\n",
+                                gp_now ? 1 : 0, menu_now ? 1 : 0,
+                                want_relative ? 1 : 0,
+                                (SDL_GetRelativeMouseMode() == SDL_TRUE) ? 1 : 0,
+                                static_cast<int>(JfgControls_GetActiveInputDevice()),
+                                p0 ? rd_f32(p0 + 0x0Cu) : 0.0f, p0 ? rd_f32(p0 + 0x10u) : 0.0f, p0 ? rd_f32(p0 + 0x14u) : 0.0f,
+                                cam ? rd_f32(cam + 0x0Cu) : 0.0f, cam ? rd_f32(cam + 0x10u) : 0.0f, cam ? rd_f32(cam + 0x14u) : 0.0f,
+                                s_cam_rx_before, s_cam_ry_before,
+                                cam ? rd_f32(cam + 0x2Cu) : 0.0f);
+                        save_diag_jpeg(g_shot_tag.c_str(), "gameplay_before");
+                        JfgControls_SetActiveInputDevice(JFG_INPUT_DEVICE_MKB);
+                    }
+                } else if (s_gp_stage == 9) {
+                    if (elapsed < s_gp_ts + 0.12) {
+                        JfgControls_FeedMouseMotion(40.0f, -10.0f, 0.5f, 0.5f);
+                    } else if (elapsed >= s_gp_ts + 0.40) {
+                        const uint32_t cam = rd_u32(0x800F6DC0u);
+                        const int16_t rx = cam ? rd_s16(cam + 0x00u) : 0;
+                        const int16_t ry = cam ? rd_s16(cam + 0x02u) : 0;
+                        s_mouse_look_ok = (rx != s_cam_rx_before || ry != s_cam_ry_before);
+                        fprintf(stderr, "[SmokeGP] MOUSE_LOOK before=(%d,%d) after=(%d,%d) ok=%d rel=%d\n",
+                                s_cam_rx_before, s_cam_ry_before, rx, ry, s_mouse_look_ok ? 1 : 0, want_relative ? 1 : 0);
+                        save_diag_jpeg(g_shot_tag.c_str(), "gameplay_after_mouse");
+                        const uint32_t plp = rd_u32(0x800F2D0Cu);
+                        const uint32_t p0 = (plp >= 0x80000000u && plp < 0x80800000u) ? rd_u32(plp) : 0u;
+                        const uint32_t p0_ctrl = (p0 >= 0x80000000u && p0 < 0x80800000u) ? rd_u32(p0 + 0x68u) : 0u;
+                        s_sx0 = p0 ? rd_f32(p0 + 0x0Cu) : 0.0f;
+                        s_sz0 = p0 ? rd_f32(p0 + 0x14u) : 0.0f;
+                        s_sfy0 = p0_ctrl ? rd_s16(p0_ctrl + 0x11Cu) : 0;
+                        s_cfy0 = cam ? rd_s16(cam + 0x00u) : 0; /* store cam_rot_x directly */
+                        s_strafe_yaw_max_err = 0;
+                        JfgControls_SetKeyScancode(SDL_SCANCODE_A, true);
+                        s_gp_stage = 91; s_gp_ts = elapsed;
+                        fprintf(stderr, "[SmokeGP] t=%.2fs TEST STRAFE_A (standing ms=%u cam_rx=%d)\n",
+                                elapsed, p0_ctrl ? static_cast<unsigned>(rd_u8(p0_ctrl + 0x568u)) : 255u, static_cast<int>(s_cfy0));
+                    }
+                } else if (s_gp_stage >= 91 && s_gp_stage <= 93) {
+                    const uint32_t plp = rd_u32(0x800F2D0Cu);
+                    const uint32_t p0 = (plp >= 0x80000000u && plp < 0x80800000u) ? rd_u32(plp) : 0u;
+                    const uint32_t p0_ctrl = (p0 >= 0x80000000u && p0 < 0x80800000u) ? rd_u32(p0 + 0x68u) : 0u;
+                    const uint32_t cam = rd_u32(0x800F6DC0u);
+                    if (p0_ctrl && cam) {
+                        const int16_t fy = rd_s16(p0_ctrl + 0x11Cu);
+                        const int16_t cfy = static_cast<int16_t>(0x8000 - static_cast<int32_t>(rd_s16(cam + 0x00u)));
+                        const int err = std::abs(static_cast<int>(static_cast<int16_t>(fy - cfy)));
+                        if (err > s_strafe_yaw_max_err) s_strafe_yaw_max_err = err;
+                    }
+                    const double dt_s = elapsed - s_gp_ts;
+                    if (dt_s >= 0.30 && dt_s < 0.55) {
+                        if (s_gp_stage == 91) JfgControls_SetKeyScancode(SDL_SCANCODE_A, false);
+                        else if (s_gp_stage == 92) JfgControls_SetKeyScancode(SDL_SCANCODE_D, false);
+                        else JfgControls_SetKeyScancode(SDL_SCANCODE_S, false);
+                    }
+                    if (dt_s >= 0.55) {
+                        const float x1 = p0 ? rd_f32(p0 + 0x0Cu) : 0.0f;
+                        const float z1 = p0 ? rd_f32(p0 + 0x14u) : 0.0f;
+                        const float dx = x1 - s_sx0;
+                        const float dz = z1 - s_sz0;
+                        const float cam_yaw_r = static_cast<float>(s_cfy0) * (6.28318530718f / 65536.0f);
+                        const float fwd_x = -std::sin(cam_yaw_r);
+                        const float fwd_z =  std::cos(cam_yaw_r);
+                        const float right_x = -std::cos(cam_yaw_r);
+                        const float right_z = -std::sin(cam_yaw_r);
+                        const float dot_fwd = dx * fwd_x + dz * fwd_z;
+                        const float dot_right = dx * right_x + dz * right_z;
+                        if (s_gp_stage == 91) {
+                            s_disp_a = dot_right;
+                            const bool a_ok = (dot_right < -2.0f) && (std::fabs(dot_right) > std::fabs(dot_fwd));
+                            fprintf(stderr, "[SmokeGP] STRAFE_A d=(%.1f,%.1f) dot_right=%.1f dot_fwd=%.1f yaw_err=%d ok=%d\n",
+                                    dx, dz, dot_right, dot_fwd, s_strafe_yaw_max_err, a_ok ? 1 : 0);
+                            s_strafe_ok = a_ok;
+                            s_sx0 = x1; s_sz0 = z1;
+                            s_cfy0 = cam ? rd_s16(cam + 0x00u) : 0;
+                            JfgControls_SetKeyScancode(SDL_SCANCODE_D, true);
+                            s_gp_stage = 92; s_gp_ts = elapsed;
+                        } else if (s_gp_stage == 92) {
+                            s_disp_d = dot_right;
+                            const bool d_ok = (dot_right > 2.0f) && (std::fabs(dot_right) > std::fabs(dot_fwd));
+                            fprintf(stderr, "[SmokeGP] STRAFE_D d=(%.1f,%.1f) dot_right=%.1f dot_fwd=%.1f yaw_err=%d ok=%d\n",
+                                    dx, dz, dot_right, dot_fwd, s_strafe_yaw_max_err, d_ok ? 1 : 0);
+                            s_strafe_ok = s_strafe_ok && d_ok;
+                            s_sx0 = x1; s_sz0 = z1;
+                            s_cfy0 = cam ? rd_s16(cam + 0x00u) : 0;
+                            JfgControls_SetKeyScancode(SDL_SCANCODE_S, true);
+                            s_gp_stage = 93; s_gp_ts = elapsed;
+                        } else {
+                            s_disp_s = dot_fwd;
+                            const bool s_ok = (dot_fwd < -2.0f) && (std::fabs(dot_fwd) > std::fabs(dot_right));
+                            s_strafe_ok = s_strafe_ok && s_ok && (s_strafe_yaw_max_err < 2048);
+                            fprintf(stderr, "[SmokeGP] BACKPEDAL_S d=(%.1f,%.1f) dot_fwd=%.1f dot_right=%.1f max_yaw_err=%d ok=%d\n",
+                                    dx, dz, dot_fwd, dot_right, s_strafe_yaw_max_err, s_ok ? 1 : 0);
+                            /* Test Jump (Space) */
+                            s_y_base = p0 ? rd_f32(p0 + 0x10u) : 0.0f;
+                            s_y_max = s_y_base;
+                            s_saw_jump_ms = false;
+                            JfgControls_SetKeyScancode(SDL_SCANCODE_SPACE, true);
+                            s_gp_stage = 94; s_gp_ts = elapsed;
+                            fprintf(stderr, "[SmokeGP] t=%.2fs TEST JUMP (Space) base_y=%.1f\n", elapsed, s_y_base);
+                        }
+                    }
+                } else if (s_gp_stage == 94) {
+                    const uint32_t plp = rd_u32(0x800F2D0Cu);
+                    const uint32_t p0 = (plp >= 0x80000000u && plp < 0x80800000u) ? rd_u32(plp) : 0u;
+                    const uint32_t p0_ctrl = (p0 >= 0x80000000u && p0 < 0x80800000u) ? rd_u32(p0 + 0x68u) : 0u;
+                    if (p0) {
+                        const float y = rd_f32(p0 + 0x10u);
+                        if (y > s_y_max) s_y_max = y;
+                    }
+                    if (p0_ctrl && rd_u8(p0_ctrl + 0x568u) == 3u) s_saw_jump_ms = true;
+                    if (elapsed >= s_gp_ts + 0.14) JfgControls_SetKeyScancode(SDL_SCANCODE_SPACE, false);
+                    if (elapsed >= s_gp_ts + 0.90) {
+                        s_jump_ok = s_saw_jump_ms || ((s_y_max - s_y_base) > 4.0f);
+                        fprintf(stderr, "[SmokeGP] JUMP base_y=%.1f max_y=%.1f saw_ms3=%d ok=%d\n",
+                                s_y_base, s_y_max, s_saw_jump_ms ? 1 : 0, s_jump_ok ? 1 : 0);
+                        s_saw_crouch_ms = false;
+                        JfgControls_SetKeyScancode(SDL_SCANCODE_C, true);
+                        s_gp_stage = 95; s_gp_ts = elapsed;
+                    }
+                } else if (s_gp_stage == 95) {
+                    const uint32_t plp = rd_u32(0x800F2D0Cu);
+                    const uint32_t p0 = (plp >= 0x80000000u && plp < 0x80800000u) ? rd_u32(plp) : 0u;
+                    const uint32_t p0_ctrl = (p0 >= 0x80000000u && p0 < 0x80800000u) ? rd_u32(p0 + 0x68u) : 0u;
+                    const uint8_t ms = p0_ctrl ? rd_u8(p0_ctrl + 0x568u) : 255u;
+                    if (ms == 1u || ms == 2u) s_saw_crouch_ms = true;
+                    if (elapsed >= s_gp_ts + 0.28) JfgControls_SetKeyScancode(SDL_SCANCODE_C, false);
+                    if (elapsed >= s_gp_ts + 0.45) {
+                        s_crouch_ok = s_saw_crouch_ms;
+                        fprintf(stderr, "[SmokeGP] CROUCH (C) saw_ms12=%d last_ms=%u ok=%d\n",
+                                s_saw_crouch_ms ? 1 : 0, static_cast<unsigned>(ms), s_crouch_ok ? 1 : 0);
+                        /* Start Fast-Forward baseline measurement */
+                        s_ff_start_u = JfgRenderer_GetScreenUpdates();
+                        s_ff_t0 = elapsed;
+                        s_gp_stage = 96; s_gp_ts = elapsed;
+                    }
+                } else if (s_gp_stage == 96 && elapsed >= s_ff_t0 + 0.80) {
+                    s_ff_base_u = JfgRenderer_GetScreenUpdates() - s_ff_start_u;
+                    g_fast_forward.store(true);
+                    const uint32_t mult = static_cast<uint32_t>(std::max(2.0f, g_settings.fast_forward_speed));
+                    ultramodern::set_speed_multiplier(mult);
+                    JfgRenderer_SetFastForward(true);
+                    sync_ultramodern_gfx_config();
+                    ultramodern::trigger_config_action();
+                    s_ff_start_u = JfgRenderer_GetScreenUpdates();
+                    s_ff_t0 = elapsed;
+                    s_gp_stage = 97; s_gp_ts = elapsed;
+                    fprintf(stderr, "[SmokeGP] FF baseline_updates=%u in 0.80s; toggling FF ON (%ux)\n", s_ff_base_u, mult);
+                } else if (s_gp_stage == 97 && elapsed >= s_ff_t0 + 0.80) {
+                    s_ff_on_u = JfgRenderer_GetScreenUpdates() - s_ff_start_u;
+                    g_fast_forward.store(false);
+                    ultramodern::set_speed_multiplier(1u);
+                    JfgRenderer_SetFastForward(false);
+                    sync_ultramodern_gfx_config();
+                    ultramodern::trigger_config_action();
+                    const float ratio = (s_ff_base_u > 0u) ? (static_cast<float>(s_ff_on_u) / static_cast<float>(s_ff_base_u)) : 0.0f;
+                    s_ff_ok = (ratio >= 1.8f);
+                    fprintf(stderr, "[SmokeGP] FF on_updates=%u vs base=%u ratio=%.2fx ok=%d\n",
+                            s_ff_on_u, s_ff_base_u, ratio, s_ff_ok ? 1 : 0);
+                    s_gp_stage = 10; s_gp_ts = elapsed;
+                    s_pause_press_t = elapsed;
+                    s_start_hold_ticks = 10;
+                    fprintf(stderr, "[SmokeGP] t=%.2fs Pressing Start to PAUSE\n", elapsed);
+                } else if (s_gp_stage == 10) {
+                    static bool s_logged_vert = false;
+                    const uint32_t ram012 = jfg_overlays_find_ram_by_rom(0x01F093A8u);
+                    const int32_t cur_h = ram012 ? rd_s32(ram012 + 0x1BE8u) : -1;
+                    const int32_t tgt_h = ram012 ? rd_s32(ram012 + 0x1BF0u) : -1;
+                    const int32_t cur_w = ram012 ? rd_s32(ram012 + 0x1BE4u) : -1;
+                    const int32_t tgt_w = ram012 ? rd_s32(ram012 + 0x1BECu) : -1;
+                    const uint32_t ram018 = jfg_overlays_find_ram_by_rom(0x01F2F9D8u);
+                    const uint32_t ram019 = jfg_overlays_find_ram_by_rom(0x01F39F30u);
+                    if (!s_logged_vert && pm != 0 && cur_h >= tgt_h && tgt_h > 0) {
+                        s_logged_vert = true;
+                        fprintf(stderr, "[SmokeGP] PAUSE_VERT_DONE in %.0fms (cur_h=%d tgt_h=%d cur_w=%d tgt_w=%d)\n",
+                                (elapsed - s_pause_press_t) * 1000.0, cur_h, tgt_h, cur_w, tgt_w);
+                    }
+                    if (pm != 0 && ram019 != 0u && ram018 != 0u && cur_h >= tgt_h && tgt_h > 0 && cur_w >= tgt_w && tgt_w > 0 && s_pause_open_t == 0.0) {
+                        s_pause_open_t = elapsed;
+                        s_pause_opened_ok = true;
+                        fprintf(stderr, "[SmokeGP] PAUSE_OPENED in %.0fms (cur_h=%d/%d cur_w=%d/%d pm=%d ram018=0x%X)\n",
+                                (s_pause_open_t - s_pause_press_t) * 1000.0, cur_h, tgt_h, cur_w, tgt_w, pm, ram018);
+                        s_gp_stage = 11; s_gp_ts = elapsed;
+                    } else if (pm == 0 && s_pause_open_t == 0.0 && elapsed >= s_pause_press_t + 1.5) {
+                        static bool s_retried_start = false;
+                        if (!s_retried_start) {
+                            s_retried_start = true;
+                            s_start_hold_ticks = 10;
+                            fprintf(stderr, "[SmokeGP] t=%.2fs Retrying Start to PAUSE\n", elapsed);
+                        }
+                    } else if (elapsed >= s_pause_press_t + 6.0) {
+                        fprintf(stderr, "[SmokeGP] PAUSE_OPEN_TIMEOUT t=%.2fs pm=%d ram019=0x%X ram018=0x%X h=%d/%d w=%d/%d\n",
+                                elapsed, pm, ram019, ram018, cur_h, tgt_h, cur_w, tgt_w);
+                        save_diag_jpeg(g_shot_tag.c_str(), "pause_open");
+                        s_pause_opened_ok = (pm != 0);
+                        s_gp_stage = 11; s_gp_ts = elapsed;
+                    }
+                } else if (s_gp_stage == 11 && elapsed >= s_gp_ts + 1.2) {
+                    save_diag_jpeg(g_shot_tag.c_str(), "pause_open");
+                    s_gp_stage = 12; s_gp_ts = elapsed;
+                    s_unpause_press_t = elapsed;
+                    s_esc_hold_ticks = 10;
+                    fprintf(stderr, "[SmokeGP] t=%.2fs Pressing Escape (B|START) to UNPAUSE\n", elapsed);
+                } else if (s_gp_stage == 12) {
+                    static double s_close_last_log = 0.0;
+                    if (pm == 0 && s_unpause_done_t == 0.0) {
+                        s_unpause_done_t = elapsed;
+                        s_pause_closed_ok = true;
+                        fprintf(stderr, "[SmokeGP] PAUSE_CLOSED in %.0fms! Running 2.0s post-resume stability check...\n",
+                                (s_unpause_done_t - s_unpause_press_t) * 1000.0);
+                        s_gp_stage = 13; s_gp_ts = elapsed;
+                    } else if (elapsed >= s_unpause_press_t + 6.0) {
+                        fprintf(stderr, "[SmokeGP] PAUSE_CLOSE_TIMEOUT t=%.2fs pm=%d\n", elapsed, pm);
+                        s_gp_stage = 13; s_gp_ts = elapsed;
+                    } else if (elapsed >= s_close_last_log + 0.8) {
+                        s_close_last_log = elapsed;
+                        const uint32_t ram012 = jfg_overlays_find_ram_by_rom(0x01F093A8u);
+                        const uint32_t ram019 = jfg_overlays_find_ram_by_rom(0x01F39F30u);
+                        fprintf(stderr, "[SmokeGP] CLOSING +%.0fms pm=%d ram019=0x%X h=%d/%d w=%d/%d\n",
+                                (elapsed - s_unpause_press_t) * 1000.0, pm, ram019,
+                                ram012 ? rd_s32(ram012 + 0x1BE8u) : -1,
+                                ram012 ? rd_s32(ram012 + 0x1BF0u) : -1,
+                                ram012 ? rd_s32(ram012 + 0x1BE4u) : -1,
+                                ram012 ? rd_s32(ram012 + 0x1BECu) : -1);
+                    }
+                } else if (s_gp_stage == 13 && elapsed >= s_gp_ts + 2.0) {
+                    const bool gp_after = JfgMenuMouse_IsInGameplay(rdram);
+                    fprintf(stderr, "[SmokeGP] POST_RESUME OK! gp=%d pm=%d mouse_look=%d jump=%d crouch=%d strafe=%d ff=%d pause_open=%d pause_close=%d\n",
+                            gp_after ? 1 : 0, pm, s_mouse_look_ok ? 1 : 0, s_jump_ok ? 1 : 0, s_crouch_ok ? 1 : 0,
+                            s_strafe_ok ? 1 : 0, s_ff_ok ? 1 : 0, s_pause_opened_ok ? 1 : 0, s_pause_closed_ok ? 1 : 0);
+                    save_diag_jpeg(g_shot_tag.c_str(), "gameplay_resumed");
+                    g_gameplay_pause_ok = s_mouse_look_ok && s_jump_ok && s_crouch_ok && s_strafe_ok && s_ff_ok && s_pause_opened_ok && s_pause_closed_ok && gp_after;
+                    s_gp_stage = 14;
+                    SDL_Event qev{};
+                    qev.type = SDL_QUIT;
+                    SDL_PushEvent(&qev);
+                }
+            } else if (g_test_start_screen) {
+                static int s_ss_stage = 0;
+                static double s_ss_ts = 0.0;
+                const uint8_t fm = rdram[0x000A51B0u ^ 3u];
+                const uint32_t ram057 = jfg_overlays_find_ram_by_rom(0x01F77270u);
+                int32_t st057 = 0;
+                if (ram057 != 0u) memcpy(&st057, rdram + (ram057 - 0x80000000u) + 0x09B8u, 4);
+                const uint32_t ram063 = jfg_overlays_find_ram_by_rom(0x01F84448u);
+                int32_t st063 = -1;
+                if (ram063 != 0u) {
+                    memcpy(&st063, rdram + (ram063 - 0x80000000u) + 0x0ECCu, 4);
+                }
+
+                if (s_ss_stage == 0 && ram057 != 0u && st057 >= 1 && st057 <= 4 && elapsed >= 1.5) {
+                    s_ss_stage = 1;
+                    s_ss_ts = elapsed;
+                    JfgMenuMouse_OnKey(SDL_SCANCODE_SPACE, false);
+                    fprintf(stderr, "[SmokeStartScreen] t=%.2fs Space skip Seg 1 (st057=%d)\n", elapsed, st057);
+                } else if (s_ss_stage == 1 && st057 == 5 && elapsed >= s_ss_ts + 0.6) {
+                    s_ss_stage = 2;
+                    s_ss_ts = elapsed;
+                    JfgMenuMouse_OnKey(SDL_SCANCODE_SPACE, false);
+                    fprintf(stderr, "[SmokeStartScreen] t=%.2fs Space skip Seg 2 (st057=%d)\n", elapsed, st057);
+                } else if (s_ss_stage == 2 && st057 == 6 && elapsed >= s_ss_ts + 0.6) {
+                    s_ss_stage = 3;
+                    s_ss_ts = elapsed;
+                    JfgMenuMouse_OnKey(SDL_SCANCODE_SPACE, false);
+                    fprintf(stderr, "[SmokeStartScreen] t=%.2fs Space skip Seg 3 (st057=%d)\n", elapsed, st057);
+                } else if (s_ss_stage == 3 && fm == 3u && ram063 != 0u && st063 >= 0 && elapsed >= s_ss_ts + 0.8) {
+                    s_ss_stage = 4;
+                    s_ss_ts = elapsed;
+                    RT64::GBI_F3DJFG::requestDiagFrame();
+                    save_diag_jpeg(g_shot_tag.c_str(), "01_start_vignette");
+                    g_start_screen_ok = true;
+                    fprintf(stderr, "[SmokeStartScreen] t=%.2fs Captured Start Screen (st063=%d)\n", elapsed, st063);
+                } else if (s_ss_stage == 4 && elapsed >= s_ss_ts + 0.25) {
+                    s_ss_stage = 5;
+                    SDL_Event qev{};
+                    qev.type = SDL_QUIT;
+                    SDL_PushEvent(&qev);
+                }
             } else if (g_test_opening_cutscene) {
                 static int s_oc_stage = 0;
                 static double s_oc_ts = 0.0;
@@ -1457,8 +1996,20 @@ int main(int argc, char **argv) {
         } else if (strcmp(argv[i], "--test-opening-cutscene") == 0) {
             g_test_opening_cutscene = true;
             if (g_smoke_seconds <= 0) g_smoke_seconds = 32;
+        } else if (strcmp(argv[i], "--test-start-screen") == 0) {
+            g_test_start_screen = true;
+            if (g_smoke_seconds <= 0) g_smoke_seconds = 25;
+        } else if (strcmp(argv[i], "--test-gameplay-pause") == 0) {
+            g_test_gameplay_pause = true;
+            if (g_smoke_seconds <= 0) g_smoke_seconds = 75;
+        } else if (strcmp(argv[i], "--win-w") == 0 && i + 1 < argc) {
+            g_cli_win_w = atoi(argv[++i]);
+        } else if (strcmp(argv[i], "--win-h") == 0 && i + 1 < argc) {
+            g_cli_win_h = atoi(argv[++i]);
         } else if (strcmp(argv[i], "--shot-tag") == 0 && i + 1 < argc) {
             g_shot_tag = argv[++i];
+        } else if (strcmp(argv[i], "--shot-dir") == 0 && i + 1 < argc) {
+            g_shot_dir = argv[++i];
         } else if (strcmp(argv[i], "--rom") == 0 && i + 1 < argc) {
             g_cli_rom_override = argv[++i];
         }
@@ -1533,6 +2084,8 @@ int main(int argc, char **argv) {
     sync_ultramodern_gfx_config();
     JfgAudio_SetControls(g_settings.audio.master_volume, g_settings.audio.mute);
     JfgInputBridge_SetConfig(&g_settings.controls);
+            JfgModernCamera_SetConfig(&g_settings.controls);
+    JfgModernCamera_SetFirstPerson(g_settings.video.first_person);
     JfgSaveState_Init(g_savestate_dir.c_str());
     JfgBugReport_Init(g_reports_dir.c_str(), g_settings_path.c_str());
 
@@ -1621,6 +2174,8 @@ int main(int argc, char **argv) {
         const bool ok_mm = !g_test_menu_mouse || g_menu_mouse_ok;
         const bool ok_it = !g_test_intro_and_typing || g_intro_typing_ok;
         const bool ok_oc = !g_test_opening_cutscene || g_opening_cutscene_ok;
+        const bool ok_ss_scr = !g_test_start_screen || g_start_screen_ok;
+        const bool ok_gp = !g_test_gameplay_pause || g_gameplay_pause_ok;
         if (g_test_menu_mouse) {
             fprintf(stderr, "[SmokeMenuMouse] %s\n", g_menu_mouse_ok ? "PASS" : "FAIL");
         }
@@ -1630,7 +2185,13 @@ int main(int argc, char **argv) {
         if (g_test_opening_cutscene) {
             fprintf(stderr, "[SmokeOpeningCutscene] %s\n", g_opening_cutscene_ok ? "PASS" : "FAIL");
         }
-        if (!ok_frames || !ok_dls || !ok_audio || !ok_ss || !ok_bug || !ok_mm || !ok_it || !ok_oc) {
+        if (g_test_start_screen) {
+            fprintf(stderr, "[SmokeStartScreen] %s\n", g_start_screen_ok ? "PASS" : "FAIL");
+        }
+        if (g_test_gameplay_pause) {
+            fprintf(stderr, "[SmokeGameplayPause] %s\n", g_gameplay_pause_ok ? "PASS" : "FAIL");
+        }
+        if (!ok_frames || !ok_dls || !ok_audio || !ok_ss || !ok_bug || !ok_mm || !ok_it || !ok_oc || !ok_ss_scr || !ok_gp) {
             fprintf(stderr,
                     "[Smoke] FAILED checks: frames=%llu dls=%llu audio=%llu ss=%d/%d bug=%d mm=%d it=%d oc=%d\n",
                     static_cast<unsigned long long>(JfgRenderer_GetFrameCount()),

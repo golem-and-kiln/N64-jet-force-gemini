@@ -140,6 +140,14 @@ typedef struct {
 } JfgRawControllerSnapshot;
 
 typedef struct {
+    float yaw_vel;
+    float pitch_vel;
+    float accel_ramp;
+    float last_dir_x;
+    float last_dir_y;
+} JfgTwinStickCamState;
+
+typedef struct {
     float move_x;
     float move_y;
     float right_stick_x;
@@ -159,10 +167,12 @@ typedef struct {
     bool objectives_edge;
     bool menu_accept_edge;
     bool menu_back_edge;
+    bool recenter_edge;
     bool mouse_lmb_held;
     bool mouse_rmb_held;
     int weapon_cycle_delta;
     int gadget_cycle_delta;
+    int zoom_delta;
 } JfgModernInputState;
 
 void JfgControls_Init(void);
@@ -186,6 +196,29 @@ uint8_t JfgControls_ParseBindSourceType(const char *str);
 void JfgControls_FormatBinding(const JfgCustomBinding *b, char *buf, int buf_size);
 
 float JfgControls_ComputeEffectiveMouseSens(float base_sensitivity, bool aiming);
+void JfgControls_ApplyRadialDeadzone(float x, float y, float deadzone, float *out_x, float *out_y);
+void JfgControls_StepTwinStickCameraVel(float rx,
+                                        float ry,
+                                        float sensitivity,
+                                        bool aiming,
+                                        float zoom,
+                                        bool invert_x,
+                                        bool invert_y,
+                                        float dt_scale,
+                                        JfgTwinStickCamState *state,
+                                        float *out_yaw_vel,
+                                        float *out_pitch_vel);
+bool JfgControls_ShouldCaptureRelativeMouse(JfgControlProfile profile,
+                                            bool overlay_open,
+                                            bool window_focused,
+                                            bool in_gameplay,
+                                            bool in_any_menu);
+void JfgControls_OnGameplayResume(void);
+bool JfgControls_ConsumeRecenterEdge(void);
+bool JfgControls_MapXboxToN64WithMenu(const JfgXboxInput *in,
+                                      const JfgControlConfig *cfg,
+                                      bool menu_mode,
+                                      JfgN64Pad *out);
 void JfgControls_MapXboxToN64(const JfgXboxInput *in, const JfgControlConfig *cfg, JfgN64Pad *out);
 void JfgControls_MapCustomToN64(const JfgRawControllerSnapshot *raw, const JfgControlConfig *cfg, JfgN64Pad *out);
 
@@ -209,6 +242,9 @@ void JfgControls_PeekModernInput(JfgModernInputState *out);
 void JfgControls_ConsumeModernInput(JfgModernInputState *out);
 bool JfgControls_HasAnyConnectedController(void);
 bool JfgControls_CheckQuickMenuChord(void);
+bool JfgControls_CheckFastForwardChord(void);
+bool JfgControls_CheckSaveStateChord(void);
+bool JfgControls_CheckLoadStateChord(void);
 void JfgControls_PromoteControllerByInstanceId(int instance_id);
 void JfgControls_GetControllerName(int port, char *buf, int buf_size);
 void JfgControls_SetRumble(int port, float low_freq, float high_freq, uint32_t duration_ms);
