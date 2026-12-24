@@ -5,7 +5,7 @@
 
 static void frontMapUpdateAndSortPlanets(
     s32 delta_frames,
-    const JfgMapCharSave *char_save,
+    const Wave6bModsMenuJfgMapCharSave *char_save,
     JfgMapPlanet *sorted_planets[JFG_MAP_PLANET_COUNT]
 ) {
     JfgMapPlanet *planets = jfgMapPlanets();
@@ -279,7 +279,7 @@ static void frontMapDrawLabels(void) {
 
 void frontMapStepTail(s32 delta_frames, JfgFrontMapState *st) {
     JfgMapSaveGame *game;
-    const JfgMapCharSave *char_save;
+    const Wave6bModsMenuJfgMapCharSave *char_save;
     JfgMapPlanet *sorted_planets[JFG_MAP_PLANET_COUNT];
     JfgMapFrontObjectSlot *cur_objs = jfgMapCurrentObjects();
     f32 prev_cam_x;

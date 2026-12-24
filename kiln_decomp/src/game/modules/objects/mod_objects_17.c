@@ -19,7 +19,7 @@ void robotcollectableControl(OpaquePtr obj_raw, s32 dt) {
 
         player = jfgRobotPlayerFromWord(objGetPlayerNo(0));
         if (player != NULL) {
-            JfgRobotPlayerState *pstate = player->state;
+            Wave8ModsObjectsJfgRobotPlayerState *pstate = player->state;
 
             if ((pstate != NULL) && (pstate->robot_active == 1U)) {
                 robot_target = robottargetinit_step_1();
@@ -88,7 +88,7 @@ void robotcheckControl(OpaquePtr obj_raw, s32 dt) {
     JfgRobotCheckObj *obj = obj_raw;
     JfgRobotCheckState *state = obj->state;
     JfgRobotPlayerObj *player;
-    JfgRobotPlayerState *pstate;
+    Wave8ModsObjectsJfgRobotPlayerState *pstate;
     JfgRobotSimpleObj *partner;
     f32 px;
     f32 py;
@@ -141,7 +141,7 @@ void robotTokenControl(OpaquePtr obj_raw, s32 dt) {
 
     player = jfgRobotPlayerFromWord(objGetPlayerNo(0));
     if (player != NULL) {
-        JfgRobotPlayerState *pstate = player->state;
+        Wave8ModsObjectsJfgRobotPlayerState *pstate = player->state;
 
         if (pstate != NULL) {
             f32 dx = obj->xfm.pos.x - player->xfm.pos.x;

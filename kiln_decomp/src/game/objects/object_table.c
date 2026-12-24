@@ -113,11 +113,11 @@ void objSetObjRegionOverflow(s8 overflow) {
 
 s32 * objGetObjdef(s16 def_id) {
     u16 *ref_counts = jfgGetObjDefRefCounts();
-    JfgObjDef **def_list = jfgGetObjDefList();
+    Wave4bObjectsJfgObjDef **def_list = jfgGetObjDefList();
     const s32 *rom_tab = jfgGetRomTab();
     s32 rom_start;
     s32 rom_size;
-    JfgObjDef *def;
+    Wave4bObjectsJfgObjDef *def;
     s32 extra_count;
     s32 i;
 
@@ -179,7 +179,7 @@ s32 * objGetObjdef(s16 def_id) {
 
 void objFreeObjdef(s16 def_id) {
     u16 *ref_counts = jfgGetObjDefRefCounts();
-    JfgObjDef **def_list = jfgGetObjDefList();
+    Wave4bObjectsJfgObjDef **def_list = jfgGetObjDefList();
 
     if (ref_counts[def_id] == 0U) {
         return;
@@ -187,7 +187,7 @@ void objFreeObjdef(s16 def_id) {
 
     ref_counts[def_id] -= 1U;
     if (ref_counts[def_id] == 0U) {
-        JfgObjDef *def = def_list[def_id];
+        Wave4bObjectsJfgObjDef *def = def_list[def_id];
         s32 extra_count = (s32)def->extra_asset_count;
         s32 i;
 

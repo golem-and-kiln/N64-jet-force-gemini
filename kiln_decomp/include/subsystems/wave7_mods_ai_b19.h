@@ -65,7 +65,7 @@
 typedef struct JfgSquadMemberObj JfgSquadMemberObj;
 
 /* Individual squad member AI state at member_obj->state_68. */
-typedef struct JfgSquadMemberState {
+typedef struct Wave7ModsAiJfgSquadMemberStateV2 {
     u8 flags_00;                /* 0x00 */
     u8 flags_01;                /* 0x01 */
     u8 flags_02;                /* 0x02 */
@@ -80,15 +80,15 @@ typedef struct JfgSquadMemberState {
     Vec3f target_pos;           /* 0x38..0x43 */
     u8 reserved_44[0x07];       /* 0x44..0x4A */
     u8 anim_slot;               /* 0x4B */
-} JfgSquadMemberState;
+} Wave7ModsAiJfgSquadMemberStateV2;
 
-STATIC_ASSERT(offsetof(JfgSquadMemberState, flags_03) == 0x03, "JfgSquadMemberState.flags_03 mismatch");
-STATIC_ASSERT(offsetof(JfgSquadMemberState, formation_slot) == 0x15, "JfgSquadMemberState.formation_slot mismatch");
-STATIC_ASSERT(offsetof(JfgSquadMemberState, member_flag_17) == 0x17, "JfgSquadMemberState.member_flag_17 mismatch");
-STATIC_ASSERT(offsetof(JfgSquadMemberState, next_member) == 0x28, "JfgSquadMemberState.next_member mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadMemberStateV2, flags_03) == 0x03, "JfgSquadMemberState.flags_03 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadMemberStateV2, formation_slot) == 0x15, "JfgSquadMemberState.formation_slot mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadMemberStateV2, member_flag_17) == 0x17, "JfgSquadMemberState.member_flag_17 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadMemberStateV2, next_member) == 0x28, "JfgSquadMemberState.next_member mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgSquadMemberState, target_pos) == 0x38, "JfgSquadMemberState.target_pos mismatch");
-STATIC_ASSERT(offsetof(JfgSquadMemberState, anim_slot) == 0x4B, "JfgSquadMemberState.anim_slot mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadMemberStateV2, target_pos) == 0x38, "JfgSquadMemberState.target_pos mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadMemberStateV2, anim_slot) == 0x4B, "JfgSquadMemberState.anim_slot mismatch");
 #endif
 
 /* Individual squad member or target object instance. */
@@ -98,7 +98,7 @@ struct JfgSquadMemberObj {
     u8 reserved_18[0x04];       /* 0x18..0x1B */
     Vec3f vel;                  /* 0x1C..0x27 */
     u8 reserved_28[0x40];       /* 0x28..0x67 */
-    JfgSquadMemberState *state_68; /* 0x68 */
+    Wave7ModsAiJfgSquadMemberStateV2 *state_68; /* 0x68 */
 };
 
 STATIC_ASSERT(offsetof(JfgSquadMemberObj, pos) == 0x0C, "JfgSquadMemberObj.pos mismatch");
@@ -108,7 +108,7 @@ STATIC_ASSERT(offsetof(JfgSquadMemberObj, state_68) == 0x68, "JfgSquadMemberObj.
 #endif
 
 /* Squadron controller state at squadron->state_68. */
-typedef struct JfgSquadronState {
+typedef struct Wave7ModsAiJfgSquadronStateV3 {
     u8 squad_count;             /* 0x00 */
     u8 member_count;            /* 0x01 */
     u8 reserved_02[0x2A];       /* 0x02..0x2B */
@@ -117,17 +117,17 @@ typedef struct JfgSquadronState {
     Vec3f offset_pos;           /* 0x48..0x53 */
     u8 reserved_54[0x04];       /* 0x54..0x57 */
     JfgSquadMemberObj *leader_obj; /* 0x58 */
-} JfgSquadronState;
+} Wave7ModsAiJfgSquadronStateV3;
 
-STATIC_ASSERT(offsetof(JfgSquadronState, squad_type) == 0x2C, "JfgSquadronState.squad_type mismatch");
-STATIC_ASSERT(offsetof(JfgSquadronState, offset_pos) == 0x48, "JfgSquadronState.offset_pos mismatch");
-STATIC_ASSERT(offsetof(JfgSquadronState, leader_obj) == 0x58, "JfgSquadronState.leader_obj mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadronStateV3, squad_type) == 0x2C, "JfgSquadronState.squad_type mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadronStateV3, offset_pos) == 0x48, "JfgSquadronState.offset_pos mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadronStateV3, leader_obj) == 0x58, "JfgSquadronState.leader_obj mismatch");
 
 /* Squadron controller object passed to squadsGetFormationPosition / squadstidyeventlist_step_64. */
 typedef struct JfgSquadronObj {
     s16 rot_x;                  /* 0x00 */
     u8 reserved_02[0x66];       /* 0x02..0x67 */
-    JfgSquadronState *state_68; /* 0x68 */
+    Wave7ModsAiJfgSquadronStateV3 *state_68; /* 0x68 */
 } JfgSquadronObj;
 
 STATIC_ASSERT(offsetof(JfgSquadronObj, rot_x) == 0x00, "JfgSquadronObj.rot_x mismatch");

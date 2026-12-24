@@ -16,19 +16,33 @@ void jfg_host_set_fov(float fov_y) {
     g_jfg_user_fov.store(std::clamp(fov_y, 45.0f, 90.0f), std::memory_order_relaxed);
 }
 
+extern "C" bool JfgModernCamera_IsFirstPersonActive(void);
+
 void jfg_hook_gu_perspective_fov(uint8_t *rdram, recomp_context *ctx) {
-    (void)rdram;
     if (!ctx) return;
     const float user_fov = g_jfg_user_fov.load(std::memory_order_relaxed);
-    if (std::fabs(user_fov - 60.0f) < 0.05f) return;
-    const uint32_t raw_bits = static_cast<uint32_t>(ctx->r6);
-    float orig_fov = 0.0f;
-    std::memcpy(&orig_fov, &raw_bits, sizeof(orig_fov));
-    if (!std::isfinite(orig_fov) || orig_fov < 15.0f || orig_fov > 110.0f) return;
-    const float eff_fov = std::clamp(orig_fov * (user_fov / 60.0f), 15.0f, 115.0f);
-    uint32_t out_bits = 0u;
-    std::memcpy(&out_bits, &eff_fov, sizeof(out_bits));
-    ctx->r6 = static_cast<int32_t>(out_bits);
+    if (std::fabs(user_fov - 60.0f) >= 0.05f) {
+        const uint32_t raw_bits = static_cast<uint32_t>(ctx->r6);
+        float orig_fov = 0.0f;
+        std::memcpy(&orig_fov, &raw_bits, sizeof(orig_fov));
+        if (std::isfinite(orig_fov) && orig_fov >= 15.0f && orig_fov <= 110.0f) {
+            const float eff_fov = std::clamp(orig_fov * (user_fov / 60.0f), 15.0f, 115.0f);
+            uint32_t out_bits = 0u;
+            std::memcpy(&out_bits, &eff_fov, sizeof(out_bits));
+            ctx->r6 = static_cast<int32_t>(out_bits);
+        }
+    }
+    if (rdram && JfgModernCamera_IsFirstPersonActive()) {
+        const uint32_t near_bits = static_cast<uint32_t>(MEM_W(0x10, ctx->r29));
+        float near_val = 0.0f;
+        std::memcpy(&near_val, &near_bits, sizeof(near_val));
+        if (std::isfinite(near_val) && near_val > 2.5f) {
+            const float fp_near = 2.5f;
+            uint32_t fp_bits = 0u;
+            std::memcpy(&fp_bits, &fp_near, sizeof(fp_bits));
+            MEM_W(0x10, ctx->r29) = static_cast<int32_t>(fp_bits);
+        }
+    }
 }
 
 void JfgShims_SetWidescreen(bool widescreen) {

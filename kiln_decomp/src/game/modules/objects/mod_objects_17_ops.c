@@ -329,10 +329,10 @@ void ShirukenBounce(OpaquePtr obj_raw, OpaquePtr state_raw) {
 }
 
 void spinlightInit(OpaquePtr obj_raw, BytePtr params_raw) {
-    JfgSpinlightObj *obj = obj_raw;
+    Wave8ModsObjectsJfgSpinlightObj *obj = obj_raw;
     OpaquePtr params_opaque = params_raw;
     const JfgSpinlightInitParams *params = params_opaque;
-    JfgSpinlightState *state = obj->state;
+    Wave8ModsObjectsJfgSpinlightState *state = obj->state;
     s8 max_lod = obj->model_def->max_lod;
 
     if ((s32)params->lod_param < (s32)max_lod) {

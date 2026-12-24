@@ -70,7 +70,7 @@ STATIC_ASSERT(offsetof(JfgBeamVertex, r) == 0x06, "JfgBeamVertex.r offset mismat
 STATIC_ASSERT(offsetof(JfgBeamVertex, a) == 0x09, "JfgBeamVertex.a offset mismatch");
 
 /* 16-byte triangle UV record in mod_076_beamdraw and window model triangle tables. */
-typedef struct JfgBeamTri {
+typedef struct Wave5ModsSmallJfgBeamTri {
     u8 reserved_00[4];  /* 0x00..0x03 */
     s16 u0;             /* 0x04 */
     s16 v0;             /* 0x06 */
@@ -78,12 +78,12 @@ typedef struct JfgBeamTri {
     s16 v1;             /* 0x0A */
     s16 u2;             /* 0x0C */
     s16 v2;             /* 0x0E */
-} JfgBeamTri;
+} Wave5ModsSmallJfgBeamTri;
 
-STATIC_ASSERT(sizeof(JfgBeamTri) == 0x10, "JfgBeamTri must be 16 bytes");
-STATIC_ASSERT(offsetof(JfgBeamTri, v0) == 0x06, "JfgBeamTri.v0 offset mismatch");
-STATIC_ASSERT(offsetof(JfgBeamTri, v1) == 0x0A, "JfgBeamTri.v1 offset mismatch");
-STATIC_ASSERT(offsetof(JfgBeamTri, v2) == 0x0E, "JfgBeamTri.v2 offset mismatch");
+STATIC_ASSERT(sizeof(Wave5ModsSmallJfgBeamTri) == 0x10, "JfgBeamTri must be 16 bytes");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgBeamTri, v0) == 0x06, "JfgBeamTri.v0 offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgBeamTri, v1) == 0x0A, "JfgBeamTri.v1 offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgBeamTri, v2) == 0x0E, "JfgBeamTri.v2 offset mismatch");
 
 /* 6-byte base V-coordinate triplet scrolled by beamScroll. */
 typedef struct JfgBeamScrollCoords {
@@ -206,7 +206,7 @@ typedef struct JfgWindowModelData {
     s16 batch_count;            /* 0x16 */
     JfgWindowTexSlot *textures; /* 0x18 */
     JfgBeamVertex *vertices;    /* 0x1C */
-    JfgBeamTri *tris;           /* 0x20 */
+    Wave5ModsSmallJfgBeamTri *tris;           /* 0x20 */
     JfgWindowBatch *batches;    /* 0x24 */
 } JfgWindowModelData;
 
@@ -281,7 +281,7 @@ STATIC_ASSERT(offsetof(JfgFireExplosionSetup, intensity) == 0x10, "JfgFireExplos
 STATIC_ASSERT(offsetof(JfgFireExplosionSetup, trigger_param) == 0x14, "JfgFireExplosionSetup.trigger_param offset mismatch");
 
 /* Fire explosion runtime state attached to JfgBeamObject::state (+0x68). */
-typedef struct JfgFireExplosionState {
+typedef struct Wave5ModsSmallJfgFireExplosionState {
     s8 mode;                /* 0x00 */
     s8 intensity;           /* 0x01 */
     s8 substate;            /* 0x02 */
@@ -293,18 +293,18 @@ typedef struct JfgFireExplosionState {
     s8 child_type;          /* 0x0D */
     u8 reserved_0E[2];      /* 0x0E..0x0F */
     s32 trigger_param;      /* 0x10 */
-} JfgFireExplosionState;
+} Wave5ModsSmallJfgFireExplosionState;
 
-STATIC_ASSERT(sizeof(JfgFireExplosionState) == 0x14, "JfgFireExplosionState must be 20 bytes");
-STATIC_ASSERT(offsetof(JfgFireExplosionState, min_delay) == 0x04, "JfgFireExplosionState.min_delay offset mismatch");
-STATIC_ASSERT(offsetof(JfgFireExplosionState, timer) == 0x08, "JfgFireExplosionState.timer offset mismatch");
-STATIC_ASSERT(offsetof(JfgFireExplosionState, spread) == 0x0C, "JfgFireExplosionState.spread offset mismatch");
-STATIC_ASSERT(offsetof(JfgFireExplosionState, trigger_param) == 0x10, "JfgFireExplosionState.trigger_param offset mismatch");
+STATIC_ASSERT(sizeof(Wave5ModsSmallJfgFireExplosionState) == 0x14, "JfgFireExplosionState must be 20 bytes");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgFireExplosionState, min_delay) == 0x04, "JfgFireExplosionState.min_delay offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgFireExplosionState, timer) == 0x08, "JfgFireExplosionState.timer offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgFireExplosionState, spread) == 0x0C, "JfgFireExplosionState.spread offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgFireExplosionState, trigger_param) == 0x10, "JfgFireExplosionState.trigger_param offset mismatch");
 
 /* Fire explosion object header slice. */
 typedef struct JfgFireExplosionObject {
     u8 reserved_00[0x68];           /* 0x00..0x67 */
-    JfgFireExplosionState *state;   /* 0x68 */
+    Wave5ModsSmallJfgFireExplosionState *state;   /* 0x68 */
 } JfgFireExplosionObject;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
@@ -344,20 +344,20 @@ static inline s16 *jfgBeamScrollAccumPtr(void) {
     return (s16 *)(void *)&gMod076_beamdraw_data_2;
 }
 
-static inline const JfgBeamTri *jfgBeamInnerTris(void) {
-    return (const JfgBeamTri *)(const void *)&gMod076_beamdraw_data_3;
+static inline const Wave5ModsSmallJfgBeamTri *jfgBeamInnerTris(void) {
+    return (const Wave5ModsSmallJfgBeamTri *)(const void *)&gMod076_beamdraw_data_3;
 }
 
-static inline JfgBeamTri *jfgBeamOuterTris(void) {
-    return (JfgBeamTri *)(void *)&gMod076_beamdraw_data_4;
+static inline Wave5ModsSmallJfgBeamTri *jfgBeamOuterTris(void) {
+    return (Wave5ModsSmallJfgBeamTri *)(void *)&gMod076_beamdraw_data_4;
 }
 
 static inline const JfgBeamScrollCoords *jfgBeamOuterBaseCoords(void) {
     return (const JfgBeamScrollCoords *)(const void *)&gMod076_beamdraw_data_5;
 }
 
-static inline JfgBeamTri *jfgBeamSecondaryTris(void) {
-    return (JfgBeamTri *)(void *)&gMod076_beamdraw_data_6;
+static inline Wave5ModsSmallJfgBeamTri *jfgBeamSecondaryTris(void) {
+    return (Wave5ModsSmallJfgBeamTri *)(void *)&gMod076_beamdraw_data_6;
 }
 
 static inline const JfgBeamScrollCoords *jfgBeamSecondaryBaseCoords(void) {

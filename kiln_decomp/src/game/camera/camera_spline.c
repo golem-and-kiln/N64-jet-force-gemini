@@ -19,7 +19,7 @@ static void camEmitScissor(BytePtr *dl_ptr, u32 x1, u32 y1, u32 x2, u32 y2) {
 
 void camUserViewTick(void) {
     JfgCamUserView *views = camUserViews();
-    JfgCamViewport *viewports = camViewports();
+    Wave3aCamLvlJfgCamViewport *viewports = camViewports();
     s32 view_idx;
 
     gEngineDataVar_171 = 1 - gEngineDataVar_171;
@@ -44,7 +44,7 @@ void camUserViewTick(void) {
             s16 vp_w;
             s16 vp_h;
             s32 vp_idx;
-            JfgCamViewport *vp;
+            Wave3aCamLvlJfgCamViewport *vp;
 
             if ((flags & JFG_CAM_USERVIEW_OVERRIDE_X) == 0U) {
                 vp_x = (s16)((view->x1 * 4) + (((view->x2 - view->x1) + 1) * 2));
@@ -394,7 +394,7 @@ void camOrthoYAspect(f32 aspect) {
 void camStandardOrtho(BytePtr *dl_ptr, BytePtr *mtx_ptr) {
     u32 screen_w = 0U;
     u32 screen_h = 0U;
-    JfgCamViewport *vp;
+    Wave3aCamLvlJfgCamViewport *vp;
     s16 half_w_fx;
 
     camViGetCurrentSize(&screen_w, &screen_h);
@@ -429,8 +429,8 @@ void camSetViewport(
     u32 center_y
 ) {
     s32 cam_idx = gEngineStateVar_205;
-    JfgCamViewport *viewports = camViewports();
-    JfgCamViewport *vp;
+    Wave3aCamLvlJfgCamViewport *viewports = camViewports();
+    Wave3aCamLvlJfgCamViewport *vp;
 
     if ((camUserViews()[cam_idx].flags & JFG_CAM_USERVIEW_ACTIVE) == 0U) {
         vp = &viewports[cam_idx];

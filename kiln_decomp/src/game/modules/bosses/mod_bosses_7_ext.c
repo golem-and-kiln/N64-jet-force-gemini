@@ -5,9 +5,9 @@
 #include "subsystems/wave6a_mods_bosses_b12.h"
 
 void mizarImpactControl(OpaquePtr obj_raw, s32 dt) {
-    JfgMizarObj *impact_obj = obj_raw;
+    Wave6aModsBossesJfgMizarObjV6 *impact_obj = obj_raw;
     JfgMizarImpactState *state = impact_obj->state_68;
-    JfgMizarModelInst *model_inst = impact_obj->def_40->assets_AC[0];
+    Wave6aModsBossesJfgMizarModelInstV3 *model_inst = impact_obj->def_40->assets_AC[0];
     f32 dt_f = (f32)dt;
     f32 fade_delay = state->fade_delay_08;
     f32 elapsed;
@@ -36,8 +36,8 @@ void mizarImpactControl(OpaquePtr obj_raw, s32 dt) {
 
     if (state->damage_18 != 0) {
         s32 scaled_damage = (s32)((f32)state->damage_18 * alpha_norm);
-        JfgMizarObj *player_obj = jfgMizarObjFromWord(objGetPlayerNo(0));
-        JfgMizarPlayerState *player_state = player_obj->state_68;
+        Wave6aModsBossesJfgMizarObjV6 *player_obj = jfgMizarObjFromWord(objGetPlayerNo(0));
+        Wave6aModsBossesJfgMizarPlayerStateV3 *player_state = player_obj->state_68;
 
         if (player_state->timer_5C8 == 0) {
             f32 dx = player_obj->pos.x - impact_obj->pos.x;
@@ -80,10 +80,10 @@ void mizarImpactControl(OpaquePtr obj_raw, s32 dt) {
 }
 
 void mizarImpactDraw(BytePtr *dl_ptr, s32 mtx_ptr_raw, s32 unused_vtx_ptr, OpaquePtr obj_raw) {
-    JfgMizarObj *impact_obj = obj_raw;
-    JfgMizarModelInst *model_inst = impact_obj->def_40->assets_AC[0];
+    Wave6aModsBossesJfgMizarObjV6 *impact_obj = obj_raw;
+    Wave6aModsBossesJfgMizarModelInstV3 *model_inst = impact_obj->def_40->assets_AC[0];
     JfgMizarImpactState *state = impact_obj->state_68;
-    JfgMizarModelDef *model_def = model_inst->model_def;
+    Wave6aModsBossesJfgMizarModelDef *model_def = model_inst->model_def;
     Mtx44 scale_mtx;
     Mtx44 rot_mtx;
     u32 vtx_seg_cmd;
@@ -122,7 +122,7 @@ void mizarImpactDraw(BytePtr *dl_ptr, s32 mtx_ptr_raw, s32 unused_vtx_ptr, Opaqu
 }
 
 void rockstormInit(OpaquePtr obj_raw, OpaquePtr setup_raw) {
-    JfgMizarObj *rock_obj = obj_raw;
+    Wave6aModsBossesJfgMizarObjV6 *rock_obj = obj_raw;
     const JfgMizarRockstormSetup *setup = setup_raw;
     JfgMizarRockstormState *state = rock_obj->state_68;
     const Vec3f *src_points = jfgMizarRockstormSpawnPoints();

@@ -123,13 +123,13 @@ STATIC_ASSERT(offsetof(JfgHintNpcObj, state_3C) == 0x3C, "JfgHintNpcObj.state_3C
 STATIC_ASSERT(offsetof(JfgHintNpcObj, remove_flag) == 0x88, "JfgHintNpcObj.remove_flag mismatch");
 
 /* Player object transform slice read by hinttextStartLevel(). */
-typedef struct JfgHintPlayerObj {
+typedef struct Wave8ModsObjectsJfgHintPlayerObjV2 {
     s16 rot_x;              /* 0x00 */
     u8 reserved_02[0x0A];   /* 0x02..0x0B */
     Vec3f pos;              /* 0x0C..0x17 */
-} JfgHintPlayerObj;
+} Wave8ModsObjectsJfgHintPlayerObjV2;
 
-STATIC_ASSERT(offsetof(JfgHintPlayerObj, pos) == 0x0C, "JfgHintPlayerObj.pos mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgHintPlayerObjV2, pos) == 0x0C, "JfgHintPlayerObj.pos mismatch");
 
 /* Track header world-bounds slice returned by trackGetTrack(). */
 typedef struct JfgBloodTrackHeader {
@@ -231,7 +231,7 @@ STATIC_ASSERT(offsetof(JfgBloodHitSprite, alpha) == 0x14, "JfgBloodHitSprite.alp
 STATIC_ASSERT(offsetof(JfgBloodHitSprite, active) == 0x16, "JfgBloodHitSprite.active mismatch");
 
 /* Spark spawn descriptor passed to sparkAdd() (36 bytes). */
-typedef struct JfgSparkSpawnDesc {
+typedef struct Wave8ModsObjectsJfgSparkSpawnDesc {
     s16 yaw;                /* 0x00 */
     s16 pitch;              /* 0x02 */
     f32 speed;              /* 0x04 */
@@ -242,12 +242,12 @@ typedef struct JfgSparkSpawnDesc {
     u8 alpha;               /* 0x1B */
     s32 color_a;            /* 0x1C */
     u32 color_b;            /* 0x20 */
-} JfgSparkSpawnDesc;
+} Wave8ModsObjectsJfgSparkSpawnDesc;
 
-STATIC_ASSERT(sizeof(JfgSparkSpawnDesc) == 0x24, "JfgSparkSpawnDesc must be 36 bytes");
-STATIC_ASSERT(offsetof(JfgSparkSpawnDesc, pos) == 0x08, "JfgSparkSpawnDesc.pos mismatch");
-STATIC_ASSERT(offsetof(JfgSparkSpawnDesc, tex_id) == 0x18, "JfgSparkSpawnDesc.tex_id mismatch");
-STATIC_ASSERT(offsetof(JfgSparkSpawnDesc, color_b) == 0x20, "JfgSparkSpawnDesc.color_b mismatch");
+STATIC_ASSERT(sizeof(Wave8ModsObjectsJfgSparkSpawnDesc) == 0x24, "JfgSparkSpawnDesc must be 36 bytes");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgSparkSpawnDesc, pos) == 0x08, "JfgSparkSpawnDesc.pos mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgSparkSpawnDesc, tex_id) == 0x18, "JfgSparkSpawnDesc.tex_id mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgSparkSpawnDesc, color_b) == 0x20, "JfgSparkSpawnDesc.color_b mismatch");
 
 /* Texture header dimension prefix returned by texLoadTexture(). */
 typedef struct JfgSparkTexHeader {
@@ -313,9 +313,9 @@ static inline JfgHintNpcObj *jfgHintSetupObject(JfgHintObjectSetup *setup) {
     return raw;
 }
 
-static inline JfgHintPlayerObj *jfgHintGetPlayerObj(s32 player_idx) {
+static inline Wave8ModsObjectsJfgHintPlayerObjV2 *jfgHintGetPlayerObj(s32 player_idx) {
     /* TODO: game_api.h types objGetPlayerNo return as s32 instead of OpaquePtr. */
-    return (JfgHintPlayerObj *)(uintptr_t)(u32)objGetPlayerNo(player_idx);
+    return (Wave8ModsObjectsJfgHintPlayerObjV2 *)(uintptr_t)(u32)objGetPlayerNo(player_idx);
 }
 
 static inline JfgBloodSpurt *jfgBloodGetSpurts(void) {

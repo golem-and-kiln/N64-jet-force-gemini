@@ -161,12 +161,12 @@ typedef enum JfgMantisSpawnCmd {
 } JfgMantisSpawnCmd;
 
 /* Animation ID and playback speed entry in mod_067_mantismissilefree (8 bytes). */
-typedef struct JfgMantisAnimEntry {
+typedef struct Wave6aModsBossesJfgMantisAnimEntry {
     s32 anim_id;                /* 0x00 */
     f32 speed;                  /* 0x04 */
-} JfgMantisAnimEntry;
+} Wave6aModsBossesJfgMantisAnimEntry;
 
-STATIC_ASSERT(sizeof(JfgMantisAnimEntry) == 8, "JfgMantisAnimEntry must be 8 bytes");
+STATIC_ASSERT(sizeof(Wave6aModsBossesJfgMantisAnimEntry) == 8, "JfgMantisAnimEntry must be 8 bytes");
 
 /* Hitbox part-to-limb mapping entry at gMod067_mantismissilefree_data_1 (2 bytes). */
 typedef struct JfgMantisPartMapEntry {
@@ -198,18 +198,18 @@ STATIC_ASSERT(offsetof(JfgMantisHitboxPart, pos) == 0x0C, "JfgMantisHitboxPart.p
 STATIC_ASSERT(offsetof(JfgMantisHitboxPart, flags_30) == 0x30, "JfgMantisHitboxPart.flags_30 offset mismatch");
 
 /* Mantis/player hitbox header at obj->hitbox (+0x4C). */
-typedef struct JfgMantisHitbox {
+typedef struct Wave6aModsBossesJfgMantisHitbox {
     u8 reserved_00[0x06];       /* 0x00..0x05 */
     s16 hp;                     /* 0x06 */
     u8 reserved_08[0x29];       /* 0x08..0x30 */
     u8 hit_part_31;             /* 0x31 */
     u8 reserved_32[0x0E];       /* 0x32..0x3F */
     JfgMantisHitboxPart *parts; /* 0x40 */
-} JfgMantisHitbox;
+} Wave6aModsBossesJfgMantisHitbox;
 
-STATIC_ASSERT(offsetof(JfgMantisHitbox, hp) == 0x06, "JfgMantisHitbox.hp offset mismatch");
-STATIC_ASSERT(offsetof(JfgMantisHitbox, hit_part_31) == 0x31, "JfgMantisHitbox.hit_part_31 offset mismatch");
-STATIC_ASSERT(offsetof(JfgMantisHitbox, parts) == 0x40, "JfgMantisHitbox.parts offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMantisHitbox, hp) == 0x06, "JfgMantisHitbox.hp offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMantisHitbox, hit_part_31) == 0x31, "JfgMantisHitbox.hit_part_31 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMantisHitbox, parts) == 0x40, "JfgMantisHitbox.parts offset mismatch");
 
 /* Exact layout of Mantis AI state block (+0x68) matching binary offsets. */
 typedef struct JfgMantisCtrlState {
@@ -310,7 +310,7 @@ typedef struct JfgMantisPlayerObj {
     f32 scale;                  /* 0x08 */
     Vec3f pos;                  /* 0x0C..0x17 */
     u8 reserved_18[0x34];       /* 0x18..0x4B */
-    JfgMantisHitbox *hitbox;    /* 0x4C */
+    Wave6aModsBossesJfgMantisHitbox *hitbox;    /* 0x4C */
     u8 reserved_50[0x18];       /* 0x50..0x67 */
     JfgMantisPlayerState *state;/* 0x68 */
 } JfgMantisPlayerObj;
@@ -322,7 +322,7 @@ STATIC_ASSERT(offsetof(JfgMantisPlayerObj, state) == 0x68, "JfgMantisPlayerObj.s
 #endif
 
 /* Mantis boss object layout matching binary offsets. */
-typedef struct JfgMantisObj {
+typedef struct Wave6aModsBossesJfgMantisObjV2 {
     s16 rot_x;                      /* 0x00 */
     s16 rot_y;                      /* 0x02 */
     s16 rot_z;                      /* 0x04 */
@@ -332,25 +332,25 @@ typedef struct JfgMantisObj {
     u8 reserved_18[0x10];           /* 0x18..0x27 */
     f32 anim_frame;                 /* 0x28 */
     u8 reserved_2C[0x20];           /* 0x2C..0x4B */
-    JfgMantisHitbox *hitbox;        /* 0x4C */
+    Wave6aModsBossesJfgMantisHitbox *hitbox;        /* 0x4C */
     u8 reserved_50[0x04];           /* 0x50..0x53 */
     OpaquePtr light_data;           /* 0x54 */
     u8 reserved_58[0x10];           /* 0x58..0x67 */
     JfgMantisCtrlState *state;      /* 0x68 */
     JfgMantisAnimModel **model_slot;/* 0x6C */
-} JfgMantisObj;
+} Wave6aModsBossesJfgMantisObjV2;
 
-STATIC_ASSERT(offsetof(JfgMantisObj, pos) == 0x0C, "JfgMantisObj.pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgMantisObj, anim_frame) == 0x28, "JfgMantisObj.anim_frame offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMantisObjV2, pos) == 0x0C, "JfgMantisObj.pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMantisObjV2, anim_frame) == 0x28, "JfgMantisObj.anim_frame offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgMantisObj, hitbox) == 0x4C, "JfgMantisObj.hitbox offset mismatch");
-STATIC_ASSERT(offsetof(JfgMantisObj, light_data) == 0x54, "JfgMantisObj.light_data offset mismatch");
-STATIC_ASSERT(offsetof(JfgMantisObj, state) == 0x68, "JfgMantisObj.state offset mismatch");
-STATIC_ASSERT(offsetof(JfgMantisObj, model_slot) == 0x6C, "JfgMantisObj.model_slot offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMantisObjV2, hitbox) == 0x4C, "JfgMantisObj.hitbox offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMantisObjV2, light_data) == 0x54, "JfgMantisObj.light_data offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMantisObjV2, state) == 0x68, "JfgMantisObj.state offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMantisObjV2, model_slot) == 0x6C, "JfgMantisObj.model_slot offset mismatch");
 #endif
 
 /* Missile setup descriptor (0x2D6) passed to objSetupObject. */
-typedef struct JfgMantisMissileSetup {
+typedef struct Wave6aModsBossesJfgMantisMissileSetup {
     s16 obj_type;               /* 0x00 */
     s16 reserved_02;            /* 0x02 */
     s16 pos_x;                  /* 0x04 */
@@ -366,9 +366,9 @@ typedef struct JfgMantisMissileSetup {
     s16 param_16;               /* 0x16 */
     s16 param_18;               /* 0x18 */
     s16 param_1A;               /* 0x1A */
-} JfgMantisMissileSetup;
+} Wave6aModsBossesJfgMantisMissileSetup;
 
-STATIC_ASSERT(sizeof(JfgMantisMissileSetup) == 0x1C, "JfgMantisMissileSetup must be 28 bytes");
+STATIC_ASSERT(sizeof(Wave6aModsBossesJfgMantisMissileSetup) == 0x1C, "JfgMantisMissileSetup must be 28 bytes");
 
 /* Bolt/energy projectile setup descriptor (0x2D9 / 0x2E7) passed to objSetupObject. */
 typedef struct JfgMantisShotSetup {
@@ -383,7 +383,7 @@ typedef struct JfgMantisShotSetup {
     s16 pitch;                  /* 0x0E */
     f32 scale;                  /* 0x10 */
     f32 speed;                  /* 0x14 */
-    JfgMantisObj *owner;        /* 0x18 */
+    Wave6aModsBossesJfgMantisObjV2 *owner;        /* 0x18 */
 } JfgMantisShotSetup;
 
 STATIC_ASSERT(offsetof(JfgMantisShotSetup, yaw) == 0x0C, "JfgMantisShotSetup.yaw offset mismatch");
@@ -437,7 +437,7 @@ typedef struct JfgMizarBodyRegion {
 
 STATIC_ASSERT(sizeof(JfgMizarBodyRegion) == 12, "JfgMizarBodyRegion must be 12 bytes");
 STATIC_ASSERT(offsetof(JfgMizarBodyRegion, start_part) == 4, "JfgMizarBodyRegion.start_part offset mismatch");
-STATIC_ASSERT(offsetof(JfgMantisHitbox, parts) == 0x40, "JfgMantisHitbox.parts offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMantisHitbox, parts) == 0x40, "JfgMantisHitbox.parts offset mismatch");
 
 /* Mizar per-region runtime state in gMod068_mizarinit_bss_18 (32 bytes). */
 typedef struct JfgMizarRegionState {
@@ -519,12 +519,12 @@ STATIC_ASSERT(offsetof(JfgMizarExplosion, max_dist) == 0x0C, "JfgMizarExplosion.
 STATIC_ASSERT(offsetof(JfgMizarExplosion, falloff_rate) == 0x10, "JfgMizarExplosion.falloff_rate offset mismatch");
 
 /* Mizar AI state block at mizar_obj->state (+0x68). */
-typedef struct JfgMizarState {
+typedef struct Wave6aModsBossesJfgMizarState {
     u8 reserved_00[0x48];       /* 0x00..0x47 */
     s32 flags;                  /* 0x48 */
-} JfgMizarState;
+} Wave6aModsBossesJfgMizarState;
 
-STATIC_ASSERT(offsetof(JfgMizarState, flags) == 0x48, "JfgMizarState.flags offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarState, flags) == 0x48, "JfgMizarState.flags offset mismatch");
 
 /* Mizar boss object prefix. */
 typedef struct JfgMizarObj {
@@ -533,7 +533,7 @@ typedef struct JfgMizarObj {
     u8 reserved_50[0x04];       /* 0x50..0x53 */
     f32 *alpha_ptr;             /* 0x54 */
     u8 reserved_58[0x10];       /* 0x58..0x67 */
-    JfgMizarState *state;       /* 0x68 */
+    Wave6aModsBossesJfgMizarState *state;       /* 0x68 */
 } JfgMizarObj;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
@@ -569,16 +569,16 @@ static inline void jfg_boss_snd_play_xyz(u16 sfx_id, Vec3f pos, u8 flags) {
 
 /* Mantis ABI helpers */
 
-static inline JfgMantisObj *jfg_mantis_obj_from_s16(s16 *obj_raw) {
-    return (JfgMantisObj *)(void *)obj_raw;
+static inline Wave6aModsBossesJfgMantisObjV2 *jfg_mantis_obj_from_s16(s16 *obj_raw) {
+    return (Wave6aModsBossesJfgMantisObjV2 *)(void *)obj_raw;
 }
 
 static inline JfgMantisPlayerObj *jfg_mantis_get_player(s32 player_idx) {
     return (JfgMantisPlayerObj *)(intptr_t)objGetPlayerNo(player_idx);
 }
 
-static inline JfgMantisObj **jfg_mantis_pair_table(void) {
-    return (JfgMantisObj **)(void *)&gMod067_mantismissilefree_data_4;
+static inline Wave6aModsBossesJfgMantisObjV2 **jfg_mantis_pair_table(void) {
+    return (Wave6aModsBossesJfgMantisObjV2 **)(void *)&gMod067_mantismissilefree_data_4;
 }
 
 static inline const JfgMantisPartMapEntry *jfg_mantis_part_map(void) {
@@ -589,9 +589,9 @@ static inline const JfgMantisPartMapEntry *jfg_mantis_part_map(void) {
  * TODO: The 24-entry Mantis animation table at 0x810B8308..0x810B83C7 immediately precedes
  * gMod067_mantismissilefree_data_1 (0x810B83C8) and is not yet named in symbol_addrs.txt.
  */
-static inline const JfgMantisAnimEntry *jfg_mantis_anim_table(void) {
+static inline const Wave6aModsBossesJfgMantisAnimEntry *jfg_mantis_anim_table(void) {
     const u8 *data1_bytes = (const u8 *)(const void *)&gMod067_mantismissilefree_data_1;
-    return (const JfgMantisAnimEntry *)(const void *)(data1_bytes - 0xC0);
+    return (const Wave6aModsBossesJfgMantisAnimEntry *)(const void *)(data1_bytes - 0xC0);
 }
 
 /*
@@ -619,32 +619,32 @@ static inline OpaquePtr jfg_mantis_explosion_script_p4(void) {
     return (OpaquePtr)(void *)&gMod067_mantismissilefree_data_8;
 }
 
-static inline void jfg_mantis_edit_menu(JfgMantisObj *mantis_obj) {
+static inline void jfg_mantis_edit_menu(Wave6aModsBossesJfgMantisObjV2 *mantis_obj) {
     mantisEditMenu((s32)(intptr_t)mantis_obj);
 }
 
-static inline void jfg_mantis_ensure_not_targetted(JfgMantisObj *mantis_obj) {
+static inline void jfg_mantis_ensure_not_targetted(Wave6aModsBossesJfgMantisObjV2 *mantis_obj) {
     objEnsureNotTargetted((s32)(intptr_t)mantis_obj);
 }
 
-static inline void jfg_mantis_land(JfgMantisObj *mantis_obj, JfgMantisCtrlState *state) {
+static inline void jfg_mantis_land(Wave6aModsBossesJfgMantisObjV2 *mantis_obj, JfgMantisCtrlState *state) {
     mantisLand((OpaquePtr)mantis_obj, (s32)(intptr_t)state);
 }
 
-static inline void jfg_mantis_step3_cmd(JfgMantisObj *mantis_obj, JfgMantisCtrlState *state, s32 cmd_code) {
+static inline void jfg_mantis_step3_cmd(Wave6aModsBossesJfgMantisObjV2 *mantis_obj, JfgMantisCtrlState *state, s32 cmd_code) {
     /* TODO: game_api.h types param 3 of mantismissilefree_step_3 as s16 *, though the binary passes integer command codes. */
     mantismissilefree_step_3((s16 *)(void *)mantis_obj, (OpaquePtr)state, (s16 *)(intptr_t)cmd_code);
 }
 
-static inline void jfg_mantis_step4(JfgMantisObj *mantis_obj, JfgMantisCtrlState *state) {
+static inline void jfg_mantis_step4(Wave6aModsBossesJfgMantisObjV2 *mantis_obj, JfgMantisCtrlState *state) {
     mantismissilefree_step_4((s16 *)(void *)mantis_obj, (OpaquePtr)state);
 }
 
-static inline void jfg_mantis_step5(JfgMantisObj *mantis_obj, JfgMantisCtrlState *state, s32 dt) {
+static inline void jfg_mantis_step5(Wave6aModsBossesJfgMantisObjV2 *mantis_obj, JfgMantisCtrlState *state, s32 dt) {
     mantismissilefree_step_5((s16 *)(void *)mantis_obj, (OpaquePtr)state, dt);
 }
 
-static inline JfgMantisSpawnedShot *jfg_mantis_spawn_missile(JfgMantisMissileSetup *setup) {
+static inline JfgMantisSpawnedShot *jfg_mantis_spawn_missile(Wave6aModsBossesJfgMantisMissileSetup *setup) {
     return (JfgMantisSpawnedShot *)(void *)objSetupObject((s16 *)(void *)setup, 1);
 }
 
@@ -652,7 +652,7 @@ static inline JfgMantisSpawnedShot *jfg_mantis_spawn_shot(JfgMantisShotSetup *se
     return (JfgMantisSpawnedShot *)(void *)objSetupObject((s16 *)(void *)setup, 1);
 }
 
-static inline void jfg_mantis_gen_anim_and_light(JfgMantisObj *mantis_obj, JfgMantisAnimModel *model) {
+static inline void jfg_mantis_gen_anim_and_light(Wave6aModsBossesJfgMantisObjV2 *mantis_obj, JfgMantisAnimModel *model) {
     modGenAnimMatrices((BytePtr)model, model->anim_data, (OpaquePtr)mantis_obj, 1.0f, 0.0f);
     lightObject((OpaquePtr)mantis_obj, (OpaquePtr)model, mantis_obj->light_data,
                 model->light_slots[model->light_slot_idx]);

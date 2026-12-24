@@ -252,7 +252,7 @@ STATIC_ASSERT(offsetof(JfgSidekickRobotObj, state) == 0x68, "JfgSidekickRobotObj
 #endif
 
 /* Player controller state slice pointed to by player_obj->state (+0x68). */
-typedef struct JfgSidekickPlayerState {
+typedef struct Wave7ModsAiJfgSidekickPlayerState {
     s8 player_no;               /* 0x00 */
     s8 char_slot;               /* 0x01 */
     u8 reserved_02[0x102];      /* 0x02..0x103 */
@@ -265,22 +265,22 @@ typedef struct JfgSidekickPlayerState {
     u8 busy_flag;               /* 0x568 */
     u8 reserved_569[0x5F];      /* 0x569..0x5C7 */
     s16 end_guard_timer;        /* 0x5C8 */
-} JfgSidekickPlayerState;
+} Wave7ModsAiJfgSidekickPlayerState;
 
-STATIC_ASSERT(offsetof(JfgSidekickPlayerState, saved_cam_angle) == 0x104, "JfgSidekickPlayerState.saved_cam_angle offset mismatch");
-STATIC_ASSERT(offsetof(JfgSidekickPlayerState, robot_mode) == 0x10D, "JfgSidekickPlayerState.robot_mode offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSidekickPlayerState, saved_cam_angle) == 0x104, "JfgSidekickPlayerState.saved_cam_angle offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSidekickPlayerState, robot_mode) == 0x10D, "JfgSidekickPlayerState.robot_mode offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgSidekickPlayerState, partner_obj) == 0x50C, "JfgSidekickPlayerState.partner_obj offset mismatch");
-STATIC_ASSERT(offsetof(JfgSidekickPlayerState, busy_flag) == 0x568, "JfgSidekickPlayerState.busy_flag offset mismatch");
-STATIC_ASSERT(offsetof(JfgSidekickPlayerState, end_guard_timer) == 0x5C8, "JfgSidekickPlayerState.end_guard_timer offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSidekickPlayerState, partner_obj) == 0x50C, "JfgSidekickPlayerState.partner_obj offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSidekickPlayerState, busy_flag) == 0x568, "JfgSidekickPlayerState.busy_flag offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSidekickPlayerState, end_guard_timer) == 0x5C8, "JfgSidekickPlayerState.end_guard_timer offset mismatch");
 #endif
 
 /* Sidekick pad state slice pointed to by pad_obj->state (+0x68). */
-typedef struct JfgSidekickPadState {
+typedef struct Wave7ModsAiJfgSidekickPadState {
     f32 activate_radius;        /* 0x00 */
     f32 min_y;                  /* 0x04 */
     f32 max_y;                  /* 0x08 */
-    JfgSidekickPlayerState *active_player; /* 0x0C */
+    Wave7ModsAiJfgSidekickPlayerState *active_player; /* 0x0C */
     s32 snd_handle;             /* 0x10 */
     u8 reserved_14;             /* 0x14 */
     u8 mission_id;              /* 0x15 */
@@ -289,16 +289,16 @@ typedef struct JfgSidekickPadState {
     u8 reserved_18;             /* 0x18 */
     s8 fade_timer;              /* 0x19 */
     s8 pending_tune;            /* 0x1A */
-} JfgSidekickPadState;
+} Wave7ModsAiJfgSidekickPadState;
 
-STATIC_ASSERT(offsetof(JfgSidekickPadState, max_y) == 0x08, "JfgSidekickPadState.max_y offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSidekickPadState, max_y) == 0x08, "JfgSidekickPadState.max_y offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgSidekickPadState, active_player) == 0x0C, "JfgSidekickPadState.active_player offset mismatch");
-STATIC_ASSERT(offsetof(JfgSidekickPadState, snd_handle) == 0x10, "JfgSidekickPadState.snd_handle offset mismatch");
-STATIC_ASSERT(offsetof(JfgSidekickPadState, mission_id) == 0x15, "JfgSidekickPadState.mission_id offset mismatch");
-STATIC_ASSERT(offsetof(JfgSidekickPadState, menu_state) == 0x17, "JfgSidekickPadState.menu_state offset mismatch");
-STATIC_ASSERT(offsetof(JfgSidekickPadState, fade_timer) == 0x19, "JfgSidekickPadState.fade_timer offset mismatch");
-STATIC_ASSERT(offsetof(JfgSidekickPadState, pending_tune) == 0x1A, "JfgSidekickPadState.pending_tune offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSidekickPadState, active_player) == 0x0C, "JfgSidekickPadState.active_player offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSidekickPadState, snd_handle) == 0x10, "JfgSidekickPadState.snd_handle offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSidekickPadState, mission_id) == 0x15, "JfgSidekickPadState.mission_id offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSidekickPadState, menu_state) == 0x17, "JfgSidekickPadState.menu_state offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSidekickPadState, fade_timer) == 0x19, "JfgSidekickPadState.fade_timer offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSidekickPadState, pending_tune) == 0x1A, "JfgSidekickPadState.pending_tune offset mismatch");
 #endif
 
 /* Start-node state slice (obj_type 0x68, active flag at +0x16). */
@@ -310,7 +310,7 @@ typedef struct JfgSidekickNodeState {
 STATIC_ASSERT(offsetof(JfgSidekickNodeState, node_id) == 0x16, "JfgSidekickNodeState.node_id offset mismatch");
 
 /* Sidekick pad / generic world object slice. */
-typedef struct JfgSidekickPadObj {
+typedef struct Wave7ModsAiJfgSidekickPadObj {
     s16 rot_x;                  /* 0x00 */
     s16 rot_y;                  /* 0x02 */
     s16 rot_z;                  /* 0x04 */
@@ -328,16 +328,16 @@ typedef struct JfgSidekickPadObj {
     u8 reserved_6C[0x18];       /* 0x6C..0x83 */
     s32 runtime_flags;          /* 0x84 */
     s32 runtime_state_88;       /* 0x88 */
-} JfgSidekickPadObj;
+} Wave7ModsAiJfgSidekickPadObj;
 
-STATIC_ASSERT(offsetof(JfgSidekickPadObj, pos) == 0x0C, "JfgSidekickPadObj.pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSidekickPadObj, pos) == 0x0C, "JfgSidekickPadObj.pos offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgSidekickPadObj, setup_ptr) == 0x3C, "JfgSidekickPadObj.setup_ptr offset mismatch");
-STATIC_ASSERT(offsetof(JfgSidekickPadObj, obj_type) == 0x48, "JfgSidekickPadObj.obj_type offset mismatch");
-STATIC_ASSERT(offsetof(JfgSidekickPadObj, hitbox) == 0x4C, "JfgSidekickPadObj.hitbox offset mismatch");
-STATIC_ASSERT(offsetof(JfgSidekickPadObj, state) == 0x68, "JfgSidekickPadObj.state offset mismatch");
-STATIC_ASSERT(offsetof(JfgSidekickPadObj, runtime_flags) == 0x84, "JfgSidekickPadObj.runtime_flags offset mismatch");
-STATIC_ASSERT(offsetof(JfgSidekickPadObj, runtime_state_88) == 0x88, "JfgSidekickPadObj.runtime_state_88 offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSidekickPadObj, setup_ptr) == 0x3C, "JfgSidekickPadObj.setup_ptr offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSidekickPadObj, obj_type) == 0x48, "JfgSidekickPadObj.obj_type offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSidekickPadObj, hitbox) == 0x4C, "JfgSidekickPadObj.hitbox offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSidekickPadObj, state) == 0x68, "JfgSidekickPadObj.state offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSidekickPadObj, runtime_flags) == 0x84, "JfgSidekickPadObj.runtime_flags offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSidekickPadObj, runtime_state_88) == 0x88, "JfgSidekickPadObj.runtime_state_88 offset mismatch");
 #endif
 
 /* Model descriptor referenced by robotBorder and trophy subobj_list[0]->model. */
@@ -416,19 +416,19 @@ static inline void jfgAiEmitGfxCmd(BytePtr *gfx_cursor, u32 word0, u32 word1) {
     cmd->word1 = word1;
 }
 
-static inline JfgSidekickPadObj *jfgAiGetPlayerObj(s32 player_no) {
-    return (JfgSidekickPadObj *)(intptr_t)objGetPlayerNo(player_no);
+static inline Wave7ModsAiJfgSidekickPadObj *jfgAiGetPlayerObj(s32 player_no) {
+    return (Wave7ModsAiJfgSidekickPadObj *)(intptr_t)objGetPlayerNo(player_no);
 }
 
-static inline JfgSidekickPlayerState *jfgAiPadPlayerState(JfgSidekickPadObj *player_obj) {
-    return (JfgSidekickPlayerState *)player_obj->state;
+static inline Wave7ModsAiJfgSidekickPlayerState *jfgAiPadPlayerState(Wave7ModsAiJfgSidekickPadObj *player_obj) {
+    return (Wave7ModsAiJfgSidekickPlayerState *)player_obj->state;
 }
 
-static inline JfgSidekickPadState *jfgAiPadState(JfgSidekickPadObj *pad_obj) {
-    return (JfgSidekickPadState *)pad_obj->state;
+static inline Wave7ModsAiJfgSidekickPadState *jfgAiPadState(Wave7ModsAiJfgSidekickPadObj *pad_obj) {
+    return (Wave7ModsAiJfgSidekickPadState *)pad_obj->state;
 }
 
-static inline JfgSidekickNodeState *jfgAiNodeState(JfgSidekickPadObj *node_obj) {
+static inline JfgSidekickNodeState *jfgAiNodeState(Wave7ModsAiJfgSidekickPadObj *node_obj) {
     return (JfgSidekickNodeState *)node_obj->state;
 }
 
@@ -440,11 +440,11 @@ static inline JfgSidekickLevelData *jfgAiGetLevel(void) {
     return (JfgSidekickLevelData *)(void *)levelGetLevel();
 }
 
-static inline JfgSidekickPadObj **jfgAiGetObjList(s32 *start_idx, s32 *count_out) {
-    return (JfgSidekickPadObj **)(void *)objGetObjList(start_idx, count_out);
+static inline Wave7ModsAiJfgSidekickPadObj **jfgAiGetObjList(s32 *start_idx, s32 *count_out) {
+    return (Wave7ModsAiJfgSidekickPadObj **)(void *)objGetObjList(start_idx, count_out);
 }
 
-static inline BytePtr jfgAiPlayerStateAsBytes(JfgSidekickPlayerState *player_state) {
+static inline BytePtr jfgAiPlayerStateAsBytes(Wave7ModsAiJfgSidekickPlayerState *player_state) {
     return (BytePtr)(void *)player_state;
 }
 
@@ -534,7 +534,7 @@ static inline void jfgAiSndPlayXYZ(u16 sfx_id, Vec3f pos, u8 flags, s32 *handle_
     );
 }
 
-static inline void jfgAiCameraInit(JfgSidekickPadObj *pad_obj, s32 angle, s32 enable) {
+static inline void jfgAiCameraInit(Wave7ModsAiJfgSidekickPadObj *pad_obj, s32 angle, s32 enable) {
     sidekickpadCameraInit((OpaquePtr)pad_obj, angle, enable);
 }
 

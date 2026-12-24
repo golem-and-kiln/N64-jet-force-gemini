@@ -23,7 +23,7 @@ OpaquePtr squadstidyeventlist_step_94(void) {
     JfgSquadronState *squadron_state = jfgActiveSquadronState();
     JfgSquadActorObj *squaddie = NULL;
     JfgSquaddieState *squaddie_state = NULL;
-    JfgBaddyData *baddy_data = NULL;
+    Wave7ModsAiJfgBaddyData *baddy_data = NULL;
     JfgSquaddieSpawnSetup spawn_setup;
     u8 form_flags = 0U;
     u8 formation_id = 0U;
@@ -150,7 +150,7 @@ OpaquePtr squadstidyeventlist_step_94(void) {
             squadron->pos.z,
             0
         );
-        const JfgPatrolNode *nodes = jfgGetPatrolNodes();
+        const Wave7ModsAiJfgPatrolNodeV2 *nodes = jfgGetPatrolNodes();
 
         if (nodes != NULL) {
             squaddie->pos = nodes[node_idx].pos;
@@ -171,7 +171,7 @@ OpaquePtr squadstidyeventlist_step_94(void) {
 
 void SquaddieInitFromRomdef(OpaquePtr squaddie_raw, OpaquePtr romdef_raw) {
     JfgSquadActorObj *squaddie = squaddie_raw;
-    JfgSquadRomdef *romdef = romdef_raw;
+    Wave7ModsAiJfgSquadRomdef *romdef = romdef_raw;
     JfgSquaddieState *squaddie_state = squaddie->state_68;
     JfgSquadronObj *squadron = NULL;
     JfgSquadronState *squadron_state = NULL;

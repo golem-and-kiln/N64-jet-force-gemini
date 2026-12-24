@@ -395,12 +395,12 @@ STATIC_ASSERT(offsetof(JfgGameCharData, max_ammo) == 0x34, "JfgGameCharData.max_
 STATIC_ASSERT(offsetof(JfgGameCharData, held_weapon) == 0x70, "JfgGameCharData.held_weapon offset mismatch");
 
 /* Weapon definition descriptor returned by controlGetWeaponDef. */
-typedef struct JfgWeaponDef {
+typedef struct Wave4aPlayerJfgWeaponDef {
     u8 pad_00[0x2A];
     s16 pickup_ammo;
-} JfgWeaponDef;
+} Wave4aPlayerJfgWeaponDef;
 
-STATIC_ASSERT(offsetof(JfgWeaponDef, pickup_ammo) == 0x2A, "JfgWeaponDef.pickup_ammo offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgWeaponDef, pickup_ammo) == 0x2A, "JfgWeaponDef.pickup_ammo offset mismatch");
 
 /* Global flags block at &globalflags. */
 typedef struct JfgGlobalFlagsData {
@@ -466,14 +466,14 @@ STATIC_ASSERT(offsetof(JfgWaterBubbleSpawnDesc, speed) == 0x0C, "JfgWaterBubbleS
 STATIC_ASSERT(offsetof(JfgWaterBubbleSpawnDesc, param_10) == 0x10, "JfgWaterBubbleSpawnDesc.param_10 offset mismatch");
 
 /* Water bubble runtime state in obj->state_ptr. */
-typedef struct JfgWaterBubbleState {
+typedef struct Wave4aPlayerJfgWaterBubbleState {
     f32 base_scale;
     f32 scale_mul;
     f32 rnd_scale;
     f32 param_0C;
-} JfgWaterBubbleState;
+} Wave4aPlayerJfgWaterBubbleState;
 
-STATIC_ASSERT(sizeof(JfgWaterBubbleState) == 0x10, "JfgWaterBubbleState must be 16 bytes");
+STATIC_ASSERT(sizeof(Wave4aPlayerJfgWaterBubbleState) == 0x10, "JfgWaterBubbleState must be 16 bytes");
 
 /* Zero-cast ABI adapters for game_api.h signatures. */
 static inline JfgCamVisSource *jfgPlayerCamSliceFromWord(s32 addr_word) {

@@ -63,7 +63,7 @@ static JfgGfxCommand *texEmitRenderMode(
 
 void texDPTextureX(BytePtr *dl_cursor, OpaquePtr tex_raw, s32 render_flags, s32 tex_frame) {
     JfgGfxCommand *dl = jfgTexBeginGfxCursor(dl_cursor);
-    JfgTextureHeader *tex = tex_raw;
+    Wave3bMenuRenderJfgTextureHeader *tex = tex_raw;
     const JfgTexRenderModeEntry *mode_table;
     s32 has_tex = 0;
     s32 base_mode;
@@ -188,7 +188,7 @@ void sprDPset(BytePtr *dl_cursor, OpaquePtr sprite_raw, s32 render_flags, f32 fr
     s32 is_ia2;
     s32 mode_idx;
     u8 blend_alpha;
-    JfgTextureHeader *first_tex;
+    Wave3bMenuRenderJfgTextureHeader *first_tex;
 
     if (frame_count_f <= frame) {
         frame -= (f32)((s32)(frame / frame_count_f) * (s32)frame_count);
@@ -278,8 +278,8 @@ void sprDPset(BytePtr *dl_cursor, OpaquePtr sprite_raw, s32 render_flags, f32 fr
         frame1_base = tiles_per_frame * next_frame_idx;
 
         for (tile_idx = 0; tile_idx < tiles_per_frame; tile_idx++) {
-            JfgTextureHeader *tex0 = spr->textures[frame0_base + tile_idx];
-            JfgTextureHeader *tex1 = spr->textures[frame1_base + tile_idx];
+            Wave3bMenuRenderJfgTextureHeader *tex0 = spr->textures[frame0_base + tile_idx];
+            Wave3bMenuRenderJfgTextureHeader *tex1 = spr->textures[frame1_base + tile_idx];
             s32 cmd_count = (s32)spr->tile_cmd_counts[tile_idx];
             s32 cmd_idx;
 

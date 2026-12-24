@@ -9,7 +9,7 @@ s32 hitPolyEdgeTest(OpaquePtr ray_start_raw, OpaquePtr ray_end_raw, OpaquePtr hi
     JfgPolyHitInfo *hit_out = hit_out_raw;
     JfgPolyEdge *edge_buf = hitGetPolyEdgeBuffer();
     JfgHitObj *prev_obj = NULL;
-    JfgHitModelDef *model_def = NULL;
+    Wave3bMenuRenderJfgHitModelDefV2 *model_def = NULL;
     Vec3f xform_start = {0.0f, 0.0f, 0.0f};
     Vec3f ray_dir = {0.0f, 0.0f, 0.0f};
     Vec3f hit_pt = {0.0f, 0.0f, 0.0f};
@@ -28,7 +28,7 @@ s32 hitPolyEdgeTest(OpaquePtr ray_start_raw, OpaquePtr ray_end_raw, OpaquePtr hi
 
         if (prev_obj != obj) {
             JfgHitRenderState *render_state = obj->render_state;
-            JfgHitModelInst *model_inst = obj->model_insts[render_state->cur_lod];
+            Wave3bMenuRenderJfgHitModelInstV2 *model_inst = obj->model_insts[render_state->cur_lod];
             u8 active_mtx_idx = render_state->active_mtx_idx;
             Vec3f ray_delta;
             f32 len_sq;
@@ -237,8 +237,8 @@ void hitPolyEdgeBuffer(void) {
     s16 *polylist_tris = hitGetPolylistTriIndices();
     JfgPolyEdge *edge_buf = hitGetPolyEdgeBuffer();
     JfgHitObj *cur_obj = NULL;
-    JfgHitModelInst *model_inst = NULL;
-    JfgHitModelDef *model_def = NULL;
+    Wave3bMenuRenderJfgHitModelInstV2 *model_inst = NULL;
+    Wave3bMenuRenderJfgHitModelDefV2 *model_def = NULL;
     JfgHitMeshData *col_mesh = NULL;
     Mtx44 *cur_mtx = NULL;
     s32 poly_idx;
@@ -262,7 +262,7 @@ void hitPolyEdgeBuffer(void) {
             s16 tri_idx = polylist_tris[poly_idx];
             JfgHitTri *tri = &model_def->tris[tri_idx];
             s16 base_vert = model_def->groups[group_idx].base_vertex;
-            JfgHitVertex *verts = &model_inst->vertices[base_vert];
+            Wave3bMenuRenderJfgHitVertex *verts = &model_inst->vertices[base_vert];
             s32 edge_idx;
 
             for (edge_idx = 0; edge_idx < 3; edge_idx++) {
@@ -271,8 +271,8 @@ void hitPolyEdgeBuffer(void) {
                 if ((col_mesh->tri_edge_flags[tri_idx] & edge_bit) != 0U) {
                     s32 next_idx = ((edge_idx + 1) < 3) ? (edge_idx + 1) : 0;
                     JfgPolyEdge *edge = &edge_buf[gEngineStateVar_590];
-                    JfgHitVertex *v0 = &verts[tri->vert_indices[edge_idx]];
-                    JfgHitVertex *v1 = &verts[tri->vert_indices[next_idx]];
+                    Wave3bMenuRenderJfgHitVertex *v0 = &verts[tri->vert_indices[edge_idx]];
+                    Wave3bMenuRenderJfgHitVertex *v1 = &verts[tri->vert_indices[next_idx]];
                     f32 dx;
                     f32 dy;
                     f32 dz;

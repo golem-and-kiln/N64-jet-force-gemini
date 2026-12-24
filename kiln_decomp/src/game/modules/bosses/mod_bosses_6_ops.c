@@ -5,7 +5,7 @@
 #include "subsystems/wave6a_mods_bosses_b11.h"
 
 static void mizarSpawnEyeBeam(
-    JfgMizarBeamSetup *setup,
+    Wave6aModsBossesJfgMizarBeamSetup *setup,
     s16 type_id,
     Vec3f *bone_pos,
     s16 angle_0C,
@@ -15,7 +15,7 @@ static void mizarSpawnEyeBeam(
     s16 angle_14,
     s16 angle_16
 ) {
-    JfgMizarObj *spawned;
+    Wave6aModsBossesJfgMizarObjV5 *spawned;
 
     setup->type_id = type_id;
     setup->pos_x = (s16)(s32)bone_pos->x;
@@ -43,10 +43,10 @@ void mizarinit_step_41(
     s32 delta_ticks,
     f32 delta_f
 ) {
-    JfgMizarObj *mizar_obj = mizar_obj_raw;
-    JfgMizarState *state = state_raw;
-    JfgMizarModelInst *model_inst = model_inst_raw;
-    const JfgMizarLimbConfig *limb_configs = mizarGetLimbConfigs();
+    Wave6aModsBossesJfgMizarObjV5 *mizar_obj = mizar_obj_raw;
+    Wave6aModsBossesJfgMizarStateV7 *state = state_raw;
+    Wave6aModsBossesJfgMizarModelInstV2 *model_inst = model_inst_raw;
+    const Wave6aModsBossesJfgMizarLimbConfig *limb_configs = mizarGetLimbConfigs();
     const Vec3f *bone_positions = mizarGetBonePositions();
     Vec3f *orbit_pos = mizarGetBeamOrbitPos();
     Vec3f *origin_pos = mizarGetBeamOriginPos();
@@ -80,8 +80,8 @@ void mizarinit_step_41(
                 f32 base_dur = gMod068_mizarinit_data_88;
                 f32 total_dur = rand_dur + base_dur;
                 Vec3f *bone_pts = model_inst->anim_base_68;
-                JfgMizarBeamSetup beam_setup;
-                const JfgMizarObj *player_obj;
+                Wave6aModsBossesJfgMizarBeamSetup beam_setup;
+                const Wave6aModsBossesJfgMizarObjV5 *player_obj;
                 s16 player_yaw;
 
                 memset(&beam_setup, 0, sizeof(beam_setup));
@@ -185,8 +185,8 @@ void mizarinit_step_42(
     s32 unused_model_inst,
     f32 delta_f
 ) {
-    JfgMizarObj *mizar_obj = mizar_obj_raw;
-    JfgMizarState *state = state_raw;
+    Wave6aModsBossesJfgMizarObjV5 *mizar_obj = mizar_obj_raw;
+    Wave6aModsBossesJfgMizarStateV7 *state = state_raw;
 
     (void)unused_anim_data;
     (void)unused_model_inst;
@@ -218,7 +218,7 @@ void mizarinit_step_42(
                 JfgMizarMinionSetup setup;
                 const Vec3f *spawn_pos = mizarGetMinionSpawnPos();
                 s16 roll = (s16)mathRnd(1, gMod068_mizarinit_data_38);
-                JfgMizarObj *spawned;
+                Wave6aModsBossesJfgMizarObjV5 *spawned;
 
                 memset(&setup, 0, sizeof(setup));
                 if (roll <= gMod068_mizarinit_data_36) {
@@ -263,7 +263,7 @@ void mizarinit_step_43(
     s32 unused_model_inst,
     f32 delta_f
 ) {
-    JfgMizarState *state = state_raw;
+    Wave6aModsBossesJfgMizarStateV7 *state = state_raw;
 
     (void)unused_anim_data;
     (void)unused_model_inst;
@@ -296,7 +296,7 @@ void mizarinit_step_44(
     s32 unused_model_inst,
     f32 delta_f
 ) {
-    JfgMizarState *state = state_raw;
+    Wave6aModsBossesJfgMizarStateV7 *state = state_raw;
 
     (void)unused_anim_data;
     (void)unused_model_inst;
@@ -318,7 +318,7 @@ void mizarinit_step_44(
 }
 
 void mizarinit_step_45(s32 unused_obj, OpaquePtr state_raw, s32 delta_ticks, s32 unused_a3) {
-    JfgMizarState *state = state_raw;
+    Wave6aModsBossesJfgMizarStateV7 *state = state_raw;
 
     (void)unused_obj;
     (void)unused_a3;
@@ -354,9 +354,9 @@ void mizarinit_step_46(
     BytePtr *model_inst_raw,
     f32 delta_f
 ) {
-    JfgMizarObj *mizar_obj = mizar_obj_raw;
-    JfgMizarState *state = state_raw;
-    JfgMizarModelInst *model_inst = mizar_obj->model_insts[(s32)mizar_obj->model_idx];
+    Wave6aModsBossesJfgMizarObjV5 *mizar_obj = mizar_obj_raw;
+    Wave6aModsBossesJfgMizarStateV7 *state = state_raw;
+    Wave6aModsBossesJfgMizarModelInstV2 *model_inst = mizar_obj->model_insts[(s32)mizar_obj->model_idx];
     const JfgMizarModelDef *model_def = model_inst->model_00;
     Vec3f *prev_positions = mizarGetCollPrevPositions();
     Vec3f part_positions[JFG_MIZAR_COLL_PART_COUNT];

@@ -5,7 +5,7 @@
 #include "subsystems/wave3b_menu_render_b15.h"
 
 void render_helper_38(OpaquePtr particle_raw) {
-    JfgParticle *particle = particle_raw;
+    Wave3bMenuRenderJfgParticleV2 *particle = particle_raw;
     JfgPartList *list;
     s16 list_type = particle->list_type;
 
@@ -57,7 +57,7 @@ void render_helper_38(OpaquePtr particle_raw) {
 }
 
 s32 render_helper_39(OpaquePtr particle_raw, s32 dt) {
-    JfgParticle *particle = particle_raw;
+    Wave3bMenuRenderJfgParticleV2 *particle = particle_raw;
     Vec3f prev_pos = {0.0f, 0.0f, 0.0f};
     s16 list_type;
 
@@ -151,7 +151,7 @@ s32 render_helper_39(OpaquePtr particle_raw, s32 dt) {
                 slot->prev_pos = prev_pos;
 
                 for (idx = 1U; (s32)idx < JFG_PART_COLLISION_SLOT_COUNT; idx++) {
-                    JfgParticle *candidate = entries[idx].particle;
+                    Wave3bMenuRenderJfgParticleV2 *candidate = entries[idx].particle;
 
                     if (candidate == NULL) {
                         gEngineDataVar_393 = idx;
@@ -206,7 +206,7 @@ s32 render_helper_39(OpaquePtr particle_raw, s32 dt) {
 }
 
 void render_helper_40(OpaquePtr particle_raw, OpaquePtr trigger_raw) {
-    JfgParticle *particle = particle_raw;
+    Wave3bMenuRenderJfgParticleV2 *particle = particle_raw;
     JfgPartTrigger *trigger = trigger_raw;
     JfgPartType *part_type = partGetPartType(trigger->part_type_idx);
     JfgPartLine *line;

@@ -217,7 +217,7 @@ STATIC_ASSERT(offsetof(JfgAiPlayerObject, state) == 0x68, "JfgAiPlayerObject.sta
 /* Chest structs (mod_ai_12_ops.c)                                            */
 /* -------------------------------------------------------------------------- */
 
-typedef struct JfgChestState {
+typedef struct Wave7ModsAiJfgChestState {
     s32 light_timer;                /* 0x00 */
     u8 status;                      /* 0x04 */
     u8 item_type;                   /* 0x05 */
@@ -227,13 +227,13 @@ typedef struct JfgChestState {
     Vec3f interact_offset;          /* 0x10..0x1B */
     f32 interact_radius;            /* 0x1C */
     f32 interact_max_dy;            /* 0x20 */
-} JfgChestState;
+} Wave7ModsAiJfgChestState;
 
-STATIC_ASSERT(offsetof(JfgChestState, status) == 0x04, "JfgChestState.status offset mismatch");
-STATIC_ASSERT(offsetof(JfgChestState, item_type) == 0x05, "JfgChestState.item_type offset mismatch");
-STATIC_ASSERT(offsetof(JfgChestState, interact_offset) == 0x10, "JfgChestState.interact_offset offset mismatch");
-STATIC_ASSERT(offsetof(JfgChestState, interact_radius) == 0x1C, "JfgChestState.interact_radius offset mismatch");
-STATIC_ASSERT(offsetof(JfgChestState, interact_max_dy) == 0x20, "JfgChestState.interact_max_dy offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgChestState, status) == 0x04, "JfgChestState.status offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgChestState, item_type) == 0x05, "JfgChestState.item_type offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgChestState, interact_offset) == 0x10, "JfgChestState.interact_offset offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgChestState, interact_radius) == 0x1C, "JfgChestState.interact_radius offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgChestState, interact_max_dy) == 0x20, "JfgChestState.interact_max_dy offset mismatch");
 
 typedef struct JfgChestSparkleState {
     u8 reserved_00[0xA8];           /* 0x00..0xA7 */
@@ -311,7 +311,7 @@ typedef struct JfgChestObject {
     u8 reserved_2C[0x0E];           /* 0x2C..0x39 */
     s8 model_slot;                  /* 0x3A */
     u8 reserved_3B[0x2D];           /* 0x3B..0x67 */
-    JfgChestState *state;           /* 0x68 */
+    Wave7ModsAiJfgChestState *state;           /* 0x68 */
     JfgAiModelInst **models;        /* 0x6C */
     u8 reserved_70[0x04];           /* 0x70..0x73 */
     JfgChestLightSlot *lights;      /* 0x74 */

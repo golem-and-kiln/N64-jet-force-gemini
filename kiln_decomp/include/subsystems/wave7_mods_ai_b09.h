@@ -87,7 +87,7 @@ typedef struct JfgSpitTextureDesc {
 STATIC_ASSERT(offsetof(JfgSpitTextureDesc, pixels) == 0x20, "JfgSpitTextureDesc.pixels offset mismatch");
 
 /* 52-byte AI patrol waypoint node stored in PatrolNodes[]. */
-typedef struct JfgPatrolNode {
+typedef struct Wave7ModsAiJfgPatrolNode {
     Vec3f pos;                  /* 0x00 */
     u8 pad_0C[4];               /* 0x0C */
     s32 runtime_10;             /* 0x10 */
@@ -104,14 +104,14 @@ typedef struct JfgPatrolNode {
     u8 param_31;                /* 0x31 */
     u8 param_32;                /* 0x32 */
     u8 param_33;                /* 0x33 */
-} JfgPatrolNode;
+} Wave7ModsAiJfgPatrolNode;
 
-STATIC_ASSERT(sizeof(JfgPatrolNode) == 0x34, "JfgPatrolNode must be 52 bytes");
-STATIC_ASSERT(offsetof(JfgPatrolNode, neighbors) == 0x1D, "JfgPatrolNode.neighbors offset mismatch");
-STATIC_ASSERT(offsetof(JfgPatrolNode, neighbor_flags) == 0x23, "JfgPatrolNode.neighbor_flags offset mismatch");
-STATIC_ASSERT(offsetof(JfgPatrolNode, neighbor_costs) == 0x29, "JfgPatrolNode.neighbor_costs offset mismatch");
-STATIC_ASSERT(offsetof(JfgPatrolNode, blocked_by) == 0x2F, "JfgPatrolNode.blocked_by offset mismatch");
-STATIC_ASSERT(offsetof(JfgPatrolNode, region_group) == 0x30, "JfgPatrolNode.region_group offset mismatch");
+STATIC_ASSERT(sizeof(Wave7ModsAiJfgPatrolNode) == 0x34, "JfgPatrolNode must be 52 bytes");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgPatrolNode, neighbors) == 0x1D, "JfgPatrolNode.neighbors offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgPatrolNode, neighbor_flags) == 0x23, "JfgPatrolNode.neighbor_flags offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgPatrolNode, neighbor_costs) == 0x29, "JfgPatrolNode.neighbor_costs offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgPatrolNode, blocked_by) == 0x2F, "JfgPatrolNode.blocked_by offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgPatrolNode, region_group) == 0x30, "JfgPatrolNode.region_group offset mismatch");
 
 /* 16-byte A* / BFS search queue entry at gMod154_getclosestpatrolnode_bss_1. */
 typedef struct JfgPathQueueEntry {
@@ -128,7 +128,7 @@ STATIC_ASSERT(offsetof(JfgPathQueueEntry, depth) == 0x0E, "JfgPathQueueEntry.dep
 STATIC_ASSERT(offsetof(JfgPathQueueEntry, state) == 0x0F, "JfgPathQueueEntry.state offset mismatch");
 
 /* Squad member state attached at JfgObject.state_ptr (0x68). */
-typedef struct JfgSquadMemberState {
+typedef struct Wave7ModsAiJfgSquadMemberState {
     u8 pad_00[0x28];            /* 0x00 */
     JfgObject *next_squaddie;   /* 0x28 */
 #if UINTPTR_MAX <= 0xFFFFFFFFU
@@ -143,14 +143,14 @@ typedef struct JfgSquadMemberState {
     u8 mission_param_4A;        /* 0x4A */
     u8 pad_4B[0x19];            /* 0x4B */
     u8 squad_id_64;             /* 0x64 */
-} JfgSquadMemberState;
+} Wave7ModsAiJfgSquadMemberState;
 
-STATIC_ASSERT(offsetof(JfgSquadMemberState, next_squaddie) == 0x28, "JfgSquadMemberState.next_squaddie offset mismatch");
-STATIC_ASSERT(offsetof(JfgSquadMemberState, status_30) == 0x30, "JfgSquadMemberState.status_30 offset mismatch");
-STATIC_ASSERT(offsetof(JfgSquadMemberState, mode_32) == 0x32, "JfgSquadMemberState.mode_32 offset mismatch");
-STATIC_ASSERT(offsetof(JfgSquadMemberState, patrol_node_pair) == 0x3C, "JfgSquadMemberState.patrol_node_pair offset mismatch");
-STATIC_ASSERT(offsetof(JfgSquadMemberState, mission_param_4A) == 0x4A, "JfgSquadMemberState.mission_param_4A offset mismatch");
-STATIC_ASSERT(offsetof(JfgSquadMemberState, squad_id_64) == 0x64, "JfgSquadMemberState.squad_id_64 offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadMemberState, next_squaddie) == 0x28, "JfgSquadMemberState.next_squaddie offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadMemberState, status_30) == 0x30, "JfgSquadMemberState.status_30 offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadMemberState, mode_32) == 0x32, "JfgSquadMemberState.mode_32 offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadMemberState, patrol_node_pair) == 0x3C, "JfgSquadMemberState.patrol_node_pair offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadMemberState, mission_param_4A) == 0x4A, "JfgSquadMemberState.mission_param_4A offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadMemberState, squad_id_64) == 0x64, "JfgSquadMemberState.squad_id_64 offset mismatch");
 
 /* Active squadron controller baddy state cached in gMod154_getclosestpatrolnode_bss_8. */
 typedef struct JfgSquadBaddyState {
@@ -299,7 +299,7 @@ static inline JfgSpitParticle *jfgGetSpitParticles(void) {
     return raw;
 }
 
-static inline JfgPatrolNode *jfgGetPatrolNodes(void) {
+static inline Wave7ModsAiJfgPatrolNode *jfgGetPatrolNodes(void) {
     OpaquePtr raw = PatrolNodes;
     return raw;
 }

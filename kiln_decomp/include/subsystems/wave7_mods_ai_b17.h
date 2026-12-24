@@ -120,20 +120,20 @@ typedef struct JfgAiObjectDef {
 STATIC_ASSERT(offsetof(JfgAiObjectDef, blood_type) == 0x2F, "JfgAiObjectDef.blood_type offset mismatch");
 
 /* Hitbox slice accessed through JfgAiObject::hitbox (+0x4C). */
-typedef struct JfgAiHitbox {
+typedef struct Wave7ModsAiJfgAiHitboxV3 {
     u8 reserved_00[0x18];               /* 0x00..0x17 */
     Vec3f prev_pos;                     /* 0x18..0x23 */
     u8 reserved_24[0x18];               /* 0x24..0x3B */
     OpaquePtr vel_data;                 /* 0x3C */
-} JfgAiHitbox;
+} Wave7ModsAiJfgAiHitboxV3;
 
-STATIC_ASSERT(offsetof(JfgAiHitbox, prev_pos) == 0x18, "JfgAiHitbox.prev_pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgAiHitboxV3, prev_pos) == 0x18, "JfgAiHitbox.prev_pos offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgAiHitbox, vel_data) == 0x3C, "JfgAiHitbox.vel_data offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgAiHitboxV3, vel_data) == 0x3C, "JfgAiHitbox.vel_data offset mismatch");
 #endif
 
 /* Generic AI / projectile object instance layout. */
-typedef struct JfgAiObject {
+typedef struct Wave7ModsAiJfgAiObject {
     s16 rot_x;                          /* 0x00 */
     s16 rot_y;                          /* 0x02 */
     s16 rot_z;                          /* 0x04 */
@@ -148,25 +148,25 @@ typedef struct JfgAiObject {
     u8 reserved_44[0x04];               /* 0x44..0x47 */
     s16 obj_type;                       /* 0x48 */
     s16 model_id;                       /* 0x4A */
-    JfgAiHitbox *hitbox;                /* 0x4C */
+    Wave7ModsAiJfgAiHitboxV3 *hitbox;                /* 0x4C */
     u8 reserved_50[0x04];               /* 0x50..0x53 */
     f32 *blood_color_ptr;               /* 0x54 */
     u8 reserved_58[0x10];               /* 0x58..0x67 */
     OpaquePtr state;                    /* 0x68 */
     u8 reserved_6C[0x18];               /* 0x6C..0x83 */
     u32 runtime_flags;                  /* 0x84 */
-} JfgAiObject;
+} Wave7ModsAiJfgAiObject;
 
-STATIC_ASSERT(offsetof(JfgAiObject, pos) == 0x0C, "JfgAiObject.pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgAiObject, vel) == 0x1C, "JfgAiObject.vel offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgAiObject, pos) == 0x0C, "JfgAiObject.pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgAiObject, vel) == 0x1C, "JfgAiObject.vel offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgAiObject, def_3C) == 0x3C, "JfgAiObject.def_3C offset mismatch");
-STATIC_ASSERT(offsetof(JfgAiObject, def_40) == 0x40, "JfgAiObject.def_40 offset mismatch");
-STATIC_ASSERT(offsetof(JfgAiObject, obj_type) == 0x48, "JfgAiObject.obj_type offset mismatch");
-STATIC_ASSERT(offsetof(JfgAiObject, hitbox) == 0x4C, "JfgAiObject.hitbox offset mismatch");
-STATIC_ASSERT(offsetof(JfgAiObject, blood_color_ptr) == 0x54, "JfgAiObject.blood_color_ptr offset mismatch");
-STATIC_ASSERT(offsetof(JfgAiObject, state) == 0x68, "JfgAiObject.state offset mismatch");
-STATIC_ASSERT(offsetof(JfgAiObject, runtime_flags) == 0x84, "JfgAiObject.runtime_flags offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgAiObject, def_3C) == 0x3C, "JfgAiObject.def_3C offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgAiObject, def_40) == 0x40, "JfgAiObject.def_40 offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgAiObject, obj_type) == 0x48, "JfgAiObject.obj_type offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgAiObject, hitbox) == 0x4C, "JfgAiObject.hitbox offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgAiObject, blood_color_ptr) == 0x54, "JfgAiObject.blood_color_ptr offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgAiObject, state) == 0x68, "JfgAiObject.state offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgAiObject, runtime_flags) == 0x84, "JfgAiObject.runtime_flags offset mismatch");
 #endif
 
 /* Squaddie runtime state (squaddie->state at +0x68, cached in gMod003_squadstidyeventlist_bss_17). */
@@ -185,8 +185,8 @@ typedef struct JfgSquaddieState {
     u8 reserved_08[0x12];               /* 0x08..0x19 */
     u8 mission_id;                      /* 0x1A */
     u8 reserved_1B[0x09];               /* 0x1B..0x23 */
-    JfgAiObject *owner_obj;             /* 0x24 */
-    JfgAiObject *next_member;           /* 0x28 */
+    Wave7ModsAiJfgAiObject *owner_obj;             /* 0x24 */
+    Wave7ModsAiJfgAiObject *next_member;           /* 0x28 */
     u8 reserved_2C[0x0C];               /* 0x2C..0x37 */
     Vec3f target_pos;                   /* 0x38..0x43 */
     u8 reserved_44[0x08];               /* 0x44..0x4B */
@@ -196,9 +196,9 @@ typedef struct JfgSquaddieState {
     u8 reserved_56[0x04];               /* 0x56..0x59 */
     u16 detached_parts_mask;            /* 0x5A */
     u8 reserved_5C[0x08];               /* 0x5C..0x63 */
-    JfgAiObject *target_obj;            /* 0x64 */
+    Wave7ModsAiJfgAiObject *target_obj;            /* 0x64 */
     u8 reserved_68[0x40];               /* 0x68..0xA7 */
-    JfgAiObject *weapon_obj_A8;         /* 0xA8 */
+    Wave7ModsAiJfgAiObject *weapon_obj_A8;         /* 0xA8 */
     OpaquePtr weapon_obj_AC;            /* 0xAC */
     u8 reserved_B0[0x0C];               /* 0xB0..0xBB */
     s32 snd_handle;                     /* 0xBC */
@@ -220,7 +220,7 @@ STATIC_ASSERT(offsetof(JfgSquaddieState, snd_handle) == 0xBC, "JfgSquaddieState.
 #endif
 
 /* Squadron controller runtime state (squad->state at +0x68, cached in gMod003_squadstidyeventlist_bss_19). */
-typedef struct JfgSquadronState {
+typedef struct Wave7ModsAiJfgSquadronStateV2 {
     u8 active_level;                    /* 0x00 */
     u8 group_id;                        /* 0x01 */
     u8 reserved_02[0x25];               /* 0x02..0x26 */
@@ -230,8 +230,8 @@ typedef struct JfgSquadronState {
     u8 reserved_2E[0x05];               /* 0x2E..0x32 */
     s8 behaviour;                       /* 0x33 */
     u8 reserved_34[0x20];               /* 0x34..0x53 */
-    JfgAiObject *leader_obj;            /* 0x54 */
-    JfgAiObject *member_head;           /* 0x58 */
+    Wave7ModsAiJfgAiObject *leader_obj;            /* 0x54 */
+    Wave7ModsAiJfgAiObject *member_head;           /* 0x58 */
     u8 reserved_5C[0x07];               /* 0x5C..0x62 */
     u8 count_63;                        /* 0x63 */
     u8 squad_id;                        /* 0x64 */
@@ -239,18 +239,18 @@ typedef struct JfgSquadronState {
     u8 path_idx;                        /* 0x77 */
     u8 reserved_78[0x03];               /* 0x78..0x7A */
     u8 bonus_item_type;                 /* 0x7B */
-} JfgSquadronState;
+} Wave7ModsAiJfgSquadronStateV2;
 
-STATIC_ASSERT(offsetof(JfgSquadronState, accuracy) == 0x27, "JfgSquadronState.accuracy offset mismatch");
-STATIC_ASSERT(offsetof(JfgSquadronState, squad_type) == 0x2C, "JfgSquadronState.squad_type offset mismatch");
-STATIC_ASSERT(offsetof(JfgSquadronState, behaviour) == 0x33, "JfgSquadronState.behaviour offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadronStateV2, accuracy) == 0x27, "JfgSquadronState.accuracy offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadronStateV2, squad_type) == 0x2C, "JfgSquadronState.squad_type offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadronStateV2, behaviour) == 0x33, "JfgSquadronState.behaviour offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgSquadronState, leader_obj) == 0x54, "JfgSquadronState.leader_obj offset mismatch");
-STATIC_ASSERT(offsetof(JfgSquadronState, member_head) == 0x58, "JfgSquadronState.member_head offset mismatch");
-STATIC_ASSERT(offsetof(JfgSquadronState, count_63) == 0x63, "JfgSquadronState.count_63 offset mismatch");
-STATIC_ASSERT(offsetof(JfgSquadronState, squad_id) == 0x64, "JfgSquadronState.squad_id offset mismatch");
-STATIC_ASSERT(offsetof(JfgSquadronState, path_idx) == 0x77, "JfgSquadronState.path_idx offset mismatch");
-STATIC_ASSERT(offsetof(JfgSquadronState, bonus_item_type) == 0x7B, "JfgSquadronState.bonus_item_type offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadronStateV2, leader_obj) == 0x54, "JfgSquadronState.leader_obj offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadronStateV2, member_head) == 0x58, "JfgSquadronState.member_head offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadronStateV2, count_63) == 0x63, "JfgSquadronState.count_63 offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadronStateV2, squad_id) == 0x64, "JfgSquadronState.squad_id offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadronStateV2, path_idx) == 0x77, "JfgSquadronState.path_idx offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadronStateV2, bonus_item_type) == 0x7B, "JfgSquadronState.bonus_item_type offset mismatch");
 #endif
 
 /* AI point controller runtime state (ai_point->state at +0x68). */
@@ -304,7 +304,7 @@ STATIC_ASSERT(offsetof(JfgAiAnimData, flags) == 0x04, "JfgAiAnimData.flags offse
 
 /* Projectile runtime state (proj->state at +0x68). */
 typedef struct JfgAiProjState {
-    JfgAiObject *owner_obj;             /* 0x00 */
+    Wave7ModsAiJfgAiObject *owner_obj;             /* 0x00 */
     u8 reserved_04[0x08];               /* 0x04..0x0B */
     s8 proj_state_0C;                        /* 0x0C */
     s8 proj_state_0D;                        /* 0x0D */
@@ -352,42 +352,42 @@ static inline s32 jfgAiGetFreeRam(void) {
     return (s32)(intptr_t)FreeRAM;
 }
 
-static inline JfgAiObject *jfgAiObjFromBytes(BytePtr raw) {
+static inline Wave7ModsAiJfgAiObject *jfgAiObjFromBytes(BytePtr raw) {
     OpaquePtr ptr = raw;
     return ptr;
 }
 
-static inline BytePtr jfgAiObjToBytes(JfgAiObject *obj) {
+static inline BytePtr jfgAiObjToBytes(Wave7ModsAiJfgAiObject *obj) {
     OpaquePtr ptr = obj;
     return ptr;
 }
 
-static inline BytePtr *jfgAiObjToBytesPtr(JfgAiObject *obj) {
+static inline BytePtr *jfgAiObjToBytesPtr(Wave7ModsAiJfgAiObject *obj) {
     OpaquePtr ptr = obj;
     return ptr;
 }
 
-static inline f32 *jfgAiObjToF32Ptr(JfgAiObject *obj) {
+static inline f32 *jfgAiObjToF32Ptr(Wave7ModsAiJfgAiObject *obj) {
     OpaquePtr ptr = obj;
     return ptr;
 }
 
-static inline JfgAiObject *jfgAiObjFromWordPtr(s32 *raw) {
+static inline Wave7ModsAiJfgAiObject *jfgAiObjFromWordPtr(s32 *raw) {
     OpaquePtr ptr = raw;
     return ptr;
 }
 
-static inline JfgAiObject **jfgAiGetObjList(s32 *start_idx, s32 *end_idx) {
+static inline Wave7ModsAiJfgAiObject **jfgAiGetObjList(s32 *start_idx, s32 *end_idx) {
     OpaquePtr raw = objGetObjList(start_idx, end_idx);
     return raw;
 }
 
-static inline JfgAiObject **jfgAiGetSquadronList(s32 *count) {
+static inline Wave7ModsAiJfgAiObject **jfgAiGetSquadronList(s32 *count) {
     OpaquePtr raw = squadsGetSquadronList(count);
     return raw;
 }
 
-static inline JfgAiObject *jfgAiGetCurrentSquaddie(void) {
+static inline Wave7ModsAiJfgAiObject *jfgAiGetCurrentSquaddie(void) {
     return gMod003_squadstidyeventlist_bss_16;
 }
 
@@ -395,7 +395,7 @@ static inline JfgSquaddieState *jfgAiGetCurrentSquaddieState(void) {
     return gMod003_squadstidyeventlist_bss_17;
 }
 
-static inline JfgSquadronState *jfgAiGetCurrentSquadronState(void) {
+static inline Wave7ModsAiJfgSquadronStateV2 *jfgAiGetCurrentSquadronState(void) {
     return gMod003_squadstidyeventlist_bss_19;
 }
 
@@ -403,7 +403,7 @@ static inline const JfgBaddyData *jfgAiGetCurrentBaddyData(void) {
     return gMod003_squadstidyeventlist_bss_21;
 }
 
-static inline JfgAiObject *jfgAiGetCurrentTarget(void) {
+static inline Wave7ModsAiJfgAiObject *jfgAiGetCurrentTarget(void) {
     return gMod003_squadstidyeventlist_bss_22;
 }
 
@@ -446,7 +446,7 @@ static inline s32 jfgAiPlaySfxXYZ(u16 sfx_id, f32 x, f32 y, f32 z, u8 priority, 
     return amSndPlayXYZ(sfx_id, jfgAiF32Bits(x), y, jfgAiF32Bits(z), priority, handle_out);
 }
 
-static inline u8 jfgAiReadFirstByte(const JfgAiObject *obj) {
+static inline u8 jfgAiReadFirstByte(const Wave7ModsAiJfgAiObject *obj) {
     const u8 *bytes = (const u8 *)(const void *)obj;
     return bytes[0];
 }
@@ -603,7 +603,7 @@ static inline s16 *jfgFireWeaponSetSetupF4(JfgSquadsFireWeaponState *st, u8 squa
 }
 
 static inline void jfgFireWeaponSetSetupA4(JfgSquadsFireWeaponState *st, u8 squad_accuracy) {
-    JfgAiObject *squaddie = jfgAiGetCurrentSquaddie();
+    Wave7ModsAiJfgAiObject *squaddie = jfgAiGetCurrentSquaddie();
 
     st->stk_1EC = &st->stk_C0;
     st->stk_C0 = 0xA4;

@@ -167,7 +167,7 @@ void hinttextFreeObject(void) {
 }
 
 void hinttextStartLevel(void) {
-    JfgHintPlayerObj *player;
+    Wave8ModsObjectsJfgHintPlayerObjV2 *player;
     s32 next_char;
 
     if (gMod007_hinttextupdate_data_22 == -1) {

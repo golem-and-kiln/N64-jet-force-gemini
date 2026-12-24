@@ -44,7 +44,7 @@ s32 realreflectcreatelist_step_1(OpaquePtr obj_raw, s32 cam_word, f32 *out_plane
     s32 found_reflection = 0;
 
     if (obj->def->render_kind == JFG_B14_RENDER_KIND_MODEL) {
-        JfgB14ModelInst *model_inst = obj->model_insts[obj->lod_idx];
+        Wave8ModsObjectsJfgB14ModelInst *model_inst = obj->model_insts[obj->lod_idx];
         y_bias = (f32)model_inst->height_offset_94 * obj->scale;
     }
 

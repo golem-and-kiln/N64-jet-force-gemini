@@ -101,23 +101,23 @@
 #define JFG_CHARSEL_SFX_TELEPORT_ARM        0xD0
 
 /* 12-byte credit line slot in gMod059_frontcreditsinit_bss_1[5]. */
-typedef struct JfgCreditLine {
+typedef struct Wave6bModsMenuJfgCreditLine {
     s32 text;       /* 0x00 (32-bit string word from gMod059_frontcreditsinit_data_1) */
     s16 timer;      /* 0x04 */
     s16 x;          /* 0x06 */
     s16 y;          /* 0x08 */
     s8 hold;        /* 0x0A */
     u8 pad_0B;      /* 0x0B */
-} JfgCreditLine;
+} Wave6bModsMenuJfgCreditLine;
 
-STATIC_ASSERT(sizeof(JfgCreditLine) == 0x0C, "JfgCreditLine must be 12 bytes");
-STATIC_ASSERT(offsetof(JfgCreditLine, timer) == 0x04, "JfgCreditLine.timer offset mismatch");
-STATIC_ASSERT(offsetof(JfgCreditLine, x) == 0x06, "JfgCreditLine.x offset mismatch");
-STATIC_ASSERT(offsetof(JfgCreditLine, y) == 0x08, "JfgCreditLine.y offset mismatch");
-STATIC_ASSERT(offsetof(JfgCreditLine, hold) == 0x0A, "JfgCreditLine.hold offset mismatch");
+STATIC_ASSERT(sizeof(Wave6bModsMenuJfgCreditLine) == 0x0C, "JfgCreditLine must be 12 bytes");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgCreditLine, timer) == 0x04, "JfgCreditLine.timer offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgCreditLine, x) == 0x06, "JfgCreditLine.x offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgCreditLine, y) == 0x08, "JfgCreditLine.y offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgCreditLine, hold) == 0x0A, "JfgCreditLine.hold offset mismatch");
 
 /* 32-byte frontend object slot in currentobjects[]. */
-typedef struct JfgMenuFrontSlot {
+typedef struct Wave6bModsMenuJfgMenuFrontSlotV2 {
     s16 rot_x;
     s16 rot_y;
     s16 rot_z;
@@ -126,10 +126,10 @@ typedef struct JfgMenuFrontSlot {
     Vec3f pos;
     f32 extra;
     u32 reserved_1C;
-} JfgMenuFrontSlot;
+} Wave6bModsMenuJfgMenuFrontSlotV2;
 
-STATIC_ASSERT(sizeof(JfgMenuFrontSlot) == 0x20, "JfgMenuFrontSlot must be 32 bytes");
-STATIC_ASSERT(offsetof(JfgMenuFrontSlot, scale) == 0x08, "JfgMenuFrontSlot.scale offset mismatch");
+STATIC_ASSERT(sizeof(Wave6bModsMenuJfgMenuFrontSlotV2) == 0x20, "JfgMenuFrontSlot must be 32 bytes");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMenuFrontSlotV2, scale) == 0x08, "JfgMenuFrontSlot.scale offset mismatch");
 
 /* Frontend object header slice referenced via frontendptrs[]. */
 typedef struct JfgMenuFrontObj {
@@ -312,8 +312,8 @@ static inline void jfgMenuPrintXYStr(BytePtr *dl_cursor, s32 x, s32 y, const voi
     fontPrintXY((s16)(intptr_t)dl_cursor, x, y, (s32)(intptr_t)str_ptr);
 }
 
-static inline JfgMenuFrontSlot *jfgMenuCurrentSlots(void) {
-    return (JfgMenuFrontSlot *)(void *)&currentobjects;
+static inline Wave6bModsMenuJfgMenuFrontSlotV2 *jfgMenuCurrentSlots(void) {
+    return (Wave6bModsMenuJfgMenuFrontSlotV2 *)(void *)&currentobjects;
 }
 
 static inline JfgMenuFrontObj *jfgMenuFrontendObj(s32 index) {
@@ -322,8 +322,8 @@ static inline JfgMenuFrontObj *jfgMenuFrontendObj(s32 index) {
 }
 
 /* mod_059 credits accessors. */
-static inline JfgCreditLine *jfgMod059CreditLines(void) {
-    return (JfgCreditLine *)(void *)&gMod059_frontcreditsinit_bss_1;
+static inline Wave6bModsMenuJfgCreditLine *jfgMod059CreditLines(void) {
+    return (Wave6bModsMenuJfgCreditLine *)(void *)&gMod059_frontcreditsinit_bss_1;
 }
 
 static inline const s32 *jfgMod059StringTable(void) {

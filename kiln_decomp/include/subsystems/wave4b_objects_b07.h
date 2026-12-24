@@ -119,7 +119,7 @@ STATIC_ASSERT(offsetof(JfgObjSprite, frame) == 0x10, "JfgObjSprite.frame offset 
 #endif
 
 /* Per-object lighting runtime block at obj->light_state (+0x54). */
-typedef struct JfgObjLightState {
+typedef struct Wave4bObjectsJfgObjLightState {
     u8 reserved_00[0x0C];       /* 0x00..0x0B */
     u8 cur_param_0C;                 /* 0x0C */
     u8 cur_param_0D;                 /* 0x0D */
@@ -127,12 +127,12 @@ typedef struct JfgObjLightState {
     u8 init_param_25;                 /* 0x25 */
     u8 reserved_26;             /* 0x26 */
     u8 init_param_27;                 /* 0x27 */
-} JfgObjLightState;
+} Wave4bObjectsJfgObjLightState;
 
-STATIC_ASSERT(offsetof(JfgObjLightState, cur_param_0C) == 0x0C, "JfgObjLightState.cur_param_0C offset mismatch");
-STATIC_ASSERT(offsetof(JfgObjLightState, cur_param_0D) == 0x0D, "JfgObjLightState.cur_param_0D offset mismatch");
-STATIC_ASSERT(offsetof(JfgObjLightState, init_param_25) == 0x25, "JfgObjLightState.init_param_25 offset mismatch");
-STATIC_ASSERT(offsetof(JfgObjLightState, init_param_27) == 0x27, "JfgObjLightState.init_param_27 offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgObjLightState, cur_param_0C) == 0x0C, "JfgObjLightState.cur_param_0C offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgObjLightState, cur_param_0D) == 0x0D, "JfgObjLightState.cur_param_0D offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgObjLightState, init_param_25) == 0x25, "JfgObjLightState.init_param_25 offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgObjLightState, init_param_27) == 0x27, "JfgObjLightState.init_param_27 offset mismatch");
 
 /* Runlink/auxiliary block at obj->field_50 (+0x50). */
 typedef struct JfgObjField50 {
@@ -182,7 +182,7 @@ STATIC_ASSERT(offsetof(JfgObjSetupDesc, pos_y) == 0x06, "JfgObjSetupDesc.pos_y o
 STATIC_ASSERT(offsetof(JfgObjSetupDesc, pos_z) == 0x08, "JfgObjSetupDesc.pos_z offset mismatch");
 
 /* Object definition loaded from ROM file 0x2F and cached in objdeflist. */
-typedef struct JfgObjDef {
+typedef struct Wave4bObjectsJfgObjDef {
     f32 scale;                  /* 0x00 */
     s32 info_04[4];             /* 0x04..0x13 */
     u16 flags_14;               /* 0x14 */
@@ -236,27 +236,27 @@ typedef struct JfgObjDef {
     s16 *anim_events;           /* 0xD4 */
     s16 anim_event_id;          /* 0xD8 */
     s16 reserved_DA;            /* 0xDA */
-} JfgObjDef;
+} Wave4bObjectsJfgObjDef;
 
-STATIC_ASSERT(offsetof(JfgObjDef, info_04) == 0x04, "JfgObjDef.info_04 offset mismatch");
-STATIC_ASSERT(offsetof(JfgObjDef, flags_14) == 0x14, "JfgObjDef.flags_14 offset mismatch");
-STATIC_ASSERT(offsetof(JfgObjDef, radius_raw) == 0x18, "JfgObjDef.radius_raw offset mismatch");
-STATIC_ASSERT(offsetof(JfgObjDef, obj_class) == 0x1B, "JfgObjDef.obj_class offset mismatch");
-STATIC_ASSERT(offsetof(JfgObjDef, control_type) == 0x1C, "JfgObjDef.control_type offset mismatch");
-STATIC_ASSERT(offsetof(JfgObjDef, flare_count) == 0x26, "JfgObjDef.flare_count offset mismatch");
-STATIC_ASSERT(offsetof(JfgObjDef, no_model_flags) == 0x2E, "JfgObjDef.no_model_flags offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgObjDef, info_04) == 0x04, "JfgObjDef.info_04 offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgObjDef, flags_14) == 0x14, "JfgObjDef.flags_14 offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgObjDef, radius_raw) == 0x18, "JfgObjDef.radius_raw offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgObjDef, obj_class) == 0x1B, "JfgObjDef.obj_class offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgObjDef, control_type) == 0x1C, "JfgObjDef.control_type offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgObjDef, flare_count) == 0x26, "JfgObjDef.flare_count offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgObjDef, no_model_flags) == 0x2E, "JfgObjDef.no_model_flags offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgObjDef, model_ids) == 0x30, "JfgObjDef.model_ids offset mismatch");
-STATIC_ASSERT(offsetof(JfgObjDef, reloc_50) == 0x50, "JfgObjDef.reloc_50 offset mismatch");
-STATIC_ASSERT(offsetof(JfgObjDef, alt_flag_idx) == 0x60, "JfgObjDef.alt_flag_idx offset mismatch");
-STATIC_ASSERT(offsetof(JfgObjDef, wake_mode) == 0x72, "JfgObjDef.wake_mode offset mismatch");
-STATIC_ASSERT(offsetof(JfgObjDef, extra_asset_count) == 0xA6, "JfgObjDef.extra_asset_count offset mismatch");
-STATIC_ASSERT(offsetof(JfgObjDef, extra_asset_ids) == 0xA8, "JfgObjDef.extra_asset_ids offset mismatch");
-STATIC_ASSERT(offsetof(JfgObjDef, hit_rx) == 0xB4, "JfgObjDef.hit_rx offset mismatch");
-STATIC_ASSERT(offsetof(JfgObjDef, hit_f1) == 0xBC, "JfgObjDef.hit_f1 offset mismatch");
-STATIC_ASSERT(offsetof(JfgObjDef, extra_D0) == 0xD0, "JfgObjDef.extra_D0 offset mismatch");
-STATIC_ASSERT(offsetof(JfgObjDef, anim_events) == 0xD4, "JfgObjDef.anim_events offset mismatch");
-STATIC_ASSERT(offsetof(JfgObjDef, anim_event_id) == 0xD8, "JfgObjDef.anim_event_id offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgObjDef, model_ids) == 0x30, "JfgObjDef.model_ids offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgObjDef, reloc_50) == 0x50, "JfgObjDef.reloc_50 offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgObjDef, alt_flag_idx) == 0x60, "JfgObjDef.alt_flag_idx offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgObjDef, wake_mode) == 0x72, "JfgObjDef.wake_mode offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgObjDef, extra_asset_count) == 0xA6, "JfgObjDef.extra_asset_count offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgObjDef, extra_asset_ids) == 0xA8, "JfgObjDef.extra_asset_ids offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgObjDef, hit_rx) == 0xB4, "JfgObjDef.hit_rx offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgObjDef, hit_f1) == 0xBC, "JfgObjDef.hit_f1 offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgObjDef, extra_D0) == 0xD0, "JfgObjDef.extra_D0 offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgObjDef, anim_events) == 0xD4, "JfgObjDef.anim_events offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgObjDef, anim_event_id) == 0xD8, "JfgObjDef.anim_event_id offset mismatch");
 #endif
 
 typedef struct JfgTableObject JfgTableObject;
@@ -292,13 +292,13 @@ struct JfgTableObject {
     u8 alpha;                   /* 0x39 */
     u8 reserved_3A[2];          /* 0x3A..0x3B */
     JfgObjSetupDesc *setup_ptr; /* 0x3C */
-    JfgObjDef *obj_def;         /* 0x40 */
+    Wave4bObjectsJfgObjDef *obj_def;         /* 0x40 */
     u32 reserved_44;            /* 0x44 */
     s16 obj_type;               /* 0x48 */
     s16 model_id;               /* 0x4A */
     JfgObjPhysics4C *physics_4C;/* 0x4C */
     JfgObjField50 *runlink_state_50;    /* 0x50 */
-    JfgObjLightState *light_state; /* 0x54 */
+    Wave4bObjectsJfgObjLightState *light_state; /* 0x54 */
     OpaquePtr extra_58;         /* 0x58 */
     JfgObjSubpart5C *subpart_5C;/* 0x5C */
     JfgSubObjGroup *sub_obj_group; /* 0x60 */
@@ -361,7 +361,7 @@ static inline JfgTableObject **jfgGetNoAddObjList(void) {
     return NoAddObjList;
 }
 
-static inline JfgObjDef **jfgGetObjDefList(void) {
+static inline Wave4bObjectsJfgObjDef **jfgGetObjDefList(void) {
     return objdeflist;
 }
 
@@ -396,7 +396,7 @@ static inline f32 *jfgObjAsF32Handle(JfgTableObject *obj) {
     return raw;
 }
 
-static inline s32 *jfgObjDefAsS32Handle(JfgObjDef *def) {
+static inline s32 *jfgObjDefAsS32Handle(Wave4bObjectsJfgObjDef *def) {
     OpaquePtr raw = def;
     return raw;
 }

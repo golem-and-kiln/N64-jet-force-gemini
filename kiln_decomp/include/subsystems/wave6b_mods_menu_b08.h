@@ -176,7 +176,7 @@ STATIC_ASSERT(offsetof(JfgMenuTexSlotAnim, frame_b) == 0x02, "JfgMenuTexSlotAnim
 STATIC_ASSERT(offsetof(JfgMenuTexSlotAnim, flags_and_tex_idx) == 0x04, "JfgMenuTexSlotAnim.flags_and_tex_idx offset mismatch");
 
 /* Model instance header inside frontend object models[]. */
-typedef struct JfgMenuModelInst {
+typedef struct Wave6bModsMenuJfgMenuModelInst {
     JfgMenuModelData *model_data;   /* 0x00 */
     JfgMenuVertex *vertices;        /* 0x04 */
     u8 reserved_08[2];              /* 0x08..0x09 */
@@ -189,34 +189,34 @@ typedef struct JfgMenuModelInst {
     u8 reserved_6C[0x08];           /* 0x6C..0x73 */
     JfgMenuTexSlotAnim *tex_slots;  /* 0x74 */
     s16 *tex_frame_ptrs[2];         /* 0x78..0x7F */
-} JfgMenuModelInst;
+} Wave6bModsMenuJfgMenuModelInst;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgMenuModelInst, vertices) == 0x04, "JfgMenuModelInst.vertices offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuModelInst, anim_reset_flag) == 0x0A, "JfgMenuModelInst.anim_reset_flag offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuModelInst, active_buf_idx) == 0x0B, "JfgMenuModelInst.active_buf_idx offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuModelInst, mtx_bufs) == 0x10, "JfgMenuModelInst.mtx_bufs offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuModelInst, part_offsets) == 0x68, "JfgMenuModelInst.part_offsets offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuModelInst, tex_slots) == 0x74, "JfgMenuModelInst.tex_slots offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuModelInst, tex_frame_ptrs) == 0x78, "JfgMenuModelInst.tex_frame_ptrs offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMenuModelInst, vertices) == 0x04, "JfgMenuModelInst.vertices offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMenuModelInst, anim_reset_flag) == 0x0A, "JfgMenuModelInst.anim_reset_flag offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMenuModelInst, active_buf_idx) == 0x0B, "JfgMenuModelInst.active_buf_idx offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMenuModelInst, mtx_bufs) == 0x10, "JfgMenuModelInst.mtx_bufs offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMenuModelInst, part_offsets) == 0x68, "JfgMenuModelInst.part_offsets offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMenuModelInst, tex_slots) == 0x74, "JfgMenuModelInst.tex_slots offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMenuModelInst, tex_frame_ptrs) == 0x78, "JfgMenuModelInst.tex_frame_ptrs offset mismatch");
 #endif
 
 /* Frontend object instance slice referenced by frontendptrs[] and podium slots. */
-typedef struct JfgMenuObject {
+typedef struct Wave6bModsMenuJfgMenuObjectV2 {
     u8 reserved_00[0x3A];           /* 0x00..0x39 */
     s8 model_idx;                   /* 0x3A */
     u8 reserved_3B[0x19];           /* 0x3B..0x53 */
     OpaquePtr light_data;           /* 0x54 */
     u8 reserved_58[0x10];           /* 0x58..0x67 */
     BytePtr char_data;              /* 0x68 */
-    JfgMenuModelInst **models;      /* 0x6C */
-} JfgMenuObject;
+    Wave6bModsMenuJfgMenuModelInst **models;      /* 0x6C */
+} Wave6bModsMenuJfgMenuObjectV2;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgMenuObject, model_idx) == 0x3A, "JfgMenuObject.model_idx offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuObject, light_data) == 0x54, "JfgMenuObject.light_data offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuObject, char_data) == 0x68, "JfgMenuObject.char_data offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuObject, models) == 0x6C, "JfgMenuObject.models offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMenuObjectV2, model_idx) == 0x3A, "JfgMenuObject.model_idx offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMenuObjectV2, light_data) == 0x54, "JfgMenuObject.light_data offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMenuObjectV2, char_data) == 0x68, "JfgMenuObject.char_data offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMenuObjectV2, models) == 0x6C, "JfgMenuObject.models offset mismatch");
 #endif
 
 /* Game character health slice returned by mainGetGameCharacter(). */
@@ -248,18 +248,18 @@ typedef struct JfgMenuHealthCharListEntry {
 STATIC_ASSERT(sizeof(JfgMenuHealthCharListEntry) == 0x06, "JfgMenuHealthCharListEntry must be 6 bytes");
 
 /* 6-byte ship rotation entry at +0x10 inside gMod018_frontmenupodiumgettiltli_data_25. */
-typedef struct JfgMenuShipRotEntry {
+typedef struct Wave6bModsMenuJfgMenuShipRotEntry {
     s16 rot_x;                      /* 0x00 */
     s16 reserved_02;                /* 0x02 */
     s16 reserved_04;                /* 0x04 */
-} JfgMenuShipRotEntry;
+} Wave6bModsMenuJfgMenuShipRotEntry;
 
-STATIC_ASSERT(sizeof(JfgMenuShipRotEntry) == 0x06, "JfgMenuShipRotEntry must be 6 bytes");
+STATIC_ASSERT(sizeof(Wave6bModsMenuJfgMenuShipRotEntry) == 0x06, "JfgMenuShipRotEntry must be 6 bytes");
 
 /* Packed ship screen config tables overlaid on gMod018_frontmenupodiumgettiltli_data_25 (260 bytes). */
 typedef struct JfgMenuShipDataBlock {
     s16 setup_list[8];              /* 0x00..0x0F (0x810626D4) */
-    JfgMenuShipRotEntry rot_table[11]; /* 0x10..0x51 (0x810626E4) */
+    Wave6bModsMenuJfgMenuShipRotEntry rot_table[11]; /* 0x10..0x51 (0x810626E4) */
     u8 reserved_52[6];              /* 0x52..0x57 */
     s8 ship_order[36];              /* 0x58..0x7B (0x8106272C) */
     s8 anim_ids[36][2];             /* 0x7C..0xC3 (0x81062750) */
@@ -285,17 +285,17 @@ static inline JfgMenuFrontSlot *jfgMenuCurrentObjects(void) {
     return (JfgMenuFrontSlot *)(void *)&currentobjects;
 }
 
-static inline JfgMenuObject *jfgMenuFrontAssetObj(s32 index) {
+static inline Wave6bModsMenuJfgMenuObjectV2 *jfgMenuFrontAssetObj(s32 index) {
     OpaquePtr *table = (OpaquePtr *)(void *)&frontendptrs;
-    return (JfgMenuObject *)table[index];
+    return (Wave6bModsMenuJfgMenuObjectV2 *)table[index];
 }
 
-static inline JfgMenuObject *jfgMenuPlayerObj(s32 player_no) {
-    return (JfgMenuObject *)(uintptr_t)(u32)objGetPlayerNo(player_no);
+static inline Wave6bModsMenuJfgMenuObjectV2 *jfgMenuPlayerObj(s32 player_no) {
+    return (Wave6bModsMenuJfgMenuObjectV2 *)(uintptr_t)(u32)objGetPlayerNo(player_no);
 }
 
-static inline JfgMenuObject **jfgMenuPodiumObjects(void) {
-    return (JfgMenuObject **)(void *)&gMod018_frontmenupodiumgettiltli_bss_49;
+static inline Wave6bModsMenuJfgMenuObjectV2 **jfgMenuPodiumObjects(void) {
+    return (Wave6bModsMenuJfgMenuObjectV2 **)(void *)&gMod018_frontmenupodiumgettiltli_bss_49;
 }
 
 static inline f32 *jfgMenuPodiumElevs(void) {
@@ -414,7 +414,7 @@ static inline void jfgMenuFrontPrintStr(s32 x, s32 y, const char *str) {
     fontPrintXY((s16)(intptr_t)&frontgfx, x, y, (s32)(intptr_t)str);
 }
 
-static inline void jfgMenuLightObject(JfgMenuObject *podium_obj, JfgMenuModelInst *model_inst, OpaquePtr light_data, Mtx44 *mtx) {
+static inline void jfgMenuLightObject(Wave6bModsMenuJfgMenuObjectV2 *podium_obj, Wave6bModsMenuJfgMenuModelInst *model_inst, OpaquePtr light_data, Mtx44 *mtx) {
     lightObject(podium_obj, model_inst, light_data, (s32 *)(void *)mtx);
 }
 

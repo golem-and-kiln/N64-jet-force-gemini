@@ -5,7 +5,7 @@
 #include "subsystems/wave7_mods_ai_b08.h"
 
 static void antShipUpdateOrbitTarget(JfgAiObject *ship, JfgAiObject *closest_player) {
-    JfgSquaddieState *ship_state = ship->state;
+    Wave7ModsAiJfgSquaddieState *ship_state = ship->state;
     JfgAntShipOrbit *orbit = &ship_state->orbit;
     s32 orbit_angle = (s32)ship->rot_x + (s32)orbit->angle_offset;
 
@@ -17,7 +17,7 @@ static void antShipUpdateOrbitTarget(JfgAiObject *ship, JfgAiObject *closest_pla
 
 s32 AntShipMover(OpaquePtr ship_raw) {
     JfgAiObject *ship = ship_raw;
-    JfgSquaddieState *ship_state = ship->state;
+    Wave7ModsAiJfgSquaddieState *ship_state = ship->state;
     JfgAntShipOrbit *orbit = &ship_state->orbit;
     JfgAiObject *closest_player = jfgAiObjFromWord(squadsGetClosestPlayer());
     f32 dx = ship->pos.x - closest_player->pos.x;
@@ -95,7 +95,7 @@ void squadsMakeFoodList(void) {
 
         switch (obj->obj_type) {
         case JFG_AI_OBJ_TYPE_ACTOR: {
-            JfgSquaddieState *actor_state = obj->state;
+            Wave7ModsAiJfgSquaddieState *actor_state = obj->state;
 
             if (((actor_state->flags_02 & JFG_SQUADDIE_FLAG02_EDIBLE) != 0U) || (actor_state->health <= 0)) {
                 is_edible = 1;
@@ -182,8 +182,8 @@ s32 squadsIsObjectEdible(OpaquePtr obj_raw) {
 
 void BTSBBlackAnt(OpaquePtr ant_raw) {
     JfgAiObject *ant = ant_raw;
-    JfgSquaddieState *ant_state = ant->state;
-    JfgSquaddieState *owner_state = ant_state->owner_obj->state;
+    Wave7ModsAiJfgSquaddieState *ant_state = ant->state;
+    Wave7ModsAiJfgSquaddieState *owner_state = ant_state->owner_obj->state;
     f32 best_dist_sq = gMod140_btsbblackant_data_2;
     f32 anchor_x = ant_state->anchor_pos.x;
     f32 anchor_y = ant_state->anchor_pos.y;
@@ -204,7 +204,7 @@ void BTSBBlackAnt(OpaquePtr ant_raw) {
             JfgAiObject *tribal = squad_obj->state->member_head;
 
             while (tribal != NULL) {
-                JfgSquaddieState *tribal_state = tribal->state;
+                Wave7ModsAiJfgSquaddieState *tribal_state = tribal->state;
 
                 if ((tribal->queued_for_removal == 0U) && (tribal_state->health > 0)) {
                     f32 dist_sq = GetRangeSquared(
@@ -237,7 +237,7 @@ void BTSBBlackAnt(OpaquePtr ant_raw) {
         );
 
         if ((player_dist_sq < max_sight_dist_sq) && ((s32)abs_yaw < max_fov)) {
-            JfgAiHitbox *player_hitbox = closest_player->hitbox;
+            Wave7ModsAiJfgAiHitbox *player_hitbox = closest_player->hitbox;
 
             if (hitsCheckLineOfSight(
                     jfgAiObjAsF32(ant),
@@ -268,7 +268,7 @@ void BTSBBlackAnt(OpaquePtr ant_raw) {
 
 void BTSBSpider(OpaquePtr spider_raw) {
     JfgAiObject *spider = spider_raw;
-    JfgSquaddieState *spider_state = spider->state;
+    Wave7ModsAiJfgSquaddieState *spider_state = spider->state;
     s8 region_idx = spider_state->owner_obj->state->region_idx;
     JfgAiObject *food = squadsGetClosestFood(
         (s16)(s32)spider->pos.x,
@@ -298,8 +298,8 @@ void BTSBSpider(OpaquePtr spider_raw) {
 
 s32 SpiderMover(OpaquePtr spider_raw) {
     JfgAiObject *spider = spider_raw;
-    JfgSquaddieState *spider_state = spider->state;
-    JfgSquaddieState *owner_state = spider_state->owner_obj->state;
+    Wave7ModsAiJfgSquaddieState *spider_state = spider->state;
+    Wave7ModsAiJfgSquaddieState *owner_state = spider_state->owner_obj->state;
     JfgAiObject *closest_player = jfgAiObjFromWord(squadsGetClosestPlayer());
     s32 need_new_dest = 0;
     s32 step;
@@ -376,7 +376,7 @@ s32 SpiderMover(OpaquePtr spider_raw) {
 
 void SpiderEatStuffMover(OpaquePtr spider_raw, f32 *out_target_x, s32 *out_target_y, s32 *out_target_z) {
     JfgAiObject *spider = spider_raw;
-    JfgSquaddieState *spider_state = spider->state;
+    Wave7ModsAiJfgSquaddieState *spider_state = spider->state;
     JfgAiObject *closest_player = jfgAiObjFromWord(squadsGetClosestPlayer());
 
     *out_target_x = spider_state->target_pos.x;

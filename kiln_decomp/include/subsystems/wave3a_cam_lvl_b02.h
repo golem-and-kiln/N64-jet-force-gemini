@@ -89,12 +89,12 @@ STATIC_ASSERT(offsetof(JfgCamUserView, vis_x1) == 0x20, "JfgCamUserView.vis_x1 o
 STATIC_ASSERT(offsetof(JfgCamUserView, flags) == 0x30, "JfgCamUserView.flags offset mismatch");
 
 /* 16-byte N64 RSP Vp_t viewport scale/translation struct at gEngineDataVar_172. */
-typedef struct JfgCamViewport {
+typedef struct Wave3aCamLvlJfgCamViewport {
     s16 vscale[4];
     s16 vtrans[4];
-} JfgCamViewport;
-STATIC_ASSERT(sizeof(JfgCamViewport) == 0x10, "JfgCamViewport must be 16 bytes");
-STATIC_ASSERT(offsetof(JfgCamViewport, vtrans) == 0x08, "JfgCamViewport.vtrans offset mismatch");
+} Wave3aCamLvlJfgCamViewport;
+STATIC_ASSERT(sizeof(Wave3aCamLvlJfgCamViewport) == 0x10, "JfgCamViewport must be 16 bytes");
+STATIC_ASSERT(offsetof(Wave3aCamLvlJfgCamViewport, vtrans) == 0x08, "JfgCamViewport.vtrans offset mismatch");
 
 /* 76-byte camera state entry in the array at gEngineStateVar_200. */
 typedef struct JfgCamera {
@@ -147,8 +147,8 @@ static inline JfgCamUserView *camUserViews(void) {
     return (JfgCamUserView *)(void *)&gEngineDataVar_169;
 }
 
-static inline JfgCamViewport *camViewports(void) {
-    return (JfgCamViewport *)(void *)&gEngineDataVar_172;
+static inline Wave3aCamLvlJfgCamViewport *camViewports(void) {
+    return (Wave3aCamLvlJfgCamViewport *)(void *)&gEngineDataVar_172;
 }
 
 static inline JfgTransform *camStdPerspTransform(void) {

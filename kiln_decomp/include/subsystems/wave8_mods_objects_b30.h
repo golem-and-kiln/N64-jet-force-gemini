@@ -148,46 +148,46 @@ typedef struct JfgDogAnimEntry {
 STATIC_ASSERT(sizeof(JfgDogAnimEntry) == 5, "JfgDogAnimEntry must be 5 bytes");
 
 /* Key binding table pointed to by controlModeKeys. */
-typedef struct JfgDogControlModeKeys {
+typedef struct Wave8ModsObjectsJfgDogControlModeKeys {
     u32 reserved_00[3];     /* 0x00..0x0B */
     u32 jump_key;           /* 0x0C */
     u32 hover_boost_key;    /* 0x10 */
     u32 reserved_14[2];     /* 0x14..0x1B */
     u32 zoom_in_key;        /* 0x1C */
     u32 zoom_out_key;       /* 0x20 */
-} JfgDogControlModeKeys;
+} Wave8ModsObjectsJfgDogControlModeKeys;
 
-STATIC_ASSERT(offsetof(JfgDogControlModeKeys, jump_key) == 0x0C, "JfgDogControlModeKeys.jump_key mismatch");
-STATIC_ASSERT(offsetof(JfgDogControlModeKeys, hover_boost_key) == 0x10, "JfgDogControlModeKeys.hover_boost_key mismatch");
-STATIC_ASSERT(offsetof(JfgDogControlModeKeys, zoom_in_key) == 0x1C, "JfgDogControlModeKeys.zoom_in_key mismatch");
-STATIC_ASSERT(offsetof(JfgDogControlModeKeys, zoom_out_key) == 0x20, "JfgDogControlModeKeys.zoom_out_key mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogControlModeKeys, jump_key) == 0x0C, "JfgDogControlModeKeys.jump_key mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogControlModeKeys, hover_boost_key) == 0x10, "JfgDogControlModeKeys.hover_boost_key mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogControlModeKeys, zoom_in_key) == 0x1C, "JfgDogControlModeKeys.zoom_in_key mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogControlModeKeys, zoom_out_key) == 0x20, "JfgDogControlModeKeys.zoom_out_key mismatch");
 
 /* Collision rig floor/wall/ceiling masks at ctrl->rig (+0x360). */
-typedef struct JfgDogCollisionRig {
+typedef struct Wave8ModsObjectsJfgDogCollisionRig {
     u8 reserved_00[5];      /* 0x00..0x04 */
     u8 floor_mask;          /* 0x05 */
-} JfgDogCollisionRig;
+} Wave8ModsObjectsJfgDogCollisionRig;
 
-STATIC_ASSERT(offsetof(JfgDogCollisionRig, floor_mask) == 0x05, "JfgDogCollisionRig.floor_mask mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCollisionRig, floor_mask) == 0x05, "JfgDogCollisionRig.floor_mask mismatch");
 
 /* Character weapon state returned by mainGetGameCharacter(). */
-typedef struct JfgDogCharState {
+typedef struct Wave8ModsObjectsJfgDogCharState {
     u8 reserved_00[0x70];   /* 0x00..0x6F */
     u8 current_weapon;      /* 0x70 */
-} JfgDogCharState;
+} Wave8ModsObjectsJfgDogCharState;
 
-STATIC_ASSERT(offsetof(JfgDogCharState, current_weapon) == 0x70, "JfgDogCharState.current_weapon mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCharState, current_weapon) == 0x70, "JfgDogCharState.current_weapon mismatch");
 
 /* Active level header slice returned by levelGetLevel(). */
-typedef struct JfgDogLevelHeader {
+typedef struct Wave8ModsObjectsJfgDogLevelHeader {
     u8 reserved_00[0xE2];   /* 0x00..0xE1 */
     u8 world_id;            /* 0xE2 */
-} JfgDogLevelHeader;
+} Wave8ModsObjectsJfgDogLevelHeader;
 
-STATIC_ASSERT(offsetof(JfgDogLevelHeader, world_id) == 0xE2, "JfgDogLevelHeader.world_id mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogLevelHeader, world_id) == 0xE2, "JfgDogLevelHeader.world_id mismatch");
 
 /* Lupus player world object slice passed as arg0 to dogcontrol_step_*. */
-typedef struct JfgDogActorObj {
+typedef struct Wave8ModsObjectsJfgDogActorObjV2 {
     s16 rot_x;              /* 0x00 */
     s16 rot_y;              /* 0x02 */
     s16 rot_z;              /* 0x04 */
@@ -201,16 +201,16 @@ typedef struct JfgDogActorObj {
     s8 anim_id;             /* 0x3B */
     u8 reserved_3C[0x48];   /* 0x3C..0x83 */
     s32 runtime_flags;      /* 0x84 */
-} JfgDogActorObj;
+} Wave8ModsObjectsJfgDogActorObjV2;
 
-STATIC_ASSERT(offsetof(JfgDogActorObj, pos) == 0x0C, "JfgDogActorObj.pos mismatch");
-STATIC_ASSERT(offsetof(JfgDogActorObj, vel) == 0x1C, "JfgDogActorObj.vel mismatch");
-STATIC_ASSERT(offsetof(JfgDogActorObj, anim_frame) == 0x28, "JfgDogActorObj.anim_frame mismatch");
-STATIC_ASSERT(offsetof(JfgDogActorObj, anim_id) == 0x3B, "JfgDogActorObj.anim_id mismatch");
-STATIC_ASSERT(offsetof(JfgDogActorObj, runtime_flags) == 0x84, "JfgDogActorObj.runtime_flags mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogActorObjV2, pos) == 0x0C, "JfgDogActorObj.pos mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogActorObjV2, vel) == 0x1C, "JfgDogActorObj.vel mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogActorObjV2, anim_frame) == 0x28, "JfgDogActorObj.anim_frame mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogActorObjV2, anim_id) == 0x3B, "JfgDogActorObj.anim_id mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogActorObjV2, runtime_flags) == 0x84, "JfgDogActorObj.runtime_flags mismatch");
 
 /* Lupus player controller runtime state passed as arg1 to dogcontrol_step_*. */
-typedef struct JfgDogCtrlState {
+typedef struct Wave8ModsObjectsJfgDogCtrlState {
     s8 player_id;                   /* 0x00 */
     s8 char_slot;                   /* 0x01 */
     u8 in_water;                    /* 0x02 */
@@ -282,7 +282,7 @@ typedef struct JfgDogCtrlState {
     f32 move_offset_x;              /* 0x354 */
     u8 reserved_358[0x04];          /* 0x358..0x35B */
     f32 move_offset_z;              /* 0x35C */
-    JfgDogCollisionRig *rig;        /* 0x360 */
+    Wave8ModsObjectsJfgDogCollisionRig *rig;        /* 0x360 */
 #if UINTPTR_MAX <= 0xFFFFFFFFU
     u8 reserved_364[0x1AC];         /* 0x364..0x50F */
 #else
@@ -323,62 +323,62 @@ typedef struct JfgDogCtrlState {
     s16 invuln_timer;               /* 0x5C8 */
     u8 reserved_5CA[0x12];          /* 0x5CA..0x5DB */
     s32 land_snd_handle;            /* 0x5DC */
-} JfgDogCtrlState;
+} Wave8ModsObjectsJfgDogCtrlState;
 
-STATIC_ASSERT(offsetof(JfgDogCtrlState, forward_vel) == 0x04, "JfgDogCtrlState.forward_vel mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, side_speed) == 0x08, "JfgDogCtrlState.side_speed mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, side_vel) == 0x10, "JfgDogCtrlState.side_vel mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, prev_pos) == 0x3C, "JfgDogCtrlState.prev_pos mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, water_depth) == 0x60, "JfgDogCtrlState.water_depth mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, slide_vel_x) == 0x6C, "JfgDogCtrlState.slide_vel_x mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, prev_vel_y) == 0x74, "JfgDogCtrlState.prev_vel_y mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, aim_exit_yaw) == 0x104, "JfgDogCtrlState.aim_exit_yaw mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, pad_active) == 0x10D, "JfgDogCtrlState.pad_active mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, facing_yaw) == 0x11C, "JfgDogCtrlState.facing_yaw mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, attitude_pitch) == 0x120, "JfgDogCtrlState.attitude_pitch mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, swim_yaw) == 0x128, "JfgDogCtrlState.swim_yaw mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, swim_roll) == 0x12C, "JfgDogCtrlState.swim_roll mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, platform_yaw) == 0x13C, "JfgDogCtrlState.platform_yaw mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, apply_platform_yaw) == 0x13E, "JfgDogCtrlState.apply_platform_yaw mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, slide_timer) == 0x149, "JfgDogCtrlState.slide_timer mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, jet_active_mask) == 0x14A, "JfgDogCtrlState.jet_active_mask mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, hover_locked) == 0x14B, "JfgDogCtrlState.hover_locked mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, fall_damage) == 0x190, "JfgDogCtrlState.fall_damage mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, ground_contact) == 0x199, "JfgDogCtrlState.ground_contact mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, transformer_active) == 0x19F, "JfgDogCtrlState.transformer_active mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, aim_world_yaw) == 0x1C6, "JfgDogCtrlState.aim_world_yaw mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, aim_yaw_cur) == 0x1CE, "JfgDogCtrlState.aim_yaw_cur mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, aim_delta_yaw) == 0x1D8, "JfgDogCtrlState.aim_delta_yaw mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, aim_yaw_lag) == 0x1DC, "JfgDogCtrlState.aim_yaw_lag mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, zoom_factor) == 0x1EC, "JfgDogCtrlState.zoom_factor mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, target_lock_flag) == 0x1F4, "JfgDogCtrlState.target_lock_flag mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, recoil_decay_timer) == 0x1F5, "JfgDogCtrlState.recoil_decay_timer mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, osc_timer) == 0x1F6, "JfgDogCtrlState.osc_timer mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, fade_block_1FA) == 0x1FA, "JfgDogCtrlState.fade_block_1FA mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, move_offset_x) == 0x354, "JfgDogCtrlState.move_offset_x mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, move_offset_z) == 0x35C, "JfgDogCtrlState.move_offset_z mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, rig) == 0x360, "JfgDogCtrlState.rig mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, platform_obj) == 0x510, "JfgDogCtrlState.platform_obj mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, track_flags) == 0x520, "JfgDogCtrlState.track_flags mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, rig_active_mask) == 0x532, "JfgDogCtrlState.rig_active_mask mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, no_jump) == 0x534, "JfgDogCtrlState.no_jump mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, aim_flash_flags) == 0x541, "JfgDogCtrlState.aim_flash_flags mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, move_state) == 0x568, "JfgDogCtrlState.move_state mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, walking_back) == 0x569, "JfgDogCtrlState.walking_back mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, prev_move_state) == 0x56A, "JfgDogCtrlState.prev_move_state mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, turn_anim_state) == 0x576, "JfgDogCtrlState.turn_anim_state mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, jump_charge) == 0x57A, "JfgDogCtrlState.jump_charge mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, jump_hold_frames) == 0x57B, "JfgDogCtrlState.jump_hold_frames mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, jump_start_y) == 0x57C, "JfgDogCtrlState.jump_start_y mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, hover_fuel) == 0x58C, "JfgDogCtrlState.hover_fuel mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, hover_state) == 0x58E, "JfgDogCtrlState.hover_state mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, hover_boost_timer) == 0x58F, "JfgDogCtrlState.hover_boost_timer mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, hover_cooldown_timer) == 0x590, "JfgDogCtrlState.hover_cooldown_timer mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, hover_osc_phase) == 0x591, "JfgDogCtrlState.hover_osc_phase mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, hover_hud_timer) == 0x592, "JfgDogCtrlState.hover_hud_timer mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, hover_thrust) == 0x594, "JfgDogCtrlState.hover_thrust mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, invuln_timer) == 0x5C8, "JfgDogCtrlState.invuln_timer mismatch");
-STATIC_ASSERT(offsetof(JfgDogCtrlState, land_snd_handle) == 0x5DC, "JfgDogCtrlState.land_snd_handle mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, forward_vel) == 0x04, "JfgDogCtrlState.forward_vel mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, side_speed) == 0x08, "JfgDogCtrlState.side_speed mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, side_vel) == 0x10, "JfgDogCtrlState.side_vel mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, prev_pos) == 0x3C, "JfgDogCtrlState.prev_pos mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, water_depth) == 0x60, "JfgDogCtrlState.water_depth mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, slide_vel_x) == 0x6C, "JfgDogCtrlState.slide_vel_x mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, prev_vel_y) == 0x74, "JfgDogCtrlState.prev_vel_y mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, aim_exit_yaw) == 0x104, "JfgDogCtrlState.aim_exit_yaw mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, pad_active) == 0x10D, "JfgDogCtrlState.pad_active mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, facing_yaw) == 0x11C, "JfgDogCtrlState.facing_yaw mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, attitude_pitch) == 0x120, "JfgDogCtrlState.attitude_pitch mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, swim_yaw) == 0x128, "JfgDogCtrlState.swim_yaw mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, swim_roll) == 0x12C, "JfgDogCtrlState.swim_roll mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, platform_yaw) == 0x13C, "JfgDogCtrlState.platform_yaw mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, apply_platform_yaw) == 0x13E, "JfgDogCtrlState.apply_platform_yaw mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, slide_timer) == 0x149, "JfgDogCtrlState.slide_timer mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, jet_active_mask) == 0x14A, "JfgDogCtrlState.jet_active_mask mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, hover_locked) == 0x14B, "JfgDogCtrlState.hover_locked mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, fall_damage) == 0x190, "JfgDogCtrlState.fall_damage mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, ground_contact) == 0x199, "JfgDogCtrlState.ground_contact mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, transformer_active) == 0x19F, "JfgDogCtrlState.transformer_active mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, aim_world_yaw) == 0x1C6, "JfgDogCtrlState.aim_world_yaw mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, aim_yaw_cur) == 0x1CE, "JfgDogCtrlState.aim_yaw_cur mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, aim_delta_yaw) == 0x1D8, "JfgDogCtrlState.aim_delta_yaw mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, aim_yaw_lag) == 0x1DC, "JfgDogCtrlState.aim_yaw_lag mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, zoom_factor) == 0x1EC, "JfgDogCtrlState.zoom_factor mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, target_lock_flag) == 0x1F4, "JfgDogCtrlState.target_lock_flag mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, recoil_decay_timer) == 0x1F5, "JfgDogCtrlState.recoil_decay_timer mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, osc_timer) == 0x1F6, "JfgDogCtrlState.osc_timer mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, fade_block_1FA) == 0x1FA, "JfgDogCtrlState.fade_block_1FA mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, move_offset_x) == 0x354, "JfgDogCtrlState.move_offset_x mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, move_offset_z) == 0x35C, "JfgDogCtrlState.move_offset_z mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, rig) == 0x360, "JfgDogCtrlState.rig mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, platform_obj) == 0x510, "JfgDogCtrlState.platform_obj mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, track_flags) == 0x520, "JfgDogCtrlState.track_flags mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, rig_active_mask) == 0x532, "JfgDogCtrlState.rig_active_mask mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, no_jump) == 0x534, "JfgDogCtrlState.no_jump mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, aim_flash_flags) == 0x541, "JfgDogCtrlState.aim_flash_flags mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, move_state) == 0x568, "JfgDogCtrlState.move_state mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, walking_back) == 0x569, "JfgDogCtrlState.walking_back mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, prev_move_state) == 0x56A, "JfgDogCtrlState.prev_move_state mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, turn_anim_state) == 0x576, "JfgDogCtrlState.turn_anim_state mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, jump_charge) == 0x57A, "JfgDogCtrlState.jump_charge mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, jump_hold_frames) == 0x57B, "JfgDogCtrlState.jump_hold_frames mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, jump_start_y) == 0x57C, "JfgDogCtrlState.jump_start_y mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, hover_fuel) == 0x58C, "JfgDogCtrlState.hover_fuel mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, hover_state) == 0x58E, "JfgDogCtrlState.hover_state mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, hover_boost_timer) == 0x58F, "JfgDogCtrlState.hover_boost_timer mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, hover_cooldown_timer) == 0x590, "JfgDogCtrlState.hover_cooldown_timer mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, hover_osc_phase) == 0x591, "JfgDogCtrlState.hover_osc_phase mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, hover_hud_timer) == 0x592, "JfgDogCtrlState.hover_hud_timer mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, hover_thrust) == 0x594, "JfgDogCtrlState.hover_thrust mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, invuln_timer) == 0x5C8, "JfgDogCtrlState.invuln_timer mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogCtrlState, land_snd_handle) == 0x5DC, "JfgDogCtrlState.land_snd_handle mismatch");
 
 /*
  * TODO: The following 4 read-only overlay tables in mod_017_dogcontrol are not yet
@@ -431,16 +431,16 @@ static inline f32 jfgDogS32BitsToF32(s32 bits) {
     return val;
 }
 
-static inline const JfgDogControlModeKeys *jfgDogGetControlModeKeys(void) {
-    return (const JfgDogControlModeKeys *)(uintptr_t)controlModeKeys;
+static inline const Wave8ModsObjectsJfgDogControlModeKeys *jfgDogGetControlModeKeys(void) {
+    return (const Wave8ModsObjectsJfgDogControlModeKeys *)(uintptr_t)controlModeKeys;
 }
 
-static inline const JfgDogLevelHeader *jfgDogGetLevelHeader(void) {
+static inline const Wave8ModsObjectsJfgDogLevelHeader *jfgDogGetLevelHeader(void) {
     void *raw = levelGetLevel();
     return raw;
 }
 
-static inline JfgDogCharState *jfgDogGetGameCharacter(s8 player_id, s8 char_slot) {
+static inline Wave8ModsObjectsJfgDogCharState *jfgDogGetGameCharacter(s8 player_id, s8 char_slot) {
     return mainGetGameCharacter((s32)player_id, (s32)char_slot);
 }
 
@@ -491,35 +491,35 @@ static inline void jfgDogBoneCursorSet(s16 *cursor) {
     gMod017_dogcontrol_bss_6 = cursor;
 }
 
-static inline void jfgDogStep2(JfgDogActorObj *obj, JfgDogCtrlState *ctrl, f32 prev_frame, f32 anim_speed) {
+static inline void jfgDogStep2(Wave8ModsObjectsJfgDogActorObjV2 *obj, Wave8ModsObjectsJfgDogCtrlState *ctrl, f32 prev_frame, f32 anim_speed) {
     void *ctrl_raw = ctrl;
     dogcontrol_step_2(obj, ctrl_raw, prev_frame, anim_speed);
 }
 
-static inline void jfgDogStep5(JfgDogActorObj *obj, JfgDogCtrlState *ctrl, f32 dt) {
+static inline void jfgDogStep5(Wave8ModsObjectsJfgDogActorObjV2 *obj, Wave8ModsObjectsJfgDogCtrlState *ctrl, f32 dt) {
     void *obj_raw = obj;
     void *ctrl_raw = ctrl;
     dogcontrol_step_5(obj_raw, ctrl_raw, dt);
 }
 
-static inline void jfgDogStep10(JfgDogCtrlState *ctrl, s16 roll, s16 head_pitch, s16 head_yaw) {
+static inline void jfgDogStep10(Wave8ModsObjectsJfgDogCtrlState *ctrl, s16 roll, s16 head_pitch, s16 head_yaw) {
     void *ctrl_raw = ctrl;
     dogcontrol_step_10(ctrl_raw, roll, head_pitch, head_yaw);
 }
 
-static inline s16 jfgDogStep14(JfgDogCtrlState *ctrl, f32 *out_phase) {
+static inline s16 jfgDogStep14(Wave8ModsObjectsJfgDogCtrlState *ctrl, f32 *out_phase) {
     void *ctrl_raw = ctrl;
     return dogcontrol_step_14(ctrl_raw, out_phase);
 }
 
-static inline void jfgDogStep15(JfgDogActorObj *obj, JfgDogCtrlState *ctrl, s32 anim_state, f32 anim_phase) {
+static inline void jfgDogStep15(Wave8ModsObjectsJfgDogActorObjV2 *obj, Wave8ModsObjectsJfgDogCtrlState *ctrl, s32 anim_state, f32 anim_phase) {
     void *ctrl_raw = ctrl;
     dogcontrol_step_15(obj, ctrl_raw, anim_state, jfgDogF32ToS32Bits(anim_phase));
 }
 
 static inline s32 jfgDogControlGetManualAim(
-    JfgDogActorObj *obj,
-    JfgDogCtrlState *ctrl,
+    Wave8ModsObjectsJfgDogActorObjV2 *obj,
+    Wave8ModsObjectsJfgDogCtrlState *ctrl,
     s16 h_range,
     s16 v_range,
     s32 v_min,
@@ -542,8 +542,8 @@ static inline s32 jfgDogControlGetManualAim(
 }
 
 static inline void jfgDogControlWalkingBack(
-    JfgDogActorObj *obj,
-    JfgDogCtrlState *ctrl,
+    Wave8ModsObjectsJfgDogActorObjV2 *obj,
+    Wave8ModsObjectsJfgDogCtrlState *ctrl,
     f32 *stick_mag,
     s16 stick_yaw,
     s16 stop_yaw,

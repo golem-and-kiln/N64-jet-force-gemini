@@ -4,7 +4,7 @@
 #include "game_api.h"
 #include "subsystems/wave6a_mods_bosses_b12.h"
 
-static void mizarFireBallTriggerImpact(JfgMizarObj *fireball_obj, JfgMizarFireballState *state) {
+static void mizarFireBallTriggerImpact(Wave6aModsBossesJfgMizarObjV6 *fireball_obj, JfgMizarFireballState *state) {
     s32 *sfx_handles = jfgMizarFireballSfxHandles();
 
     if (gMod068_mizarinit_data_51 == 0) {
@@ -27,7 +27,7 @@ static void mizarFireBallTriggerImpact(JfgMizarObj *fireball_obj, JfgMizarFireba
 }
 
 void mizarinit_step_56(OpaquePtr obj_raw, OpaquePtr state_raw, s32 anim_id, s32 blend_bits) {
-    JfgMizarObj *mizar_obj = obj_raw;
+    Wave6aModsBossesJfgMizarObjV6 *mizar_obj = obj_raw;
 
     (void)state_raw;
 
@@ -38,8 +38,8 @@ void mizarinit_step_56(OpaquePtr obj_raw, OpaquePtr state_raw, s32 anim_id, s32 
 }
 
 void mizarinit_step_57(f32 obj_raw_f32, OpaquePtr state_raw, s32 unused_a2, f32 dt) {
-    JfgMizarObj *mizar_obj = jfgMizarObjFromStep57Arg(obj_raw_f32);
-    JfgMizarState *state = state_raw;
+    Wave6aModsBossesJfgMizarObjV6 *mizar_obj = jfgMizarObjFromStep57Arg(obj_raw_f32);
+    Wave6aModsBossesJfgMizarStateV8 *state = state_raw;
     s8 anim_id = mizar_obj->anim_id_3B;
     f32 anim_rate = ((anim_id >= 0) && (anim_id < JFG_MIZAR_ANIM_RATE_COUNT)) ? kMizarAnimRates[anim_id] : 0.0f;
     f32 prev_frame = mizar_obj->anim_frame;
@@ -340,7 +340,7 @@ s16 mizarinit_step_58(s16 current, s16 target, s16 step_rate, s32 dt_ticks) {
 }
 
 void mizarFireBallInit(OpaquePtr obj_raw, OpaquePtr setup_raw) {
-    JfgMizarObj *fireball_obj = obj_raw;
+    Wave6aModsBossesJfgMizarObjV6 *fireball_obj = obj_raw;
     const JfgMizarFireballSetup *setup = setup_raw;
     JfgMizarFireballState *state = fireball_obj->state_68;
     f32 base_radius = fireball_obj->def_40->model_info_50->radius_0C;
@@ -370,7 +370,7 @@ void mizarFireBallInit(OpaquePtr obj_raw, OpaquePtr setup_raw) {
 }
 
 void mizarFireBallControl(OpaquePtr obj_raw, s32 dt) {
-    JfgMizarObj *fireball_obj = obj_raw;
+    Wave6aModsBossesJfgMizarObjV6 *fireball_obj = obj_raw;
     JfgMizarFireballState *state = fireball_obj->state_68;
     f32 dt_f = (f32)dt;
     s8 phase;
@@ -390,7 +390,7 @@ void mizarFireBallControl(OpaquePtr obj_raw, s32 dt) {
             f32 dy = speed * fireball_obj->vel.y * dt_f;
             f32 dz = speed * fireball_obj->vel.z * dt_f;
             Vec3f next_pos;
-            JfgMizarIntersectHit intersect_hit;
+            Wave6aModsBossesJfgMizarIntersectHit intersect_hit;
 
             next_pos.x = fireball_obj->pos.x + dx;
             next_pos.y = fireball_obj->pos.y + dy;
@@ -480,7 +480,7 @@ void mizarFireBallControl(OpaquePtr obj_raw, s32 dt) {
 }
 
 void mizarFireBallDraw(BytePtr *dl_ptr, BytePtr *mtx_ptr_raw, s32 vtx_ptr_raw, OpaquePtr obj_raw) {
-    JfgMizarObj *fireball_obj = obj_raw;
+    Wave6aModsBossesJfgMizarObjV6 *fireball_obj = obj_raw;
     s8 sprite_idx = fireball_obj->sprite_idx_3A;
     BytePtr sprite_asset = fireball_obj->def_40->assets_AC[sprite_idx];
     f32 draw_scale;
@@ -509,7 +509,7 @@ void mizarFireBallDraw(BytePtr *dl_ptr, BytePtr *mtx_ptr_raw, s32 vtx_ptr_raw, O
 }
 
 void mizarEyeBeamInit(OpaquePtr obj_raw, OpaquePtr setup_raw) {
-    JfgMizarObj *beam_obj = obj_raw;
+    Wave6aModsBossesJfgMizarObjV6 *beam_obj = obj_raw;
     const JfgMizarEyeBeamSetup *setup = setup_raw;
     JfgMizarEyeBeamState *state = beam_obj->state_68;
     f32 dx = (f32)setup->target_x_0A - beam_obj->pos.x;
@@ -539,7 +539,7 @@ void mizarEyeBeamInit(OpaquePtr obj_raw, OpaquePtr setup_raw) {
 }
 
 void mizarEyeBeamControl(OpaquePtr obj_raw, s32 dt) {
-    JfgMizarObj *beam_obj = obj_raw;
+    Wave6aModsBossesJfgMizarObjV6 *beam_obj = obj_raw;
     JfgMizarEyeBeamState *state = beam_obj->state_68;
 
     if (state->phase_06 == 0) {
@@ -580,7 +580,7 @@ void mizarEyeBeamControl(OpaquePtr obj_raw, s32 dt) {
         }
 
         {
-            JfgMizarSparkDesc spark;
+            Wave6aModsBossesJfgMizarSparkDesc spark;
             s16 yaw = (s16)(beam_obj->rot_x - JFG_MIZAR_EYEBEAM_SPARK_YAW_OFFSET);
             f32 spark_scale = gMod068_mizarinit_data_135;
             s32 i;
@@ -604,7 +604,7 @@ void mizarEyeBeamControl(OpaquePtr obj_raw, s32 dt) {
 
         if (state->hit_state_04 == 1) {
             JfgMizarImpactSetup impact_setup;
-            JfgMizarObj *impact_obj;
+            Wave6aModsBossesJfgMizarObjV6 *impact_obj;
 
             impact_setup.type_id = JFG_MIZAR_EYEBEAM_IMPACT_OBJ_TYPE;
             impact_setup.reserved_02 = 0;

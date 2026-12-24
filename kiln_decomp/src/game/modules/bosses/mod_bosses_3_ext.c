@@ -175,7 +175,7 @@ void mantisrockInit(OpaquePtr obj_raw, OpaquePtr setup_raw) {
 
 void mantisrockControl(s16 *obj_rot_raw, s32 dt) {
     JfgBossObject *rock_obj = jfgBossObjFromS16(obj_rot_raw);
-    JfgBossHitbox *hitbox = rock_obj->hitbox;
+    Wave6aModsBossesJfgBossHitboxV2 *hitbox = rock_obj->hitbox;
     JfgMantisRockState *state = rock_obj->state;
     f32 dt_f = (f32)dt;
     s16 health = hitbox->health_06;

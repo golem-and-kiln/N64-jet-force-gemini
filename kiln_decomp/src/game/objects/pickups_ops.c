@@ -62,7 +62,7 @@ void trackUpdateFX(BytePtr *gdl_ptr) {
 void trackDraw(BytePtr *gdl_ptr, s32 *mtx_ptr, s32 *vtx_ptr, s32 *pol_ptr, s32 tick_delta) {
     s32 cam_count = (s32)mainGetNumberOfCameras();
     JfgLevelState *lvl;
-    JfgTrackData *trk;
+    Wave4bObjectsJfgTrackData *trk;
     JfgTrackTexHeader *water_tex;
     s32 step;
     s32 cam_idx;

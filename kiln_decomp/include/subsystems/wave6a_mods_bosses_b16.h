@@ -92,34 +92,34 @@ typedef enum JfgSlugBossPartIndex {
 } JfgSlugBossPartIndex;
 
 /* 52-byte mesh part record inside boss_obj->mesh->parts. */
-typedef struct JfgSlugBossMeshPart {
+typedef struct Wave6aModsBossesJfgSlugBossMeshPart {
     u8 reserved_00[0x2C];       /* 0x00..0x2B */
     s16 damage;                 /* 0x2C */
     u8 reserved_2E;             /* 0x2E */
     s8 flash_timer;             /* 0x2F */
     u8 flags;                   /* 0x30 */
     u8 reserved_31[0x03];       /* 0x31..0x33 */
-} JfgSlugBossMeshPart;
+} Wave6aModsBossesJfgSlugBossMeshPart;
 
-STATIC_ASSERT(sizeof(JfgSlugBossMeshPart) == 0x34, "JfgSlugBossMeshPart must be 52 bytes");
-STATIC_ASSERT(offsetof(JfgSlugBossMeshPart, damage) == 0x2C, "JfgSlugBossMeshPart.damage offset mismatch");
-STATIC_ASSERT(offsetof(JfgSlugBossMeshPart, flash_timer) == 0x2F, "JfgSlugBossMeshPart.flash_timer offset mismatch");
-STATIC_ASSERT(offsetof(JfgSlugBossMeshPart, flags) == 0x30, "JfgSlugBossMeshPart.flags offset mismatch");
+STATIC_ASSERT(sizeof(Wave6aModsBossesJfgSlugBossMeshPart) == 0x34, "JfgSlugBossMeshPart must be 52 bytes");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgSlugBossMeshPart, damage) == 0x2C, "JfgSlugBossMeshPart.damage offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgSlugBossMeshPart, flash_timer) == 0x2F, "JfgSlugBossMeshPart.flash_timer offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgSlugBossMeshPart, flags) == 0x30, "JfgSlugBossMeshPart.flags offset mismatch");
 
 /* Mesh header attached at boss_obj->mesh (0x4C). */
-typedef struct JfgSlugBossMesh {
+typedef struct Wave6aModsBossesJfgSlugBossMesh {
     u8 reserved_00[0x06];       /* 0x00..0x05 */
     s16 anim_param;             /* 0x06 */
     u8 reserved_08[0x2A];       /* 0x08..0x31 */
     s16 part_count;             /* 0x32 */
     u8 reserved_34[0x0C];       /* 0x34..0x3F */
-    JfgSlugBossMeshPart *parts; /* 0x40 */
-} JfgSlugBossMesh;
+    Wave6aModsBossesJfgSlugBossMeshPart *parts; /* 0x40 */
+} Wave6aModsBossesJfgSlugBossMesh;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgSlugBossMesh, anim_param) == 0x06, "JfgSlugBossMesh.anim_param offset mismatch");
-STATIC_ASSERT(offsetof(JfgSlugBossMesh, part_count) == 0x32, "JfgSlugBossMesh.part_count offset mismatch");
-STATIC_ASSERT(offsetof(JfgSlugBossMesh, parts) == 0x40, "JfgSlugBossMesh.parts offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgSlugBossMesh, anim_param) == 0x06, "JfgSlugBossMesh.anim_param offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgSlugBossMesh, part_count) == 0x32, "JfgSlugBossMesh.part_count offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgSlugBossMesh, parts) == 0x40, "JfgSlugBossMesh.parts offset mismatch");
 #endif
 
 /* 44-byte phase/movement controller at gMod149_maggotbombinit_bss_1. */
@@ -152,10 +152,10 @@ typedef struct JfgSlugBossChildState {
 STATIC_ASSERT(offsetof(JfgSlugBossChildState, mesh_param) == 0x2A, "JfgSlugBossChildState.mesh_param offset mismatch");
 STATIC_ASSERT(offsetof(JfgSlugBossChildState, mode) == 0x30, "JfgSlugBossChildState.mode offset mismatch");
 
-struct JfgSlugBossObj;
+struct Wave6aModsBossesJfgSlugBossObj;
 
 /* Main BTSB Slug Boss state block at boss_obj->state (0x68). */
-typedef struct JfgSlugBossState {
+typedef struct Wave6aModsBossesJfgSlugBossStateV2 {
     u8 reserved_00[0x02];            /* 0x00..0x01 */
     u8 flags_02;                     /* 0x02 */
     u8 reserved_03[0x07];            /* 0x03..0x09 */
@@ -167,69 +167,69 @@ typedef struct JfgSlugBossState {
     u8 reserved_12[0x08];            /* 0x12..0x19 */
     u8 status;                       /* 0x1A */
     u8 reserved_1B[0x09];            /* 0x1B..0x23 */
-    struct JfgSlugBossObj *child_obj;/* 0x24 */
+    struct Wave6aModsBossesJfgSlugBossObj *child_obj;/* 0x24 */
     u8 reserved_28[0x22];            /* 0x28..0x49 */
     u8 counter_4A;                   /* 0x4A */
     s8 boss_flag_4B;                      /* 0x4B */
     u8 reserved_4C[0x0E];            /* 0x4C..0x59 */
     u16 active_flags;                /* 0x5A */
     u8 reserved_5C[0x08];            /* 0x5C..0x63 */
-    struct JfgSlugBossObj *target_player; /* 0x64 */
+    struct Wave6aModsBossesJfgSlugBossObj *target_player; /* 0x64 */
     u8 reserved_68[0x38];            /* 0x68..0x9F */
     u16 pending_flags;               /* 0xA0 */
     u8 reserved_A2[0x02];            /* 0xA2..0xA3 */
     u16 flash_flags;                 /* 0xA4 */
     u8 reserved_A6[0x02];            /* 0xA6..0xA7 */
     JfgSlugBossPhaseCtrl *phase_ctrl;/* 0xA8 */
-} JfgSlugBossState;
+} Wave6aModsBossesJfgSlugBossStateV2;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgSlugBossState, anim_state) == 0x0A, "JfgSlugBossState.anim_state offset mismatch");
-STATIC_ASSERT(offsetof(JfgSlugBossState, target_yaw) == 0x10, "JfgSlugBossState.target_yaw offset mismatch");
-STATIC_ASSERT(offsetof(JfgSlugBossState, child_obj) == 0x24, "JfgSlugBossState.child_obj offset mismatch");
-STATIC_ASSERT(offsetof(JfgSlugBossState, active_flags) == 0x5A, "JfgSlugBossState.active_flags offset mismatch");
-STATIC_ASSERT(offsetof(JfgSlugBossState, target_player) == 0x64, "JfgSlugBossState.target_player offset mismatch");
-STATIC_ASSERT(offsetof(JfgSlugBossState, pending_flags) == 0xA0, "JfgSlugBossState.pending_flags offset mismatch");
-STATIC_ASSERT(offsetof(JfgSlugBossState, phase_ctrl) == 0xA8, "JfgSlugBossState.phase_ctrl offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgSlugBossStateV2, anim_state) == 0x0A, "JfgSlugBossState.anim_state offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgSlugBossStateV2, target_yaw) == 0x10, "JfgSlugBossState.target_yaw offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgSlugBossStateV2, child_obj) == 0x24, "JfgSlugBossState.child_obj offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgSlugBossStateV2, active_flags) == 0x5A, "JfgSlugBossState.active_flags offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgSlugBossStateV2, target_player) == 0x64, "JfgSlugBossState.target_player offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgSlugBossStateV2, pending_flags) == 0xA0, "JfgSlugBossState.pending_flags offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgSlugBossStateV2, phase_ctrl) == 0xA8, "JfgSlugBossState.phase_ctrl offset mismatch");
 #endif
 
 /* Slug boss / level object layout matching JfgObject. */
-typedef struct JfgSlugBossObj {
+typedef struct Wave6aModsBossesJfgSlugBossObj {
     s16 rot_x;                  /* 0x00 */
     u8 reserved_02[0x0A];       /* 0x02..0x0B */
     Vec3f pos;                  /* 0x0C..0x17 */
     u8 reserved_18[0x30];       /* 0x18..0x47 */
     s16 obj_type;               /* 0x48 */
     s16 model_id;               /* 0x4A */
-    JfgSlugBossMesh *mesh;      /* 0x4C */
+    Wave6aModsBossesJfgSlugBossMesh *mesh;      /* 0x4C */
     u8 reserved_50[0x18];       /* 0x50..0x67 */
     OpaquePtr state;            /* 0x68 */
     u8 reserved_6C[0x18];       /* 0x6C..0x83 */
     s32 runtime_flags;          /* 0x84 */
-} JfgSlugBossObj;
+} Wave6aModsBossesJfgSlugBossObj;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgSlugBossObj, pos) == 0x0C, "JfgSlugBossObj.pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgSlugBossObj, obj_type) == 0x48, "JfgSlugBossObj.obj_type offset mismatch");
-STATIC_ASSERT(offsetof(JfgSlugBossObj, mesh) == 0x4C, "JfgSlugBossObj.mesh offset mismatch");
-STATIC_ASSERT(offsetof(JfgSlugBossObj, state) == 0x68, "JfgSlugBossObj.state offset mismatch");
-STATIC_ASSERT(offsetof(JfgSlugBossObj, runtime_flags) == 0x84, "JfgSlugBossObj.runtime_flags offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgSlugBossObj, pos) == 0x0C, "JfgSlugBossObj.pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgSlugBossObj, obj_type) == 0x48, "JfgSlugBossObj.obj_type offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgSlugBossObj, mesh) == 0x4C, "JfgSlugBossObj.mesh offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgSlugBossObj, state) == 0x68, "JfgSlugBossObj.state offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgSlugBossObj, runtime_flags) == 0x84, "JfgSlugBossObj.runtime_flags offset mismatch");
 #endif
 
 /* Zero-cast ABI helpers for mod_bosses_8_ops.c. */
-static inline JfgSlugBossObj *jfgSlugObjFromBytes(BytePtr raw) {
-    return (JfgSlugBossObj *)(void *)raw;
+static inline Wave6aModsBossesJfgSlugBossObj *jfgSlugObjFromBytes(BytePtr raw) {
+    return (Wave6aModsBossesJfgSlugBossObj *)(void *)raw;
 }
 
-static inline JfgSlugBossObj *jfgSlugGetClosestPlayer(void) {
-    return (JfgSlugBossObj *)(intptr_t)squadsGetClosestPlayer();
+static inline Wave6aModsBossesJfgSlugBossObj *jfgSlugGetClosestPlayer(void) {
+    return (Wave6aModsBossesJfgSlugBossObj *)(intptr_t)squadsGetClosestPlayer();
 }
 
 static inline JfgSlugBossPhaseCtrl *jfgSlugPhaseCtrlGlobal(void) {
     return (JfgSlugBossPhaseCtrl *)(void *)&gMod149_maggotbombinit_bss_1;
 }
 
-static inline void jfgSlugEnsureNotTargetted(JfgSlugBossObj *obj) {
+static inline void jfgSlugEnsureNotTargetted(Wave6aModsBossesJfgSlugBossObj *obj) {
     objEnsureNotTargetted((s32)(intptr_t)obj);
 }
 

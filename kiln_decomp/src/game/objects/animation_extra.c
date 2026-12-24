@@ -16,7 +16,7 @@ static void objDrawTargetBox(s16 cx, s16 cy, s16 half, u8 color) {
 }
 
 static void objDrawLockonReticle(
-    const JfgAnimObject *obj,
+    const Wave4bObjectsJfgAnimObject *obj,
     s32 cam_idx,
     u8 lock_mode,
     s16 crosshair_half,
@@ -81,13 +81,13 @@ static void objDrawLockonReticle(
 
 s32 * objPrintModelObject(BytePtr *obj_raw) {
     OpaquePtr obj_opaque = obj_raw;
-    JfgAnimObject *obj = obj_opaque;
+    Wave4bObjectsJfgAnimObject *obj = obj_opaque;
     s32 cam_idx = camGetNo() & 3;
     s16 obj_type = obj->obj_type;
-    JfgModelInstance *model_inst;
-    JfgModelInstance *lod_inst;
-    JfgModelHeader *model_hdr;
-    JfgModelHeader *lod_hdr;
+    Wave4bObjectsJfgModelInstance *model_inst;
+    Wave4bObjectsJfgModelInstance *lod_inst;
+    Wave4bObjectsJfgModelHeader *model_hdr;
+    Wave4bObjectsJfgModelHeader *lod_hdr;
     JfgPlayerAnimState *player_state = NULL;
     OpaquePtr selected_dl;
     s32 had_tex_anim = 0;
@@ -265,7 +265,7 @@ s32 * objPrintModelObject(BytePtr *obj_raw) {
     if (obj->obj_type == JFG_OBJ_TYPE_PLAYER) {
         OpaquePtr inst_raw = model_inst;
         OpaquePtr char_opaque = mainGetGameCharacter((s32)player_state->cam_idx, (s32)player_state->skin_idx);
-        const JfgGameCharProfile *char_profile = char_opaque;
+        const Wave4bObjectsJfgGameCharProfile *char_profile = char_opaque;
         objects_helper_16(obj_raw, inst_raw, model_hdr, (s32)char_profile->gun_part_index, player_state->gun_mtx);
     } else if ((obj->obj_type == JFG_OBJ_TYPE_VEHICLE_OR_MECH) && (obj->attach_ptr != NULL)) {
         OpaquePtr inst_raw = model_inst;
@@ -306,7 +306,7 @@ s32 * objPrintModelObject(BytePtr *obj_raw) {
 }
 
 void objPrintObject(BytePtr *dl_ptr, BytePtr *mtx_ptr, BytePtr *vtx_ptr, OpaquePtr obj_raw) {
-    const JfgAnimObject *obj = obj_raw;
+    const Wave4bObjectsJfgAnimObject *obj = obj_raw;
 
     if ((obj->flags_06 & JFG_OBJ_FLAG_HIDDEN_MASK) == 0) {
         s32 *obj_words = obj_raw;

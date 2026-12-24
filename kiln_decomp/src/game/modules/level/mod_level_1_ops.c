@@ -7,9 +7,9 @@
 void hitBridgeInit(OpaquePtr obj_raw, OpaquePtr setup_raw) {
     JfgBridgeObject *obj = obj_raw;
     const JfgBridgeSetup *setup = setup_raw;
-    JfgBridgeModelInst *model_inst;
+    Wave5ModsSmallJfgBridgeModelInst *model_inst;
     JfgBridgeState *bridge;
-    JfgBridgeModelDef *model_def;
+    Wave5ModsSmallJfgBridgeModelDef *model_def;
     JfgBridgeVertex10 *vtx_buf0;
     JfgBridgeVertex10 *vtx_buf1;
     s16 max_x = 0;

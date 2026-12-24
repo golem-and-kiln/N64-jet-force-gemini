@@ -123,16 +123,16 @@ STATIC_ASSERT(offsetof(JfgMizarColourCycle, table) == 0x0C, "JfgMizarColourCycle
 #endif
 
 /* 10-byte material/vertex color slot in model_inst->colors_04. */
-typedef struct JfgMizarColorEntry {
+typedef struct Wave6aModsBossesJfgMizarColorEntry {
     u8 reserved_00[0x06];       /* 0x00..0x05 */
     u8 r;                       /* 0x06 */
     u8 g;                       /* 0x07 */
     u8 b;                       /* 0x08 */
     u8 a;                       /* 0x09 */
-} JfgMizarColorEntry;
+} Wave6aModsBossesJfgMizarColorEntry;
 
-STATIC_ASSERT(sizeof(JfgMizarColorEntry) == 0x0A, "JfgMizarColorEntry must be 10 bytes");
-STATIC_ASSERT(offsetof(JfgMizarColorEntry, r) == 0x06, "JfgMizarColorEntry.r offset mismatch");
+STATIC_ASSERT(sizeof(Wave6aModsBossesJfgMizarColorEntry) == 0x0A, "JfgMizarColorEntry must be 10 bytes");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarColorEntry, r) == 0x06, "JfgMizarColorEntry.r offset mismatch");
 
 /* 12-byte collision sphere entry in model_def->spheres_34. */
 typedef struct JfgMizarModelSphere {
@@ -157,60 +157,60 @@ STATIC_ASSERT(offsetof(JfgMizarModelDef, spheres_34) == 0x34, "JfgMizarModelDef.
 #endif
 
 /* Model/animation instance referenced by mizar_obj->model_insts[idx]. */
-typedef struct JfgMizarModelInst {
+typedef struct Wave6aModsBossesJfgMizarModelInstV2 {
     JfgMizarModelDef *model_00;    /* 0x00 */
-    JfgMizarColorEntry *colors_04; /* 0x04 */
+    Wave6aModsBossesJfgMizarColorEntry *colors_04; /* 0x04 */
     u8 reserved_08[0x60];          /* 0x08..0x67 */
     Vec3f *anim_base_68;           /* 0x68 */
     Vec3f *anim_mats_6C;           /* 0x6C */
-} JfgMizarModelInst;
+} Wave6aModsBossesJfgMizarModelInstV2;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgMizarModelInst, colors_04) == 0x04, "JfgMizarModelInst.colors_04 offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarModelInst, anim_base_68) == 0x68, "JfgMizarModelInst.anim_base_68 offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarModelInst, anim_mats_6C) == 0x6C, "JfgMizarModelInst.anim_mats_6C offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarModelInstV2, colors_04) == 0x04, "JfgMizarModelInst.colors_04 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarModelInstV2, anim_base_68) == 0x68, "JfgMizarModelInst.anim_base_68 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarModelInstV2, anim_mats_6C) == 0x6C, "JfgMizarModelInst.anim_mats_6C offset mismatch");
 #endif
 
 /* 52-byte mesh part entry inside obj->mesh_ptr->parts_40. */
-typedef struct JfgMizarMeshPart {
+typedef struct Wave6aModsBossesJfgMizarMeshPartV2 {
     u8 reserved_00[0x24];       /* 0x00..0x23 */
     f32 scale_24;               /* 0x24 */
     u8 reserved_28[0x07];       /* 0x28..0x2E */
     s8 alpha_2F;                /* 0x2F */
     u8 flags_30;                /* 0x30 */
     u8 reserved_31[0x03];       /* 0x31..0x33 */
-} JfgMizarMeshPart;
+} Wave6aModsBossesJfgMizarMeshPartV2;
 
-STATIC_ASSERT(sizeof(JfgMizarMeshPart) == 0x34, "JfgMizarMeshPart must be 52 bytes");
-STATIC_ASSERT(offsetof(JfgMizarMeshPart, scale_24) == 0x24, "JfgMizarMeshPart.scale_24 offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarMeshPart, alpha_2F) == 0x2F, "JfgMizarMeshPart.alpha_2F offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarMeshPart, flags_30) == 0x30, "JfgMizarMeshPart.flags_30 offset mismatch");
+STATIC_ASSERT(sizeof(Wave6aModsBossesJfgMizarMeshPartV2) == 0x34, "JfgMizarMeshPart must be 52 bytes");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarMeshPartV2, scale_24) == 0x24, "JfgMizarMeshPart.scale_24 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarMeshPartV2, alpha_2F) == 0x2F, "JfgMizarMeshPart.alpha_2F offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarMeshPartV2, flags_30) == 0x30, "JfgMizarMeshPart.flags_30 offset mismatch");
 
 /* Mesh header at mizar_obj->mesh_ptr. */
-typedef struct JfgMizarMesh {
+typedef struct Wave6aModsBossesJfgMizarMesh {
     u8 reserved_00[0x40];       /* 0x00..0x3F */
-    JfgMizarMeshPart *parts_40; /* 0x40 */
-} JfgMizarMesh;
+    Wave6aModsBossesJfgMizarMeshPartV2 *parts_40; /* 0x40 */
+} Wave6aModsBossesJfgMizarMesh;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgMizarMesh, parts_40) == 0x40, "JfgMizarMesh.parts_40 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarMesh, parts_40) == 0x40, "JfgMizarMesh.parts_40 offset mismatch");
 #endif
 
 /* 12-byte static limb configuration entry at gMod068_mizarinit_data_15. */
-typedef struct JfgMizarLimbConfig {
+typedef struct Wave6aModsBossesJfgMizarLimbConfig {
     s16 bone_idx;               /* 0x00 */
     s16 reserved_02;            /* 0x02 */
     s16 hit_part_start;         /* 0x04 */
     s16 hit_part_end;           /* 0x06 */
     s32 reserved_08;            /* 0x08 */
-} JfgMizarLimbConfig;
+} Wave6aModsBossesJfgMizarLimbConfig;
 
-STATIC_ASSERT(sizeof(JfgMizarLimbConfig) == 0x0C, "JfgMizarLimbConfig must be 12 bytes");
-STATIC_ASSERT(offsetof(JfgMizarLimbConfig, hit_part_start) == 0x04, "JfgMizarLimbConfig.hit_part_start offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarLimbConfig, hit_part_end) == 0x06, "JfgMizarLimbConfig.hit_part_end offset mismatch");
+STATIC_ASSERT(sizeof(Wave6aModsBossesJfgMizarLimbConfig) == 0x0C, "JfgMizarLimbConfig must be 12 bytes");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarLimbConfig, hit_part_start) == 0x04, "JfgMizarLimbConfig.hit_part_start offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarLimbConfig, hit_part_end) == 0x06, "JfgMizarLimbConfig.hit_part_end offset mismatch");
 
 /* 32-byte per-limb runtime state entry at gMod068_mizarinit_bss_18. */
-typedef struct JfgMizarLimbState {
+typedef struct Wave6aModsBossesJfgMizarLimbState {
     s16 target_rot_x;           /* 0x00 */
     s16 target_rot_y;           /* 0x02 */
     s16 target_rot_z;           /* 0x04 */
@@ -224,15 +224,15 @@ typedef struct JfgMizarLimbState {
     f32 rot_x_decay;            /* 0x14 */
     f32 rot_y_decay;            /* 0x18 */
     f32 rot_z_decay;            /* 0x1C */
-} JfgMizarLimbState;
+} Wave6aModsBossesJfgMizarLimbState;
 
-STATIC_ASSERT(sizeof(JfgMizarLimbState) == 0x20, "JfgMizarLimbState must be 32 bytes");
-STATIC_ASSERT(offsetof(JfgMizarLimbState, cur_rot_x) == 0x06, "JfgMizarLimbState.cur_rot_x offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarLimbState, scale) == 0x0C, "JfgMizarLimbState.scale offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarLimbState, hit_enabled) == 0x13, "JfgMizarLimbState.hit_enabled offset mismatch");
+STATIC_ASSERT(sizeof(Wave6aModsBossesJfgMizarLimbState) == 0x20, "JfgMizarLimbState must be 32 bytes");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarLimbState, cur_rot_x) == 0x06, "JfgMizarLimbState.cur_rot_x offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarLimbState, scale) == 0x0C, "JfgMizarLimbState.scale offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarLimbState, hit_enabled) == 0x13, "JfgMizarLimbState.hit_enabled offset mismatch");
 
 /* Main Mizar boss runtime state block (mizar_obj->state). */
-typedef struct JfgMizarState {
+typedef struct Wave6aModsBossesJfgMizarStateV7 {
     u8 reserved_00[0x10];       /* 0x00..0x0F */
     f32 timer_10;               /* 0x10 */
     u8 reserved_14[0x08];       /* 0x14..0x1B */
@@ -289,24 +289,24 @@ typedef struct JfgMizarState {
     s16 flags_BC;               /* 0xBC */
     u8 reserved_BE[0x0A];       /* 0xBE..0xC7 */
     s32 frame_damage_C8;        /* 0xC8 */
-} JfgMizarState;
+} Wave6aModsBossesJfgMizarStateV7;
 
-STATIC_ASSERT(offsetof(JfgMizarState, timer_10) == 0x10, "JfgMizarState.timer_10 offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, trigger_mask_1C) == 0x1C, "JfgMizarState.trigger_mask_1C offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, accel_y_3C) == 0x3C, "JfgMizarState.accel_y_3C offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, flags_48) == 0x48, "JfgMizarState.flags_48 offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, shield_active_82) == 0x82, "JfgMizarState.shield_active_82 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV7, timer_10) == 0x10, "JfgMizarState.timer_10 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV7, trigger_mask_1C) == 0x1C, "JfgMizarState.trigger_mask_1C offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV7, accel_y_3C) == 0x3C, "JfgMizarState.accel_y_3C offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV7, flags_48) == 0x48, "JfgMizarState.flags_48 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV7, shield_active_82) == 0x82, "JfgMizarState.shield_active_82 offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgMizarState, active_colour_cycle_84) == 0x84, "JfgMizarState.active_colour_cycle_84 offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, colour_cycle_id_88) == 0x88, "JfgMizarState.colour_cycle_id_88 offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, rot_y_9A) == 0x9A, "JfgMizarState.rot_y_9A offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, main_state_AA) == 0xAA, "JfgMizarState.main_state_AA offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, flags_BC) == 0xBC, "JfgMizarState.flags_BC offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, frame_damage_C8) == 0xC8, "JfgMizarState.frame_damage_C8 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV7, active_colour_cycle_84) == 0x84, "JfgMizarState.active_colour_cycle_84 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV7, colour_cycle_id_88) == 0x88, "JfgMizarState.colour_cycle_id_88 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV7, rot_y_9A) == 0x9A, "JfgMizarState.rot_y_9A offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV7, main_state_AA) == 0xAA, "JfgMizarState.main_state_AA offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV7, flags_BC) == 0xBC, "JfgMizarState.flags_BC offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV7, frame_damage_C8) == 0xC8, "JfgMizarState.frame_damage_C8 offset mismatch");
 #endif
 
 /* Mizar boss object layout matching JfgObject offsets. */
-typedef struct JfgMizarObj {
+typedef struct Wave6aModsBossesJfgMizarObjV5 {
     s16 rot_x;                      /* 0x00 */
     s16 rot_y;                      /* 0x02 */
     s16 rot_z;                      /* 0x04 */
@@ -322,25 +322,25 @@ typedef struct JfgMizarObj {
     s8 anim_id;                     /* 0x3B */
     OpaquePtr sub_data;             /* 0x3C */
     u8 reserved_40[0x0C];           /* 0x40..0x4B */
-    JfgMizarMesh *mesh_ptr;         /* 0x4C */
+    Wave6aModsBossesJfgMizarMesh *mesh_ptr;         /* 0x4C */
     u8 reserved_50[0x04];           /* 0x50..0x53 */
     f32 *light_intensity_ptr;       /* 0x54 */
     u8 reserved_58[0x10];           /* 0x58..0x67 */
     OpaquePtr state;                /* 0x68 */
-    JfgMizarModelInst **model_insts; /* 0x6C */
+    Wave6aModsBossesJfgMizarModelInstV2 **model_insts; /* 0x6C */
     u8 reserved_70[0x2F];           /* 0x70..0x9E */
     u8 colour_cycle_flag_9F;        /* 0x9F */
-} JfgMizarObj;
+} Wave6aModsBossesJfgMizarObjV5;
 
-STATIC_ASSERT(offsetof(JfgMizarObj, pos) == 0x0C, "JfgMizarObj.pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarObj, vel_x) == 0x1C, "JfgMizarObj.vel_x offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarObj, model_idx) == 0x3A, "JfgMizarObj.model_idx offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarObjV5, pos) == 0x0C, "JfgMizarObj.pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarObjV5, vel_x) == 0x1C, "JfgMizarObj.vel_x offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarObjV5, model_idx) == 0x3A, "JfgMizarObj.model_idx offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgMizarObj, sub_data) == 0x3C, "JfgMizarObj.sub_data offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarObj, mesh_ptr) == 0x4C, "JfgMizarObj.mesh_ptr offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarObj, light_intensity_ptr) == 0x54, "JfgMizarObj.light_intensity_ptr offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarObj, model_insts) == 0x6C, "JfgMizarObj.model_insts offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarObj, colour_cycle_flag_9F) == 0x9F, "JfgMizarObj.colour_cycle_flag_9F offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarObjV5, sub_data) == 0x3C, "JfgMizarObj.sub_data offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarObjV5, mesh_ptr) == 0x4C, "JfgMizarObj.mesh_ptr offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarObjV5, light_intensity_ptr) == 0x54, "JfgMizarObj.light_intensity_ptr offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarObjV5, model_insts) == 0x6C, "JfgMizarObj.model_insts offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarObjV5, colour_cycle_flag_9F) == 0x9F, "JfgMizarObj.colour_cycle_flag_9F offset mismatch");
 #endif
 
 /* 36-byte spark descriptor passed to sparkAdd(). */
@@ -362,7 +362,7 @@ STATIC_ASSERT(offsetof(JfgMizarSparkDesc, pos) == 0x08, "JfgMizarSparkDesc.pos o
 STATIC_ASSERT(offsetof(JfgMizarSparkDesc, color_a) == 0x1C, "JfgMizarSparkDesc.color_a offset mismatch");
 
 /* 44-byte debris setup descriptor passed to objSetupObject() in mizarinit_step_50. */
-typedef struct JfgMizarDebrisSetup {
+typedef struct Wave6aModsBossesJfgMizarDebrisSetup {
     s16 type_id;                /* 0x00 */
     u8 flags_02;                /* 0x02 */
     u8 flags_03;                /* 0x03 */
@@ -377,11 +377,11 @@ typedef struct JfgMizarDebrisSetup {
     f32 scale_y;                /* 0x20 */
     f32 speed;                  /* 0x24 */
     f32 gravity;                /* 0x28 */
-} JfgMizarDebrisSetup;
+} Wave6aModsBossesJfgMizarDebrisSetup;
 
-STATIC_ASSERT(sizeof(JfgMizarDebrisSetup) == 0x2C, "JfgMizarDebrisSetup must be 44 bytes");
-STATIC_ASSERT(offsetof(JfgMizarDebrisSetup, dir) == 0x10, "JfgMizarDebrisSetup.dir offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarDebrisSetup, gravity) == 0x28, "JfgMizarDebrisSetup.gravity offset mismatch");
+STATIC_ASSERT(sizeof(Wave6aModsBossesJfgMizarDebrisSetup) == 0x2C, "JfgMizarDebrisSetup must be 44 bytes");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarDebrisSetup, dir) == 0x10, "JfgMizarDebrisSetup.dir offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarDebrisSetup, gravity) == 0x28, "JfgMizarDebrisSetup.gravity offset mismatch");
 
 /* 48-byte detached wing-bit setup descriptor passed to mizarHandBitInit(). */
 typedef struct JfgMizarHandBitSetup {
@@ -408,7 +408,7 @@ STATIC_ASSERT(offsetof(JfgMizarHandBitSetup, mtx_array_2C) == 0x2C, "JfgMizarHan
 #endif
 
 /* 44-byte eye-beam projectile setup descriptor passed to objSetupObject() in mizarinit_step_41. */
-typedef struct JfgMizarBeamSetup {
+typedef struct Wave6aModsBossesJfgMizarBeamSetup {
     s16 type_id;                /* 0x00 */
     u8 flags_02;                /* 0x02 */
     u8 flags_03;                /* 0x03 */
@@ -427,12 +427,12 @@ typedef struct JfgMizarBeamSetup {
     f32 total_duration;         /* 0x20 */
     Vec3f *bone_pos;            /* 0x24 */
     OpaquePtr owner_obj;        /* 0x28 */
-} JfgMizarBeamSetup;
+} Wave6aModsBossesJfgMizarBeamSetup;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(sizeof(JfgMizarBeamSetup) == 0x2C, "JfgMizarBeamSetup must be 44 bytes");
-STATIC_ASSERT(offsetof(JfgMizarBeamSetup, base_duration) == 0x18, "JfgMizarBeamSetup.base_duration offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarBeamSetup, owner_obj) == 0x28, "JfgMizarBeamSetup.owner_obj offset mismatch");
+STATIC_ASSERT(sizeof(Wave6aModsBossesJfgMizarBeamSetup) == 0x2C, "JfgMizarBeamSetup must be 44 bytes");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarBeamSetup, base_duration) == 0x18, "JfgMizarBeamSetup.base_duration offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarBeamSetup, owner_obj) == 0x28, "JfgMizarBeamSetup.owner_obj offset mismatch");
 #endif
 
 /* 12-byte minion spawn setup descriptor passed to objSetupObject() in mizarinit_step_42. */
@@ -488,8 +488,8 @@ static inline s16 *mizarWordAsS16Ptr(s32 *word_ptr) {
     return (s16 *)(void *)word_ptr;
 }
 
-static inline JfgMizarObj *mizarGetPlayerObj(s32 player_idx) {
-    return (JfgMizarObj *)(uintptr_t)(u32)objGetPlayerNo(player_idx);
+static inline Wave6aModsBossesJfgMizarObjV5 *mizarGetPlayerObj(s32 player_idx) {
+    return (Wave6aModsBossesJfgMizarObjV5 *)(uintptr_t)(u32)objGetPlayerNo(player_idx);
 }
 
 static inline JfgMizarColourCycle *mizarGetColourCycleById(s16 cycle_id) {
@@ -507,12 +507,12 @@ static inline JfgMizarColourCycle *mizarGetColourCycleById(s16 cycle_id) {
     }
 }
 
-static inline const JfgMizarLimbConfig *mizarGetLimbConfigs(void) {
-    return (const JfgMizarLimbConfig *)(const void *)&gMod068_mizarinit_data_15;
+static inline const Wave6aModsBossesJfgMizarLimbConfig *mizarGetLimbConfigs(void) {
+    return (const Wave6aModsBossesJfgMizarLimbConfig *)(const void *)&gMod068_mizarinit_data_15;
 }
 
-static inline JfgMizarLimbState *mizarGetLimbStates(void) {
-    return (JfgMizarLimbState *)(void *)&gMod068_mizarinit_bss_18;
+static inline Wave6aModsBossesJfgMizarLimbState *mizarGetLimbStates(void) {
+    return (Wave6aModsBossesJfgMizarLimbState *)(void *)&gMod068_mizarinit_bss_18;
 }
 
 static inline const f32 *mizarGetPartBaseScales(void) {
@@ -555,17 +555,17 @@ static inline OpaquePtr mizarGetWingBMtxArray(void) {
     return &gMod068_mizarinit_bss_8;
 }
 
-static inline JfgMizarObj *mizarSetupBeamObj(JfgMizarBeamSetup *setup) {
+static inline Wave6aModsBossesJfgMizarObjV5 *mizarSetupBeamObj(Wave6aModsBossesJfgMizarBeamSetup *setup) {
     OpaquePtr raw = objSetupObject((s16 *)(void *)setup, 1);
     return raw;
 }
 
-static inline JfgMizarObj *mizarSetupDebrisObj(JfgMizarDebrisSetup *setup) {
+static inline Wave6aModsBossesJfgMizarObjV5 *mizarSetupDebrisObj(Wave6aModsBossesJfgMizarDebrisSetup *setup) {
     OpaquePtr raw = objSetupObject((s16 *)(void *)setup, 1);
     return raw;
 }
 
-static inline JfgMizarObj *mizarSetupMinionObj(JfgMizarMinionSetup *setup) {
+static inline Wave6aModsBossesJfgMizarObjV5 *mizarSetupMinionObj(JfgMizarMinionSetup *setup) {
     OpaquePtr raw = objSetupObject((s16 *)(void *)setup, 1);
     return raw;
 }
@@ -575,7 +575,7 @@ static inline void mizarInitHandBit(OpaquePtr bit_obj, JfgMizarHandBitSetup *set
 }
 
 static inline u32 mizarQueryTrackIntersect(
-    JfgMizarObj *obj,
+    Wave6aModsBossesJfgMizarObjV5 *obj,
     Vec3f *next_pos,
     Vec3f *prev_positions,
     Vec3f *cur_positions,
@@ -607,7 +607,7 @@ static inline u32 mizarQueryTrackIntersect(
  * and mizarinit_step_44; the binary passes $a0 (mizar_obj) straight through
  * to mizarinit_step_56 with anim_id 0x24 / 0x2E and blend 0.
  */
-static inline void mizarCallStep56WithoutObj(JfgMizarState *state, s32 anim_id) {
+static inline void mizarCallStep56WithoutObj(Wave6aModsBossesJfgMizarStateV7 *state, s32 anim_id) {
     (void)state;
     mizarinit_step_56((OpaquePtr)(intptr_t)anim_id, NULL, 0, 0);
 }

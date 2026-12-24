@@ -5,10 +5,10 @@
 #include "subsystems/wave7_mods_ai_b01.h"
 
 void sidekickpadControl(OpaquePtr pad_obj_raw, s32 frame_delta) {
-    JfgSidekickPadObj *pad_obj = pad_obj_raw;
-    JfgSidekickPadState *pad_state = jfgAiPadState(pad_obj);
-    JfgSidekickPadObj *player_obj = jfgAiGetPlayerObj(0);
-    JfgSidekickPlayerState *player_state = jfgAiPadPlayerState(player_obj);
+    Wave7ModsAiJfgSidekickPadObj *pad_obj = pad_obj_raw;
+    Wave7ModsAiJfgSidekickPadState *pad_state = jfgAiPadState(pad_obj);
+    Wave7ModsAiJfgSidekickPadObj *player_obj = jfgAiGetPlayerObj(0);
+    Wave7ModsAiJfgSidekickPlayerState *player_state = jfgAiPadPlayerState(player_obj);
     JfgSidekickGameChar *game_char = jfgAiGetGameCharacter(player_state->player_no, player_state->char_slot);
     u16 pressed = joyGetPressed((s32)player_state->player_no);
     u8 cur_menu_state;
@@ -153,7 +153,7 @@ void sidekickpadControl(OpaquePtr pad_obj_raw, s32 frame_delta) {
             mainPauseDisable(JFG_ROBOT_PAUSE_DISABLE_FRAMES);
             pad_state->fade_timer = (s8)(pad_state->fade_timer - frame_delta);
             if (pad_state->fade_timer <= 0) {
-                JfgSidekickPlayerState *active_player = pad_state->active_player;
+                Wave7ModsAiJfgSidekickPlayerState *active_player = pad_state->active_player;
 
                 active_player->robot_mode = JFG_ROBOT_MODE_EXIT;
                 player_state = active_player;
@@ -177,7 +177,7 @@ void sidekickpadControl(OpaquePtr pad_obj_raw, s32 frame_delta) {
             }
             break;
         case JFG_SIDEKICK_STATE_IN_MISSION: {
-            JfgSidekickPlayerState *active_player = pad_state->active_player;
+            Wave7ModsAiJfgSidekickPlayerState *active_player = pad_state->active_player;
             u8 robot_mode = active_player->robot_mode;
 
             if (robot_mode == JFG_ROBOT_MODE_NONE) {
@@ -336,8 +336,8 @@ void sidekickpadControl(OpaquePtr pad_obj_raw, s32 frame_delta) {
 }
 
 void sidekickpadFree(OpaquePtr pad_obj_raw) {
-    JfgSidekickPadObj *pad_obj = pad_obj_raw;
-    JfgSidekickPadState *pad_state = jfgAiPadState(pad_obj);
+    Wave7ModsAiJfgSidekickPadObj *pad_obj = pad_obj_raw;
+    Wave7ModsAiJfgSidekickPadState *pad_state = jfgAiPadState(pad_obj);
 
     if (gMod022_sidekickpadfree_data_8 != NULL) {
         objFreeObject(gMod022_sidekickpadfree_data_8);

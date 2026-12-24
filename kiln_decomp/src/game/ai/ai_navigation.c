@@ -96,7 +96,7 @@ s32 wakeSetupRipple(OpaquePtr obj_raw, s32 ripple_buf_addr) {
     s32 total_size = align_pad + mmAlign4((s32)sizeof(JfgWakeRipple));
     JfgWakeRipple *ripple = wakeRippleAtAddress(ripple_buf_addr + align_pad);
     JfgWakeObjDef *obj_def = obj->rom_def;
-    JfgTextureHeader *tex;
+    Wave2MemAiJfgTextureHeader *tex;
     s16 tex_w;
     s16 tex_h;
     s32 buf_idx;

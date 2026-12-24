@@ -83,7 +83,7 @@ void modFreeAnim(BytePtr anim_raw) {
 
 void modGenAnimMatrices(BytePtr inst_raw, OpaquePtr model_raw, OpaquePtr obj_raw, f32 squash_y, f32 trans_y) {
     OpaquePtr inst_opaque = inst_raw;
-    JfgModelInstance *inst = inst_opaque;
+    Wave3aCamLvlJfgModelInstance *inst = inst_opaque;
     JfgModelDef *model = model_raw;
     JfgObject *obj = obj_raw;
     const JfgTransform *obj_transform = obj_raw;

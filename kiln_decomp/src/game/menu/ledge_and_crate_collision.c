@@ -12,8 +12,8 @@ s32 hitGetLedgeCrossed(OpaquePtr start_pos_raw, OpaquePtr end_pos_raw, OpaquePtr
     const s16 *polylist_tris = hitGetPolylistTris();
     s32 active_obj_word = 0;
     JfgHitModel *model = NULL;
-    JfgHitModelInst *model_inst = NULL;
-    JfgHitCollisionData *hit_data = NULL;
+    Wave3bMenuRenderJfgHitModelInstV3 *model_inst = NULL;
+    Wave3bMenuRenderJfgHitCollisionData *hit_data = NULL;
     Vec3f local_start = {0.0f, 0.0f, 0.0f};
     Vec3f local_delta = {0.0f, 0.0f, 0.0f};
     s32 crossing_side = 0;
@@ -23,8 +23,8 @@ s32 hitGetLedgeCrossed(OpaquePtr start_pos_raw, OpaquePtr end_pos_raw, OpaquePtr
         s32 entry_word = polylist_objs[poly_idx];
 
         if (entry_word > 0) {
-            JfgHitObject *obj = hitDecodePolylistObj(entry_word, &active_obj_word);
-            JfgHitObjState *obj_state = obj->hit_state;
+            Wave3bMenuRenderJfgHitObjectV2 *obj = hitDecodePolylistObj(entry_word, &active_obj_word);
+            Wave3bMenuRenderJfgHitObjState *obj_state = obj->hit_state;
             Vec3f local_end = {0.0f, 0.0f, 0.0f};
             Mtx44 *inv_mtx;
 
@@ -42,9 +42,9 @@ s32 hitGetLedgeCrossed(OpaquePtr start_pos_raw, OpaquePtr end_pos_raw, OpaquePtr
         } else if ((model != NULL) && (model_inst != NULL) && (hit_data != NULL)) {
             s16 tri_idx = polylist_tris[poly_idx];
             s16 batch_idx = polylist_batches[poly_idx];
-            const JfgHitTri *tri = &model->triangles[tri_idx];
-            const JfgHitBatch *batch = &model->batches[batch_idx];
-            const JfgHitVertex *vtx_base = &model_inst->vertices[batch->vtx_start];
+            const Wave3bMenuRenderJfgHitTriV2 *tri = &model->triangles[tri_idx];
+            const Wave3bMenuRenderJfgHitBatch *batch = &model->batches[batch_idx];
+            const Wave3bMenuRenderJfgHitVertexV2 *vtx_base = &model_inst->vertices[batch->vtx_start];
             u8 ledge_mask = (u8)(hit_data->tri_flags[tri_idx] >> JFG_HIT_LEDGE_SHIFT);
 
             if ((ledge_mask & JFG_HIT_LEDGE_EDGE_MASK) != 0U) {
@@ -52,8 +52,8 @@ s32 hitGetLedgeCrossed(OpaquePtr start_pos_raw, OpaquePtr end_pos_raw, OpaquePtr
 
                 for (edge_idx = 0; edge_idx < 3; edge_idx++) {
                     s32 next_edge;
-                    const JfgHitVertex *v0_raw;
-                    const JfgHitVertex *v1_raw;
+                    const Wave3bMenuRenderJfgHitVertexV2 *v0_raw;
+                    const Wave3bMenuRenderJfgHitVertexV2 *v1_raw;
                     f32 v0_x;
                     f32 v0_y;
                     f32 v0_z;
@@ -151,8 +151,8 @@ s32 hitGetAdjacentLedge(OpaquePtr ledge_raw, OpaquePtr out_ledge_raw) {
     s32 target_v1_y = (s32)ledge->v1.y;
     s32 target_v1_z = (s32)ledge->v1.z;
     JfgHitModel *model = NULL;
-    JfgHitModelInst *model_inst = NULL;
-    JfgHitCollisionData *hit_data = NULL;
+    Wave3bMenuRenderJfgHitModelInstV3 *model_inst = NULL;
+    Wave3bMenuRenderJfgHitCollisionData *hit_data = NULL;
     s32 found = 0;
     s32 poly_idx;
 
@@ -160,8 +160,8 @@ s32 hitGetAdjacentLedge(OpaquePtr ledge_raw, OpaquePtr out_ledge_raw) {
         s32 entry_word = polylist_objs[poly_idx];
 
         if (entry_word > 0) {
-            JfgHitObject *obj = hitDecodePolylistObj(entry_word, NULL);
-            JfgHitObjState *obj_state = obj->hit_state;
+            Wave3bMenuRenderJfgHitObjectV2 *obj = hitDecodePolylistObj(entry_word, NULL);
+            Wave3bMenuRenderJfgHitObjState *obj_state = obj->hit_state;
 
             model_inst = obj->models[obj_state->model_slot];
             model = model_inst->model;
@@ -169,9 +169,9 @@ s32 hitGetAdjacentLedge(OpaquePtr ledge_raw, OpaquePtr out_ledge_raw) {
         } else if ((model != NULL) && (model_inst != NULL) && (hit_data != NULL)) {
             s16 tri_idx = polylist_tris[poly_idx];
             s16 batch_idx = polylist_batches[poly_idx];
-            const JfgHitTri *tri = &model->triangles[tri_idx];
-            const JfgHitBatch *batch = &model->batches[batch_idx];
-            const JfgHitVertex *vtx_base = &model_inst->vertices[batch->vtx_start];
+            const Wave3bMenuRenderJfgHitTriV2 *tri = &model->triangles[tri_idx];
+            const Wave3bMenuRenderJfgHitBatch *batch = &model->batches[batch_idx];
+            const Wave3bMenuRenderJfgHitVertexV2 *vtx_base = &model_inst->vertices[batch->vtx_start];
             u8 ledge_mask = (u8)(hit_data->tri_flags[tri_idx] >> JFG_HIT_LEDGE_SHIFT);
 
             if ((ledge_mask & JFG_HIT_LEDGE_EDGE_MASK) != 0U) {
@@ -179,8 +179,8 @@ s32 hitGetAdjacentLedge(OpaquePtr ledge_raw, OpaquePtr out_ledge_raw) {
 
                 for (edge_idx = 0; edge_idx < 3; edge_idx++) {
                     s32 next_edge;
-                    const JfgHitVertex *v0_raw;
-                    const JfgHitVertex *v1_raw;
+                    const Wave3bMenuRenderJfgHitVertexV2 *v0_raw;
+                    const Wave3bMenuRenderJfgHitVertexV2 *v1_raw;
                     s32 matched = 0;
 
                     if ((ledge_mask & (u8)(1U << edge_idx)) == 0U) {
@@ -228,13 +228,13 @@ s32 hitGetAdjacentLedge(OpaquePtr ledge_raw, OpaquePtr out_ledge_raw) {
 
 void hitCrateCheck(f32 *seg_start, s32 seg_end_word, s32 ignore_obj_word) {
     const f32 *seg_end = hitWordToConstF32Ptr(seg_end_word);
-    const JfgHitObject *ignore_obj = hitWordToObjPtr(ignore_obj_word);
-    JfgHitObject *const *candidates = hitGetCrateCandidates();
+    const Wave3bMenuRenderJfgHitObjectV2 *ignore_obj = hitWordToObjPtr(ignore_obj_word);
+    Wave3bMenuRenderJfgHitObjectV2 *const *candidates = hitGetCrateCandidates();
     s32 obj_idx;
 
     for (obj_idx = 0; obj_idx < gEngineStateVar_581; obj_idx++) {
-        JfgHitObject *obj = candidates[obj_idx];
-        const JfgHitObjState *obj_state = obj->hit_state;
+        Wave3bMenuRenderJfgHitObjectV2 *obj = candidates[obj_idx];
+        const Wave3bMenuRenderJfgHitObjState *obj_state = obj->hit_state;
 
         if (obj->obj_type != JFG_HIT_OBJ_TYPE_CRATE) {
             continue;

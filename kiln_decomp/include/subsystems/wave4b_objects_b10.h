@@ -127,13 +127,13 @@ typedef struct JfgPlayerWeaponState {
 STATIC_ASSERT(offsetof(JfgPlayerWeaponState, flags_620) == 0x620, "JfgPlayerWeaponState.flags_620 offset mismatch");
 
 /* Player state slice accessed by objects_helper_35. */
-typedef struct JfgPlayerCtrlState {
+typedef struct Wave4bObjectsJfgPlayerCtrlState {
     u8 reserved_00[0x564];              /* 0x00..0x563 */
     JfgPlayerWeaponState *weapon_state; /* 0x564 */
-} JfgPlayerCtrlState;
+} Wave4bObjectsJfgPlayerCtrlState;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgPlayerCtrlState, weapon_state) == 0x564, "JfgPlayerCtrlState.weapon_state offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgPlayerCtrlState, weapon_state) == 0x564, "JfgPlayerCtrlState.weapon_state offset mismatch");
 #endif
 
 /* Object instance slice used by scene rendering passes in props_7.c. */
@@ -153,7 +153,7 @@ typedef struct JfgRenderObject {
     OpaquePtr ripple_ptr;           /* 0x58 */
     OpaquePtr subpart_ptr;          /* 0x5C */
     u8 reserved_60[0x08];           /* 0x60..0x67 */
-    JfgPlayerCtrlState *player_state; /* 0x68 */
+    Wave4bObjectsJfgPlayerCtrlState *player_state; /* 0x68 */
     u8 reserved_6C[0x26];           /* 0x6C..0x91 */
     u8 defer_shadow;                /* 0x92 */
 } JfgRenderObject;

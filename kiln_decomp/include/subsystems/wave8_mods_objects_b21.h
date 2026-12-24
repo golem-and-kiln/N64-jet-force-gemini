@@ -236,7 +236,7 @@ STATIC_ASSERT(offsetof(JfgGirlCtrlCollisionShape, air_mask_06) == 0x06, "JfgGirl
 STATIC_ASSERT(offsetof(JfgGirlCtrlCollisionShape, air_mask_07) == 0x07, "JfgGirlCtrlCollisionShape.air_mask_07 offset mismatch");
 
 /* Vela player controller state (obj->state). */
-typedef struct JfgGirlCtrlState {
+typedef struct Wave8ModsObjectsJfgGirlCtrlState {
     s8 player_id;                       /* 0x00 */
     s8 char_slot;                       /* 0x01 */
     u8 in_water_02;                     /* 0x02 */
@@ -371,64 +371,64 @@ typedef struct JfgGirlCtrlState {
     s16 invuln_timer_5C8;               /* 0x5C8 */
     u8 pad_5CA[0x24];              /* 0x5CA..0x5ED: unreferenced padding */
     u8 under_poly_5EE;                  /* 0x5EE */
-} JfgGirlCtrlState;
+} Wave8ModsObjectsJfgGirlCtrlState;
 
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, move_speed_04) == 0x04, "JfgGirlCtrlState.move_speed_04 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, strafe_speed) == 0x10, "JfgGirlCtrlState.strafe_speed mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, anim_blend_48) == 0x48, "JfgGirlCtrlState.anim_blend_48 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, forward_z_50) == 0x50, "JfgGirlCtrlState.forward_z_50 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, poly_height_5C) == 0x5C, "JfgGirlCtrlState.poly_height_5C mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, water_depth_60) == 0x60, "JfgGirlCtrlState.water_depth_60 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, water_vel_74) == 0x74, "JfgGirlCtrlState.water_vel_74 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, gun_mtx_78) == 0x78, "JfgGirlCtrlState.gun_mtx_78 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, water_snd_C8) == 0xC8, "JfgGirlCtrlState.water_snd_C8 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, jet_snd_CC) == 0xCC, "JfgGirlCtrlState.jet_snd_CC mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, hurt_snd_D4) == 0xD4, "JfgGirlCtrlState.hurt_snd_D4 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, aim_exit_yaw_104) == 0x104, "JfgGirlCtrlState.aim_exit_yaw_104 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, sidekick_mode_10D) == 0x10D, "JfgGirlCtrlState.sidekick_mode_10D mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, aim_yaw_11C) == 0x11C, "JfgGirlCtrlState.aim_yaw_11C mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, breath_timer_12E) == 0x12E, "JfgGirlCtrlState.breath_timer_12E mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, blend_138) == 0x138, "JfgGirlCtrlState.blend_138 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, apply_platform_yaw_13E) == 0x13E, "JfgGirlCtrlState.apply_platform_yaw_13E mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, jet_active_14A) == 0x14A, "JfgGirlCtrlState.jet_active_14A mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, hit_stun_timer_14B) == 0x14B, "JfgGirlCtrlState.hit_stun_timer_14B mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, hang_platform_16C) == 0x16C, "JfgGirlCtrlState.hang_platform_16C mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, fall_timer_185) == 0x185, "JfgGirlCtrlState.fall_timer_185 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, char_id_189) == 0x189, "JfgGirlCtrlState.char_id_189 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, swim_active_flag) == 0x19E, "JfgGirlCtrlState.swim_active_flag mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, world_yaw_1C6) == 0x1C6, "JfgGirlCtrlState.world_yaw_1C6 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, aim_reticle_x_1CE) == 0x1CE, "JfgGirlCtrlState.aim_reticle_x_1CE mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, aim_yaw_1DC) == 0x1DC, "JfgGirlCtrlState.aim_yaw_1DC mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, aim_reticle_y_1E0) == 0x1E0, "JfgGirlCtrlState.aim_reticle_y_1E0 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, aim_pitch_1E2) == 0x1E2, "JfgGirlCtrlState.aim_pitch_1E2 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, zoom_factor) == 0x1EC, "JfgGirlCtrlState.zoom_factor mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, osc_timer_1F6) == 0x1F6, "JfgGirlCtrlState.osc_timer_1F6 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, tilt_list_240) == 0x240, "JfgGirlCtrlState.tilt_list_240 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, move_speed_04) == 0x04, "JfgGirlCtrlState.move_speed_04 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, strafe_speed) == 0x10, "JfgGirlCtrlState.strafe_speed mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, anim_blend_48) == 0x48, "JfgGirlCtrlState.anim_blend_48 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, forward_z_50) == 0x50, "JfgGirlCtrlState.forward_z_50 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, poly_height_5C) == 0x5C, "JfgGirlCtrlState.poly_height_5C mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, water_depth_60) == 0x60, "JfgGirlCtrlState.water_depth_60 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, water_vel_74) == 0x74, "JfgGirlCtrlState.water_vel_74 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, gun_mtx_78) == 0x78, "JfgGirlCtrlState.gun_mtx_78 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, water_snd_C8) == 0xC8, "JfgGirlCtrlState.water_snd_C8 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, jet_snd_CC) == 0xCC, "JfgGirlCtrlState.jet_snd_CC mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, hurt_snd_D4) == 0xD4, "JfgGirlCtrlState.hurt_snd_D4 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, aim_exit_yaw_104) == 0x104, "JfgGirlCtrlState.aim_exit_yaw_104 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, sidekick_mode_10D) == 0x10D, "JfgGirlCtrlState.sidekick_mode_10D mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, aim_yaw_11C) == 0x11C, "JfgGirlCtrlState.aim_yaw_11C mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, breath_timer_12E) == 0x12E, "JfgGirlCtrlState.breath_timer_12E mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, blend_138) == 0x138, "JfgGirlCtrlState.blend_138 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, apply_platform_yaw_13E) == 0x13E, "JfgGirlCtrlState.apply_platform_yaw_13E mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, jet_active_14A) == 0x14A, "JfgGirlCtrlState.jet_active_14A mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, hit_stun_timer_14B) == 0x14B, "JfgGirlCtrlState.hit_stun_timer_14B mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, hang_platform_16C) == 0x16C, "JfgGirlCtrlState.hang_platform_16C mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, fall_timer_185) == 0x185, "JfgGirlCtrlState.fall_timer_185 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, char_id_189) == 0x189, "JfgGirlCtrlState.char_id_189 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, swim_active_flag) == 0x19E, "JfgGirlCtrlState.swim_active_flag mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, world_yaw_1C6) == 0x1C6, "JfgGirlCtrlState.world_yaw_1C6 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, aim_reticle_x_1CE) == 0x1CE, "JfgGirlCtrlState.aim_reticle_x_1CE mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, aim_yaw_1DC) == 0x1DC, "JfgGirlCtrlState.aim_yaw_1DC mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, aim_reticle_y_1E0) == 0x1E0, "JfgGirlCtrlState.aim_reticle_y_1E0 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, aim_pitch_1E2) == 0x1E2, "JfgGirlCtrlState.aim_pitch_1E2 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, zoom_factor) == 0x1EC, "JfgGirlCtrlState.zoom_factor mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, osc_timer_1F6) == 0x1F6, "JfgGirlCtrlState.osc_timer_1F6 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, tilt_list_240) == 0x240, "JfgGirlCtrlState.tilt_list_240 mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, shape) == 0x360, "JfgGirlCtrlState.shape mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, shape) == 0x360, "JfgGirlCtrlState.shape mismatch");
 #endif
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, platform_obj_510) == 0x510, "JfgGirlCtrlState.platform_obj_510 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, hit_flags_520) == 0x520, "JfgGirlCtrlState.hit_flags_520 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, ground_bit_532) == 0x532, "JfgGirlCtrlState.ground_bit_532 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, rumble_accum_536) == 0x536, "JfgGirlCtrlState.rumble_accum_536 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, weapon_anim_flag_538) == 0x538, "JfgGirlCtrlState.weapon_anim_flag_538 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, weapon_ready_53D) == 0x53D, "JfgGirlCtrlState.weapon_ready_53D mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, flags_540) == 0x540, "JfgGirlCtrlState.flags_540 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, flags_543) == 0x543, "JfgGirlCtrlState.flags_543 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, barrel_pos) == 0x544, "JfgGirlCtrlState.barrel_pos mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, move_state) == 0x568, "JfgGirlCtrlState.move_state mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, strafe_active_56C) == 0x56C, "JfgGirlCtrlState.strafe_active_56C mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, flags_576) == 0x576, "JfgGirlCtrlState.flags_576 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, aim_lock_timer_577) == 0x577, "JfgGirlCtrlState.aim_lock_timer_577 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, ground_y_57C) == 0x57C, "JfgGirlCtrlState.ground_y_57C mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, tilt_angle_580) == 0x580, "JfgGirlCtrlState.tilt_angle_580 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, strafe_dir_584) == 0x584, "JfgGirlCtrlState.strafe_dir_584 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, last_weapon_585) == 0x585, "JfgGirlCtrlState.last_weapon_585 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, vel_594) == 0x594, "JfgGirlCtrlState.vel_594 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, platform_obj_510) == 0x510, "JfgGirlCtrlState.platform_obj_510 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, hit_flags_520) == 0x520, "JfgGirlCtrlState.hit_flags_520 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, ground_bit_532) == 0x532, "JfgGirlCtrlState.ground_bit_532 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, rumble_accum_536) == 0x536, "JfgGirlCtrlState.rumble_accum_536 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, weapon_anim_flag_538) == 0x538, "JfgGirlCtrlState.weapon_anim_flag_538 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, weapon_ready_53D) == 0x53D, "JfgGirlCtrlState.weapon_ready_53D mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, flags_540) == 0x540, "JfgGirlCtrlState.flags_540 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, flags_543) == 0x543, "JfgGirlCtrlState.flags_543 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, barrel_pos) == 0x544, "JfgGirlCtrlState.barrel_pos mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, move_state) == 0x568, "JfgGirlCtrlState.move_state mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, strafe_active_56C) == 0x56C, "JfgGirlCtrlState.strafe_active_56C mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, flags_576) == 0x576, "JfgGirlCtrlState.flags_576 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, aim_lock_timer_577) == 0x577, "JfgGirlCtrlState.aim_lock_timer_577 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, ground_y_57C) == 0x57C, "JfgGirlCtrlState.ground_y_57C mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, tilt_angle_580) == 0x580, "JfgGirlCtrlState.tilt_angle_580 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, strafe_dir_584) == 0x584, "JfgGirlCtrlState.strafe_dir_584 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, last_weapon_585) == 0x585, "JfgGirlCtrlState.last_weapon_585 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, vel_594) == 0x594, "JfgGirlCtrlState.vel_594 mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, shield_obj_5BC) == 0x5BC, "JfgGirlCtrlState.shield_obj_5BC mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, invuln_timer_5C8) == 0x5C8, "JfgGirlCtrlState.invuln_timer_5C8 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlCtrlState, under_poly_5EE) == 0x5EE, "JfgGirlCtrlState.under_poly_5EE mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, shield_obj_5BC) == 0x5BC, "JfgGirlCtrlState.shield_obj_5BC mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, invuln_timer_5C8) == 0x5C8, "JfgGirlCtrlState.invuln_timer_5C8 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlCtrlState, under_poly_5EE) == 0x5EE, "JfgGirlCtrlState.under_poly_5EE mismatch");
 #endif
 
 /* Character inventory/weapon state returned by mainGetGameCharacter(). */
@@ -595,21 +595,21 @@ static inline void jfgGirlCtrlStep27(OpaquePtr obj, OpaquePtr ctrl, f32 stick_ma
     girlcontrol_step_27(obj, ctrl, jfgGirlCtrlFloatToWord(stick_mag), (s32)stick_yaw, dt);
 }
 
-static inline s32 jfgGirlCtrlSelectWeapon(JfgGirlCtrlObj *obj, JfgGirlCtrlState *ctrl, s32 weapon_id) {
+static inline s32 jfgGirlCtrlSelectWeapon(JfgGirlCtrlObj *obj, Wave8ModsObjectsJfgGirlCtrlState *ctrl, s32 weapon_id) {
     return controlSelectWeapon((s32)(intptr_t)obj, ctrl, weapon_id);
 }
 
-static inline void jfgGirlCtrlSelectNextWeapon(JfgGirlCtrlObj *obj, JfgGirlCtrlState *ctrl) {
+static inline void jfgGirlCtrlSelectNextWeapon(JfgGirlCtrlObj *obj, Wave8ModsObjectsJfgGirlCtrlState *ctrl) {
     controlSelectNextWeapon((s32)(intptr_t)obj, ctrl);
 }
 
-static inline void jfgGirlCtrlSelectPreviousWeapon(JfgGirlCtrlObj *obj, JfgGirlCtrlState *ctrl) {
+static inline void jfgGirlCtrlSelectPreviousWeapon(JfgGirlCtrlObj *obj, Wave8ModsObjectsJfgGirlCtrlState *ctrl) {
     controlSelectPreviousWeapon((s32)(intptr_t)obj, ctrl);
 }
 
 static inline s32 jfgGirlCtrlGetManualAim(
     JfgGirlCtrlObj *obj,
-    JfgGirlCtrlState *ctrl,
+    Wave8ModsObjectsJfgGirlCtrlState *ctrl,
     s16 max_yaw,
     s16 max_pitch,
     s32 min_yaw,

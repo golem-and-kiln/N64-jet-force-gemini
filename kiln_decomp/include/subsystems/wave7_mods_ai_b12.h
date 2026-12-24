@@ -77,16 +77,16 @@
 #define JFG_SQUAD_BYTE_ANGLE_SHIFT      8
 
 /* 4-byte 2D region vertex coordinate pair. */
-typedef struct JfgRegionVertex {
+typedef struct Wave7ModsAiJfgRegionVertexV2 {
     s16 x;                      /* 0x00 */
     s16 z;                      /* 0x02 */
-} JfgRegionVertex;
+} Wave7ModsAiJfgRegionVertexV2;
 
-STATIC_ASSERT(sizeof(JfgRegionVertex) == 4, "JfgRegionVertex must be 4 bytes");
+STATIC_ASSERT(sizeof(Wave7ModsAiJfgRegionVertexV2) == 4, "JfgRegionVertex must be 4 bytes");
 
 /* AI navigation polygon region header returned by GetRegion. */
 typedef struct JfgSmartAiRegion {
-    JfgRegionVertex *verts;     /* 0x00 */
+    Wave7ModsAiJfgRegionVertexV2 *verts;     /* 0x00 */
     u32 vert_count;             /* 0x04 */
     u8 reserved_08[0x08];       /* 0x08..0x0F */
     struct JfgSmartAiRegion *next; /* 0x10 */
@@ -139,7 +139,7 @@ STATIC_ASSERT(offsetof(JfgSmartRecord, param4) == 0x0C, "JfgSmartRecord.param4 m
 STATIC_ASSERT(offsetof(JfgSmartRecord, flags_10) == 0x10, "JfgSmartRecord.flags_10 mismatch");
 
 /* 132-byte path candidate node in gMod155_squadroncontrolsmart_bss_1[32]. */
-typedef struct JfgSmartPathNode {
+typedef struct Wave7ModsAiJfgSmartPathNode {
     s16 x[JFG_SMART_PATH_MAX_STEPS];            /* 0x00..0x27 */
     s16 z[JFG_SMART_PATH_MAX_STEPS];            /* 0x28..0x4F */
     u8 edge_idx[JFG_SMART_PATH_MAX_STEPS];      /* 0x50..0x63 */
@@ -149,16 +149,16 @@ typedef struct JfgSmartPathNode {
     u16 reserved_7A;                            /* 0x7A..0x7B */
     f32 path_len_7C;                            /* 0x7C..0x7F */
     u32 dist_to_goal_80;                        /* 0x80..0x83 */
-} JfgSmartPathNode;
+} Wave7ModsAiJfgSmartPathNode;
 
-STATIC_ASSERT(sizeof(JfgSmartPathNode) == 0x84, "JfgSmartPathNode must be 132 bytes");
-STATIC_ASSERT(offsetof(JfgSmartPathNode, z) == 0x28, "JfgSmartPathNode.z mismatch");
-STATIC_ASSERT(offsetof(JfgSmartPathNode, edge_idx) == 0x50, "JfgSmartPathNode.edge_idx mismatch");
-STATIC_ASSERT(offsetof(JfgSmartPathNode, region_idx) == 0x64, "JfgSmartPathNode.region_idx mismatch");
-STATIC_ASSERT(offsetof(JfgSmartPathNode, count_78) == 0x78, "JfgSmartPathNode.count_78 mismatch");
-STATIC_ASSERT(offsetof(JfgSmartPathNode, flags_79) == 0x79, "JfgSmartPathNode.flags_79 mismatch");
-STATIC_ASSERT(offsetof(JfgSmartPathNode, path_len_7C) == 0x7C, "JfgSmartPathNode.path_len_7C mismatch");
-STATIC_ASSERT(offsetof(JfgSmartPathNode, dist_to_goal_80) == 0x80, "JfgSmartPathNode.dist_to_goal_80 mismatch");
+STATIC_ASSERT(sizeof(Wave7ModsAiJfgSmartPathNode) == 0x84, "JfgSmartPathNode must be 132 bytes");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSmartPathNode, z) == 0x28, "JfgSmartPathNode.z mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSmartPathNode, edge_idx) == 0x50, "JfgSmartPathNode.edge_idx mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSmartPathNode, region_idx) == 0x64, "JfgSmartPathNode.region_idx mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSmartPathNode, count_78) == 0x78, "JfgSmartPathNode.count_78 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSmartPathNode, flags_79) == 0x79, "JfgSmartPathNode.flags_79 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSmartPathNode, path_len_7C) == 0x7C, "JfgSmartPathNode.path_len_7C mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSmartPathNode, dist_to_goal_80) == 0x80, "JfgSmartPathNode.dist_to_goal_80 mismatch");
 
 /* 8-byte visited cell entry in gMod155_squadroncontrolsmart_bss_7[64]. */
 typedef struct JfgSmartVisitedCell {
@@ -170,7 +170,7 @@ typedef struct JfgSmartVisitedCell {
 STATIC_ASSERT(sizeof(JfgSmartVisitedCell) == 8, "JfgSmartVisitedCell must be 8 bytes");
 
 /* 32-byte per-member smart navigation runtime allocated at ctrl_state->nav_state_B0. */
-typedef struct JfgSmartNavState {
+typedef struct Wave7ModsAiJfgSmartNavState {
     s8 mode_00;                 /* 0x00 */
     u8 wait_timer_01;           /* 0x01 */
     u8 stuck_ticks_02;          /* 0x02 */
@@ -186,22 +186,22 @@ typedef struct JfgSmartNavState {
     s16 wp_z_16;                /* 0x16 */
     u32 best_dist_sq_18;        /* 0x18 */
     u32 reserved_1C;            /* 0x1C */
-} JfgSmartNavState;
+} Wave7ModsAiJfgSmartNavState;
 
-STATIC_ASSERT(sizeof(JfgSmartNavState) == 0x20, "JfgSmartNavState must be 32 bytes");
-STATIC_ASSERT(offsetof(JfgSmartNavState, safe_x_08) == 0x08, "JfgSmartNavState.safe_x_08 mismatch");
-STATIC_ASSERT(offsetof(JfgSmartNavState, goal_x_0C) == 0x0C, "JfgSmartNavState.goal_x_0C mismatch");
-STATIC_ASSERT(offsetof(JfgSmartNavState, step_x_10) == 0x10, "JfgSmartNavState.step_x_10 mismatch");
-STATIC_ASSERT(offsetof(JfgSmartNavState, wp_x_14) == 0x14, "JfgSmartNavState.wp_x_14 mismatch");
-STATIC_ASSERT(offsetof(JfgSmartNavState, best_dist_sq_18) == 0x18, "JfgSmartNavState.best_dist_sq_18 mismatch");
+STATIC_ASSERT(sizeof(Wave7ModsAiJfgSmartNavState) == 0x20, "JfgSmartNavState must be 32 bytes");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSmartNavState, safe_x_08) == 0x08, "JfgSmartNavState.safe_x_08 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSmartNavState, goal_x_0C) == 0x0C, "JfgSmartNavState.goal_x_0C mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSmartNavState, step_x_10) == 0x10, "JfgSmartNavState.step_x_10 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSmartNavState, wp_x_14) == 0x14, "JfgSmartNavState.wp_x_14 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSmartNavState, best_dist_sq_18) == 0x18, "JfgSmartNavState.best_dist_sq_18 mismatch");
 
 /* Baddy data record slice returned by GetBaddyData(). */
-typedef struct JfgSmartBaddyData {
+typedef struct Wave7ModsAiJfgSmartBaddyData {
     u8 reserved_00[0x24];       /* 0x00..0x23 */
     u32 flags_24;               /* 0x24 */
-} JfgSmartBaddyData;
+} Wave7ModsAiJfgSmartBaddyData;
 
-STATIC_ASSERT(offsetof(JfgSmartBaddyData, flags_24) == 0x24, "JfgSmartBaddyData.flags_24 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSmartBaddyData, flags_24) == 0x24, "JfgSmartBaddyData.flags_24 mismatch");
 
 /* Smart leader squadron state slice at leader_obj->state_ptr. */
 typedef struct JfgSmartLeaderState {
@@ -246,7 +246,7 @@ typedef struct JfgSmartCtrlState {
     u8 reserved_44[0x20];       /* 0x44..0x63 */
     JfgSmartObj *target_obj;    /* 0x64 */
     u8 reserved_68[0x48];       /* 0x68..0xAF */
-    JfgSmartNavState *nav_state_B0; /* 0xB0 */
+    Wave7ModsAiJfgSmartNavState *nav_state_B0; /* 0xB0 */
 } JfgSmartCtrlState;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
@@ -397,7 +397,7 @@ static inline void jfgSetSmartActiveRecord(JfgSmartRecord *rec) {
     gMod155_squadroncontrolsmart_bss_19 = rec;
 }
 
-static inline JfgSmartPathNode *jfgGetSmartPathPool(void) {
+static inline Wave7ModsAiJfgSmartPathNode *jfgGetSmartPathPool(void) {
     void *raw = &gMod155_squadroncontrolsmart_bss_1;
     return raw;
 }
@@ -407,29 +407,29 @@ static inline JfgSmartVisitedCell *jfgGetSmartVisitedTable(void) {
     return raw;
 }
 
-static inline JfgSmartPathNode *jfgGetSmartPathCursor(void) {
-    return (JfgSmartPathNode *)(uintptr_t)(u32)gMod155_squadroncontrolsmart_bss_5;
+static inline Wave7ModsAiJfgSmartPathNode *jfgGetSmartPathCursor(void) {
+    return (Wave7ModsAiJfgSmartPathNode *)(uintptr_t)(u32)gMod155_squadroncontrolsmart_bss_5;
 }
 
-static inline void jfgSetSmartPathCursor(JfgSmartPathNode *node) {
+static inline void jfgSetSmartPathCursor(Wave7ModsAiJfgSmartPathNode *node) {
     gMod155_squadroncontrolsmart_bss_5 = (s32)(uintptr_t)node;
 }
 
-static inline JfgSmartPathNode *jfgS32PtrToSmartPathNode(s32 *raw_ptr) {
+static inline Wave7ModsAiJfgSmartPathNode *jfgS32PtrToSmartPathNode(s32 *raw_ptr) {
     void *raw = raw_ptr;
     return raw;
 }
 
-static inline s32 *jfgSmartPathNodeToS32Ptr(JfgSmartPathNode *node) {
+static inline s32 *jfgSmartPathNodeToS32Ptr(Wave7ModsAiJfgSmartPathNode *node) {
     void *raw = node;
     return raw;
 }
 
-static inline JfgSmartPathNode *jfgU32ToSmartPathNode(u32 addr) {
-    return (JfgSmartPathNode *)(uintptr_t)addr;
+static inline Wave7ModsAiJfgSmartPathNode *jfgU32ToSmartPathNode(u32 addr) {
+    return (Wave7ModsAiJfgSmartPathNode *)(uintptr_t)addr;
 }
 
-static inline u32 jfgSmartPathNodeToU32(JfgSmartPathNode *node) {
+static inline u32 jfgSmartPathNodeToU32(Wave7ModsAiJfgSmartPathNode *node) {
     return (u32)(uintptr_t)node;
 }
 
@@ -445,11 +445,11 @@ static inline JfgSmartLeaderState *jfgGetSmartLeaderState(void) {
     return gMod155_squadroncontrolsmart_bss_16;
 }
 
-static inline JfgSmartNavState *jfgGetSmartNavState(void) {
+static inline Wave7ModsAiJfgSmartNavState *jfgGetSmartNavState(void) {
     return gMod155_squadroncontrolsmart_bss_17;
 }
 
-static inline JfgSmartBaddyData *jfgGetSmartBaddyData(void) {
+static inline Wave7ModsAiJfgSmartBaddyData *jfgGetSmartBaddyData(void) {
     return gMod155_squadroncontrolsmart_bss_25;
 }
 

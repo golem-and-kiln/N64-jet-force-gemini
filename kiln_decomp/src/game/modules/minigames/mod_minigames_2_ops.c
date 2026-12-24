@@ -79,8 +79,8 @@ s16 sprintShipCollision(OpaquePtr ship_a_raw, OpaquePtr ship_b_raw) {
     JfgSprintShipObj *ship_b = ship_b_raw;
     JfgSprintMesh *mesh_a = ship_a->mesh;
     JfgSprintMesh *mesh_b = ship_b->mesh;
-    JfgSprintShipState *state_a = ship_a->state;
-    JfgSprintShipState *state_b = ship_b->state;
+    Wave5ModsSmallJfgSprintShipState *state_a = ship_a->state;
+    Wave5ModsSmallJfgSprintShipState *state_b = ship_b->state;
     s16 count_a = mesh_a->sphere_count;
     s16 ret = count_a;
     s32 collided = 0;

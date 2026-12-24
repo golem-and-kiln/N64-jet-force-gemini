@@ -6,7 +6,7 @@
 
 static void jfgPlayCollisionImpactSfx(
     JfgSquadActorObj *squaddie,
-    JfgSquadUnitRuntime *runtime,
+    Wave7ModsAiJfgSquadUnitRuntime *runtime,
     f32 impact_speed
 ) {
     if (((runtime->flags_05 >> 1) & 0x07U) == 0U) {
@@ -40,7 +40,7 @@ static void jfgPlayCollisionImpactSfx(
 }
 
 void squadstidyeventlist_step_95(void) {
-    JfgSquadUnitRuntime *runtime = jfgSquadCurrentRuntime();
+    Wave7ModsAiJfgSquadUnitRuntime *runtime = jfgSquadCurrentRuntime();
     JfgSquadActorObj *squaddie;
     JfgSquadActorBounds *bounds;
     JfgSquadTrackHit hit_info;
@@ -167,8 +167,8 @@ void squadstidyeventlist_step_95(void) {
 
 void squadstidyeventlist_step_96(OpaquePtr squaddie_raw) {
     JfgSquadActorObj *squaddie = squaddie_raw;
-    JfgSquadUnitRuntime *runtime = jfgSquadCurrentRuntime();
-    JfgSquadBaddyCtrl *ctrl;
+    Wave7ModsAiJfgSquadUnitRuntime *runtime = jfgSquadCurrentRuntime();
+    Wave7ModsAiJfgSquadBaddyCtrl *ctrl;
     JfgSquadActorObj *muzzle_obj;
 
     if (((runtime->flags_02 & JFG_SQUAD_FLAG02_INACTIVE_GUARD) != 0U) &&

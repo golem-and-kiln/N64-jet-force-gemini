@@ -102,7 +102,7 @@ STATIC_ASSERT(offsetof(JfgHitCollisionData, planes) == 0x0C, "JfgHitCollisionDat
 #endif
 
 /* Model definition header slice used by collision queries. */
-typedef struct JfgHitModelDef {
+typedef struct Wave3bMenuRenderJfgHitModelDef {
     u8 reserved_00[0x16];           /* 0x00..0x15 */
     s16 num_batches;                /* 0x16 */
     u8 reserved_18[8];              /* 0x18..0x1F */
@@ -110,26 +110,26 @@ typedef struct JfgHitModelDef {
     JfgHitModelBatch *batches;      /* 0x24 */
     u8 reserved_28[0x38];           /* 0x28..0x5F */
     JfgHitCollisionData *col_data;  /* 0x60 */
-} JfgHitModelDef;
+} Wave3bMenuRenderJfgHitModelDef;
 
-STATIC_ASSERT(offsetof(JfgHitModelDef, num_batches) == 0x16, "JfgHitModelDef.num_batches offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitModelDef, num_batches) == 0x16, "JfgHitModelDef.num_batches offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgHitModelDef, triangles) == 0x20, "JfgHitModelDef.triangles offset mismatch");
-STATIC_ASSERT(offsetof(JfgHitModelDef, batches) == 0x24, "JfgHitModelDef.batches offset mismatch");
-STATIC_ASSERT(offsetof(JfgHitModelDef, col_data) == 0x60, "JfgHitModelDef.col_data offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitModelDef, triangles) == 0x20, "JfgHitModelDef.triangles offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitModelDef, batches) == 0x24, "JfgHitModelDef.batches offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitModelDef, col_data) == 0x60, "JfgHitModelDef.col_data offset mismatch");
 #endif
 
 /* Per-instance runtime model slot referenced by obj->models[slot]. */
-typedef struct JfgHitModelInst {
-    JfgHitModelDef *model_def;          /* 0x00 */
+typedef struct Wave3bMenuRenderJfgHitModelInst {
+    Wave3bMenuRenderJfgHitModelDef *model_def;          /* 0x00 */
     JfgHitVertex *vertices;             /* 0x04 */
     u32 reserved_08;                    /* 0x08 */
     JfgHitCollisionData *col_override;  /* 0x0C */
-} JfgHitModelInst;
+} Wave3bMenuRenderJfgHitModelInst;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgHitModelInst, vertices) == 0x04, "JfgHitModelInst.vertices offset mismatch");
-STATIC_ASSERT(offsetof(JfgHitModelInst, col_override) == 0x0C, "JfgHitModelInst.col_override offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitModelInst, vertices) == 0x04, "JfgHitModelInst.vertices offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitModelInst, col_override) == 0x0C, "JfgHitModelInst.col_override offset mismatch");
 #endif
 
 /* 28-byte floor contact record recorded in state->contacts[0..9]. */
@@ -197,7 +197,7 @@ typedef struct JfgHitColObj {
     u8 reserved_50[0x0C];       /* 0x50..0x5B */
     JfgHitObjState *state;      /* 0x5C */
     u8 reserved_60[0x0C];       /* 0x60..0x6B */
-    JfgHitModelInst **models;   /* 0x6C */
+    Wave3bMenuRenderJfgHitModelInst **models;   /* 0x6C */
 } JfgHitColObj;
 
 STATIC_ASSERT(offsetof(JfgHitColObj, scale) == 0x08, "JfgHitColObj.scale offset mismatch");

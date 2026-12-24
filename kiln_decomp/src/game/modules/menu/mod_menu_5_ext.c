@@ -5,7 +5,7 @@
 #include "subsystems/wave6b_mods_menu_b07.h"
 
 void shipScreen(s32 delta_frames) {
-    JfgMenuObject *ship_obj;
+    Wave6bModsMenuJfgMenuObject *ship_obj;
     JfgMenuModelInst *model_inst;
     JfgMenuModelHeader *model_hdr;
     const JfgMenuShipMarker *markers;
@@ -80,7 +80,7 @@ void shipScreen(s32 delta_frames) {
         s32 tex_idx;
         s32 anim_tex_count;
         JfgMenuFrontObjSlot *front_objs;
-        JfgMenuObject *preview_obj;
+        Wave6bModsMenuJfgMenuObject *preview_obj;
         JfgMenuModelInst *preview_model;
         f32 target_zoom;
         s32 step_rem;

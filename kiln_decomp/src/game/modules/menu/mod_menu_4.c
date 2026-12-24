@@ -7,7 +7,7 @@
 
 void frontdisplayregion_step_7(s32 delta_frames) {
     s16 *bear_bar_timer = jfgHudBearBarTimerPtr();
-    JfgHudObjSlot *slots = jfgHudObjSlots();
+    Wave6bModsMenuJfgHudObjSlot *slots = jfgHudObjSlots();
     s16 timer = *bear_bar_timer;
 
     if (timer != 0) {
@@ -31,9 +31,9 @@ void frontdisplayregion_step_7(s32 delta_frames) {
 }
 
 void frontdisplayregion_step_8(BytePtr player_state_raw, s32 delta_frames) {
-    JfgHudPlayerState *player_state = jfgHudPlayerStateFromBytes(player_state_raw);
+    Wave6bModsMenuJfgHudPlayerState *player_state = jfgHudPlayerStateFromBytes(player_state_raw);
     const JfgHudGameState *game_state = jfgHudGetGame();
-    JfgHudObjSlot *slots = jfgHudObjSlots();
+    Wave6bModsMenuJfgHudObjSlot *slots = jfgHudObjSlots();
     Mtx44 mtx;
     f32 slide_offset = slots[5].pos.x - JFG_HUD_MSG_HIDDEN_X;
     u32 bear_vtx_hdr_addr = jfgHudDataWordAddr(&gMod014_frontdisplayregion_data_7);
@@ -279,11 +279,11 @@ void frontdisplayregion_step_8(BytePtr player_state_raw, s32 delta_frames) {
 void frontdisplayregion_step_9(s32 delta_frames) {
     s32 player_count = 0;
     JfgHudPlayerObj **player_list = jfgHudGetPlayerList(&player_count);
-    JfgHudPlayerState *player_state = player_list[0]->state;
+    Wave6bModsMenuJfgHudPlayerState *player_state = player_list[0]->state;
     JfgHudSaveChar *save_char = jfgHudSaveCharFromOpaque(
         mainGetGameCharacter((s32)player_state->player_idx, (s32)player_state->character_id)
     );
-    JfgHudObjSlot *slots = jfgHudObjSlots();
+    Wave6bModsMenuJfgHudObjSlot *slots = jfgHudObjSlots();
     OpaquePtr *frontend_ptrs = jfgHudFrontendPtrs();
     u8 weapon_id = save_char->selected_weapon;
     s32 weapon_item_id = (s32)weapon_id + JFG_HUD_WEAPON_ITEM_BASE;

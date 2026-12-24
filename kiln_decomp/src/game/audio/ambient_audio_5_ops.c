@@ -3,9 +3,9 @@
 #include "game_api.h"
 #include "subsystems/wave2_mem_ai_hud_aud_b16.h"
 
-static void cseqScheduleNoteOff(JfgCSeqPlayer *seqp, const JfgSeqEvent *event, u8 chan, u8 key) {
+static void cseqScheduleNoteOff(JfgCSeqPlayer *seqp, const Wave2MemAiJfgSeqEvent *event, u8 chan, u8 key) {
     if (event->msg.midi.duration != 0) {
-        JfgSeqEvent note_off_evt = {0};
+        Wave2MemAiJfgSeqEvent note_off_evt = {0};
         s32 delay = seqp->us_per_tick * event->msg.midi.duration;
 
         note_off_evt.type = JFG_CSEQ_EVT_MIDI;
@@ -19,8 +19,8 @@ static void cseqScheduleNoteOff(JfgCSeqPlayer *seqp, const JfgSeqEvent *event, u
 }
 
 static void cseqHandleNoteOff(JfgCSeqPlayer *seqp, u8 chan, u8 key) {
-    JfgSeqVoiceState *voice = cseqLookupVoice(seqp, key, chan);
-    JfgSeqChanState *chan_state;
+    Wave2MemAiJfgSeqVoiceState *voice = cseqLookupVoice(seqp, key, chan);
+    Wave2MemAiJfgSeqChanState *chan_state;
 
     if (voice == NULL) {
         return;
@@ -56,8 +56,8 @@ static u8 cseqFloatToTremoloByte(f32 val) {
 
 static void cseqStartVoiceOscillators(
     JfgCSeqPlayer *seqp,
-    JfgSeqVoiceState *voice,
-    const JfgSeqChanState *chan_state,
+    Wave2MemAiJfgSeqVoiceState *voice,
+    const Wave2MemAiJfgSeqChanState *chan_state,
     const JfgSeqInstrument *inst,
     u8 chan
 ) {
@@ -91,7 +91,7 @@ static void cseqStartVoiceOscillators(
         }
 
         if (osc_delta != 0) {
-            JfgSeqEvent osc_evt = {0};
+            Wave2MemAiJfgSeqEvent osc_evt = {0};
 
             osc_evt.type = JFG_CSEQ_EVT_TREM_OSC;
             osc_evt.msg.osc.voice = voice;
@@ -132,7 +132,7 @@ static void cseqStartVoiceOscillators(
         }
 
         if (osc_delta != 0) {
-            JfgSeqEvent osc_evt = {0};
+            Wave2MemAiJfgSeqEvent osc_evt = {0};
 
             osc_evt.type = JFG_CSEQ_EVT_VIB_OSC;
             osc_evt.msg.osc.voice = voice;
@@ -146,10 +146,10 @@ static void cseqStartVoiceOscillators(
     voice->vibrato = osc_val;
 }
 
-static void cseqHandleNoteOn(JfgCSeqPlayer *seqp, const JfgSeqEvent *event, u8 chan, u8 key, u8 vel) {
-    JfgSeqChanState *chan_state;
+static void cseqHandleNoteOn(JfgCSeqPlayer *seqp, const Wave2MemAiJfgSeqEvent *event, u8 chan, u8 key, u8 vel) {
+    Wave2MemAiJfgSeqChanState *chan_state;
     JfgSeqSound *sound;
-    JfgSeqVoiceState *voice;
+    Wave2MemAiJfgSeqVoiceState *voice;
     JfgSeqVoiceCfg voice_cfg = {0};
     JfgSeqKeyMap *keymap;
     JfgSeqInstrument *inst;
@@ -161,7 +161,7 @@ static void cseqHandleNoteOn(JfgCSeqPlayer *seqp, const JfgSeqEvent *event, u8 c
     u8 pan;
     s16 vol;
     f32 pitch;
-    JfgSeqEvent env_evt = {0};
+    Wave2MemAiJfgSeqEvent env_evt = {0};
 
     if (vel == 0U) {
         cseqHandleNoteOff(seqp, chan, key);
@@ -262,7 +262,7 @@ static void cseqHandleNoteOn(JfgCSeqPlayer *seqp, const JfgSeqEvent *event, u8 c
 void audio_helper_7(OpaquePtr seqp_raw, s16 *event_raw) {
     JfgCSeqPlayer *seqp = seqp_raw;
     OpaquePtr evt_ptr = event_raw;
-    JfgSeqEvent *event = evt_ptr;
+    Wave2MemAiJfgSeqEvent *event = evt_ptr;
     u8 status = event->msg.midi.status & 0xF0U;
     u8 chan = event->msg.midi.status & 0x0FU;
     u8 byte1 = event->msg.midi.byte1;
@@ -276,7 +276,7 @@ void audio_helper_7(OpaquePtr seqp_raw, s16 *event_raw) {
         cseqHandleNoteOn(seqp, event, chan, byte1, byte2);
         break;
     case JFG_MIDI_POLY_PRESSURE: {
-        JfgSeqVoiceState *voice = cseqLookupVoice(seqp, byte1, chan);
+        Wave2MemAiJfgSeqVoiceState *voice = cseqLookupVoice(seqp, byte1, chan);
 
         if (voice != NULL) {
             s16 vol;
@@ -288,7 +288,7 @@ void audio_helper_7(OpaquePtr seqp_raw, s16 *event_raw) {
         break;
     }
     case JFG_MIDI_CHAN_PRESSURE: {
-        JfgSeqVoiceState *voice;
+        Wave2MemAiJfgSeqVoiceState *voice;
 
         for (voice = seqp->voice_head; voice != NULL; voice = voice->next) {
             if (voice->channel == chan) {
@@ -314,7 +314,7 @@ void audio_helper_7(OpaquePtr seqp_raw, s16 *event_raw) {
 void audio_helper_8(OpaquePtr seqp_raw, s16 *event_raw) {
     JfgCSeqPlayer *seqp = seqp_raw;
     OpaquePtr evt_ptr = event_raw;
-    const JfgSeqEvent *event = evt_ptr;
+    const Wave2MemAiJfgSeqEvent *event = evt_ptr;
     JfgSeqEventListItem *reschedule_head = NULL;
     JfgSeqEventListItem *item;
     s32 time_accum = 0;

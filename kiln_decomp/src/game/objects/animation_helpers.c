@@ -5,7 +5,7 @@
 
 void objects_helper_15(BytePtr *obj_raw) {
     OpaquePtr obj_opaque = obj_raw;
-    JfgAnimObject *obj = obj_opaque;
+    Wave4bObjectsJfgAnimObject *obj = obj_opaque;
     s16 obj_type = obj->obj_type;
     s32 col_override = 0;
     s32 has_prim_override = 0;
@@ -177,7 +177,7 @@ void objects_helper_15(BytePtr *obj_raw) {
     }
 }
 
-static s32 objResolveGunPartIndex(const JfgAnimObject *obj, s32 gun_part_idx) {
+static s32 objResolveGunPartIndex(const Wave4bObjectsJfgAnimObject *obj, s32 gun_part_idx) {
     if (obj->obj_type == JFG_OBJ_TYPE_PLAYER) {
         OpaquePtr pstate_raw = obj->state_ptr;
         const JfgPlayerAnimState *pstate = pstate_raw;
@@ -202,12 +202,12 @@ s32 objMakeGunMtx(
     f32 *out_y,
     f32 *out_z
 ) {
-    const JfgAnimObject *obj = obj_raw;
-    const JfgModelInstance *inst = inst_raw;
-    const JfgModelHeader *model = model_raw;
+    const Wave4bObjectsJfgAnimObject *obj = obj_raw;
+    const Wave4bObjectsJfgModelInstance *inst = inst_raw;
+    const Wave4bObjectsJfgModelHeader *model = model_raw;
     f32 *out_mtx = out_mtx_raw;
-    const JfgAnimObject *gun_obj;
-    const JfgAnimObject *gun_part;
+    const Wave4bObjectsJfgAnimObject *gun_obj;
+    const Wave4bObjectsJfgAnimObject *gun_part;
     const f32 *src_mtx;
     s32 i;
 
@@ -277,10 +277,10 @@ OpaquePtr objects_helper_16(
     f32 *gun_mtx
 ) {
     OpaquePtr obj_opaque = obj_raw;
-    const JfgAnimObject *obj = obj_opaque;
-    JfgAnimObject *gun_obj;
-    JfgModelInstance *gun_inst;
-    const JfgModelHeader *gun_model;
+    const Wave4bObjectsJfgAnimObject *obj = obj_opaque;
+    Wave4bObjectsJfgAnimObject *gun_obj;
+    Wave4bObjectsJfgModelInstance *gun_inst;
+    const Wave4bObjectsJfgModelHeader *gun_model;
     OpaquePtr selected_dl;
     OpaquePtr tex_offsets;
 

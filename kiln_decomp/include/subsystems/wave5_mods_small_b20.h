@@ -198,7 +198,7 @@ STATIC_ASSERT(offsetof(JfgHoverCtrlState, boost_timer_58C) == 0x58C, "JfgHoverCt
 STATIC_ASSERT(offsetof(JfgHoverCtrlState, hover_height_594) == 0x594, "JfgHoverCtrlState.hover_height_594 offset mismatch");
 
 /* Transformer pad state stored at transformer_obj->state (+0x68). */
-typedef struct JfgTransformerState {
+typedef struct Wave5ModsSmallJfgTransformerState {
     f32 trigger_radius_sq;      /* 0x00 */
     f32 min_y;                  /* 0x04 */
     f32 max_y;                  /* 0x08 */
@@ -207,32 +207,32 @@ typedef struct JfgTransformerState {
     u8 next_phase;              /* 0x0E */
     u8 delay_timer;             /* 0x0F */
     s32 snd_handle;             /* 0x10 */
-} JfgTransformerState;
+} Wave5ModsSmallJfgTransformerState;
 
-STATIC_ASSERT(offsetof(JfgTransformerState, min_y) == 0x04, "JfgTransformerState.min_y offset mismatch");
-STATIC_ASSERT(offsetof(JfgTransformerState, target_slot) == 0x0C, "JfgTransformerState.target_slot offset mismatch");
-STATIC_ASSERT(offsetof(JfgTransformerState, phase) == 0x0D, "JfgTransformerState.phase offset mismatch");
-STATIC_ASSERT(offsetof(JfgTransformerState, snd_handle) == 0x10, "JfgTransformerState.snd_handle offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgTransformerState, min_y) == 0x04, "JfgTransformerState.min_y offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgTransformerState, target_slot) == 0x0C, "JfgTransformerState.target_slot offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgTransformerState, phase) == 0x0D, "JfgTransformerState.phase offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgTransformerState, snd_handle) == 0x10, "JfgTransformerState.snd_handle offset mismatch");
 
 /* Transformer pad object (obj_type == 0x7C). */
-typedef struct JfgTransformerObj {
+typedef struct Wave5ModsSmallJfgTransformerObj {
     u8 reserved_00[0x0C];       /* 0x00..0x0B */
     Vec3f pos;                  /* 0x0C..0x17 */
     u8 reserved_18[0x30];       /* 0x18..0x47 */
     s16 obj_type;               /* 0x48 */
     u8 reserved_4A[0x1E];       /* 0x4A..0x67 */
-    JfgTransformerState *state; /* 0x68 */
+    Wave5ModsSmallJfgTransformerState *state; /* 0x68 */
     u8 reserved_6C[0x1C];       /* 0x6C..0x87 */
     s32 anim_timer;             /* 0x88 */
     s32 active_flag;            /* 0x8C */
-} JfgTransformerObj;
+} Wave5ModsSmallJfgTransformerObj;
 
-STATIC_ASSERT(offsetof(JfgTransformerObj, pos) == 0x0C, "JfgTransformerObj.pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgTransformerObj, obj_type) == 0x48, "JfgTransformerObj.obj_type offset mismatch");
-STATIC_ASSERT(offsetof(JfgTransformerObj, state) == 0x68, "JfgTransformerObj.state offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgTransformerObj, pos) == 0x0C, "JfgTransformerObj.pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgTransformerObj, obj_type) == 0x48, "JfgTransformerObj.obj_type offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgTransformerObj, state) == 0x68, "JfgTransformerObj.state offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgTransformerObj, anim_timer) == 0x88, "JfgTransformerObj.anim_timer offset mismatch");
-STATIC_ASSERT(offsetof(JfgTransformerObj, active_flag) == 0x8C, "JfgTransformerObj.active_flag offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgTransformerObj, anim_timer) == 0x88, "JfgTransformerObj.anim_timer offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgTransformerObj, active_flag) == 0x8C, "JfgTransformerObj.active_flag offset mismatch");
 #endif
 
 /* Model instance slice swapped during player character transformation. */
@@ -475,11 +475,11 @@ static inline JfgTransformerPlayerObj *jfgTransformerPlayerFromS32(s32 addr) {
     return (JfgTransformerPlayerObj *)(intptr_t)addr;
 }
 
-static inline JfgTransformerObj *jfgTransformerObjFromBytePtr(BytePtr ptr) {
-    return (JfgTransformerObj *)(void *)ptr;
+static inline Wave5ModsSmallJfgTransformerObj *jfgTransformerObjFromBytePtr(BytePtr ptr) {
+    return (Wave5ModsSmallJfgTransformerObj *)(void *)ptr;
 }
 
-static inline s32 jfgTransformerStateToS32(const JfgTransformerState *state) {
+static inline s32 jfgTransformerStateToS32(const Wave5ModsSmallJfgTransformerState *state) {
     return (s32)(intptr_t)state;
 }
 

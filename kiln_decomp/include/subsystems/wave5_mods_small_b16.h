@@ -88,7 +88,7 @@ STATIC_ASSERT(offsetof(JfgRacePlayerObj, state) == 0x68, "JfgRacePlayerObj.state
 #endif
 
 /* Racing track pickup object layout. */
-typedef struct JfgRacePickupObj {
+typedef struct Wave5ModsSmallJfgRacePickupObj {
     s16 rot_x;                      /* 0x00 */
     s16 rot_y;                      /* 0x02 */
     u8 reserved_04[0x08];           /* 0x04..0x0B */
@@ -98,12 +98,12 @@ typedef struct JfgRacePickupObj {
     u8 reserved_4C[0x3C];           /* 0x4C..0x87 */
     s32 timer;                      /* 0x88 */
     s32 alpha;                      /* 0x8C */
-} JfgRacePickupObj;
+} Wave5ModsSmallJfgRacePickupObj;
 
-STATIC_ASSERT(offsetof(JfgRacePickupObj, pos) == 0x0C, "JfgRacePickupObj.pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgRacePickupObj, model_id) == 0x4A, "JfgRacePickupObj.model_id offset mismatch");
-STATIC_ASSERT(offsetof(JfgRacePickupObj, timer) == 0x88, "JfgRacePickupObj.timer offset mismatch");
-STATIC_ASSERT(offsetof(JfgRacePickupObj, alpha) == 0x8C, "JfgRacePickupObj.alpha offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgRacePickupObj, pos) == 0x0C, "JfgRacePickupObj.pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgRacePickupObj, model_id) == 0x4A, "JfgRacePickupObj.model_id offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgRacePickupObj, timer) == 0x88, "JfgRacePickupObj.timer offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgRacePickupObj, alpha) == 0x8C, "JfgRacePickupObj.alpha offset mismatch");
 
 /* Setup record passed to raceobstacleInit. */
 typedef struct JfgRaceObstacleSetup {
@@ -171,7 +171,7 @@ STATIC_ASSERT(offsetof(JfgFlopsySquadObj, state) == 0x68, "JfgFlopsySquadObj.sta
 #endif
 
 /* Flopsy dog AI runtime state stored at obj->state (+0x68). */
-typedef struct JfgFlopsyState {
+typedef struct Wave5ModsSmallJfgFlopsyState {
     u8 reserved_00;                 /* 0x00 */
     u8 flags_01;                    /* 0x01 */
     u8 reserved_02[0x22];           /* 0x02..0x23 */
@@ -185,30 +185,30 @@ typedef struct JfgFlopsyState {
     u8 idle_variant;                /* 0x51 */
     u8 move_speed;                  /* 0x52 */
     s8 turn_delta;                  /* 0x53 */
-} JfgFlopsyState;
+} Wave5ModsSmallJfgFlopsyState;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgFlopsyState, flags_01) == 0x01, "JfgFlopsyState.flags_01 offset mismatch");
-STATIC_ASSERT(offsetof(JfgFlopsyState, squad_obj) == 0x24, "JfgFlopsyState.squad_obj offset mismatch");
-STATIC_ASSERT(offsetof(JfgFlopsyState, target_x) == 0x38, "JfgFlopsyState.target_x offset mismatch");
-STATIC_ASSERT(offsetof(JfgFlopsyState, target_z) == 0x40, "JfgFlopsyState.target_z offset mismatch");
-STATIC_ASSERT(offsetof(JfgFlopsyState, timer) == 0x50, "JfgFlopsyState.timer offset mismatch");
-STATIC_ASSERT(offsetof(JfgFlopsyState, idle_variant) == 0x51, "JfgFlopsyState.idle_variant offset mismatch");
-STATIC_ASSERT(offsetof(JfgFlopsyState, move_speed) == 0x52, "JfgFlopsyState.move_speed offset mismatch");
-STATIC_ASSERT(offsetof(JfgFlopsyState, turn_delta) == 0x53, "JfgFlopsyState.turn_delta offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgFlopsyState, flags_01) == 0x01, "JfgFlopsyState.flags_01 offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgFlopsyState, squad_obj) == 0x24, "JfgFlopsyState.squad_obj offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgFlopsyState, target_x) == 0x38, "JfgFlopsyState.target_x offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgFlopsyState, target_z) == 0x40, "JfgFlopsyState.target_z offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgFlopsyState, timer) == 0x50, "JfgFlopsyState.timer offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgFlopsyState, idle_variant) == 0x51, "JfgFlopsyState.idle_variant offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgFlopsyState, move_speed) == 0x52, "JfgFlopsyState.move_speed offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgFlopsyState, turn_delta) == 0x53, "JfgFlopsyState.turn_delta offset mismatch");
 #endif
 
 /* Flopsy dog object layout. */
-typedef struct JfgFlopsyObj {
+typedef struct Wave5ModsSmallJfgFlopsyObj {
     u8 reserved_00[0x0C];           /* 0x00..0x0B */
     Vec3f pos;                      /* 0x0C..0x17 */
     u8 reserved_18[0x50];           /* 0x18..0x67 */
-    JfgFlopsyState *state;          /* 0x68 */
-} JfgFlopsyObj;
+    Wave5ModsSmallJfgFlopsyState *state;          /* 0x68 */
+} Wave5ModsSmallJfgFlopsyObj;
 
-STATIC_ASSERT(offsetof(JfgFlopsyObj, pos) == 0x0C, "JfgFlopsyObj.pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgFlopsyObj, pos) == 0x0C, "JfgFlopsyObj.pos offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgFlopsyObj, state) == 0x68, "JfgFlopsyObj.state offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgFlopsyObj, state) == 0x68, "JfgFlopsyObj.state offset mismatch");
 #endif
 
 /* Allowed-source-state bitmasks per Flopsy state from mod_146_flopsydogfoodgone .rodata. */

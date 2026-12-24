@@ -29,11 +29,11 @@ static void jfgComputeRingPosition(s32 count, u8 spacing, f32 divisor, s32 slot_
 }
 
 static JfgSquadMemberObj *jfgFindFormationLeader(
-    const JfgSquadronState *squad_state,
+    const Wave7ModsAiJfgSquadronStateV3 *squad_state,
     s32 slot_index,
     JfgSquadMemberObj *member_obj
 ) {
-    JfgSquadMemberState *member_state = member_obj->state_68;
+    Wave7ModsAiJfgSquadMemberStateV2 *member_state = member_obj->state_68;
     s32 remaining = (s32)squad_state->squad_count - 1;
 
     if (remaining == 0) {
@@ -58,7 +58,7 @@ static JfgSquadMemberObj *jfgFindFormationLeader(
 }
 
 static u16 jfgApplyFormationBehaviour(
-    const JfgSquadronState *squad_state,
+    const Wave7ModsAiJfgSquadronStateV3 *squad_state,
     JfgSquadMemberObj *leader_obj,
     u8 behaviour,
     f32 *out_x,
@@ -66,7 +66,7 @@ static u16 jfgApplyFormationBehaviour(
     f32 *out_z,
     s32 *handled
 ) {
-    JfgSquadMemberState *leader_state = leader_obj->state_68;
+    Wave7ModsAiJfgSquadMemberStateV2 *leader_state = leader_obj->state_68;
     JfgSquadMemberObj *target_obj = jfgSquadTargetObj();
 
     *handled = 1;
@@ -170,7 +170,7 @@ u16 squadsGetFormationPosition(
     f32 *out_z
 ) {
     JfgSquadronObj *squadron = squadron_raw;
-    JfgSquadronState *squad_state = squadron->state_68;
+    Wave7ModsAiJfgSquadronStateV3 *squad_state = squadron->state_68;
     JfgSquadMemberObj *leader_obj = squad_state->leader_obj;
     s32 sin_yaw = mathSin((u32)(s32)squadron->rot_x) >> 8;
     /* TODO: game_api.h types mathCos return as f32; binary returns Q16 s32. */
@@ -374,7 +374,7 @@ f32 GetSmoothAcceleration(s32 dist, f32 vel, f32 accel) {
 
 OpaquePtr squadstidyeventlist_step_64(OpaquePtr squadron_raw) {
     JfgSquadronObj *squadron = squadron_raw;
-    JfgSquadronState *squad_state = squadron->state_68;
+    Wave7ModsAiJfgSquadronStateV3 *squad_state = squadron->state_68;
     u8 target_slot = squad_state->squad_count;
     JfgSquadMemberObj *member_obj = squad_state->leader_obj;
     s32 remaining;
@@ -389,7 +389,7 @@ OpaquePtr squadstidyeventlist_step_64(OpaquePtr squadron_raw) {
 
     remaining = (s32)target_slot - 1;
     for (;;) {
-        JfgSquadMemberState *member_state = member_obj->state_68;
+        Wave7ModsAiJfgSquadMemberStateV2 *member_state = member_obj->state_68;
         JfgSquadMemberObj *next_obj;
 
         if (target_slot == member_state->formation_slot) {

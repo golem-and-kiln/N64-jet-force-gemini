@@ -6,7 +6,7 @@
 #include "subsystems/wave6b_mods_menu_b07.h"
 
 void frontmenupodiumgettiltlist_step_5(OpaquePtr char_state_raw) {
-    JfgMenuCharState *char_state = char_state_raw;
+    Wave6bModsMenuJfgMenuCharState *char_state = char_state_raw;
     const u16 *weapon_flags = jfgMenuWeaponUnlockFlags();
     u8 start_idx = gMod018_frontmenupodiumgettiltli_data_8;
     s32 idx = (s32)start_idx;
@@ -35,15 +35,15 @@ void weaponScreen(s32 delta_frames) {
 
     weapon_obj_slot = jfgMenuGetWeaponObjSlot();
     if ((weapon_obj_slot != 0U) && (gMod018_frontmenupodiumgettiltli_bss_4 != 0)) {
-        JfgMenuObject *player_obj = jfgMenuPlayerObj(0);
+        Wave6bModsMenuJfgMenuObject *player_obj = jfgMenuPlayerObj(0);
         JfgMenuPlayerCtrl *player_ctrl = player_obj->ctrl;
         s8 char_idx = jfgMenuCallStep6(player_ctrl);
-        JfgMenuCharState *char_state = mainGetGameCharacter((s32)player_ctrl->player_id, (s32)char_idx);
+        Wave6bModsMenuJfgMenuCharState *char_state = mainGetGameCharacter((s32)player_ctrl->player_id, (s32)char_idx);
         s8 joy_dx = jfgMenuFrontJoyDx(gMod019_pauseupdate_bss_11);
         u8 prev_weapon = gMod018_frontmenupodiumgettiltli_data_8;
         u8 cur_weapon;
         JfgMenuFrontObjSlot *weapon_podium_slot;
-        JfgMenuObject *weapon_obj;
+        Wave6bModsMenuJfgMenuObject *weapon_obj;
         JfgMenuModelInst *model_inst;
         s16 anim_timer;
         s32 dpad_timer;
@@ -324,12 +324,12 @@ s8 frontmenupodiumgettiltlist_step_6(BytePtr player_ctrl_raw) {
 
 void menuScreenInit(void) {
     s32 mod_was_loaded = runlinkIsModuleLoaded(JFG_MENU_RUNLINK_PAUSE_MOD);
-    JfgMenuObject *player_obj = jfgMenuPlayerObj(0);
+    Wave6bModsMenuJfgMenuObject *player_obj = jfgMenuPlayerObj(0);
     JfgMenuPlayerCtrl *player_ctrl = player_obj->ctrl;
     s8 char_idx = jfgMenuCallStep6(player_ctrl);
     u8 item_id;
-    JfgMenuObject *bg_obj;
-    JfgMenuObject *char_obj;
+    Wave6bModsMenuJfgMenuObject *bg_obj;
+    Wave6bModsMenuJfgMenuObject *char_obj;
     JfgMenuObjSetup setup = {0};
     JfgMenuInitEntry *entries = jfgMenuInitEntries();
     OpaquePtr *obj_ptrs = jfgMenuInitObjPtrs();
@@ -381,7 +381,7 @@ void menuScreenInit(void) {
 
     for (i = 0; i < JFG_MENU_INIT_PARTICLE_COUNT; i++) {
         OpaquePtr spawned_raw = jfgMenuSetupObject(&setup);
-        JfgMenuObject *spawned = spawned_raw;
+        Wave6bModsMenuJfgMenuObject *spawned = spawned_raw;
 
         obj_ptrs[i] = spawned_raw;
         spawned->model_idx = (s8)(i & 1);

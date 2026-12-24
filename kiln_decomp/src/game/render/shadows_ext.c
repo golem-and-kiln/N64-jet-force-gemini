@@ -6,7 +6,7 @@
 
 void render_helper_43(BytePtr *dl_ptr, BytePtr *vtx_ptr, BytePtr *stream_raw) {
     OpaquePtr stream_opaque = stream_raw;
-    JfgPointStream *stream = stream_opaque;
+    Wave3bMenuRenderJfgPointStream *stream = stream_opaque;
     JfgGfxCommand *dl;
     JfgStreamVtx *vtx_out;
     s32 point_count;
@@ -42,7 +42,7 @@ void render_helper_43(BytePtr *dl_ptr, BytePtr *vtx_ptr, BytePtr *stream_raw) {
     vtx_cmd_num = point_count * 8;
 
     for (ring_idx = 0; ring_idx < stream->active_count; ring_idx++) {
-        JfgParticle *particle = stream->particles[ring_idx];
+        Wave3bMenuRenderJfgParticle *particle = stream->particles[ring_idx];
         Vec3f scaled_pts[JFG_PART_MAX_RING_POINTS];
         Vec3f rotated_pts[JFG_PART_MAX_RING_POINTS];
         JfgStreamVtx *ring_vtx_start = vtx_out;
@@ -96,7 +96,7 @@ void render_helper_43(BytePtr *dl_ptr, BytePtr *vtx_ptr, BytePtr *stream_raw) {
 }
 
 void render_helper_44(BytePtr *dl_ptr, BytePtr *vtx_ptr) {
-    JfgPointStream *streams = jfgGetPointStreamsBase();
+    Wave3bMenuRenderJfgPointStream *streams = jfgGetPointStreamsBase();
     s32 i;
 
     if (streams == NULL) {
@@ -194,11 +194,11 @@ void render_helper_46(OpaquePtr emitter_raw) {
     if (stream_idx != 0xFFU) {
         JfgPartTypeEntry *part_type = jfgGetPartTypeEntry(emitter->part_id);
         if ((part_type->type_and_subtype >> 4) == JFG_PART_TYPE_STREAM) {
-            JfgPointStream *streams = jfgGetPointStreamsBase();
-            JfgPointStream *stream = &streams[stream_idx];
+            Wave3bMenuRenderJfgPointStream *streams = jfgGetPointStreamsBase();
+            Wave3bMenuRenderJfgPointStream *stream = &streams[stream_idx];
             if (stream->active_count != JFG_PART_STREAM_MAX_POINTS) {
                 /* TODO: game_api.h declares render_helper_46 with 1 arg instead of (owner, emitter). */
-                JfgParticle *new_particle = render_helper_36(NULL, emitter_raw, -1);
+                Wave3bMenuRenderJfgParticle *new_particle = render_helper_36(NULL, emitter_raw, -1);
                 if (new_particle != NULL) {
                     stream->particles[stream->active_count] = new_particle;
                     stream->active_count += 1;
@@ -209,7 +209,7 @@ void render_helper_46(OpaquePtr emitter_raw) {
 }
 
 void render_helper_47(OpaquePtr particle_raw) {
-    JfgParticle *particle = particle_raw;
+    Wave3bMenuRenderJfgParticle *particle = particle_raw;
     JfgParticleOwnerObj *owner;
     s32 step;
 
@@ -236,7 +236,7 @@ void render_helper_47(OpaquePtr particle_raw) {
 }
 
 void render_helper_48(OpaquePtr particle_raw) {
-    JfgParticle *particle = particle_raw;
+    Wave3bMenuRenderJfgParticle *particle = particle_raw;
     JfgParticleOwnerObj *owner;
     s32 step;
 

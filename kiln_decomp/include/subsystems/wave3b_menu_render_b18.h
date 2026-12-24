@@ -102,7 +102,7 @@ STATIC_ASSERT(offsetof(JfgSpriteRomHeader, flags_0E) == 0x0E, "JfgSpriteRomHeade
 STATIC_ASSERT(offsetof(JfgSpriteRomHeader, frame_tex_starts) == 0x14, "JfgSpriteRomHeader.frame_tex_starts mismatch");
 
 /* Loaded texture header used by sprite compilation and render_helper_6. */
-typedef struct JfgTextureHeader {
+typedef struct Wave3bMenuRenderJfgTextureHeaderV2 {
     u8 width;
     u8 height;
     u8 format_byte;
@@ -118,15 +118,15 @@ typedef struct JfgTextureHeader {
     u8 anim_speed;
     u8 pad_19[2];
     u8 mip_count;
-} JfgTextureHeader;
+} Wave3bMenuRenderJfgTextureHeaderV2;
 
-STATIC_ASSERT(offsetof(JfgTextureHeader, flags_06) == 0x06, "JfgTextureHeader.flags_06 mismatch");
-STATIC_ASSERT(offsetof(JfgTextureHeader, dl_cmd_count) == 0x0A, "JfgTextureHeader.dl_cmd_count mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgTextureHeaderV2, flags_06) == 0x06, "JfgTextureHeader.flags_06 mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgTextureHeaderV2, dl_cmd_count) == 0x0A, "JfgTextureHeader.dl_cmd_count mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgTextureHeader, dl_ptr) == 0x0C, "JfgTextureHeader.dl_ptr mismatch");
-STATIC_ASSERT(offsetof(JfgTextureHeader, tmem_words) == 0x16, "JfgTextureHeader.tmem_words mismatch");
-STATIC_ASSERT(offsetof(JfgTextureHeader, anim_speed) == 0x18, "JfgTextureHeader.anim_speed mismatch");
-STATIC_ASSERT(offsetof(JfgTextureHeader, mip_count) == 0x1B, "JfgTextureHeader.mip_count mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgTextureHeaderV2, dl_ptr) == 0x0C, "JfgTextureHeader.dl_ptr mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgTextureHeaderV2, tmem_words) == 0x16, "JfgTextureHeader.tmem_words mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgTextureHeaderV2, anim_speed) == 0x18, "JfgTextureHeader.anim_speed mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgTextureHeaderV2, mip_count) == 0x1B, "JfgTextureHeader.mip_count mismatch");
 #endif
 
 /* Loaded sprite header allocated by texLoadSprite. */

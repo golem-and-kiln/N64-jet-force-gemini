@@ -52,15 +52,15 @@ STATIC_ASSERT(offsetof(JfgLevelSummary, packed_flags) == 3, "JfgLevelSummary.pac
 STATIC_ASSERT(offsetof(JfgLevelSummary, tune) == 4, "JfgLevelSummary.tune offset mismatch");
 
 /* 16-byte runtime colour cycle slot (7 slots at gEngineStateVar_253). */
-typedef struct JfgColourCycle {
+typedef struct Wave3aCamLvlJfgColourCycle {
     s32 step_idx;
     s32 timer;
     u8 rgba[4];
     s32 table_ptr;
-} JfgColourCycle;
+} Wave3aCamLvlJfgColourCycle;
 
-STATIC_ASSERT(sizeof(JfgColourCycle) == 0x10, "JfgColourCycle must be 16 bytes");
-STATIC_ASSERT(offsetof(JfgColourCycle, table_ptr) == 0x0C, "JfgColourCycle.table_ptr offset mismatch");
+STATIC_ASSERT(sizeof(Wave3aCamLvlJfgColourCycle) == 0x10, "JfgColourCycle must be 16 bytes");
+STATIC_ASSERT(offsetof(Wave3aCamLvlJfgColourCycle, table_ptr) == 0x0C, "JfgColourCycle.table_ptr offset mismatch");
 
 /* 17-byte per-region object allocation & trigger bitmask block (32 slots at gEngineStateVar_254). */
 typedef struct JfgRegionFlags {
@@ -193,7 +193,7 @@ static inline s32 *lvlGetTypeCounts(void) {
     return &gEngineStateVar_252;
 }
 
-static inline JfgColourCycle *lvlGetColourCycles(void) {
+static inline Wave3aCamLvlJfgColourCycle *lvlGetColourCycles(void) {
     OpaquePtr raw = &gEngineStateVar_253;
     return raw;
 }

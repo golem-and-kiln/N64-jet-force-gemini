@@ -64,9 +64,7 @@ void jfg_overlays_ensure_main_loaded(void) {
     }
 }
 
-extern "C" void jfg_hook_runlink_load(uint8_t *rdram, recomp_context *ctx) {
-    const int32_t ram_addr = static_cast<int32_t>(ctx->r4);
-    const uint32_t raw_rom = static_cast<uint32_t>(MEM_W(ctx->r30, 0x4));
+static void register_runlink_module(int32_t ram_addr, uint32_t raw_rom) {
     if (ram_addr == 0) {
         return;
     }
@@ -110,6 +108,18 @@ extern "C" void jfg_hook_runlink_load(uint8_t *rdram, recomp_context *ctx) {
     load_overlays(matched->rom_addr, ram_addr, matched->size);
     register_overlay_cxx_shims(matched->rom_addr, ram_addr);
     g_active_overlays.push_back(JfgActiveOverlay{ matched->rom_addr, ram_addr, matched->size });
+}
+
+extern "C" void jfg_hook_runlink_load(uint8_t *rdram, recomp_context *ctx) {
+    const int32_t ram_addr = static_cast<int32_t>(ctx->r4);
+    const uint32_t raw_rom = static_cast<uint32_t>(MEM_W(ctx->r30, 0x4));
+    register_runlink_module(ram_addr, raw_rom);
+}
+
+extern "C" void jfg_hook_runlink_resume(uint8_t *rdram, recomp_context *ctx) {
+    const int32_t ram_addr = static_cast<int32_t>(MEM_W(ctx->r30, 0x0));
+    const uint32_t raw_rom = static_cast<uint32_t>(MEM_W(ctx->r30, 0x4));
+    register_runlink_module(ram_addr, raw_rom);
 }
 
 extern "C" void jfg_hook_runlink_unload(uint8_t *rdram, recomp_context *ctx) {

@@ -8,7 +8,7 @@ void frontMapCleanupWorldIcons(void) {
 }
 
 static void frontMapHandleConfirm(JfgMapSaveGame *game) {
-    JfgMapCharSave *char_save = &game->chars[gMod009_frontcleanupmap_data_21];
+    Wave6bModsMenuJfgMapCharSave *char_save = &game->chars[gMod009_frontcleanupmap_data_21];
     const JfgMapNode *nodes = jfgMapNodes();
     const JfgMapNode *selected = &nodes[gMod009_frontcleanupmap_data_19];
     u8 world_id = selected->world_id;
@@ -191,7 +191,7 @@ static void frontMapUpdateCamera(s32 delta_frames) {
 
 void frontMap(s32 delta_frames) {
     JfgMapSaveGame *game;
-    JfgMapCharSave *char_save;
+    Wave6bModsMenuJfgMapCharSave *char_save;
     JfgMapNode *nodes = jfgMapNodes();
     const JfgMapDotCoord *dots = jfgMapDotCoords();
     JfgMapSpriteObj dot_sprite;

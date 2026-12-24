@@ -45,11 +45,11 @@ typedef struct JfgModelVtx {
 } JfgModelVtx;
 STATIC_ASSERT(sizeof(JfgModelVtx) == 0x0A, "JfgModelVtx must be 10 bytes");
 
-typedef struct JfgModelTexSlot {
+typedef struct Wave3aCamLvlJfgModelTexSlot {
     OpaquePtr tex_ptr;
     u16 flags;
     s16 tex_id;
-} JfgModelTexSlot;
+} Wave3aCamLvlJfgModelTexSlot;
 
 typedef struct JfgModelTexData {
     s16 pad_00;
@@ -119,7 +119,7 @@ typedef struct JfgModelDef {
     s16 vtx_count;                    /* 0x12 */
     s16 reserved_14;                  /* 0x14 */
     s16 tri_count;                    /* 0x16 */
-    JfgModelTexSlot *textures;        /* 0x18 */
+    Wave3aCamLvlJfgModelTexSlot *textures;        /* 0x18 */
     JfgModelVtx *vertices;            /* 0x1C */
     OpaquePtr triangles;              /* 0x20 */
     OpaquePtr batches;                /* 0x24 */
@@ -155,14 +155,14 @@ typedef struct JfgModelDef {
 STATIC_ASSERT(offsetof(JfgModelDef, tex_count) == 0x10, "JfgModelDef.tex_count offset mismatch");
 STATIC_ASSERT(offsetof(JfgModelDef, vtx_count) == 0x12, "JfgModelDef.vtx_count offset mismatch");
 
-typedef struct JfgModelCacheEntry {
+typedef struct Wave3aCamLvlJfgModelCacheEntry {
     s32 model_id;
     JfgModelDef *model;
-} JfgModelCacheEntry;
-STATIC_ASSERT(offsetof(JfgModelCacheEntry, model_id) == 0x00, "JfgModelCacheEntry.model_id offset mismatch");
+} Wave3aCamLvlJfgModelCacheEntry;
+STATIC_ASSERT(offsetof(Wave3aCamLvlJfgModelCacheEntry, model_id) == 0x00, "JfgModelCacheEntry.model_id offset mismatch");
 
 /* Per-instance runtime model state (N64 32-bit size: 0x98 bytes). */
-typedef struct JfgModelInstance {
+typedef struct Wave3aCamLvlJfgModelInstance {
     JfgModelDef *model;               /* 0x00 */
     JfgModelVtx *active_vertices;     /* 0x04 */
     s8 anim_flags[2];                 /* 0x08 */
@@ -191,7 +191,7 @@ typedef struct JfgModelInstance {
     JfgAnimFile *anim_slots[2];       /* 0x80 */
     s16 loaded_anim_ids[2];           /* 0x88 */
     u16 init_params_8C[6];            /* 0x8C */
-} JfgModelInstance;
+} Wave3aCamLvlJfgModelInstance;
 
 typedef struct JfgHeadRot {
     s16 rot_x;

@@ -5,11 +5,11 @@
 #include "subsystems/wave4b_objects_b09.h"
 
 void objects_helper_29(s32 tick_delta) {
-    JfgTrackData *trk = jfgTrackHeader();
+    Wave4bObjectsJfgTrackData *trk = jfgTrackHeader();
     s32 block_idx;
 
     for (block_idx = 0; block_idx < trk->block_count; block_idx++) {
-        JfgTrackBlock *block = &trk->blocks[block_idx];
+        Wave4bObjectsJfgTrackBlock *block = &trk->blocks[block_idx];
         s32 group_idx;
 
         for (group_idx = 0; group_idx < block->group_count; group_idx++) {
@@ -65,7 +65,7 @@ void trackSkySet(s32 enabled) {
 
 void objects_helper_30(void) {
     JfgCompactVtx *vtx = jfgVtxCursorPtr();
-    JfgTrackTri *tri = jfgTriCursorPtr();
+    Wave4bObjectsJfgTrackTri *tri = jfgTriCursorPtr();
     OpaquePtr cam_raw = camGetPtr();
     const JfgTrackCam *cam = cam_raw;
     const JfgLevelState *lvl = jfgLevelState();
@@ -330,8 +330,8 @@ OpaquePtr trackGetSky(void) {
 void objects_helper_33(s32 num_cams, s32 tick_delta) {
     OpaquePtr cam_raw = camGetPtr();
     JfgTrackCam *cam = cam_raw;
-    const JfgViewNormalFixed *view_norm;
-    const JfgTrackData *trk;
+    const Wave4bObjectsJfgViewNormalFixed *view_norm;
+    const Wave4bObjectsJfgTrackData *trk;
     s16 block_idx;
 
     gEngineStateVar_113 = cam;
@@ -367,7 +367,7 @@ void trackAddTextureScroll(s32 tex_id, s32 scroll_u, s32 scroll_v) {
 }
 
 void trackUpdateTextureScroll(void) {
-    JfgTrackData *trk = jfgTrackHeader();
+    Wave4bObjectsJfgTrackData *trk = jfgTrackHeader();
     const s32 *scrolls = jfgTexScrollQueue();
     s32 scroll_idx;
 
@@ -391,7 +391,7 @@ void trackUpdateTextureScroll(void) {
             }
 
             for (block_idx = 0; block_idx < (s32)(u16)trk->block_count; block_idx++) {
-                JfgTrackBlock *block = &trk->blocks[block_idx];
+                Wave4bObjectsJfgTrackBlock *block = &trk->blocks[block_idx];
                 s32 group_idx;
 
                 for (group_idx = 0; group_idx < (s32)(u16)block->group_count; group_idx++) {
@@ -403,7 +403,7 @@ void trackUpdateTextureScroll(void) {
                         s32 tri_idx;
 
                         for (tri_idx = tri_start; tri_idx < tri_end; tri_idx++) {
-                            JfgTrackTri *tri = &block->tris[tri_idx];
+                            Wave4bObjectsJfgTrackTri *tri = &block->tris[tri_idx];
                             s16 orig_s0 = tri->s0;
                             s16 orig_t0 = tri->t0;
                             s16 new_s0 = (s16)((orig_s0 + du) & mask_u);

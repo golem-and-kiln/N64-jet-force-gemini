@@ -372,7 +372,7 @@ void robotDisplay(BytePtr *gfx_cursor, s32 mtx_cursor_addr, s32 frame_delta) {
 void sidekickpadfree_step_4(s32 mission_id) {
     s32 obj_idx = 0;
     s32 obj_count = 0;
-    JfgSidekickPadObj **obj_list;
+    Wave7ModsAiJfgSidekickPadObj **obj_list;
 
     robotCollected = 0U;
     robotDestroyed = 0U;
@@ -387,7 +387,7 @@ void sidekickpadfree_step_4(s32 mission_id) {
 
     obj_list = jfgAiGetObjList(&obj_idx, &obj_count);
     while (obj_idx < obj_count) {
-        JfgSidekickPadObj *obj = obj_list[obj_idx++];
+        Wave7ModsAiJfgSidekickPadObj *obj = obj_list[obj_idx++];
 
         if (obj->obj_type == JFG_ROBOT_OBJ_TARGET) {
             if (obj->setup_ptr != NULL) {
@@ -411,7 +411,7 @@ void sidekickpadfree_step_4(s32 mission_id) {
 }
 
 void sidekickpadfree_step_5(OpaquePtr player_state_raw) {
-    JfgSidekickPlayerState *player_state = player_state_raw;
+    Wave7ModsAiJfgSidekickPlayerState *player_state = player_state_raw;
     JfgSidekickRobotState *robot_state = player_state->partner_obj->state;
 
     robotMission = 1U;
@@ -425,10 +425,10 @@ void sidekickpadfree_step_6(OpaquePtr robot_state_raw) {
     JfgSidekickRobotState *robot_state = robot_state_raw;
     s32 obj_idx = 0;
     s32 obj_count = 0;
-    JfgSidekickPadObj **obj_list = jfgAiGetObjList(&obj_idx, &obj_count);
+    Wave7ModsAiJfgSidekickPadObj **obj_list = jfgAiGetObjList(&obj_idx, &obj_count);
 
     while (obj_idx < obj_count) {
-        JfgSidekickPadObj *obj = obj_list[obj_idx++];
+        Wave7ModsAiJfgSidekickPadObj *obj = obj_list[obj_idx++];
 
         if (obj->obj_type == JFG_ROBOT_OBJ_START_NODE && jfgAiNodeState(obj)->node_id == 0) {
             robot_state->pos = obj->pos;
@@ -441,14 +441,14 @@ void sidekickpadfree_step_6(OpaquePtr robot_state_raw) {
 }
 
 void robotFinished(OpaquePtr player_state_raw) {
-    JfgSidekickPlayerState *player_state = player_state_raw;
+    Wave7ModsAiJfgSidekickPlayerState *player_state = player_state_raw;
 
     player_state->robot_mode = JFG_ROBOT_MODE_FINISHED;
     gMod022_sidekickpadfree_data_11 = 0U;
 }
 
 void sidekickpadfree_step_7(OpaquePtr player_state_raw) {
-    JfgSidekickPlayerState *player_state = player_state_raw;
+    Wave7ModsAiJfgSidekickPlayerState *player_state = player_state_raw;
 
     robotMission = 0U;
     player_state->robot_mode = JFG_ROBOT_MODE_EXIT;

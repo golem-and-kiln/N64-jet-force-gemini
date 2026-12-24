@@ -5,7 +5,7 @@
 #include "subsystems/wave5_mods_small_b16.h"
 
 void racepickupControl(OpaquePtr obj_raw, s32 frame_delta) {
-    JfgRacePickupObj *obj = obj_raw;
+    Wave5ModsSmallJfgRacePickupObj *obj = obj_raw;
     OpaquePtr hit_player_raw = NULL;
     s32 alpha = obj->alpha;
     s32 hit_count;
@@ -173,8 +173,8 @@ void raceobstacleControl(OpaquePtr obj_raw, s32 frame_delta) {
 }
 
 s32 NewFlopsyFunction(OpaquePtr obj_raw, s32 new_state) {
-    JfgFlopsyObj *obj = obj_raw;
-    JfgFlopsyState *state = obj->state;
+    Wave5ModsSmallJfgFlopsyObj *obj = obj_raw;
+    Wave5ModsSmallJfgFlopsyState *state = obj->state;
     JfgFlopsySquadState *squad = state->squad_obj->state;
     u32 allowed_mask = kFlopsyStatePriorityMask[new_state];
     s32 anim_id = 0;

@@ -6,7 +6,7 @@
 
 void BTSBWaterBoss(OpaquePtr boss_obj_raw) {
     JfgWaterBossObj *boss_obj = boss_obj_raw;
-    JfgWaterBossState *boss_state = boss_obj->state;
+    Wave6aModsBossesJfgWaterBossState *boss_state = boss_obj->state;
     JfgWaterBossWorkspace *ws = jfgWaterBossWorkspace();
     JfgWaterBossMeshPart *part = boss_obj->mesh->parts;
     JfgWaterBossObj *player_obj;
@@ -199,7 +199,7 @@ s32 WaterBossDrawSprites(
     s32 pass_mode
 ) {
     JfgWaterBossObj *boss_obj = boss_obj_raw;
-    JfgWaterBossState *boss_state = boss_obj->state;
+    Wave6aModsBossesJfgWaterBossState *boss_state = boss_obj->state;
     JfgWaterBossWorkspace *ws = jfgWaterBossWorkspace();
     JfgWaterBossSpriteSortEntry *sort_buf = jfgWaterBossSortBuffer();
     s32 sprite_count = 0;

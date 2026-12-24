@@ -143,15 +143,15 @@ typedef struct JfgB16ObjectLightDesc {
 STATIC_ASSERT(sizeof(JfgB16ObjectLightDesc) == 0x18, "JfgB16ObjectLightDesc must be 24 bytes");
 
 /* Actor hitbox slice at actor->hitbox (+0x4C). */
-typedef struct JfgAiHitbox {
+typedef struct Wave7ModsAiJfgAiHitboxV2 {
     u8 reserved_00[0x0C];           /* 0x00..0x0B */
     Vec3f pos;                      /* 0x0C..0x17 */
     u8 reserved_18[0x0C];           /* 0x18..0x23 */
     f32 radius_xz;                  /* 0x24 */
-} JfgAiHitbox;
+} Wave7ModsAiJfgAiHitboxV2;
 
-STATIC_ASSERT(offsetof(JfgAiHitbox, pos) == 0x0C, "JfgAiHitbox.pos mismatch");
-STATIC_ASSERT(offsetof(JfgAiHitbox, radius_xz) == 0x24, "JfgAiHitbox.radius_xz mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgAiHitboxV2, pos) == 0x0C, "JfgAiHitbox.pos mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgAiHitboxV2, radius_xz) == 0x24, "JfgAiHitbox.radius_xz mismatch");
 
 /* Actor type definition slice at actor->def_40 (+0x40). */
 typedef struct JfgAiActorDef {
@@ -176,7 +176,7 @@ STATIC_ASSERT(offsetof(JfgAiModelDef, joint_count_2D) == 0x2D, "JfgAiModelDef.jo
 STATIC_ASSERT(offsetof(JfgAiModelDef, has_bones_4E) == 0x4E, "JfgAiModelDef.has_bones_4E mismatch");
 
 /* Model instance slot referenced by actor->inst_list_6C[idx]. */
-typedef struct JfgAiModelInst {
+typedef struct Wave7ModsAiJfgAiModelInst {
     JfgAiModelDef *model_00;        /* 0x00 */
     u8 reserved_04[0x06];           /* 0x04..0x09 */
     s8 dirty_0A;                    /* 0x0A */
@@ -185,32 +185,32 @@ typedef struct JfgAiModelInst {
     s32 *mtx_bufs_10[2];            /* 0x10..0x17 */
     u8 reserved_18[0x50];           /* 0x18..0x67 */
     Vec3f *joint_positions_68;      /* 0x68 */
-} JfgAiModelInst;
+} Wave7ModsAiJfgAiModelInst;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgAiModelInst, dirty_0A) == 0x0A, "JfgAiModelInst.dirty_0A mismatch");
-STATIC_ASSERT(offsetof(JfgAiModelInst, mtx_buf_idx_0B) == 0x0B, "JfgAiModelInst.mtx_buf_idx_0B mismatch");
-STATIC_ASSERT(offsetof(JfgAiModelInst, mtx_bufs_10) == 0x10, "JfgAiModelInst.mtx_bufs_10 mismatch");
-STATIC_ASSERT(offsetof(JfgAiModelInst, joint_positions_68) == 0x68, "JfgAiModelInst.joint_positions_68 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgAiModelInst, dirty_0A) == 0x0A, "JfgAiModelInst.dirty_0A mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgAiModelInst, mtx_buf_idx_0B) == 0x0B, "JfgAiModelInst.mtx_buf_idx_0B mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgAiModelInst, mtx_bufs_10) == 0x10, "JfgAiModelInst.mtx_bufs_10 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgAiModelInst, joint_positions_68) == 0x68, "JfgAiModelInst.joint_positions_68 mismatch");
 #endif
 
 typedef struct JfgAiActor JfgAiActor;
 
 /* Player state slice at player->state (+0x68). */
-typedef struct JfgAiPlayerState {
+typedef struct Wave7ModsAiJfgAiPlayerState {
     u8 reserved_00[0x10D];          /* 0x00..0x10C */
     u8 has_partner;                 /* 0x10D */
     u8 reserved_10E[0x3FE];         /* 0x10E..0x50B */
     JfgAiActor *partner_obj;        /* 0x50C */
-} JfgAiPlayerState;
+} Wave7ModsAiJfgAiPlayerState;
 
-STATIC_ASSERT(offsetof(JfgAiPlayerState, has_partner) == 0x10D, "JfgAiPlayerState.has_partner mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgAiPlayerState, has_partner) == 0x10D, "JfgAiPlayerState.has_partner mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgAiPlayerState, partner_obj) == 0x50C, "JfgAiPlayerState.partner_obj mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgAiPlayerState, partner_obj) == 0x50C, "JfgAiPlayerState.partner_obj mismatch");
 #endif
 
 /* Squadron controller state slice at squadron->state (+0x68). */
-typedef struct JfgSquadronState {
+typedef struct Wave7ModsAiJfgSquadronState {
     u8 reserved_00[0x1F];           /* 0x00..0x1E */
     u8 sight_range_1F;              /* 0x1F */
     u8 fov_angle_20;                /* 0x20 */
@@ -231,22 +231,22 @@ typedef struct JfgSquadronState {
     s8 region_idx_7A;               /* 0x7A */
     u8 reserved_7B[0x16];           /* 0x7B..0x90 */
     u8 flags_91;                    /* 0x91 */
-} JfgSquadronState;
+} Wave7ModsAiJfgSquadronState;
 
-STATIC_ASSERT(offsetof(JfgSquadronState, sight_range_1F) == 0x1F, "JfgSquadronState.sight_range_1F mismatch");
-STATIC_ASSERT(offsetof(JfgSquadronState, hearing_thresh_21) == 0x21, "JfgSquadronState.hearing_thresh_21 mismatch");
-STATIC_ASSERT(offsetof(JfgSquadronState, baddy_type_2C) == 0x2C, "JfgSquadronState.baddy_type_2C mismatch");
-STATIC_ASSERT(offsetof(JfgSquadronState, substate_30) == 0x30, "JfgSquadronState.substate_30 mismatch");
-STATIC_ASSERT(offsetof(JfgSquadronState, behavior_32) == 0x32, "JfgSquadronState.behavior_32 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadronState, sight_range_1F) == 0x1F, "JfgSquadronState.sight_range_1F mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadronState, hearing_thresh_21) == 0x21, "JfgSquadronState.hearing_thresh_21 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadronState, baddy_type_2C) == 0x2C, "JfgSquadronState.baddy_type_2C mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadronState, substate_30) == 0x30, "JfgSquadronState.substate_30 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadronState, behavior_32) == 0x32, "JfgSquadronState.behavior_32 mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgSquadronState, member_head) == 0x58, "JfgSquadronState.member_head mismatch");
-STATIC_ASSERT(offsetof(JfgSquadronState, squad_id_78) == 0x78, "JfgSquadronState.squad_id_78 mismatch");
-STATIC_ASSERT(offsetof(JfgSquadronState, region_idx_7A) == 0x7A, "JfgSquadronState.region_idx_7A mismatch");
-STATIC_ASSERT(offsetof(JfgSquadronState, flags_91) == 0x91, "JfgSquadronState.flags_91 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadronState, member_head) == 0x58, "JfgSquadronState.member_head mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadronState, squad_id_78) == 0x78, "JfgSquadronState.squad_id_78 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadronState, region_idx_7A) == 0x7A, "JfgSquadronState.region_idx_7A mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadronState, flags_91) == 0x91, "JfgSquadronState.flags_91 mismatch");
 #endif
 
 /* Squaddie state slice at squaddie->state (+0x68). */
-typedef struct JfgSquaddieState {
+typedef struct Wave7ModsAiJfgSquaddieStateV2 {
     u8 flags_00;                    /* 0x00 */
     u8 flags_01;                    /* 0x01 */
     u8 flags_02;                    /* 0x02 */
@@ -271,20 +271,20 @@ typedef struct JfgSquaddieState {
     u8 reserved_AC[0x14];           /* 0xAC..0xBF */
     OpaquePtr track_light_C0;       /* 0xC0 */
     OpaquePtr obj_light_C4;         /* 0xC4 */
-} JfgSquaddieState;
+} Wave7ModsAiJfgSquaddieStateV2;
 
-STATIC_ASSERT(offsetof(JfgSquaddieState, flags_07) == 0x07, "JfgSquaddieState.flags_07 mismatch");
-STATIC_ASSERT(offsetof(JfgSquaddieState, flags_08) == 0x08, "JfgSquaddieState.flags_08 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieStateV2, flags_07) == 0x07, "JfgSquaddieState.flags_07 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieStateV2, flags_08) == 0x08, "JfgSquaddieState.flags_08 mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgSquaddieState, owner_obj) == 0x24, "JfgSquaddieState.owner_obj mismatch");
-STATIC_ASSERT(offsetof(JfgSquaddieState, next_member) == 0x28, "JfgSquaddieState.next_member mismatch");
-STATIC_ASSERT(offsetof(JfgSquaddieState, target_pos) == 0x38, "JfgSquaddieState.target_pos mismatch");
-STATIC_ASSERT(offsetof(JfgSquaddieState, target_obj) == 0x64, "JfgSquaddieState.target_obj mismatch");
-STATIC_ASSERT(offsetof(JfgSquaddieState, anchor_pos) == 0x68, "JfgSquaddieState.anchor_pos mismatch");
-STATIC_ASSERT(offsetof(JfgSquaddieState, yaw_9C) == 0x9C, "JfgSquaddieState.yaw_9C mismatch");
-STATIC_ASSERT(offsetof(JfgSquaddieState, attached_obj_A8) == 0xA8, "JfgSquaddieState.attached_obj_A8 mismatch");
-STATIC_ASSERT(offsetof(JfgSquaddieState, track_light_C0) == 0xC0, "JfgSquaddieState.track_light_C0 mismatch");
-STATIC_ASSERT(offsetof(JfgSquaddieState, obj_light_C4) == 0xC4, "JfgSquaddieState.obj_light_C4 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieStateV2, owner_obj) == 0x24, "JfgSquaddieState.owner_obj mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieStateV2, next_member) == 0x28, "JfgSquaddieState.next_member mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieStateV2, target_pos) == 0x38, "JfgSquaddieState.target_pos mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieStateV2, target_obj) == 0x64, "JfgSquaddieState.target_obj mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieStateV2, anchor_pos) == 0x68, "JfgSquaddieState.anchor_pos mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieStateV2, yaw_9C) == 0x9C, "JfgSquaddieState.yaw_9C mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieStateV2, attached_obj_A8) == 0xA8, "JfgSquaddieState.attached_obj_A8 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieStateV2, track_light_C0) == 0xC0, "JfgSquaddieState.track_light_C0 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieStateV2, obj_light_C4) == 0xC4, "JfgSquaddieState.obj_light_C4 mismatch");
 #endif
 
 /* Shared world actor object layout (player, partner, squaddie, squadron). */
@@ -300,12 +300,12 @@ struct JfgAiActor {
     JfgAiActorDef *def_40;          /* 0x40 */
     u8 reserved_44[0x06];           /* 0x44..0x49 */
     s16 model_id;                   /* 0x4A */
-    JfgAiHitbox *hitbox;            /* 0x4C */
+    Wave7ModsAiJfgAiHitboxV2 *hitbox;            /* 0x4C */
     u8 reserved_50[0x04];           /* 0x50..0x53 */
     OpaquePtr light_54;             /* 0x54 */
     u8 reserved_58[0x10];           /* 0x58..0x67 */
     OpaquePtr state;                /* 0x68 */
-    JfgAiModelInst **inst_list_6C;  /* 0x6C */
+    Wave7ModsAiJfgAiModelInst **inst_list_6C;  /* 0x6C */
     u8 reserved_70[0x30];           /* 0x70..0x9F */
     u8 queued_for_removal_A0;       /* 0xA0 */
 };
@@ -354,7 +354,7 @@ static inline JfgAiActor *jfgB16MaskedActorPtr(u32 raw_word) {
     return (JfgAiActor *)(uintptr_t)(raw_word & ~3U);
 }
 
-static inline BytePtr jfgB16ModelInstAsBytes(JfgAiModelInst *inst) {
+static inline BytePtr jfgB16ModelInstAsBytes(Wave7ModsAiJfgAiModelInst *inst) {
     OpaquePtr raw = inst;
     return raw;
 }

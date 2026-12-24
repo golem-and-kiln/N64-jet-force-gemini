@@ -111,39 +111,39 @@ STATIC_ASSERT(sizeof(JfgModelTri) == 0x10, "JfgModelTri must be 16 bytes");
 STATIC_ASSERT(offsetof(JfgModelTri, vert_idx) == 0x01, "JfgModelTri.vert_idx offset mismatch");
 
 /* 16-byte model batch descriptor (batches[i + 1].tri_start serves as tri_end). */
-typedef struct JfgModelBatch {
+typedef struct Wave3bMenuRenderJfgModelBatch {
     u8 reserved_00[0x06];
     s16 vert_base;
     s16 tri_start;
     s16 reserved_0A;
     s32 flags;
-} JfgModelBatch;
-STATIC_ASSERT(sizeof(JfgModelBatch) == 0x10, "JfgModelBatch must be 16 bytes");
-STATIC_ASSERT(offsetof(JfgModelBatch, vert_base) == 0x06, "JfgModelBatch.vert_base offset mismatch");
-STATIC_ASSERT(offsetof(JfgModelBatch, tri_start) == 0x08, "JfgModelBatch.tri_start offset mismatch");
-STATIC_ASSERT(offsetof(JfgModelBatch, flags) == 0x0C, "JfgModelBatch.flags offset mismatch");
+} Wave3bMenuRenderJfgModelBatch;
+STATIC_ASSERT(sizeof(Wave3bMenuRenderJfgModelBatch) == 0x10, "JfgModelBatch must be 16 bytes");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgModelBatch, vert_base) == 0x06, "JfgModelBatch.vert_base offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgModelBatch, tri_start) == 0x08, "JfgModelBatch.tri_start offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgModelBatch, flags) == 0x0C, "JfgModelBatch.flags offset mismatch");
 
 /* Static model geometry header referenced by JfgCollModelInst->model_data. */
-typedef struct JfgModelData {
+typedef struct Wave3bMenuRenderJfgModelData {
     u8 reserved_00[0x16];
     s16 batch_count;
     u8 reserved_18[0x08];
     JfgModelTri *tris;
-    JfgModelBatch *batches;
+    Wave3bMenuRenderJfgModelBatch *batches;
     u8 reserved_28[0x38];
     JfgHitMesh *hit_mesh;
-} JfgModelData;
-STATIC_ASSERT(offsetof(JfgModelData, batch_count) == 0x16, "JfgModelData.batch_count offset mismatch");
+} Wave3bMenuRenderJfgModelData;
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgModelData, batch_count) == 0x16, "JfgModelData.batch_count offset mismatch");
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgModelData, tris) == 0x20, "JfgModelData.tris offset mismatch");
-STATIC_ASSERT(offsetof(JfgModelData, batches) == 0x24, "JfgModelData.batches offset mismatch");
-STATIC_ASSERT(offsetof(JfgModelData, hit_mesh) == 0x60, "JfgModelData.hit_mesh offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgModelData, tris) == 0x20, "JfgModelData.tris offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgModelData, batches) == 0x24, "JfgModelData.batches offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgModelData, hit_mesh) == 0x60, "JfgModelData.hit_mesh offset mismatch");
 #endif
 
 /* Per-instance model geometry wrapper referenced by obj->model_links[idx]. */
 typedef struct JfgCollModelInst {
-    JfgModelData *model_data;
+    Wave3bMenuRenderJfgModelData *model_data;
     JfgModelVertex *verts;
     s32 reserved_08;
     JfgHitMesh *hit_mesh;

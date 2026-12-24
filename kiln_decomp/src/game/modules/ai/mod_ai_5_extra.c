@@ -45,13 +45,13 @@ static void fireWeaponSelectSfxLow(JfgSquadsFireWeaponState *st) {
 }
 
 static void fireWeaponSetupAndRegisterProj(JfgSquadsFireWeaponState *st) {
-    JfgAiObject *proj = jfgAiObjFromWordPtr(objSetupObject(jfgFireWeaponGetSetupPtr(st), 1));
+    Wave7ModsAiJfgAiObject *proj = jfgAiObjFromWordPtr(objSetupObject(jfgFireWeaponGetSetupPtr(st), 1));
 
     if (proj != NULL) {
         proj->def_3C = NULL;
         if ((proj->obj_type == JFG_AI_OBJ_TYPE_PROJ_9B) ||
             (proj->obj_type == JFG_AI_OBJ_TYPE_PROJ_A1)) {
-            JfgAiObject *squaddie = jfgAiGetCurrentSquaddie();
+            Wave7ModsAiJfgAiObject *squaddie = jfgAiGetCurrentSquaddie();
 
             jfgAiGetCurrentSquaddieState()->weapon_obj_A8 = proj;
             objRegisterDependancy(jfgAiObjToBytesPtr(proj), squaddie);
@@ -62,7 +62,7 @@ static void fireWeaponSetupAndRegisterProj(JfgSquadsFireWeaponState *st) {
 }
 
 static void fireWeaponLaunchWeaponA8(JfgSquadsFireWeaponState *st, f32 gravity, s32 clear_field_0c) {
-    JfgAiObject *proj = jfgAiGetCurrentSquaddieState()->weapon_obj_A8;
+    Wave7ModsAiJfgAiObject *proj = jfgAiGetCurrentSquaddieState()->weapon_obj_A8;
 
     if (proj != NULL) {
         JfgAiProjState *proj_state = proj->state;
@@ -100,8 +100,8 @@ static void fireWeaponLaunchWeaponA8(JfgSquadsFireWeaponState *st, f32 gravity, 
 }
 
 static void fireWeaponAttachShield(JfgSquadsFireWeaponState *st, s32 weapon_slot) {
-    JfgAiObject *squaddie = jfgAiGetCurrentSquaddie();
-    JfgAiObject *proj;
+    Wave7ModsAiJfgAiObject *squaddie = jfgAiGetCurrentSquaddie();
+    Wave7ModsAiJfgAiObject *proj;
 
     squaddie->runtime_flags |= (u32)(weapon_slot + 4);
     jfgFireWeaponSetSetup15(st);
@@ -141,7 +141,7 @@ static void fireWeaponAttachShield(JfgSquadsFireWeaponState *st, s32 weapon_slot
 
 static void fireWeaponDetachShield(JfgSquadsFireWeaponState *st, s32 weapon_slot) {
     JfgSquaddieState *squaddie_state = jfgAiGetCurrentSquaddieState();
-    JfgAiObject *squaddie;
+    Wave7ModsAiJfgAiObject *squaddie;
 
     if (squaddie_state->weapon_obj_A8 != NULL) {
         objFreeObject(squaddie_state->weapon_obj_A8);
@@ -182,7 +182,7 @@ static void fireWeaponThrowProjectile(
             pitch_elev,
             speed
         );
-        JfgAiObject *proj = jfgAiObjFromWordPtr(objSetupObject(setup_ptr, 1));
+        Wave7ModsAiJfgAiObject *proj = jfgAiObjFromWordPtr(objSetupObject(setup_ptr, 1));
 
         if (proj != NULL) {
             JfgAiProjState *proj_state = proj->state;
@@ -358,7 +358,7 @@ void squadsFireWeaponStepTail(
                     st,
                     jfgAiGetCurrentSquadronState()->accuracy
                 );
-                JfgAiObject *proj = jfgAiObjFromWordPtr(objSetupObject(setup_ptr, 1));
+                Wave7ModsAiJfgAiObject *proj = jfgAiObjFromWordPtr(objSetupObject(setup_ptr, 1));
 
                 if (proj != NULL) {
                     proj->def_3C = NULL;

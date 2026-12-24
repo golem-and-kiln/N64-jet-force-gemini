@@ -198,7 +198,7 @@ STATIC_ASSERT(offsetof(JfgMantisSetup, mantis_id) == 0x0A, "JfgMantisSetup.manti
 STATIC_ASSERT(offsetof(JfgMantisSetup, rot_x_hi) == 0x0B, "JfgMantisSetup.rot_x_hi offset mismatch");
 
 /* Mantis runtime state attached at obj->state (+0x68). */
-typedef struct JfgMantisState {
+typedef struct Wave6aModsBossesJfgMantisStateV2 {
     s8 mantis_id;               /* 0x00 */
     s8 phase;                   /* 0x01 */
     s8 prev_phase;              /* 0x02 */
@@ -215,13 +215,13 @@ typedef struct JfgMantisState {
     JfgMantisEventStep *cur_event; /* 0x34 */
     s32 event_timer;            /* 0x38 */
     u8 part_states[JFG_MANTIS_PART_SLOT_COUNT]; /* 0x3C..0x41 */
-} JfgMantisState;
+} Wave6aModsBossesJfgMantisStateV2;
 
-STATIC_ASSERT(offsetof(JfgMantisState, timer_0F) == 0x0F, "JfgMantisState.timer_0F offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMantisStateV2, timer_0F) == 0x0F, "JfgMantisState.timer_0F offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgMantisState, cur_event) == 0x34, "JfgMantisState.cur_event offset mismatch");
-STATIC_ASSERT(offsetof(JfgMantisState, event_timer) == 0x38, "JfgMantisState.event_timer offset mismatch");
-STATIC_ASSERT(offsetof(JfgMantisState, part_states) == 0x3C, "JfgMantisState.part_states offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMantisStateV2, cur_event) == 0x34, "JfgMantisState.cur_event offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMantisStateV2, event_timer) == 0x38, "JfgMantisState.event_timer offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMantisStateV2, part_states) == 0x3C, "JfgMantisState.part_states offset mismatch");
 #endif
 
 /* Mantis rock setup descriptor passed to mantisrockInit. */
@@ -385,18 +385,18 @@ STATIC_ASSERT(offsetof(JfgBossObjDef, hit_f2) == 0xC0, "JfgBossObjDef.hit_f2 off
 #endif
 
 /* Hitbox / physics block referenced by obj->hitbox (+0x4C). */
-typedef struct JfgBossHitbox {
+typedef struct Wave6aModsBossesJfgBossHitboxV2 {
     u8 reserved_00[0x06];       /* 0x00..0x05 */
     s16 health_06;              /* 0x06 */
     u8 reserved_08[0x1C];       /* 0x08..0x23 */
     f32 radius_24;              /* 0x24 */
     u8 reserved_28[0x09];       /* 0x28..0x30 */
     u8 physics_flag_31;                 /* 0x31 */
-} JfgBossHitbox;
+} Wave6aModsBossesJfgBossHitboxV2;
 
-STATIC_ASSERT(offsetof(JfgBossHitbox, health_06) == 0x06, "JfgBossHitbox.health_06 offset mismatch");
-STATIC_ASSERT(offsetof(JfgBossHitbox, radius_24) == 0x24, "JfgBossHitbox.radius_24 offset mismatch");
-STATIC_ASSERT(offsetof(JfgBossHitbox, physics_flag_31) == 0x31, "JfgBossHitbox.physics_flag_31 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgBossHitboxV2, health_06) == 0x06, "JfgBossHitbox.health_06 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgBossHitboxV2, radius_24) == 0x24, "JfgBossHitbox.radius_24 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgBossHitboxV2, physics_flag_31) == 0x31, "JfgBossHitbox.physics_flag_31 offset mismatch");
 
 /* Common boss / projectile object instance layout. */
 typedef struct JfgBossObject {
@@ -416,7 +416,7 @@ typedef struct JfgBossObject {
     u32 reserved_44;            /* 0x44 */
     s16 obj_type;               /* 0x48 */
     s16 model_id;               /* 0x4A */
-    JfgBossHitbox *hitbox;      /* 0x4C */
+    Wave6aModsBossesJfgBossHitboxV2 *hitbox;      /* 0x4C */
     u8 reserved_50[0x18];       /* 0x50..0x67 */
     OpaquePtr state;            /* 0x68 */
     JfgBossModelInst **models;  /* 0x6C */

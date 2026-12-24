@@ -78,7 +78,7 @@ static void mantisSpawnDebris(const Vec3f *origin, const JfgMantisEventStep *ste
 
 void mantismissilefree_step_5(s16 *obj_rot_raw, OpaquePtr state_raw, s32 dt) {
     JfgBossObject *mantis_obj = jfgBossObjFromS16(obj_rot_raw);
-    JfgMantisState *state = state_raw;
+    Wave6aModsBossesJfgMantisStateV2 *state = state_raw;
     JfgMantisEventStep *step = state->cur_event;
     JfgBossModelInst *model_inst;
     f32 blood_speed_scale;
@@ -154,7 +154,7 @@ void mantismissilefree_step_5(s16 *obj_rot_raw, OpaquePtr state_raw, s32 dt) {
 void mantisInit(OpaquePtr obj_raw, OpaquePtr setup_raw) {
     JfgBossObject *mantis_obj = obj_raw;
     const JfgMantisSetup *setup = setup_raw;
-    JfgMantisState *state = mantis_obj->state;
+    Wave6aModsBossesJfgMantisStateV2 *state = mantis_obj->state;
     OpaquePtr *twin_objs = jfgMantisGetTwinObjs();
     JfgBossObjDef *obj_def;
     s32 slot_idx;

@@ -3,6 +3,8 @@
 //
 
 #include "rt64_gbi_f3djfg.hpp"
+#include "port/modern_camera.h"
+#include "rt64_context.hpp"
 
 #include <algorithm>
 #include <array>
@@ -40,6 +42,17 @@ namespace RT64 {
                 uint32_t texOffsetIdx = 0;
                 bool texOffsetEnabled = false;
                 bool pendingOrthoWide = false;
+                uint32_t fpBoneMask = 0xFFFFFFFFU;
+                std::array<int32_t, 8> slotBoneIdx{};
+                std::array<uint8_t, RSP_MAX_VERTICES> vtxBoneHidden{};
+                bool pauseBorderActive = false;
+                uint32_t pauseBorderDefIdx = 0U;
+                bool pauseBorderLogged = false;
+                float pauseBorderShiftX = 0.0f;
+                std::array<int16_t, RSP_MAX_VERTICES> pauseBorderOrigX{};
+                bool hudInstrumentsActive = false;
+                bool hudDiagLogged = false;
+                int hudDiagCount = 0;
             };
 
             thread_local JfgGbiState tlState;
@@ -88,6 +101,33 @@ namespace RT64 {
                 }
             }
 
+            float getLiveWideScale(void) {
+                int vw = 1280, vh = 720;
+                JfgRenderer_GetLiveClientSize(&vw, &vh);
+                const float aspect = (vh > 0) ? (static_cast<float>(vw) / static_cast<float>(vh)) : (4.0f / 3.0f);
+                return std::max(1.0f, aspect / (4.0f / 3.0f));
+            }
+
+            void applyHudRectAnchor(int32_t &ulx, int32_t &lrx, int32_t fbW, ExtendedAlignment &align) {
+                if (!tlState.hudInstrumentsActive) {
+                    return;
+                }
+                const float wideScale = getLiveWideScale();
+                if (wideScale <= 1.001f) {
+                    return;
+                }
+                const float cx = 0.5f * static_cast<float>(ulx + lrx) / 4.0f;
+                if (cx < static_cast<float>(fbW) * 0.42f) {
+                    align.leftOrigin = G_EX_ORIGIN_LEFT;
+                    align.rightOrigin = G_EX_ORIGIN_LEFT;
+                } else if (cx > static_cast<float>(fbW) * 0.58f) {
+                    align.leftOrigin = G_EX_ORIGIN_RIGHT;
+                    align.rightOrigin = G_EX_ORIGIN_RIGHT;
+                    ulx -= fbW * 4;
+                    lrx -= fbW * 4;
+                }
+            }
+
             void getFbDims(State *state, int32_t &outFbW, int32_t &outFbH) {
                 const int workloadCursor = state->ext.workloadQueue->writeCursor;
                 const Workload &workload = state->ext.workloadQueue->workloads[workloadCursor];
@@ -122,6 +162,9 @@ namespace RT64 {
                 const uint32_t srcSlot = (flags >> 3U) & 7U;
 
                 tlState.mtxRdramAddrs[dstSlot] = rdramAddr;
+                tlState.slotBoneIdx[dstSlot] = (tlState.dmaOffsetMtx != 0U)
+                    ? static_cast<int32_t>((segAddr & 0x00FFFFFFU) >> 6U)
+                    : -1;
 
                 if (doMul) {
                     tlState.matrices[dstSlot] = hlslpp::mul(mat, tlState.matrices[srcSlot]);
@@ -135,22 +178,38 @@ namespace RT64 {
                     tlState.activeSlot = dstSlot;
                     syncActiveMatrixToRsp(rsp);
                 } else {
-                    tlState.matrices[dstSlot] = mat;
+                    hlslpp::float4x4 storeMat = mat;
+                    if (dstSlot == 0U) {
+                        const bool isPureOrtho =
+                            (std::fabs(static_cast<float>(mat[0][3])) < 1e-4f) &&
+                            (std::fabs(static_cast<float>(mat[1][3])) < 1e-4f) &&
+                            (std::fabs(static_cast<float>(mat[2][3])) < 1e-4f) &&
+                            (static_cast<float>(mat[3][3]) > 1e-4f);
+                        if (isPureOrtho && std::fabs(static_cast<float>(mat[3][3]) - 1.0f) > 1e-5f) {
+                            const float invW = 1.0f / static_cast<float>(mat[3][3]);
+                            storeMat = mat * invW;
+                            storeMat[0][3] = 0.0f;
+                            storeMat[1][3] = 0.0f;
+                            storeMat[2][3] = 0.0f;
+                            storeMat[3][3] = 1.0f;
+                        }
+                    }
+                    tlState.matrices[dstSlot] = storeMat;
                     tlState.hasModelMatrix[dstSlot] = false;
                     tlState.activeSlot = dstSlot;
                     if (dstSlot == 0U) {
                         tlState.isProjSlot[0] = true;
-                        rsp->matrixCommon(mat, rdramAddr, 0x03U /* G_MTX_PROJECTION | G_MTX_LOAD */);
+                        rsp->matrixCommon(storeMat, rdramAddr, 0x03U /* G_MTX_PROJECTION | G_MTX_LOAD */);
                         rsp->modelMatrixStack[rsp->modelMatrixStackSize - 1] = hlslpp::float4x4::identity();
                         rsp->modelViewProjChanged = true;
                         rsp->modelViewProjInserted = false;
                         if (diagEnabled()) {
-                            const float m00 = static_cast<float>(mat[0][0]);
-                            const float m11 = static_cast<float>(mat[1][1]);
-                            const float m22 = static_cast<float>(mat[2][2]);
-                            const float m33 = static_cast<float>(mat[3][3]);
-                            const float m32 = static_cast<float>(mat[3][2]);
-                            const float m23 = static_cast<float>(mat[2][3]);
+                            const float m00 = static_cast<float>(storeMat[0][0]);
+                            const float m11 = static_cast<float>(storeMat[1][1]);
+                            const float m22 = static_cast<float>(storeMat[2][2]);
+                            const float m33 = static_cast<float>(storeMat[3][3]);
+                            const float m32 = static_cast<float>(storeMat[3][2]);
+                            const float m23 = static_cast<float>(storeMat[2][3]);
                             const auto &vp = rsp->viewportStack[rsp->viewportStackSize - 1];
                             std::fprintf(stderr, "[DIAG#%d MTX_PROJ] m00=%.4f m11=%.4f m22=%.4f m23=%.4f m32=%.4f m33=%.4f | vp_scale=(%.1f,%.1f) vp_trans=(%.1f,%.1f)\n",
                                          tlDiagIdx, m00, m11, m22, m23, m32, m33,
@@ -199,10 +258,34 @@ namespace RT64 {
                 }
 
                 const uint32_t rdramAddr = (rsp->fromSegmented((*dl)->w1) + tlState.dmaOffsetVtx) & 0x00FFFFFFU;
+                const int32_t activeBone = tlState.slotBoneIdx[tlState.activeSlot & 7U];
+                const uint8_t hideVtx = (tlState.fpBoneMask != 0xFFFFFFFFU && activeBone >= 0 && activeBone < 32 &&
+                                         ((tlState.fpBoneMask & (1U << activeBone)) == 0U)) ? 1U : 0U;
+                float pbShiftX = 0.0f;
+                if (tlState.pauseBorderActive) {
+                    int vw = 1280, vh = 720;
+                    JfgRenderer_GetLiveClientSize(&vw, &vh);
+                    const float aspect = (vh > 0) ? (static_cast<float>(vw) / static_cast<float>(vh)) : (4.0f / 3.0f);
+                    const float wideScale = std::max(1.0f, aspect / (4.0f / 3.0f));
+                    pbShiftX = 446.0f * (wideScale - 1.0f);
+                    tlState.pauseBorderShiftX = pbShiftX;
+                }
                 for (uint32_t i = 0; i < count; i++) {
+                    tlState.vtxBoneHidden[dstIndex + i] = hideVtx;
                     const uint32_t base = rdramAddr + i * 10U;
                     RSP::Vertex &v = rsp->vertices[dstIndex + i];
-                    v.x = readRdramS16(state, base + 0U);
+                    int16_t vx = readRdramS16(state, base + 0U);
+                    tlState.pauseBorderOrigX[dstIndex + i] = vx;
+                    if (tlState.pauseBorderActive && pbShiftX > 0.5f) {
+                        if (vx >= 295) {
+                            vx = static_cast<int16_t>(std::clamp<int32_t>(
+                                static_cast<int32_t>(std::lround(static_cast<float>(vx) + pbShiftX)), -32767, 32767));
+                        } else if (vx <= -295) {
+                            vx = static_cast<int16_t>(std::clamp<int32_t>(
+                                static_cast<int32_t>(std::lround(static_cast<float>(vx) - pbShiftX)), -32767, 32767));
+                        }
+                    }
+                    v.x = vx;
                     v.y = readRdramS16(state, base + 2U);
                     v.z = readRdramS16(state, base + 4U);
                     v.flag = 0;
@@ -226,19 +309,27 @@ namespace RT64 {
                     (tlState.activeSlot == 0U) &&
                     !tlState.hasModelMatrix[0] &&
                     (rsp->getCurrentProjectionType() == Projection::Type::Orthographic) &&
+                    (std::fabs(static_cast<float>(tlState.matrices[0][0][3])) < 1e-4f) &&
+                    (std::fabs(static_cast<float>(tlState.matrices[0][1][3])) < 1e-4f) &&
                     (std::fabs(static_cast<float>(tlState.matrices[0][2][3])) < 1e-4f) &&
                     (std::fabs(static_cast<float>(tlState.matrices[0][3][2])) < 1e-4f);
                 bool isFullscreenOrthoOverlay = false;
                 if (isTrue2DOrtho && (count >= 4U)) {
-                    int16_t minX = rsp->vertices[dstIndex].x;
-                    int16_t maxX = minX;
-                    for (uint32_t i = 1; i < count; i++) {
-                        const int16_t vx = rsp->vertices[dstIndex + i].x;
-                        minX = std::min(minX, vx);
-                        maxX = std::max(maxX, vx);
+                    const hlslpp::float4x4 &projM = tlState.matrices[0];
+                    const interop::RSPViewport &vp = rsp->viewportStack[rsp->viewportStackSize - 1];
+                    float minSX = 1e9f;
+                    float maxSX = -1e9f;
+                    for (uint32_t i = 0; i < count; i++) {
+                        const RSP::Vertex &v = rsp->vertices[dstIndex + i];
+                        const hlslpp::float4 p = hlslpp::mul(
+                            hlslpp::float4(static_cast<float>(v.x), static_cast<float>(v.y), static_cast<float>(v.z), 1.0f),
+                            projM);
+                        const float w = (std::fabs(static_cast<float>(p.w)) > 1e-6f) ? static_cast<float>(p.w) : 1.0f;
+                        const float sx = (static_cast<float>(p.x) / w) * static_cast<float>(vp.scale.x) + static_cast<float>(vp.translate.x);
+                        minSX = std::min(minSX, sx);
+                        maxSX = std::max(maxSX, sx);
                     }
-                    const int32_t halfW = fbW / 2;
-                    isFullscreenOrthoOverlay = (minX <= -(halfW - 2)) && (maxX >= (halfW - 2));
+                    isFullscreenOrthoOverlay = (minSX <= 2.0f) && (maxSX >= static_cast<float>(fbW) - 2.0f);
                 }
                 if (diagEnabled() && (isBillboard || isTrue2DOrtho)) {
                     int16_t minX = rsp->vertices[dstIndex].x, maxX = minX;
@@ -440,6 +531,56 @@ namespace RT64 {
                 const interop::RSPViewport &viewport = rsp->viewportStack[rsp->viewportStackSize - 1];
                 const uint32_t baseGlobal = workload.drawData.vertexCount();
 
+                float hudShiftNdc = 0.0f;
+                bool hudUseAffine2x2 = false;
+                float hudInvM11 = 0.0f;
+                float hudInvNegM01 = 0.0f;
+                float hudInvDet2 = 1.0f;
+                hlslpp::float4x4 hudInvMvp = hlslpp::float4x4::identity();
+                if (tlState.hudInstrumentsActive && !isBillboard) {
+                    const float wideScale = getLiveWideScale();
+                    if (wideScale > 1.001f) {
+                        float minSX = 1e9f, maxSX = -1e9f;
+                        for (uint32_t i = 0; i < count; i++) {
+                            const RSP::Vertex &v = rsp->vertices[dstIndex + i];
+                            const hlslpp::float4 p = hlslpp::mul(
+                                hlslpp::float4(static_cast<float>(v.x), static_cast<float>(v.y), static_cast<float>(v.z), 1.0f),
+                                mvp);
+                            const float w = (std::fabs(static_cast<float>(p.w)) > 1e-6f) ? static_cast<float>(p.w) : 1.0f;
+                            const float sx = (static_cast<float>(p.x) / w) * static_cast<float>(viewport.scale.x) + static_cast<float>(viewport.translate.x);
+                            minSX = std::min(minSX, sx);
+                            maxSX = std::max(maxSX, sx);
+                        }
+                        const bool isFull = (minSX <= 2.0f && maxSX >= static_cast<float>(fbW) - 2.0f);
+                        int side = 0;
+                        if (!isFull) {
+                            const float cx = 0.5f * (minSX + maxSX);
+                            if (cx < static_cast<float>(fbW) * 0.42f) side = -1;
+                            else if (cx > static_cast<float>(fbW) * 0.58f) side = 1;
+                        }
+                        if (side != 0) {
+                            hudShiftNdc = static_cast<float>(side) * (wideScale - 1.0f);
+                            const bool isAffineW =
+                                (std::fabs(static_cast<float>(mvp[0][3])) < 1e-4f) &&
+                                (std::fabs(static_cast<float>(mvp[1][3])) < 1e-4f) &&
+                                (std::fabs(static_cast<float>(mvp[2][3])) < 1e-4f);
+                            const float m00 = static_cast<float>(mvp[0][0]);
+                            const float m01 = static_cast<float>(mvp[0][1]);
+                            const float m10 = static_cast<float>(mvp[1][0]);
+                            const float m11 = static_cast<float>(mvp[1][1]);
+                            const float det2 = m00 * m11 - m10 * m01;
+                            if (isAffineW && std::fabs(det2) > 1e-9f) {
+                                hudUseAffine2x2 = true;
+                                hudInvM11 = m11;
+                                hudInvNegM01 = -m01;
+                                hudInvDet2 = det2;
+                            } else {
+                                hudInvMvp = hlslpp::inverse(mvp);
+                            }
+                        }
+                    }
+                }
+
                 for (uint32_t i = 0; i < count; i++) {
                     const uint32_t idx = dstIndex + i;
                     const RSP::Vertex &v = rsp->vertices[idx];
@@ -454,6 +595,23 @@ namespace RT64 {
                         objPos = (std::fabs(invW) > 1e-6f) ? (worldPos4 / invW) : worldPos4;
                     } else {
                         tfPos = hlslpp::mul(objPos, mvp);
+                        if (hudShiftNdc != 0.0f) {
+                            const float dcx = hudShiftNdc * static_cast<float>(tfPos.w);
+                            tfPos.x = static_cast<float>(tfPos.x) + dcx;
+                            if (hudUseAffine2x2) {
+                                objPos.x = static_cast<float>(objPos.x) + (hudInvM11 * dcx) / hudInvDet2;
+                                objPos.y = static_cast<float>(objPos.y) + (hudInvNegM01 * dcx) / hudInvDet2;
+                            } else {
+                                const hlslpp::float4 newObj4 = hlslpp::mul(tfPos, hudInvMvp);
+                                const float ow = static_cast<float>(newObj4.w);
+                                if (std::isfinite(static_cast<float>(newObj4.x)) &&
+                                    std::isfinite(static_cast<float>(newObj4.y)) &&
+                                    std::isfinite(static_cast<float>(newObj4.z)) &&
+                                    std::isfinite(ow) && std::fabs(ow) > 1e-6f) {
+                                    objPos = newObj4 / ow;
+                                }
+                            }
+                        }
                         if (idx == 0U) {
                             tlState.vtx0Transformed = tfPos;
                         }
@@ -500,6 +658,10 @@ namespace RT64 {
                     const uint8_t v1 = readRdramU8(state, entry + 2U);
                     const uint8_t v2 = readRdramU8(state, entry + 3U);
                     static_assert(RSP_MAX_VERTICES >= 256, "RSP_MAX_VERTICES must cover uint8_t vertex indices");
+                    if (tlState.fpBoneMask != 0xFFFFFFFFU &&
+                        (tlState.vtxBoneHidden[v0] || tlState.vtxBoneHidden[v1] || tlState.vtxBoneHidden[v2])) {
+                        continue;
+                    }
 
                     if ((flags & 0x40U) != 0U) {
                         rsp->clearGeometryMode(rsp->cullBothMask);
@@ -507,9 +669,57 @@ namespace RT64 {
                         rsp->modifyGeometryMode(~rsp->cullBothMask, 0x00002000U /* F3D G_CULL_BACK */);
                     }
 
-                    const uint32_t st0 = readRdramU32(state, entry + 4U);
-                    const uint32_t st1 = readRdramU32(state, entry + 8U);
-                    const uint32_t st2 = readRdramU32(state, entry + 12U);
+                    uint32_t st0 = readRdramU32(state, entry + 4U);
+                    uint32_t st1 = readRdramU32(state, entry + 8U);
+                    uint32_t st2 = readRdramU32(state, entry + 12U);
+                    if (tlState.pauseBorderActive && tlState.pauseBorderShiftX > 0.5f) {
+                        const int16_t ox[3] = {
+                            tlState.pauseBorderOrigX[v0],
+                            tlState.pauseBorderOrigX[v1],
+                            tlState.pauseBorderOrigX[v2]
+                        };
+                        int outer_idx = -1;
+                        bool has_inner = false;
+                        for (int k = 0; k < 3; k++) {
+                            if (std::abs(static_cast<int>(ox[k])) >= 295) outer_idx = k;
+                            if (std::abs(static_cast<int>(ox[k])) <= 145) has_inner = true;
+                        }
+                        if (outer_idx >= 0 && has_inner) {
+                            int16_t s[3] = {
+                                static_cast<int16_t>(st0 >> 16),
+                                static_cast<int16_t>(st1 >> 16),
+                                static_cast<int16_t>(st2 >> 16)
+                            };
+                            const uint16_t t[3] = {
+                                static_cast<uint16_t>(st0 & 0xFFFFU),
+                                static_cast<uint16_t>(st1 & 0xFFFFU),
+                                static_cast<uint16_t>(st2 & 0xFFFFU)
+                            };
+                            int best_a = 0, best_b = 1, best_dx = 0;
+                            for (int a = 0; a < 3; a++) {
+                                for (int b = a + 1; b < 3; b++) {
+                                    const int adx = std::abs(static_cast<int>(ox[b]) - static_cast<int>(ox[a]));
+                                    if (adx > best_dx) { best_dx = adx; best_a = a; best_b = b; }
+                                }
+                            }
+                            if (best_dx >= 100) {
+                                const float ds_dx = static_cast<float>(static_cast<int>(s[best_b]) - static_cast<int>(s[best_a])) /
+                                                    static_cast<float>(static_cast<int>(ox[best_b]) - static_cast<int>(ox[best_a]));
+                                const float outer_sign = (ox[outer_idx] > 0) ? 1.0f : -1.0f;
+                                const float delta_s = -outer_sign * tlState.pauseBorderShiftX * ds_dx;
+                                for (int k = 0; k < 3; k++) {
+                                    if (std::abs(static_cast<int>(ox[k])) <= 145) {
+                                        s[k] = static_cast<int16_t>(std::clamp<int32_t>(
+                                            static_cast<int32_t>(std::lround(static_cast<float>(s[k]) + delta_s)),
+                                            -32767, 32767));
+                                    }
+                                }
+                                st0 = (static_cast<uint32_t>(static_cast<uint16_t>(s[0])) << 16) | t[0];
+                                st1 = (static_cast<uint32_t>(static_cast<uint16_t>(s[1])) << 16) | t[1];
+                                st2 = (static_cast<uint32_t>(static_cast<uint16_t>(s[2])) << 16) | t[2];
+                            }
+                        }
+                    }
                     rsp->modifyVertex(v0, G_MWO_POINT_ST, st0);
                     rsp->modifyVertex(v1, G_MWO_POINT_ST, st1);
                     rsp->modifyVertex(v2, G_MWO_POINT_ST, st2);
@@ -654,21 +864,28 @@ namespace RT64 {
                 int32_t fbW = 320;
                 int32_t fbH = 240;
                 getFbDims(state, fbW, fbH);
-                if (ulx <= 4 && lrx >= (fbW - 2) * 4) {
+                if (ulx <= 4 && lrx >= (fbW - 4) * 4) {
                     ulx = 0;
-                    lrx = std::max(lrx, fbW * 4);
-                    if (uly <= 4 && lry >= (fbH - 2) * 4) {
+                    lrx = 0; /* with G_EX_ORIGIN_RIGHT, lrx=0 maps to the exact right edge */
+                    if (uly <= 4 && lry >= (fbH - 4) * 4) {
                         uly = 0;
                         lry = std::max(lry, fbH * 4);
                     }
+                    ExtendedAlignment ext{};
+                    ext.leftOrigin = G_EX_ORIGIN_LEFT;
+                    ext.rightOrigin = G_EX_ORIGIN_RIGHT;
+                    state->rdp->fillRect(ulx, uly, lrx, lry, ext);
+                    return;
                 }
 
+                ExtendedAlignment hudAlign{};
+                applyHudRectAnchor(ulx, lrx, fbW, hudAlign);
                 if (diagEnabled()) {
                     std::fprintf(stderr, "[DIAG#%d FILLRECT] (%d,%d)-(%d,%d) cyc=%u\n",
                                  tlDiagIdx, ulx, uly, lrx, lry,
                                  static_cast<unsigned>(state->rdp->otherMode.cycleType()));
                 }
-                state->rdp->fillRect(ulx, uly, lrx, lry);
+                state->rdp->fillRect(ulx, uly, lrx, lry, hudAlign);
             }
 
             void jfgTexRectCommon(State *state, DisplayList **dl, bool flip) {
@@ -696,15 +913,82 @@ namespace RT64 {
                     lrx = fbW * 4;
                 }
 
+                ExtendedAlignment hudAlign{};
+                applyHudRectAnchor(ulx, lrx, fbW, hudAlign);
                 if (diagEnabled()) {
                     std::fprintf(stderr, "[DIAG#%d TEXRECT%s] (%d,%d)-(%d,%d)\n",
                                  tlDiagIdx, flip ? "_FLIP" : "", ulx, uly, lrx, lry);
                 }
-                state->rdp->drawTexRect(ulx, uly, lrx, lry, tile, uls, ult, dsdx, dtdy, flip);
+                state->rdp->drawTexRect(ulx, uly, lrx, lry, tile, uls, ult, dsdx, dtdy, flip, hudAlign);
             }
 
             void jfgTexRect(State *state, DisplayList **dl) { jfgTexRectCommon(state, dl, false); }
             void jfgTexRectFlip(State *state, DisplayList **dl) { jfgTexRectCommon(state, dl, true); }
+
+            void jfgNoOp(State *state, DisplayList **dl) {
+                const uint32_t tag = (*dl)->w0 & 0x00FFFFFFU;
+                if (tag == 0x004A4647U /* 'JFG' */) {
+                    tlState.fpBoneMask = (*dl)->w1;
+                } else if (tag == 0x004A4648U /* 'JFH' */) {
+                    const uint32_t w1 = (*dl)->w1;
+                    tlState.pauseBorderActive = (w1 & 1U) != 0U;
+                    if (tlState.pauseBorderActive) {
+                        tlState.pauseBorderDefIdx = (w1 >> 8U) & 0xFFFFU;
+                    } else if (tlState.pauseBorderDefIdx != 0U) {
+                        tlState.pauseBorderLogged = true;
+                    }
+                } else if (tag == 0x004A4649U /* 'JFI' */) {
+                    const bool active = ((*dl)->w1 & 1U) != 0U;
+                    if (active != tlState.hudInstrumentsActive) {
+                        state->flush();
+                        tlState.hudInstrumentsActive = active;
+                        if (active) {
+                            state->rdp->setScissorAspect(G_EX_ASPECT_STRETCH);
+                        } else {
+                            state->rdp->setScissorAspect(G_EX_ASPECT_AUTO);
+                            if (tlState.hudDiagCount > 0) {
+                                tlState.hudDiagLogged = true;
+                            }
+                        }
+                    }
+                }
+            }
+
+            void jfgFullSync(State *state, DisplayList ** /*dl*/) {
+                if (JfgModernCamera_ShouldDrawCrosshairDot()) {
+                    state->flush();
+                    RDP *rdp = state->rdp.get();
+                    int32_t fbW = 320;
+                    int32_t fbH = 240;
+                    getFbDims(state, fbW, fbH);
+
+                    /* Twine64-style crisp centered crosshair dot (resolution- & aspect-relative via N64 10.2 coords + G_EX_ORIGIN_CENTER). */
+                    const int32_t cx = 0; /* G_EX_ORIGIN_CENTER adds colorImage.width*2 automatically */
+                    const int32_t cy = fbH * 2;
+                    const int32_t outer_r = 5; /* ~1.25 N64 px (~3.8px @720p, ~4.2px @800p, ~7.5px @1440p) */
+                    const int32_t inner_r = 3; /* ~0.75 N64 px (~2.2px @720p, ~2.5px @800p, ~4.5px @1440p) */
+
+                    /* G_CC_PRIMITIVE = (0, 0, 0, PRIMITIVE, 0, 0, 0, PRIMITIVE) */
+                    constexpr uint32_t kCombL = (15U << 20) | (31U << 15) | (7U << 12) | (7U << 9) | (15U << 5) | 31U;
+                    constexpr uint32_t kCombH = (15U << 28) | (15U << 24) | (7U << 21) | (7U << 18) | (3U << 15) | (7U << 12) | (3U << 9) | (3U << 6) | (7U << 3) | 3U;
+                    constexpr uint64_t kCombPrim = (static_cast<uint64_t>(kCombH) << 32) | static_cast<uint64_t>(kCombL);
+
+                    ExtendedAlignment centerAlign{};
+                    centerAlign.leftOrigin = G_EX_ORIGIN_CENTER;
+                    centerAlign.rightOrigin = G_EX_ORIGIN_CENTER;
+
+                    rdp->pushScissor();
+                    rdp->setScissor(0U, 0, 0, fbW * 4, fbH * 4);
+                    rdp->setOtherMode(0x00000000U /* G_CYC_1CYCLE */, 0x00504240U /* G_RM_XLU_SURF */);
+                    rdp->setCombine(kCombPrim);
+                    rdp->setPrimColor(0U, 0U, 0x000000C8U /* black outline, alpha 200 */);
+                    rdp->fillRect(cx - outer_r, cy - outer_r, cx + outer_r, cy + outer_r, centerAlign);
+                    rdp->setPrimColor(0U, 0U, 0xFFFFFFF0U /* crisp white dot, alpha 240 */);
+                    rdp->fillRect(cx - inner_r, cy - inner_r, cx + inner_r, cy + inner_r, centerAlign);
+                    rdp->popScissor();
+                }
+                state->fullSync();
+            }
         } // namespace
 
         void requestDiagFrame(void) {
@@ -744,11 +1028,20 @@ namespace RT64 {
             tlState.texOffsetIdx = 0;
             tlState.texOffsetEnabled = false;
             tlState.pendingOrthoWide = false;
+            tlState.fpBoneMask = 0xFFFFFFFFU;
+            tlState.slotBoneIdx.fill(-1);
+            tlState.vtxBoneHidden.fill(0);
+            tlState.pauseBorderActive = false;
+            tlState.pauseBorderDefIdx = 0U;
+            tlState.pauseBorderShiftX = 0.0f;
+            tlState.pauseBorderOrigX.fill(0);
+            tlState.hudInstrumentsActive = false;
         }
 
         void setup(GBI *gbi) {
             GBI_F3D::setup(gbi);
 
+            gbi->map[0x00] = &jfgNoOp;
             gbi->map[F3D_G_MTX] = &jfgMatrix;
             gbi->map[0x02] = &jfgSetTexOffsetTable;
             gbi->map[F3D_G_VTX] = &jfgVertex;
@@ -761,6 +1054,7 @@ namespace RT64 {
             gbi->map[G_FILLRECT] = &jfgFillRect;
             gbi->map[G_TEXRECT] = &jfgTexRect;
             gbi->map[G_TEXRECTFLIP] = &jfgTexRectFlip;
+            gbi->map[G_RDPFULLSYNC & 0xFFU] = &jfgFullSync;
 
             gbi->resetFromTask = &reset;
             gbi->resetFromLoad = &reset;

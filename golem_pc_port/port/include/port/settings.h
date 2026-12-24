@@ -26,6 +26,7 @@ typedef struct {
     int texture_filter;      /* 0 = Smooth, 1 = Sharp */
     float sharpen;           /* 0.0 .. 1.0 */
     float fov;               /* Vertical FOV in degrees (45..90, default 60.0f) */
+    bool first_person;       /* First-Person Perspective ("hand shows weapon") */
 } JfgVideoSettings;
 
 typedef struct {

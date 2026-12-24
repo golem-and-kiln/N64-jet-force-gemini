@@ -5,7 +5,7 @@
 #include "subsystems/wave7_mods_ai_b15.h"
 
 f32 squadstidyeventlist_step_52(void) {
-    const JfgSquaddieAnimRule *rule = jfgGetAnimRuleForActor(gMod003_squadstidyeventlist_bss_16);
+    const Wave7ModsAiJfgSquaddieAnimRule *rule = jfgGetAnimRuleForActor(gMod003_squadstidyeventlist_bss_16);
 
     return (f32)rule->duration_00 * gMod003_squadstidyeventlist_data_21;
 }
@@ -59,8 +59,8 @@ void squadstidyeventlist_step_53(OpaquePtr actor_raw) {
 
 u8 squadstidyeventlist_step_54(s8 anim_state, s32 check_only) {
     s16 baddy_type = jfgAnimBaddyTypeIdx();
-    const JfgSquaddieAnimGroup *group = &jfgAnimGroupsTable()[baddy_type];
-    const JfgSquaddieAnimRule *group_rules = &jfgAnimRulesTable()[group->start_idx];
+    const Wave7ModsAiJfgSquaddieAnimGroup *group = &jfgAnimGroupsTable()[baddy_type];
+    const Wave7ModsAiJfgSquaddieAnimRule *group_rules = &jfgAnimRulesTable()[group->start_idx];
     JfgSquaddieMissionSlice *mission = jfgAnimActiveMission();
     JfgSquaddieAnimState *runtime = jfgAnimActiveRuntime();
     JfgSquaddieAnimActor *actor = jfgAnimActiveActor();
@@ -108,7 +108,7 @@ u8 squadstidyeventlist_step_54(s8 anim_state, s32 check_only) {
     }
 
     for (idx = 0; idx < group_count; idx++) {
-        const JfgSquaddieAnimRule *rule = &group_rules[idx];
+        const Wave7ModsAiJfgSquaddieAnimRule *rule = &group_rules[idx];
         u8 rt_mode_bit = (u8)(runtime->flags_06 & JFG_SQUADDIE_FLAG6_DROPPED);
         u32 rule_mode = (rule->flags_04 >> 22) & 7U;
         u8 sec_state = rule->secondary_state_03;
@@ -165,13 +165,13 @@ u8 squadstidyeventlist_step_54(s8 anim_state, s32 check_only) {
 
 s32 squadstidyeventlist_step_55(s32 anim_idx, s32 anim_state, s32 check_override) {
     s16 baddy_type = jfgAnimBaddyTypeIdx();
-    const JfgSquaddieAnimGroup *group = &jfgAnimGroupsTable()[baddy_type];
-    const JfgSquaddieAnimRule *anim_rules = jfgAnimRulesTable();
+    const Wave7ModsAiJfgSquaddieAnimGroup *group = &jfgAnimGroupsTable()[baddy_type];
+    const Wave7ModsAiJfgSquaddieAnimRule *anim_rules = jfgAnimRulesTable();
     JfgSquaddieAnimActor *actor = jfgAnimActiveActor();
     JfgSquaddieAnimState *runtime = jfgAnimActiveRuntime();
     JfgSquaddieMissionSlice *mission = jfgAnimActiveMission();
     s32 selected_idx = anim_idx;
-    const JfgSquaddieAnimRule *rule;
+    const Wave7ModsAiJfgSquaddieAnimRule *rule;
     u32 rule_mode;
 
     if (baddy_type == 0x13) {
@@ -319,8 +319,8 @@ s32 TryToSetAnim(s32 anim_slot, s32 anim_1, s32 anim_2, s32 anim_3) {
 
 s32 TryToSetAnimByIndex(s32 anim_slot, s32 anim_idx) {
     s16 baddy_type = jfgAnimBaddyTypeIdx();
-    const JfgSquaddieAnimGroup *group = &jfgAnimGroupsTable()[baddy_type];
-    const JfgSquaddieAnimRule *anim_rules = jfgAnimRulesTable();
+    const Wave7ModsAiJfgSquaddieAnimGroup *group = &jfgAnimGroupsTable()[baddy_type];
+    const Wave7ModsAiJfgSquaddieAnimRule *anim_rules = jfgAnimRulesTable();
     JfgSquaddieAnimState *runtime = jfgAnimActiveRuntime();
     s32 primary_state = (s32)anim_rules[(s32)group->start_idx + anim_idx].primary_state_02;
     u8 cur_mode;
@@ -347,7 +347,7 @@ s32 TryToUpdateAnim(u8 anim_slot, f32 rate_scale) {
     JfgSquaddieAnimState *runtime = jfgAnimActiveRuntime();
     JfgSquaddieAnimActor *actor = jfgAnimActiveActor();
     JfgSquaddieMissionSlice *mission = jfgAnimActiveMission();
-    const JfgSquaddieAnimRule *rule;
+    const Wave7ModsAiJfgSquaddieAnimRule *rule;
     s32 anim_done;
 
     if (anim_slot != runtime->anim_slot_4B) {
@@ -400,7 +400,7 @@ s32 TryToUpdateAnim(u8 anim_slot, f32 rate_scale) {
 
 s32 UpdateOrSetAnim(s32 anim_slot, f32 rate_scale, s32 anim_state) {
     JfgSquaddieAnimState *runtime = jfgAnimActiveRuntime();
-    const JfgSquaddieAnimRule *anim_rules = jfgAnimRulesTable();
+    const Wave7ModsAiJfgSquaddieAnimRule *anim_rules = jfgAnimRulesTable();
     s32 selected_idx;
 
     if (squadstidyeventlist_step_51(0) == 0) {
@@ -427,7 +427,7 @@ s32 UpdateOrSetAnim(s32 anim_slot, f32 rate_scale, s32 anim_state) {
     }
 
     {
-        const JfgSquaddieAnimRule *rule = &anim_rules[selected_idx];
+        const Wave7ModsAiJfgSquaddieAnimRule *rule = &anim_rules[selected_idx];
 
         if (((rule->flags_04 >> 11) & 0x0FU) != 0U) {
             runtime->loop_counter_56 = (s8)(rule->secondary_state_03 & 0x7FU);

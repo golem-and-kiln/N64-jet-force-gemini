@@ -9,9 +9,9 @@ s32 SmartMover(OpaquePtr obj_raw, s32 mode) {
     f32 cur_x = obj->pos.x;
     f32 cur_z = obj->pos.z;
     JfgSmartCtrlState *ctrl_state;
-    JfgSmartBaddyData *baddy_data;
+    Wave7ModsAiJfgSmartBaddyData *baddy_data;
     JfgSmartLeaderState *leader_state;
-    JfgSmartNavState *nav_state;
+    Wave7ModsAiJfgSmartNavState *nav_state;
     JfgSmartAiRegion *region;
     JfgSmartAiRegion *sub_region;
     OpaquePtr region_opaque;
@@ -227,7 +227,7 @@ s32 SmartMover(OpaquePtr obj_raw, s32 mode) {
 
 s16 SmartFacer(OpaquePtr obj_raw, s16 cur_yaw) {
     JfgSmartObj *obj = obj_raw;
-    JfgSmartNavState *nav_state;
+    Wave7ModsAiJfgSmartNavState *nav_state;
 
     squadroncontrolsmart_step_7(obj_raw, 0);
     nav_state = jfgGetSmartNavState();

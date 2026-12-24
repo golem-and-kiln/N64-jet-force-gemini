@@ -4,7 +4,7 @@
 #include "game_api.h"
 #include "subsystems/wave5_mods_small_b22.h"
 
-static void menuCamCollectSlots(JfgMenuObject *cam_obj, JfgMenuCamState *cam_state) {
+static void menuCamCollectSlots(JfgMenuObject *cam_obj, Wave5ModsSmallJfgMenuCamStateV2 *cam_state) {
     s32 list_start = 0;
     s32 list_end = 0;
     JfgMenuObject **obj_list = jfgMenuGetObjList(&list_start, &list_end);
@@ -48,7 +48,7 @@ static void menuCamCollectSlots(JfgMenuObject *cam_obj, JfgMenuCamState *cam_sta
     cam_state->fog_b_q20 = (s32)fog_b << 20;
 }
 
-static void menuCamHandleSelectionInput(JfgMenuObject *cam_obj, JfgMenuCamState *cam_state, s32 dt) {
+static void menuCamHandleSelectionInput(JfgMenuObject *cam_obj, Wave5ModsSmallJfgMenuCamStateV2 *cam_state, s32 dt) {
     if (cam_state->input_cooldown > 0) {
         cam_state->input_cooldown = (s8)(cam_state->input_cooldown - dt);
         return;
@@ -82,7 +82,7 @@ static void menuCamResetTvTimers(s16 group_id) {
     for (idx = list_start; idx < list_end; idx++) {
         JfgMenuObject *obj = obj_list[idx];
         if (obj->obj_type == JFG_OBJ_TYPE_MENU_TV) {
-            JfgMenuTvState *tv_state = obj->state;
+            Wave5ModsSmallJfgMenuTvState *tv_state = obj->state;
             if (tv_state->group_id == group_id) {
                 tv_state->frame_a = 0;
                 tv_state->frame_b = 0;
@@ -91,7 +91,7 @@ static void menuCamResetTvTimers(s16 group_id) {
     }
 }
 
-static void menuCamHandleConfirmInput(JfgMenuCamState *cam_state, const JfgMenuCamSetup *cam_setup) {
+static void menuCamHandleConfirmInput(Wave5ModsSmallJfgMenuCamStateV2 *cam_state, const JfgMenuCamSetup *cam_setup) {
     JfgMenuObject *focus_obj = cam_state->char_objs[cam_state->focus_idx];
     JfgMenuSlotState *slot_state;
     JfgMenuCharSetup *slot_setup;
@@ -132,7 +132,7 @@ static void menuCamHandleConfirmInput(JfgMenuCamState *cam_state, const JfgMenuC
     }
 }
 
-static void menuCamUpdateBlends(JfgMenuCamState *cam_state, s32 dt) {
+static void menuCamUpdateBlends(Wave5ModsSmallJfgMenuCamStateV2 *cam_state, s32 dt) {
     s32 step;
 
     if ((cam_state->flags & JFG_MENUCAM_FLAG_SELECTED) != 0) {
@@ -164,7 +164,7 @@ static void menuCamUpdateBlends(JfgMenuCamState *cam_state, s32 dt) {
 }
 
 static void menuCamUpdateFogAndFov(
-    JfgMenuCamState *cam_state,
+    Wave5ModsSmallJfgMenuCamStateV2 *cam_state,
     const JfgMenuCamSetup *cam_setup,
     const JfgMenuLevel *level,
     s32 dt
@@ -216,7 +216,7 @@ static void menuCamUpdateFogAndFov(
     camSetFOV(fov, 1);
 }
 
-static void menuCamUpdateTurnSound(JfgMenuCamState *cam_state, s32 dt) {
+static void menuCamUpdateTurnSound(Wave5ModsSmallJfgMenuCamStateV2 *cam_state, s32 dt) {
     s32 cur_yaw = (s32)cam_state->cur_yaw;
     s32 target_yaw = (s32)cam_state->target_yaw;
     s32 yaw_err;
@@ -270,7 +270,7 @@ static void menuCamUpdateTurnSound(JfgMenuCamState *cam_state, s32 dt) {
 
 void menuCamControl(OpaquePtr cam_obj_raw, s32 dt) {
     JfgMenuObject *cam_obj = cam_obj_raw;
-    JfgMenuCamState *cam_state = cam_obj->state;
+    Wave5ModsSmallJfgMenuCamStateV2 *cam_state = cam_obj->state;
     JfgMenuCamSetup *cam_setup = cam_obj->setup;
     JfgMenuLevel *level = jfgMenuGetLevel();
     JfgMenuObject *active_cam;
@@ -355,7 +355,7 @@ void menuCamControl(OpaquePtr cam_obj_raw, s32 dt) {
 
 s32 menuCamSetFocus(OpaquePtr cam_obj_raw, s32 dir) {
     JfgMenuObject *cam_obj = cam_obj_raw;
-    JfgMenuCamState *cam_state = cam_obj->state;
+    Wave5ModsSmallJfgMenuCamStateV2 *cam_state = cam_obj->state;
     JfgMenuObject *focus_obj;
     s32 prev_focus;
 
@@ -398,7 +398,7 @@ s32 menuCamSetFocus(OpaquePtr cam_obj_raw, s32 dir) {
 
 void menuCamCleanup(OpaquePtr cam_obj_raw) {
     JfgMenuObject *cam_obj = cam_obj_raw;
-    JfgMenuCamState *cam_state = cam_obj->state;
+    Wave5ModsSmallJfgMenuCamStateV2 *cam_state = cam_obj->state;
 
     if (cam_state->snd_handle != 0) {
         /* TODO: binary passes cam_state->snd_handle in $a0; game_api.h types amSndStop(void). */

@@ -87,7 +87,7 @@ static void rockstormSpawnShatterEffects(
     }
 
     if ((effect_flags & JFG_ROCK_FX_IMPACT) != 0) {
-        JfgMizarImpactSetup impact_setup = {0};
+        Wave6aModsBossesJfgMizarImpactSetup impact_setup = {0};
         JfgMizarCommonObj *spawned;
 
         impact_setup.type_id = JFG_ROCK_OBJ_IMPACT;

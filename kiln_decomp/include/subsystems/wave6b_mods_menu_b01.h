@@ -84,7 +84,7 @@ typedef struct JfgMapGfxCmd {
 STATIC_ASSERT(sizeof(JfgMapGfxCmd) == 8, "JfgMapGfxCmd must be 8 bytes");
 
 /* Per-character save slot inside mainGetGame() (0x76 bytes). */
-typedef struct JfgMapCharSave {
+typedef struct Wave6bModsMenuJfgMapCharSave {
     u8 reserved_00[0x04];       /* 0x00..0x03 */
     u16 level_packed_04;        /* 0x04..0x05 */
     u8 reserved_06[0x5E];       /* 0x06..0x63 */
@@ -93,18 +93,18 @@ typedef struct JfgMapCharSave {
     u8 status_71;               /* 0x71 */
     u8 reserved_72[0x02];       /* 0x72..0x73 */
     u16 level_packed_74;        /* 0x74..0x75 */
-} JfgMapCharSave;
+} Wave6bModsMenuJfgMapCharSave;
 
-STATIC_ASSERT(sizeof(JfgMapCharSave) == 0x76, "JfgMapCharSave must be 0x76 bytes");
-STATIC_ASSERT(offsetof(JfgMapCharSave, level_packed_04) == 0x04, "JfgMapCharSave.level_packed_04 offset mismatch");
-STATIC_ASSERT(offsetof(JfgMapCharSave, unlock_mask_64) == 0x64, "JfgMapCharSave.unlock_mask_64 offset mismatch");
-STATIC_ASSERT(offsetof(JfgMapCharSave, status_71) == 0x71, "JfgMapCharSave.status_71 offset mismatch");
-STATIC_ASSERT(offsetof(JfgMapCharSave, level_packed_74) == 0x74, "JfgMapCharSave.level_packed_74 offset mismatch");
+STATIC_ASSERT(sizeof(Wave6bModsMenuJfgMapCharSave) == 0x76, "JfgMapCharSave must be 0x76 bytes");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMapCharSave, level_packed_04) == 0x04, "JfgMapCharSave.level_packed_04 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMapCharSave, unlock_mask_64) == 0x64, "JfgMapCharSave.unlock_mask_64 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMapCharSave, status_71) == 0x71, "JfgMapCharSave.status_71 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMapCharSave, level_packed_74) == 0x74, "JfgMapCharSave.level_packed_74 offset mismatch");
 
 /* Savegame block returned by mainGetGame(). */
 typedef struct JfgMapSaveGame {
     u8 reserved_00[0x15C];                          /* 0x000..0x15B */
-    JfgMapCharSave chars[JFG_MAP_CHAR_SLOT_COUNT];  /* 0x15C..0x333 */
+    Wave6bModsMenuJfgMapCharSave chars[JFG_MAP_CHAR_SLOT_COUNT];  /* 0x15C..0x333 */
 } JfgMapSaveGame;
 
 STATIC_ASSERT(offsetof(JfgMapSaveGame, chars) == 0x15C, "JfgMapSaveGame.chars offset mismatch");

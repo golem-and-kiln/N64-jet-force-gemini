@@ -14,7 +14,7 @@ void animseqFireBullet(
     s32 fire_flags
 ) {
     JfgAnimseqActor *actor = obj_raw;
-    JfgAnimseqModelInst *model_inst = actor->model_insts_6C[actor->model_idx_3A];
+    Wave8ModsObjectsJfgAnimseqModelInst *model_inst = actor->model_insts_6C[actor->model_idx_3A];
     JfgAnimseqBulletSetup bullet_setup;
     JfgAnimseqMuzzleSetup muzzle_setup;
     JfgAnimseqSpawnedObj *spawned = NULL;
@@ -157,7 +157,7 @@ OpaquePtr animseqReleaseBits(
     s32 speed_base,
     s32 speed_rand
 ) {
-    JfgAnimPathEntry *path = jfgB03GetAnimPathEntry(path_idx);
+    Wave8ModsObjectsJfgAnimPathEntry *path = jfgB03GetAnimPathEntry(path_idx);
     JfgAnimseqActor *actor = NULL;
     s32 count = jfgB03OpaqueToWord(count_raw);
     s32 i = 0;

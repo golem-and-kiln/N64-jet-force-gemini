@@ -4,7 +4,7 @@
 #include "game_api.h"
 #include "subsystems/wave7_mods_ai_b21.h"
 
-static void jfgUpdateDisguiseAwareness(JfgSquadBaddyCtrl *ctrl, const JfgSquadUnitRuntime *runtime) {
+static void jfgUpdateDisguiseAwareness(Wave7ModsAiJfgSquadBaddyCtrl *ctrl, const Wave7ModsAiJfgSquadUnitRuntime *runtime) {
     if (PlayersDisguise == 0) {
         ctrl->disguise_seen_90 = 1U;
         if ((ctrl->alert_state_91 & JFG_SQUADRON_ALERT_BIT) == 0U) {
@@ -30,8 +30,8 @@ static void jfgUpdateDisguiseAwareness(JfgSquadBaddyCtrl *ctrl, const JfgSquadUn
 }
 
 static void jfgApplySightTargetOverride(
-    JfgSquadUnitRuntime *runtime,
-    JfgSquadBaddyCtrl *ctrl,
+    Wave7ModsAiJfgSquadUnitRuntime *runtime,
+    Wave7ModsAiJfgSquadBaddyCtrl *ctrl,
     JfgSquadActorObj *candidate_target
 ) {
     u8 override_mode;
@@ -109,7 +109,7 @@ void SquaddiePassesAway(OpaquePtr squaddie_raw) {
 void SquaddieBodyPartHit(OpaquePtr squaddie_raw, u8 part_id) {
     JfgSquadActorObj *squaddie = squaddie_raw;
     JfgSquadActorHitbox *hitbox = squaddie->hitbox_4C;
-    JfgSquadUnitRuntime *runtime = squaddie->state_68;
+    Wave7ModsAiJfgSquadUnitRuntime *runtime = squaddie->state_68;
     const JfgSquadBaddyData *baddy_data;
     const JfgSquadBaddyPartDef *matched_part = NULL;
     s32 part_count;
@@ -163,7 +163,7 @@ s32 squadstidyeventlist_step_91(
 ) {
     JfgSquadActorObj *actor = actor_raw;
     JfgSquadActorObj *target = target_raw;
-    JfgSquadUnitRuntime *runtime = actor->state_68;
+    Wave7ModsAiJfgSquadUnitRuntime *runtime = actor->state_68;
     Vec3f aim_pos = runtime->aim_pos_68;
     Vec3f target_pos;
 
@@ -210,9 +210,9 @@ s32 squadstidyeventlist_step_91(
 
 s32 CheckLineOfSight(OpaquePtr squaddie_raw) {
     JfgSquadActorObj *squaddie = squaddie_raw;
-    JfgSquadUnitRuntime *runtime = squaddie->state_68;
+    Wave7ModsAiJfgSquadUnitRuntime *runtime = squaddie->state_68;
     JfgSquadActorObj *target = runtime->target_obj_64;
-    JfgSquadBaddyCtrl *ctrl = runtime->leader_obj_24->state_68;
+    Wave7ModsAiJfgSquadBaddyCtrl *ctrl = runtime->leader_obj_24->state_68;
     JfgSquadBaddyData *baddy_data = jfgSquadCurrentBaddyData();
     const u8 *vis_flags = &gEngineStateVar_128;
     Vec3f aim_pos = runtime->aim_pos_68;
@@ -368,7 +368,7 @@ s32 CheckLineOfSight(OpaquePtr squaddie_raw) {
         JfgSquadActorObj *member = ctrl->head_obj_58;
 
         while (member != NULL) {
-            JfgSquadUnitRuntime *member_rt = member->state_68;
+            Wave7ModsAiJfgSquadUnitRuntime *member_rt = member->state_68;
 
             if (member != squaddie) {
                 member_rt->flags_05 |= JFG_SQUAD_FLAG05_SPOTTED;
@@ -386,11 +386,11 @@ s32 CheckLineOfSight(OpaquePtr squaddie_raw) {
 }
 
 s32 DoesSquaddieWantToFire(f32 min_range, f32 max_range, s16 max_angle) {
-    JfgSquadUnitRuntime *runtime = jfgSquadCurrentRuntime();
+    Wave7ModsAiJfgSquadUnitRuntime *runtime = jfgSquadCurrentRuntime();
     JfgSquadActorObj *target = runtime->target_obj_64;
     JfgSquadActorObj *squaddie;
     JfgSquadBaddyData *baddy_data;
-    JfgSquadBaddyCtrl *ctrl;
+    Wave7ModsAiJfgSquadBaddyCtrl *ctrl;
     s16 yaw_diff;
     f32 target_dist;
 
@@ -472,7 +472,7 @@ s32 DoesSquaddieWantToFire(f32 min_range, f32 max_range, s16 max_angle) {
 
 void BTSBStandardFire(OpaquePtr squaddie_raw) {
     u8 fire_anim_idx = squadstidyeventlist_step_54(5, 1);
-    JfgSquadUnitRuntime *runtime = jfgSquadCurrentRuntime();
+    Wave7ModsAiJfgSquadUnitRuntime *runtime = jfgSquadCurrentRuntime();
     s32 has_fire_weapon = 0;
     f32 min_range = 0.0f;
     f32 max_range = 0.0f;

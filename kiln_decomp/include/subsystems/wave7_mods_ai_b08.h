@@ -86,15 +86,15 @@
 #define JFG_SPIT_FLAG7C_COLLIDE_BIT      0x02U
 
 /* Hitbox subset accessed through obj->hitbox (+0x4C). */
-typedef struct JfgAiHitbox {
+typedef struct Wave7ModsAiJfgAiHitbox {
     u8 reserved_00[0x0C];            /* 0x00..0x0B */
     Vec3f pos;                       /* 0x0C..0x17 */
     u8 reserved_18[0x0C];            /* 0x18..0x23 */
     f32 radius_xz;                   /* 0x24 */
-} JfgAiHitbox;
+} Wave7ModsAiJfgAiHitbox;
 
-STATIC_ASSERT(offsetof(JfgAiHitbox, pos) == 0x0C, "JfgAiHitbox.pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgAiHitbox, radius_xz) == 0x24, "JfgAiHitbox.radius_xz offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgAiHitbox, pos) == 0x0C, "JfgAiHitbox.pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgAiHitbox, radius_xz) == 0x24, "JfgAiHitbox.radius_xz offset mismatch");
 
 /* AntShip orbit/attack sub-block at +0xA8 inside JfgSquaddieState. */
 typedef struct JfgAntShipOrbit {
@@ -110,7 +110,7 @@ STATIC_ASSERT(offsetof(JfgAntShipOrbit, angle_offset) == 0x06, "JfgAntShipOrbit.
 typedef struct JfgAiObject JfgAiObject;
 
 /* Squaddie / AI object state block at obj->state (+0x68). */
-typedef struct JfgSquaddieState {
+typedef struct Wave7ModsAiJfgSquaddieState {
     u8 flags_00;                     /* 0x00 */
     u8 flags_01;                     /* 0x01 */
     u8 flags_02;                     /* 0x02 */
@@ -147,27 +147,27 @@ typedef struct JfgSquaddieState {
     u8 reserved_7B[0x2B];            /* 0x7B..0xA5 */
     s16 health;                      /* 0xA6 */
     JfgAntShipOrbit orbit;           /* 0xA8..0xAF */
-} JfgSquaddieState;
+} Wave7ModsAiJfgSquaddieState;
 
-STATIC_ASSERT(offsetof(JfgSquaddieState, crate_subtype) == 0x17, "JfgSquaddieState.crate_subtype offset mismatch");
-STATIC_ASSERT(offsetof(JfgSquaddieState, mission_id) == 0x1A, "JfgSquaddieState.mission_id offset mismatch");
-STATIC_ASSERT(offsetof(JfgSquaddieState, eat_state) == 0x1B, "JfgSquaddieState.eat_state offset mismatch");
-STATIC_ASSERT(offsetof(JfgSquaddieState, sight_range) == 0x1F, "JfgSquaddieState.sight_range offset mismatch");
-STATIC_ASSERT(offsetof(JfgSquaddieState, fov_angle) == 0x20, "JfgSquaddieState.fov_angle offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieState, crate_subtype) == 0x17, "JfgSquaddieState.crate_subtype offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieState, mission_id) == 0x1A, "JfgSquaddieState.mission_id offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieState, eat_state) == 0x1B, "JfgSquaddieState.eat_state offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieState, sight_range) == 0x1F, "JfgSquaddieState.sight_range offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieState, fov_angle) == 0x20, "JfgSquaddieState.fov_angle offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgSquaddieState, owner_obj) == 0x24, "JfgSquaddieState.owner_obj offset mismatch");
-STATIC_ASSERT(offsetof(JfgSquaddieState, next_member) == 0x28, "JfgSquaddieState.next_member offset mismatch");
-STATIC_ASSERT(offsetof(JfgSquaddieState, squad_id) == 0x2C, "JfgSquaddieState.squad_id offset mismatch");
-STATIC_ASSERT(offsetof(JfgSquaddieState, behavior_id) == 0x32, "JfgSquaddieState.behavior_id offset mismatch");
-STATIC_ASSERT(offsetof(JfgSquaddieState, target_pos) == 0x38, "JfgSquaddieState.target_pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgSquaddieState, anim_slot) == 0x4B, "JfgSquaddieState.anim_slot offset mismatch");
-STATIC_ASSERT(offsetof(JfgSquaddieState, action_timer) == 0x51, "JfgSquaddieState.action_timer offset mismatch");
-STATIC_ASSERT(offsetof(JfgSquaddieState, member_head) == 0x58, "JfgSquaddieState.member_head offset mismatch");
-STATIC_ASSERT(offsetof(JfgSquaddieState, target_obj) == 0x64, "JfgSquaddieState.target_obj offset mismatch");
-STATIC_ASSERT(offsetof(JfgSquaddieState, anchor_pos) == 0x68, "JfgSquaddieState.anchor_pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgSquaddieState, region_idx) == 0x7A, "JfgSquaddieState.region_idx offset mismatch");
-STATIC_ASSERT(offsetof(JfgSquaddieState, health) == 0xA6, "JfgSquaddieState.health offset mismatch");
-STATIC_ASSERT(offsetof(JfgSquaddieState, orbit) == 0xA8, "JfgSquaddieState.orbit offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieState, owner_obj) == 0x24, "JfgSquaddieState.owner_obj offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieState, next_member) == 0x28, "JfgSquaddieState.next_member offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieState, squad_id) == 0x2C, "JfgSquaddieState.squad_id offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieState, behavior_id) == 0x32, "JfgSquaddieState.behavior_id offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieState, target_pos) == 0x38, "JfgSquaddieState.target_pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieState, anim_slot) == 0x4B, "JfgSquaddieState.anim_slot offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieState, action_timer) == 0x51, "JfgSquaddieState.action_timer offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieState, member_head) == 0x58, "JfgSquaddieState.member_head offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieState, target_obj) == 0x64, "JfgSquaddieState.target_obj offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieState, anchor_pos) == 0x68, "JfgSquaddieState.anchor_pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieState, region_idx) == 0x7A, "JfgSquaddieState.region_idx offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieState, health) == 0xA6, "JfgSquaddieState.health offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieState, orbit) == 0xA8, "JfgSquaddieState.orbit offset mismatch");
 #endif
 
 /* Generic AI/squad object layout. */
@@ -181,11 +181,11 @@ struct JfgAiObject {
     u8 reserved_28[0x20];            /* 0x28..0x47 */
     s16 obj_type;                    /* 0x48 */
     s16 model_id;                    /* 0x4A */
-    JfgAiHitbox *hitbox;             /* 0x4C */
+    Wave7ModsAiJfgAiHitbox *hitbox;             /* 0x4C */
     u8 reserved_50[0x04];            /* 0x50..0x53 */
     f32 *blood_color_ptr;            /* 0x54 */
     u8 reserved_58[0x10];            /* 0x58..0x67 */
-    JfgSquaddieState *state;         /* 0x68 */
+    Wave7ModsAiJfgSquaddieState *state;         /* 0x68 */
     u8 reserved_6C[0x10];            /* 0x6C..0x7B */
     u8 *flags_7C;                    /* 0x7C */
     u8 reserved_80[0x20];            /* 0x80..0x9F */

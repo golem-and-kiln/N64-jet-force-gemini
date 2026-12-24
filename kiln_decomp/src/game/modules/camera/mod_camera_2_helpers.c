@@ -5,7 +5,7 @@
 #include "subsystems/wave5_mods_small_b19.h"
 
 void hovershipcamera_step_5(s16 *ship_raw, OpaquePtr ctrl_raw, f32 dt) {
-    JfgHovershipObj *ship = jfgHovershipFromS16(ship_raw);
+    Wave5ModsSmallJfgHovershipObj *ship = jfgHovershipFromS16(ship_raw);
     JfgHovershipPlayerCtrl *ctrl = ctrl_raw;
     s32 dt_frames = (s32)dt;
     f32 throttle;
@@ -155,7 +155,7 @@ void hovershipcamera_step_5(s16 *ship_raw, OpaquePtr ctrl_raw, f32 dt) {
 }
 
 void hovershipcamera_step_6(s16 *ship_raw, OpaquePtr ctrl_raw, s32 delta_frames) {
-    JfgHovershipObj *ship = jfgHovershipFromS16(ship_raw);
+    Wave5ModsSmallJfgHovershipObj *ship = jfgHovershipFromS16(ship_raw);
     JfgHovershipPlayerCtrl *ctrl = ctrl_raw;
     JfgHovershipMesh *mesh = ship->mesh_ptr;
     s16 part_remaining = mesh->part_count_32;
@@ -203,7 +203,7 @@ void hovershipcamera_step_6(s16 *ship_raw, OpaquePtr ctrl_raw, s32 delta_frames)
 }
 
 void hovershipcamera_step_7(s16 *ship_raw, OpaquePtr ctrl_raw, s32 delta_frames) {
-    JfgHovershipObj *ship = jfgHovershipFromS16(ship_raw);
+    Wave5ModsSmallJfgHovershipObj *ship = jfgHovershipFromS16(ship_raw);
     JfgHovershipPlayerCtrl *ctrl = ctrl_raw;
     JfgHovershipEmitter *emitter = ship->emitter_58;
     u8 *flags_ptr = emitter->flags_84;
@@ -227,7 +227,7 @@ void hovershipcamera_step_7(s16 *ship_raw, OpaquePtr ctrl_raw, s32 delta_frames)
 }
 
 void hovershipcamera_step_8(s16 *ship_raw, OpaquePtr ctrl_raw, s32 delta_frames) {
-    JfgHovershipObj *ship = jfgHovershipFromS16(ship_raw);
+    Wave5ModsSmallJfgHovershipObj *ship = jfgHovershipFromS16(ship_raw);
     JfgHovershipPlayerCtrl *ctrl = ctrl_raw;
     s16 aim_pitch_diff = (s16)(ctrl->aim_pitch - ship->rot.y);
     s16 aim_yaw_diff = (s16)(ctrl->aim_yaw - ship->rot.x);
@@ -319,7 +319,7 @@ void hovershipcamera_step_9(s32 unused_id, OpaquePtr unused_obj, OpaquePtr unuse
 }
 
 void hovershipcamera_step_10(s16 *ship_raw, OpaquePtr ctrl_raw, f32 unused_f, f32 dt) {
-    JfgHovershipObj *ship = jfgHovershipFromS16(ship_raw);
+    Wave5ModsSmallJfgHovershipObj *ship = jfgHovershipFromS16(ship_raw);
     JfgHovershipPlayerCtrl *ctrl = ctrl_raw;
     f32 blend;
 

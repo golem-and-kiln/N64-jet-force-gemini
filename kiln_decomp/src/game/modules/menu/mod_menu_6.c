@@ -103,7 +103,7 @@ static void invDrawWeaponsAndTotalsPage(
     const JfgMenuGameChar *char_save
 ) {
     BytePtr *gfx_dl = jfgMenuGfxCursor();
-    JfgMenuFrontSlot *slots = jfgMenuCurrentSlots();
+    Wave6bModsMenuJfgMenuFrontSlot *slots = jfgMenuCurrentSlots();
     JfgMenuObj *icon_obj = jfgMenuInvIconObj0();
     const s16 *cursor = jfgMod018InvLayoutStream();
     JfgInvItemCoord *coords = jfgMod018InvItemCoords();
@@ -194,10 +194,10 @@ static void invDrawWeaponsAndTotalsPage(
 
 static void invDrawCollectiblesPage(
     const JfgMenuGameChar *char_save,
-    const JfgMenuGameState *game_state
+    const Wave6bModsMenuJfgMenuGameState *game_state
 ) {
     BytePtr *gfx_dl = jfgMenuGfxCursor();
-    JfgMenuFrontSlot *slots = jfgMenuCurrentSlots();
+    Wave6bModsMenuJfgMenuFrontSlot *slots = jfgMenuCurrentSlots();
     JfgMenuObj *icon_obj = jfgMenuInvIconObj1();
     const JfgMod018PageModelData *page_data = jfgMod018PageModelData();
     char num_buf[8];
@@ -278,8 +278,8 @@ void inventoryScreen(s32 delta) {
     s32 char_id = (s32)frontmenupodiumgettiltlist_step_6((BytePtr)player_state);
     const JfgMenuGameChar *char_save =
         mainGetGameCharacter((s32)player_state->player_no, char_id);
-    const JfgMenuGameState *game_state = mainGetGame();
-    JfgMenuFrontSlot *slots = jfgMenuCurrentSlots();
+    const Wave6bModsMenuJfgMenuGameState *game_state = mainGetGame();
+    Wave6bModsMenuJfgMenuFrontSlot *slots = jfgMenuCurrentSlots();
 
     frontmenupodiumgettiltlist_step_1();
     camOverrideProjScales(1.0f, 1.0f);

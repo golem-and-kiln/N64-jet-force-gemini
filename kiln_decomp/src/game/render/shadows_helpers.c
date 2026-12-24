@@ -92,7 +92,7 @@ void render_helper_41(s32 *line_raw, s32 dt, s32 unused_flags) {
 
 void render_helper_42(BytePtr *stream_raw, s32 dt) {
     OpaquePtr raw = stream_raw;
-    JfgPartPointStream *stream = raw;
+    Wave3bMenuRenderJfgPartPointStream *stream = raw;
     s32 compacted = 0;
     s32 i;
 
@@ -112,7 +112,7 @@ void render_helper_42(BytePtr *stream_raw, s32 dt) {
             s32 src_idx;
 
             for (src_idx = dst_idx; src_idx < JFG_PART_STREAM_MAX_PARTS; src_idx++) {
-                JfgParticle *particle = stream->particles[src_idx];
+                Wave3bMenuRenderJfgParticleV2 *particle = stream->particles[src_idx];
 
                 if (particle != NULL) {
                     found = 1;

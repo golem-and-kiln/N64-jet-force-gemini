@@ -140,18 +140,18 @@ STATIC_ASSERT(offsetof(JfgMenuSlotState, anim_path) == 0x04, "JfgMenuSlotState.a
 #endif
 
 /* Runtime state attached to a menu TV object (obj_type == JFG_OBJ_TYPE_MENU_TV). */
-typedef struct JfgMenuTvState {
+typedef struct Wave5ModsSmallJfgMenuTvState {
     s16 group_id;              /* 0x00 */
     s16 reserved_02;           /* 0x02 */
     s16 frame_a;               /* 0x04 */
     s16 frame_b;               /* 0x06 */
-} JfgMenuTvState;
+} Wave5ModsSmallJfgMenuTvState;
 
-STATIC_ASSERT(offsetof(JfgMenuTvState, frame_a) == 0x04, "JfgMenuTvState.frame_a offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuTvState, frame_b) == 0x06, "JfgMenuTvState.frame_b offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgMenuTvState, frame_a) == 0x04, "JfgMenuTvState.frame_a offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgMenuTvState, frame_b) == 0x06, "JfgMenuTvState.frame_b offset mismatch");
 
 /* Runtime state attached to the menu camera object (cam_obj->state). */
-typedef struct JfgMenuCamState {
+typedef struct Wave5ModsSmallJfgMenuCamStateV2 {
     s32 flags;                              /* 0x00 */
     JfgMenuObject *char_objs[JFG_MENUCAM_MAX_SLOTS]; /* 0x04..0x23 */
     f32 zoom_blend;                         /* 0x24 */
@@ -174,16 +174,16 @@ typedef struct JfgMenuCamState {
     s8 tilt_timer;                          /* 0x54 */
     u8 fog_wave_speed;                      /* 0x55 */
     u8 snd_moving;                          /* 0x56 */
-} JfgMenuCamState;
+} Wave5ModsSmallJfgMenuCamStateV2;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgMenuCamState, zoom_blend) == 0x24, "JfgMenuCamState.zoom_blend offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuCamState, fog_near_q20) == 0x30, "JfgMenuCamState.fog_near_q20 offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuCamState, snd_handle) == 0x44, "JfgMenuCamState.snd_handle offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuCamState, fog_max_near) == 0x48, "JfgMenuCamState.fog_max_near offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuCamState, initialized) == 0x50, "JfgMenuCamState.initialized offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuCamState, fog_wave_speed) == 0x55, "JfgMenuCamState.fog_wave_speed offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuCamState, snd_moving) == 0x56, "JfgMenuCamState.snd_moving offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgMenuCamStateV2, zoom_blend) == 0x24, "JfgMenuCamState.zoom_blend offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgMenuCamStateV2, fog_near_q20) == 0x30, "JfgMenuCamState.fog_near_q20 offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgMenuCamStateV2, snd_handle) == 0x44, "JfgMenuCamState.snd_handle offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgMenuCamStateV2, fog_max_near) == 0x48, "JfgMenuCamState.fog_max_near offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgMenuCamStateV2, initialized) == 0x50, "JfgMenuCamState.initialized offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgMenuCamStateV2, fog_wave_speed) == 0x55, "JfgMenuCamState.fog_wave_speed offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgMenuCamStateV2, snd_moving) == 0x56, "JfgMenuCamState.snd_moving offset mismatch");
 #endif
 
 /* Level header fields read by menuCamControl. */
@@ -204,11 +204,11 @@ STATIC_ASSERT(offsetof(JfgMenuLevel, fog_r) == 0x60, "JfgMenuLevel.fog_r offset 
 STATIC_ASSERT(offsetof(JfgMenuLevel, fov) == 0xAC, "JfgMenuLevel.fov offset mismatch");
 
 /* Runtime state attached to a multi-character arm object (arm_obj->state). */
-typedef struct JfgMultiCharArmState {
+typedef struct Wave5ModsSmallJfgMultiCharArmState {
     s32 snd_handle;            /* 0x00 */
-} JfgMultiCharArmState;
+} Wave5ModsSmallJfgMultiCharArmState;
 
-STATIC_ASSERT(offsetof(JfgMultiCharArmState, snd_handle) == 0x00, "JfgMultiCharArmState.snd_handle offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgMultiCharArmState, snd_handle) == 0x00, "JfgMultiCharArmState.snd_handle offset mismatch");
 
 /* Zero-cast ABI helpers for mod_camera_3_ops.c and mod_camera_4.c. */
 static inline JfgMenuLevel *jfgMenuGetLevel(void) {

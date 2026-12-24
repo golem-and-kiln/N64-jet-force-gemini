@@ -12,7 +12,7 @@ s32 * objSetupObject(s16 * setup_raw, s32 flags) {
     s32 scratch_words;
     JfgTableObject *staging_obj;
     OpaquePtr def_raw;
-    JfgObjDef *def;
+    Wave4bObjectsJfgObjDef *def;
     s32 setup_flags;
     s32 model_flags;
     s32 asset_count;
@@ -118,7 +118,7 @@ s32 * objSetupObject(s16 * setup_raw, s32 flags) {
             modelSetModelFlags(0);
         }
         for (i = 0; i < asset_count; i++) {
-            JfgObjDef *cur_def = staging_obj->obj_def;
+            Wave4bObjectsJfgObjDef *cur_def = staging_obj->obj_def;
             s32 load_flags = (i == (s32)cur_def->alt_flag_idx)
                 ? (model_flags & JFG_OBJ_MODEL_ALT_CLEAR_MASK)
                 : model_flags;
@@ -155,7 +155,7 @@ s32 * objSetupObject(s16 * setup_raw, s32 flags) {
 
     gEngineStateVar_72 = 0;
     if ((setup_flags & JFG_OBJ_SETUP_FLAG_LIGHTING) != 0) {
-        JfgObjLightState *light_state;
+        Wave4bObjectsJfgObjLightState *light_state;
 
         cursor += lightInitObjectLighting(staging_obj, cursor);
         light_state = staging_obj->light_state;

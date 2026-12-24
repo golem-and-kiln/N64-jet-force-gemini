@@ -291,7 +291,7 @@ STATIC_ASSERT(offsetof(JfgPlayerLedgeParams, height_offset_10) == 0x10, "JfgPlay
 STATIC_ASSERT(offsetof(JfgPlayerLedgeParams, step_count_14) == 0x14, "JfgPlayerLedgeParams.step_count_14 offset mismatch");
 STATIC_ASSERT(offsetof(JfgPlayerLedgeParams, hang_frames_18) == 0x18, "JfgPlayerLedgeParams.hang_frames_18 offset mismatch");
 
-typedef struct JfgPlayerCtrlState JfgPlayerCtrlState;
+typedef struct Wave4aPlayerJfgPlayerCtrlState JfgPlayerCtrlState;
 
 /* Player actor object instance passed as arg0 to controlPlayer/controlPlatform/etc. */
 typedef struct JfgPlayerActorObj {
@@ -324,7 +324,7 @@ STATIC_ASSERT(offsetof(JfgPlayerActorObj, control) == 0x68, "JfgPlayerActorObj.c
 #endif
 
 /* Player controller runtime state block stored at obj->control (+0x68). */
-struct JfgPlayerCtrlState {
+struct Wave4aPlayerJfgPlayerCtrlState {
     s8 player_id;
     s8 char_slot;
     u8 mode_02;

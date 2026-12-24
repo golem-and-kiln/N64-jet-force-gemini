@@ -20,8 +20,8 @@ static s16 fishStepAngle(s16 current, s16 diff, s32 dt, s32 shift, s16 max_turn)
 }
 
 void fishControl(OpaquePtr fish_obj_raw, s32 dt) {
-    JfgFishObj *fish_obj = fish_obj_raw;
-    JfgFishState *state;
+    Wave8ModsObjectsJfgFishObj *fish_obj = fish_obj_raw;
+    Wave8ModsObjectsJfgFishState *state;
     f32 dt_f;
 
     runlinkSetDestructTimer(gMod091_fishinit_data_1, 2, 2);
@@ -212,7 +212,7 @@ void fishControl(OpaquePtr fish_obj_raw, s32 dt) {
 void fishfoodInit(OpaquePtr food_obj_raw, OpaquePtr setup_raw) {
     JfgFishFoodObj *food_obj = food_obj_raw;
     JfgFishFoodSetup *setup = setup_raw;
-    JfgFishFoodState *state = food_obj->state;
+    Wave8ModsObjectsJfgFishFoodState *state = food_obj->state;
     Vec3f ray_start;
     Vec3f ray_end;
     f32 ray_radius = JFG_FISH_FOOD_RAY_RADIUS;
@@ -249,7 +249,7 @@ void fishfoodInit(OpaquePtr food_obj_raw, OpaquePtr setup_raw) {
 
 void fishfoodControl(OpaquePtr food_obj_raw, s32 dt) {
     JfgFishFoodObj *food_obj = food_obj_raw;
-    JfgFishFoodState *state;
+    Wave8ModsObjectsJfgFishFoodState *state;
     u8 *flags_7C;
 
     runlinkSetDestructTimer(gMod092_fishfoodinit_data_1, 2, 2);
@@ -423,9 +423,9 @@ void flagtriggerControl(OpaquePtr trigger_obj_raw, s32 dt) {
 }
 
 void hitfragmentInit(OpaquePtr frag_obj_raw, OpaquePtr setup_raw) {
-    JfgHitFragObj *frag_obj = frag_obj_raw;
+    Wave8ModsObjectsJfgHitFragObj *frag_obj = frag_obj_raw;
     JfgHitFragSetup *setup = setup_raw;
-    JfgHitFragState *state = frag_obj->state;
+    Wave8ModsObjectsJfgHitFragState *state = frag_obj->state;
 
     frag_obj->vel.z = -setup->speed;
     mathOneFloatPY(&setup->rot_x, &frag_obj->vel);

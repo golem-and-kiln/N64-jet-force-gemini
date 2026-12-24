@@ -133,7 +133,7 @@ STATIC_ASSERT(offsetof(JfgPartTrigger, active) == 0x24, "JfgPartTrigger.active o
 #endif
 
 /* 120-byte active particle instance. */
-typedef struct JfgParticle {
+typedef struct Wave3bMenuRenderJfgParticleV2 {
     Vec3s rot;
     u8 pad_06[2];
     f32 scale;
@@ -170,34 +170,34 @@ typedef struct JfgParticle {
     u8 b;
     u8 pad_74[3];
     u8 anim_speed;
-} JfgParticle;
+} Wave3bMenuRenderJfgParticleV2;
 
-STATIC_ASSERT(offsetof(JfgParticle, scale) == 0x08, "JfgParticle.scale offset mismatch");
-STATIC_ASSERT(offsetof(JfgParticle, pos) == 0x0C, "JfgParticle.pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgParticle, vel) == 0x1C, "JfgParticle.vel offset mismatch");
-STATIC_ASSERT(offsetof(JfgParticle, anim_frame) == 0x28, "JfgParticle.anim_frame offset mismatch");
-STATIC_ASSERT(offsetof(JfgParticle, list_type) == 0x2C, "JfgParticle.list_type offset mismatch");
-STATIC_ASSERT(offsetof(JfgParticle, motion_mode) == 0x2E, "JfgParticle.motion_mode offset mismatch");
-STATIC_ASSERT(offsetof(JfgParticle, bounce_count) == 0x2F, "JfgParticle.bounce_count offset mismatch");
-STATIC_ASSERT(offsetof(JfgParticle, local_pos) == 0x30, "JfgParticle.local_pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgParticleV2, scale) == 0x08, "JfgParticle.scale offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgParticleV2, pos) == 0x0C, "JfgParticle.pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgParticleV2, vel) == 0x1C, "JfgParticle.vel offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgParticleV2, anim_frame) == 0x28, "JfgParticle.anim_frame offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgParticleV2, list_type) == 0x2C, "JfgParticle.list_type offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgParticleV2, motion_mode) == 0x2E, "JfgParticle.motion_mode offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgParticleV2, bounce_count) == 0x2F, "JfgParticle.bounce_count offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgParticleV2, local_pos) == 0x30, "JfgParticle.local_pos offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(sizeof(JfgParticle) == 0x78, "JfgParticle must be 120 bytes on 32-bit targets");
-STATIC_ASSERT(offsetof(JfgParticle, color_table) == 0x44, "JfgParticle.color_table offset mismatch");
-STATIC_ASSERT(offsetof(JfgParticle, parent) == 0x48, "JfgParticle.parent offset mismatch");
-STATIC_ASSERT(offsetof(JfgParticle, graphic) == 0x4C, "JfgParticle.graphic offset mismatch");
-STATIC_ASSERT(offsetof(JfgParticle, flags) == 0x50, "JfgParticle.flags offset mismatch");
-STATIC_ASSERT(offsetof(JfgParticle, child_trigger) == 0x58, "JfgParticle.child_trigger offset mismatch");
-STATIC_ASSERT(offsetof(JfgParticle, life) == 0x5C, "JfgParticle.life offset mismatch");
-STATIC_ASSERT(offsetof(JfgParticle, alpha_fixed) == 0x64, "JfgParticle.alpha_fixed offset mismatch");
-STATIC_ASSERT(offsetof(JfgParticle, color_idx) == 0x6A, "JfgParticle.color_idx offset mismatch");
-STATIC_ASSERT(offsetof(JfgParticle, r) == 0x71, "JfgParticle.r offset mismatch");
-STATIC_ASSERT(offsetof(JfgParticle, anim_speed) == 0x77, "JfgParticle.anim_speed offset mismatch");
+STATIC_ASSERT(sizeof(Wave3bMenuRenderJfgParticleV2) == 0x78, "JfgParticle must be 120 bytes on 32-bit targets");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgParticleV2, color_table) == 0x44, "JfgParticle.color_table offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgParticleV2, parent) == 0x48, "JfgParticle.parent offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgParticleV2, graphic) == 0x4C, "JfgParticle.graphic offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgParticleV2, flags) == 0x50, "JfgParticle.flags offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgParticleV2, child_trigger) == 0x58, "JfgParticle.child_trigger offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgParticleV2, life) == 0x5C, "JfgParticle.life offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgParticleV2, alpha_fixed) == 0x64, "JfgParticle.alpha_fixed offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgParticleV2, color_idx) == 0x6A, "JfgParticle.color_idx offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgParticleV2, r) == 0x71, "JfgParticle.r offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgParticleV2, anim_speed) == 0x77, "JfgParticle.anim_speed offset mismatch");
 #endif
 
 /* Particle list header stored in partlists[0..4]. */
 typedef struct JfgPartList {
     u8 pad_00[0x14];
-    JfgParticle *particles;
+    Wave3bMenuRenderJfgParticleV2 *particles;
     s32 capacity;
     s32 active_count;
     u32 *free_mask;
@@ -273,8 +273,8 @@ STATIC_ASSERT(offsetof(JfgPartLine, anim_speed) == 0x144, "JfgPartLine.anim_spee
 #endif
 
 /* 192-byte point-stream particle emitter entry in pointstreams[]. */
-typedef struct JfgPartPointStream {
-    JfgParticle *particles[JFG_PART_STREAM_MAX_PARTS];
+typedef struct Wave3bMenuRenderJfgPartPointStream {
+    Wave3bMenuRenderJfgParticleV2 *particles[JFG_PART_STREAM_MAX_PARTS];
     s32 count;
     u32 poly_type;
     u8 profile_data[0x60];
@@ -287,21 +287,21 @@ typedef struct JfgPartPointStream {
     u8 pad_B6[2];
     OpaquePtr tex;
     OpaquePtr owner_trigger;
-} JfgPartPointStream;
+} Wave3bMenuRenderJfgPartPointStream;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(sizeof(JfgPartPointStream) == 0xC0, "JfgPartPointStream must be 192 bytes on 32-bit targets");
-STATIC_ASSERT(offsetof(JfgPartPointStream, count) == 0x3C, "JfgPartPointStream.count offset mismatch");
-STATIC_ASSERT(offsetof(JfgPartPointStream, active) == 0xA4, "JfgPartPointStream.active offset mismatch");
-STATIC_ASSERT(offsetof(JfgPartPointStream, type_flags) == 0xA8, "JfgPartPointStream.type_flags offset mismatch");
-STATIC_ASSERT(offsetof(JfgPartPointStream, trigger_flags) == 0xAC, "JfgPartPointStream.trigger_flags offset mismatch");
-STATIC_ASSERT(offsetof(JfgPartPointStream, anim_frame) == 0xB0, "JfgPartPointStream.anim_frame offset mismatch");
-STATIC_ASSERT(offsetof(JfgPartPointStream, tex) == 0xB8, "JfgPartPointStream.tex offset mismatch");
+STATIC_ASSERT(sizeof(Wave3bMenuRenderJfgPartPointStream) == 0xC0, "JfgPartPointStream must be 192 bytes on 32-bit targets");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgPartPointStream, count) == 0x3C, "JfgPartPointStream.count offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgPartPointStream, active) == 0xA4, "JfgPartPointStream.active offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgPartPointStream, type_flags) == 0xA8, "JfgPartPointStream.type_flags offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgPartPointStream, trigger_flags) == 0xAC, "JfgPartPointStream.trigger_flags offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgPartPointStream, anim_frame) == 0xB0, "JfgPartPointStream.anim_frame offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgPartPointStream, tex) == 0xB8, "JfgPartPointStream.tex offset mismatch");
 #endif
 
 /* 16-byte deferred terrain-collision slot in gEngineStateVar_478[5]. */
 typedef struct JfgPartCollisionEntry {
-    JfgParticle *particle;
+    Wave3bMenuRenderJfgParticleV2 *particle;
     Vec3f prev_pos;
 } JfgPartCollisionEntry;
 
@@ -354,7 +354,7 @@ static inline JfgPartLine *partGetLines(void) {
     return raw;
 }
 
-static inline JfgPartPointStream *partGetPointStreams(void) {
+static inline Wave3bMenuRenderJfgPartPointStream *partGetPointStreams(void) {
     OpaquePtr raw = pointstreams;
     return raw;
 }
@@ -382,7 +382,7 @@ static inline s32 *partLineAsWords(JfgPartLine *line) {
     return raw;
 }
 
-static inline BytePtr *partStreamAsBytesPtr(JfgPartPointStream *stream) {
+static inline BytePtr *partStreamAsBytesPtr(Wave3bMenuRenderJfgPartPointStream *stream) {
     OpaquePtr raw = stream;
     return raw;
 }

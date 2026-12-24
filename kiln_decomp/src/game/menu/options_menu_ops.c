@@ -18,10 +18,10 @@ static void hitCollectObjects(s32 *out_defender_count, s32 *out_attacker_count) 
     for (i = start_idx; i < end_idx; i++) {
         JfgHitObject *obj = obj_list[i];
         s16 obj_type = obj->obj_type;
-        JfgHitbox *hitbox;
+        Wave3bMenuRenderJfgHitbox *hitbox;
 
         if (obj_type == JFG_HIT_OBJ_TYPE_ACTOR) {
-            JfgHitActorState *actor = obj->state_ptr;
+            Wave3bMenuRenderJfgHitActorState *actor = obj->state_ptr;
             if (actor->health <= 0 || actor->inactive_flag != 0) {
                 continue;
             }
@@ -104,7 +104,7 @@ static void hitResolveDefenderOverlaps(s32 defender_count) {
 
     for (i = 0; i < defender_count; i++) {
         JfgHitObject *obj_a = defenders[i];
-        JfgHitbox *hitbox_a = obj_a->hitbox;
+        Wave3bMenuRenderJfgHitbox *hitbox_a = obj_a->hitbox;
 
         if (!(hitbox_a->active_flags & JFG_HIT_ACTIVE_PUSHABLE)) {
             continue;
@@ -112,7 +112,7 @@ static void hitResolveDefenderOverlaps(s32 defender_count) {
 
         for (j = 0; j < defender_count; j++) {
             JfgHitObject *obj_b;
-            JfgHitbox *hitbox_b;
+            Wave3bMenuRenderJfgHitbox *hitbox_b;
             f32 sum_r;
             f32 dx;
             f32 dz;
@@ -310,20 +310,20 @@ static void hitApplyKnockbackAndSpin(
 
 static s32 hitProcessSingleHit(
     JfgHitObject *atk_obj,
-    JfgHitbox *atk_hitbox,
+    Wave3bMenuRenderJfgHitbox *atk_hitbox,
     JfgHitObject *source_obj,
     JfgHitBeamState98 *beam98,
     JfgHitBeamStateAE *beamAE,
     JfgHitProjStateA2 *projA2,
-    JfgHitVectorResult *hit,
+    Wave3bMenuRenderJfgHitVectorResult *hit,
     f32 dmg_scale,
     f32 knockback_scale
 ) {
     JfgHitObject *hit_obj = hit->hit_obj;
-    JfgHitbox *hit_hitbox = hit->hitbox;
+    Wave3bMenuRenderJfgHitbox *hit_hitbox = hit->hitbox;
     JfgHitPart *hit_part = hit->part;
     s32 initial_hp = (s32)hit_hitbox->hp;
-    JfgHitActorState *hit_actor = NULL;
+    Wave3bMenuRenderJfgHitActorState *hit_actor = NULL;
     s32 part_idx;
     s32 angle;
     s16 diff;
@@ -378,7 +378,7 @@ static s32 hitProcessSingleHit(
         hit_actor = hit_obj->state_ptr;
         if (source_obj != NULL) {
             if (source_obj->obj_type == JFG_HIT_OBJ_TYPE_ACTOR) {
-                JfgHitActorState *src_actor = source_obj->state_ptr;
+                Wave3bMenuRenderJfgHitActorState *src_actor = source_obj->state_ptr;
                 if (src_actor->target_obj == hit_actor->target_obj) {
                     JfgHitTargetState *target_state = hit_actor->target_obj->state_ptr;
                     if (!(target_state->flags_28 & JFG_HIT_TARGET_FLAG_FRIENDLY)) {
@@ -544,12 +544,12 @@ void hitUpdate(void) {
 
     for (atk_idx = 0; atk_idx < attacker_count; atk_idx++) {
         JfgHitObject *atk_obj = attackers[atk_idx];
-        JfgHitbox *atk_hitbox = atk_obj->hitbox;
+        Wave3bMenuRenderJfgHitbox *atk_hitbox = atk_obj->hitbox;
         JfgHitBeamState98 *beam98 = NULL;
         JfgHitBeamStateAE *beamAE = NULL;
         JfgHitProjStateA2 *projA2 = NULL;
         JfgHitObject *source_obj;
-        JfgHitVectorResult *hits = NULL;
+        Wave3bMenuRenderJfgHitVectorResult *hits = NULL;
         s32 hit_count;
         s32 hit_idx;
 
@@ -593,9 +593,9 @@ s32 hitsCheckLineOfSight(
 ) {
     JfgHitObject *ignore_obj_a = jfgHitFromPlayerArg(ignore_obj_a_raw);
     JfgHitObject *ignore_obj_b = jfgHitFromS32Arg(ignore_obj_b_raw);
-    JfgHitRayQuery query;
+    Wave3bMenuRenderJfgHitRayQuery query;
     JfgHitTrackResult track_hit;
-    JfgHitVectorResult *ray_hit = NULL;
+    Wave3bMenuRenderJfgHitVectorResult *ray_hit = NULL;
     JfgHitObject **obj_list;
     s32 start_idx = 0;
     s32 end_idx = 0;

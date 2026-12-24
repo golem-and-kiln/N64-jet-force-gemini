@@ -140,10 +140,10 @@ STATIC_ASSERT(offsetof(JfgHintMenu, options) == 0x04, "JfgHintMenu.options misma
 #endif
 
 /* Player state slice referenced by player_obj->state_ptr (+0x68). */
-typedef struct JfgHintPlayerState {
+typedef struct Wave8ModsObjectsJfgHintPlayerState {
     s8 char_id;                 /* 0x00 */
     s8 slot_id;                 /* 0x01 */
-} JfgHintPlayerState;
+} Wave8ModsObjectsJfgHintPlayerState;
 
 /* Player mesh/health HUD slice referenced by player_obj->mesh_ptr (+0x4C). */
 typedef struct JfgHintPlayerHud {
@@ -154,16 +154,16 @@ typedef struct JfgHintPlayerHud {
 STATIC_ASSERT(offsetof(JfgHintPlayerHud, health_display) == 0x06, "JfgHintPlayerHud.health_display mismatch");
 
 /* Player object slice returned by objGetPlayerNo(0). */
-typedef struct JfgHintPlayerObj {
+typedef struct Wave8ModsObjectsJfgHintPlayerObj {
     u8 reserved_00[0x4C];           /* 0x00..0x4B */
     JfgHintPlayerHud *hud_ptr;      /* 0x4C */
     u8 reserved_50[0x18];           /* 0x50..0x67 */
-    JfgHintPlayerState *state_ptr;  /* 0x68 */
-} JfgHintPlayerObj;
+    Wave8ModsObjectsJfgHintPlayerState *state_ptr;  /* 0x68 */
+} Wave8ModsObjectsJfgHintPlayerObj;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgHintPlayerObj, hud_ptr) == 0x4C, "JfgHintPlayerObj.hud_ptr mismatch");
-STATIC_ASSERT(offsetof(JfgHintPlayerObj, state_ptr) == 0x68, "JfgHintPlayerObj.state_ptr mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgHintPlayerObj, hud_ptr) == 0x4C, "JfgHintPlayerObj.hud_ptr mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgHintPlayerObj, state_ptr) == 0x68, "JfgHintPlayerObj.state_ptr mismatch");
 #endif
 
 /* Character progression & inventory state returned by mainGetGameCharacter(). */
@@ -272,9 +272,9 @@ static inline JfgHintMenu *jfgHintGetActiveMenu(void) {
     return gMod007_hinttextupdate_data_19;
 }
 
-static inline JfgHintPlayerObj *jfgHintGetPlayerObj(s32 player_idx) {
+static inline Wave8ModsObjectsJfgHintPlayerObj *jfgHintGetPlayerObj(s32 player_idx) {
     /* TODO: game_api.h types objGetPlayerNo return as s32 instead of OpaquePtr. */
-    return (JfgHintPlayerObj *)(uintptr_t)(u32)objGetPlayerNo(player_idx);
+    return (Wave8ModsObjectsJfgHintPlayerObj *)(uintptr_t)(u32)objGetPlayerNo(player_idx);
 }
 
 static inline JfgHintCharStats *jfgHintGetGameCharacter(s8 char_id, s8 slot_id) {
@@ -285,19 +285,19 @@ static inline const JfgHintWeaponDef *jfgHintGetWeaponDef(s32 weapon_id) {
     return controlGetWeaponDef(weapon_id);
 }
 
-static inline s32 jfgHintPlayerHas(const JfgHintPlayerState *state, s32 item_id) {
+static inline s32 jfgHintPlayerHas(const Wave8ModsObjectsJfgHintPlayerState *state, s32 item_id) {
     /* TODO: binary passes (char_id, slot_id, item_id); game_api.h types mainPlayerHas(s32). */
     (void)item_id;
     return mainPlayerHas((s32)state->char_id);
 }
 
-static inline void jfgHintPlayerCollected(const JfgHintPlayerState *state, s32 item_id) {
+static inline void jfgHintPlayerCollected(const Wave8ModsObjectsJfgHintPlayerState *state, s32 item_id) {
     /* TODO: binary passes (char_id, slot_id, item_id); game_api.h types mainPlayerCollected(s32, s32). */
     (void)item_id;
     mainPlayerCollected((s32)state->char_id, (s32)state->slot_id);
 }
 
-static inline void jfgHintPlayerDropped(const JfgHintPlayerState *state, s32 item_id) {
+static inline void jfgHintPlayerDropped(const Wave8ModsObjectsJfgHintPlayerState *state, s32 item_id) {
     /* TODO: binary passes (char_id, slot_id, item_id); game_api.h types mainPlayerDropped(s32, s32). */
     (void)item_id;
     mainPlayerDropped((s32)state->char_id, (s32)state->slot_id);

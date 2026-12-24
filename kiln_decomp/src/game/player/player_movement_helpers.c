@@ -8,7 +8,7 @@ void player_helper_10(OpaquePtr obj_raw, OpaquePtr dir_raw, f32 *shadow_raw) {
     const JfgPlayerShadowDir *dir = dir_raw;
     JfgPlayerShadowInfo *shadow = shadowInfoFromF32Ptr(shadow_raw);
     JfgShadowProjCtx proj_ctx;
-    JfgShadowVert2D shadow_quad[4];
+    Wave4aPlayerJfgShadowVert2D shadow_quad[4];
     s32 block_indices[64];
     s32 *slab_counts = shadowGetSlabCounts();
     JfgShadowTrack *track;
@@ -202,7 +202,7 @@ void player_helper_11(
 ) {
     JfgShadowProjCtx *proj_ctx = shadowProjCtxFromBytesPtr(proj_ctx_raw);
     const JfgShadowTrackBlock *block = block_raw;
-    JfgShadowVertPlane *base_verts = shadowGetBaseVerts();
+    Wave4aPlayerJfgShadowVertPlane *base_verts = shadowGetBaseVerts();
     JfgShadowPoly *polys = shadowGetPolys();
     s32 batch_idx;
 
@@ -231,7 +231,7 @@ void player_helper_11(
         for (tri_idx = tri_start; tri_idx < tri_end; tri_idx++) {
             u32 tri_mask = block->tri_xz_masks[tri_idx] & (u32)xz_mask;
             s32 plane_idx;
-            const JfgShadowPlane *plane;
+            const Wave4aPlayerJfgShadowPlane *plane;
             const JfgShadowTrackTri *tri;
             s16 min_tri_y;
             s16 max_tri_y;

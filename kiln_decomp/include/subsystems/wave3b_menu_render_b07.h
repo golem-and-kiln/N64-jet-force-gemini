@@ -40,14 +40,14 @@ STATIC_ASSERT(offsetof(JfgHitLevelLimits, max_hit_polys) == 0xEE, "JfgHitLevelLi
 STATIC_ASSERT(offsetof(JfgHitLevelLimits, max_hit_edges) == 0xF0, "JfgHitLevelLimits.max_hit_edges offset mismatch");
 
 /* 16-bit local-space collision vertex entry (10 bytes). */
-typedef struct JfgHitVertex {
+typedef struct Wave3bMenuRenderJfgHitVertex {
     s16 x;
     s16 y;
     s16 z;
     u8 reserved_06[0x04];
-} JfgHitVertex;
+} Wave3bMenuRenderJfgHitVertex;
 
-STATIC_ASSERT(sizeof(JfgHitVertex) == 0x0A, "JfgHitVertex must be 10 bytes");
+STATIC_ASSERT(sizeof(Wave3bMenuRenderJfgHitVertex) == 0x0A, "JfgHitVertex must be 10 bytes");
 
 /* Collision triangle record inside model definition (16 bytes). */
 typedef struct JfgHitTri {
@@ -92,7 +92,7 @@ STATIC_ASSERT(offsetof(JfgHitMeshData, tri_edge_flags) == 0x08, "JfgHitMeshData.
 #endif
 
 /* Collision model definition header. */
-typedef struct JfgHitModelDef {
+typedef struct Wave3bMenuRenderJfgHitModelDefV2 {
     u8 reserved_00[0x16];
     s16 group_count;                /* 0x16 */
     u8 reserved_18[0x08];
@@ -100,13 +100,13 @@ typedef struct JfgHitModelDef {
     JfgHitGroup *groups;            /* 0x24 */
     u8 reserved_28[0x38];
     JfgHitMeshData *col_mesh;       /* 0x60 */
-} JfgHitModelDef;
+} Wave3bMenuRenderJfgHitModelDefV2;
 
-STATIC_ASSERT(offsetof(JfgHitModelDef, group_count) == 0x16, "JfgHitModelDef.group_count offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitModelDefV2, group_count) == 0x16, "JfgHitModelDef.group_count offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgHitModelDef, tris) == 0x20, "JfgHitModelDef.tris offset mismatch");
-STATIC_ASSERT(offsetof(JfgHitModelDef, groups) == 0x24, "JfgHitModelDef.groups offset mismatch");
-STATIC_ASSERT(offsetof(JfgHitModelDef, col_mesh) == 0x60, "JfgHitModelDef.col_mesh offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitModelDefV2, tris) == 0x20, "JfgHitModelDef.tris offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitModelDefV2, groups) == 0x24, "JfgHitModelDef.groups offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitModelDefV2, col_mesh) == 0x60, "JfgHitModelDef.col_mesh offset mismatch");
 #endif
 
 /* 16-bit axis-aligned local bounding box used by hitGetModCompareMask. */
@@ -122,19 +122,19 @@ typedef struct JfgHitBounds16 {
 STATIC_ASSERT(sizeof(JfgHitBounds16) == 0x0C, "JfgHitBounds16 must be 12 bytes");
 
 /* Per-LOD model instance bound to an object. */
-typedef struct JfgHitModelInst {
-    JfgHitModelDef *model_def;      /* 0x00 */
-    JfgHitVertex *vertices;         /* 0x04 */
+typedef struct Wave3bMenuRenderJfgHitModelInstV2 {
+    Wave3bMenuRenderJfgHitModelDefV2 *model_def;      /* 0x00 */
+    Wave3bMenuRenderJfgHitVertex *vertices;         /* 0x04 */
     u8 reserved_08[0x04];
     JfgHitMeshData *col_mesh;       /* 0x0C */
     u8 reserved_10[0x7C];
     JfgHitBounds16 bounds;          /* 0x8C */
-} JfgHitModelInst;
+} Wave3bMenuRenderJfgHitModelInstV2;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgHitModelInst, vertices) == 0x04, "JfgHitModelInst.vertices offset mismatch");
-STATIC_ASSERT(offsetof(JfgHitModelInst, col_mesh) == 0x0C, "JfgHitModelInst.col_mesh offset mismatch");
-STATIC_ASSERT(offsetof(JfgHitModelInst, bounds) == 0x8C, "JfgHitModelInst.bounds offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitModelInstV2, vertices) == 0x04, "JfgHitModelInst.vertices offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitModelInstV2, col_mesh) == 0x0C, "JfgHitModelInst.col_mesh offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitModelInstV2, bounds) == 0x8C, "JfgHitModelInst.bounds offset mismatch");
 #endif
 
 /* Double-buffered object transform matrices and world-space AABB. */
@@ -174,7 +174,7 @@ typedef struct JfgHitObj {
     u8 reserved_50[0x0C];
     JfgHitRenderState *render_state; /* 0x5C */
     u8 reserved_60[0x0C];
-    JfgHitModelInst **model_insts;  /* 0x6C */
+    Wave3bMenuRenderJfgHitModelInstV2 **model_insts;  /* 0x6C */
 } JfgHitObj;
 
 STATIC_ASSERT(offsetof(JfgHitObj, obj_type) == 0x48, "JfgHitObj.obj_type offset mismatch");

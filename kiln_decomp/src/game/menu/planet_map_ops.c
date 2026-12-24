@@ -5,7 +5,7 @@
 
 void menu_helper_21(OpaquePtr obj_raw, OpaquePtr ray_raw, f32 start_x, f32 start_y, f32 start_z, f32 end_x, f32 end_y, f32 end_z) {
     JfgHitEntity *obj = obj_raw;
-    JfgHitRayQuery *ray = ray_raw;
+    Wave3bMenuRenderJfgHitRayQueryV2 *ray = ray_raw;
     f32 dx_start = start_x - ray->start.x;
     f32 dy_start = start_y - ray->start.y;
     f32 dz_start = start_z - ray->start.z;
@@ -42,7 +42,7 @@ void menu_helper_21(OpaquePtr obj_raw, OpaquePtr ray_raw, f32 start_x, f32 start
         s32 pos_x = (s32)obj->xfm.pos.x;
         s32 pos_y = (s32)obj->xfm.pos.y;
         s32 pos_z = (s32)obj->xfm.pos.z;
-        const JfgHitBox16 *bounds = hitGetBlockBounds(obj->block_id);
+        const Wave3bMenuRenderJfgHitBox16 *bounds = hitGetBlockBounds(obj->block_id);
 
         if ((bounds == NULL) ||
             (bounds->max_x < pos_x) || (pos_x < bounds->min_x) ||

@@ -108,7 +108,7 @@ STATIC_ASSERT(offsetof(JfgTexTileDL, settimg_1) == 0x38, "JfgTexTileDL.settimg_1
 STATIC_ASSERT(offsetof(JfgTexTileDL, tile_cmds_1) == 0x40, "JfgTexTileDL.tile_cmds_1 offset mismatch");
 
 /* 32-byte texture header (pixel/texel frames immediately follow at +0x20). */
-typedef struct JfgTextureHeader {
+typedef struct Wave3bMenuRenderJfgTextureHeader {
     u8 width;                   /* 0x00 */
     u8 height;                  /* 0x01 */
     u8 format_info;             /* 0x02: low nibble = format, high nibble = subformat */
@@ -128,25 +128,25 @@ typedef struct JfgTextureHeader {
     u8 masks;                   /* 0x1D */
     u8 cmt;                     /* 0x1E */
     u8 maskt;                   /* 0x1F */
-} JfgTextureHeader;
+} Wave3bMenuRenderJfgTextureHeader;
 
-STATIC_ASSERT(offsetof(JfgTextureHeader, width) == 0x00, "JfgTextureHeader.width offset mismatch");
-STATIC_ASSERT(offsetof(JfgTextureHeader, height) == 0x01, "JfgTextureHeader.height offset mismatch");
-STATIC_ASSERT(offsetof(JfgTextureHeader, format_info) == 0x02, "JfgTextureHeader.format_info offset mismatch");
-STATIC_ASSERT(offsetof(JfgTextureHeader, cpu_tex_id) == 0x05, "JfgTextureHeader.cpu_tex_id offset mismatch");
-STATIC_ASSERT(offsetof(JfgTextureHeader, flags) == 0x06, "JfgTextureHeader.flags offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgTextureHeader, width) == 0x00, "JfgTextureHeader.width offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgTextureHeader, height) == 0x01, "JfgTextureHeader.height offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgTextureHeader, format_info) == 0x02, "JfgTextureHeader.format_info offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgTextureHeader, cpu_tex_id) == 0x05, "JfgTextureHeader.cpu_tex_id offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgTextureHeader, flags) == 0x06, "JfgTextureHeader.flags offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(sizeof(JfgTextureHeader) == 0x20, "JfgTextureHeader must be 32 bytes");
-STATIC_ASSERT(offsetof(JfgTextureHeader, tile_dl) == 0x0C, "JfgTextureHeader.tile_dl offset mismatch");
-STATIC_ASSERT(offsetof(JfgTextureHeader, anim_limit) == 0x12, "JfgTextureHeader.anim_limit offset mismatch");
-STATIC_ASSERT(offsetof(JfgTextureHeader, anim_speed) == 0x14, "JfgTextureHeader.anim_speed offset mismatch");
-STATIC_ASSERT(offsetof(JfgTextureHeader, frame_stride) == 0x16, "JfgTextureHeader.frame_stride offset mismatch");
-STATIC_ASSERT(offsetof(JfgTextureHeader, loop_flag) == 0x18, "JfgTextureHeader.loop_flag offset mismatch");
-STATIC_ASSERT(offsetof(JfgTextureHeader, mipmap_count) == 0x1B, "JfgTextureHeader.mipmap_count offset mismatch");
-STATIC_ASSERT(offsetof(JfgTextureHeader, cms) == 0x1C, "JfgTextureHeader.cms offset mismatch");
-STATIC_ASSERT(offsetof(JfgTextureHeader, masks) == 0x1D, "JfgTextureHeader.masks offset mismatch");
-STATIC_ASSERT(offsetof(JfgTextureHeader, cmt) == 0x1E, "JfgTextureHeader.cmt offset mismatch");
-STATIC_ASSERT(offsetof(JfgTextureHeader, maskt) == 0x1F, "JfgTextureHeader.maskt offset mismatch");
+STATIC_ASSERT(sizeof(Wave3bMenuRenderJfgTextureHeader) == 0x20, "JfgTextureHeader must be 32 bytes");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgTextureHeader, tile_dl) == 0x0C, "JfgTextureHeader.tile_dl offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgTextureHeader, anim_limit) == 0x12, "JfgTextureHeader.anim_limit offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgTextureHeader, anim_speed) == 0x14, "JfgTextureHeader.anim_speed offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgTextureHeader, frame_stride) == 0x16, "JfgTextureHeader.frame_stride offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgTextureHeader, loop_flag) == 0x18, "JfgTextureHeader.loop_flag offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgTextureHeader, mipmap_count) == 0x1B, "JfgTextureHeader.mipmap_count offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgTextureHeader, cms) == 0x1C, "JfgTextureHeader.cms offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgTextureHeader, masks) == 0x1D, "JfgTextureHeader.masks offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgTextureHeader, cmt) == 0x1E, "JfgTextureHeader.cmt offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgTextureHeader, maskt) == 0x1F, "JfgTextureHeader.maskt offset mismatch");
 #endif
 
 /* Multi-frame/multi-tile sprite descriptor passed to sprDPset and texAnimateSprite. */
@@ -163,7 +163,7 @@ typedef struct JfgSprite {
     u8 env_g;                   /* 0x0C */
     u8 env_b;                   /* 0x0D */
     u8 reserved_0E[2];          /* 0x0E..0x0F */
-    JfgTextureHeader **textures;/* 0x10 */
+    Wave3bMenuRenderJfgTextureHeader **textures;/* 0x10 */
     u8 *tile_cmd_counts;        /* 0x14 */
     union {
         JfgGfxCommand *tile_dls;
@@ -208,28 +208,28 @@ STATIC_ASSERT(sizeof(JfgColourCycleEntry) == 0x08, "JfgColourCycleEntry must be 
 STATIC_ASSERT(offsetof(JfgColourCycleEntry, duration) == 0x04, "JfgColourCycleEntry.duration offset mismatch");
 
 /* Colour-cycle lookup table returned by objGetTable. */
-typedef struct JfgColourCycleTable {
+typedef struct Wave3bMenuRenderJfgColourCycleTable {
     s32 count;                  /* 0x00 */
     s32 total_duration;         /* 0x04 */
     JfgColourCycleEntry entries[1]; /* 0x08 */
-} JfgColourCycleTable;
+} Wave3bMenuRenderJfgColourCycleTable;
 
-STATIC_ASSERT(offsetof(JfgColourCycleTable, total_duration) == 0x04, "JfgColourCycleTable.total_duration offset mismatch");
-STATIC_ASSERT(offsetof(JfgColourCycleTable, entries) == 0x08, "JfgColourCycleTable.entries offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgColourCycleTable, total_duration) == 0x04, "JfgColourCycleTable.total_duration offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgColourCycleTable, entries) == 0x08, "JfgColourCycleTable.entries offset mismatch");
 
 /* 16-byte colour-cycle runtime state. */
-typedef struct JfgColourCycle {
+typedef struct Wave3bMenuRenderJfgColourCycle {
     s32 step_idx;               /* 0x00 */
     s32 timer;                  /* 0x04 */
     u8 rgba[4];                 /* 0x08 */
-    JfgColourCycleTable *table; /* 0x0C */
-} JfgColourCycle;
+    Wave3bMenuRenderJfgColourCycleTable *table; /* 0x0C */
+} Wave3bMenuRenderJfgColourCycle;
 
-STATIC_ASSERT(offsetof(JfgColourCycle, timer) == 0x04, "JfgColourCycle.timer offset mismatch");
-STATIC_ASSERT(offsetof(JfgColourCycle, rgba) == 0x08, "JfgColourCycle.rgba offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgColourCycle, timer) == 0x04, "JfgColourCycle.timer offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgColourCycle, rgba) == 0x08, "JfgColourCycle.rgba offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(sizeof(JfgColourCycle) == 0x10, "JfgColourCycle must be 16 bytes");
-STATIC_ASSERT(offsetof(JfgColourCycle, table) == 0x0C, "JfgColourCycle.table offset mismatch");
+STATIC_ASSERT(sizeof(Wave3bMenuRenderJfgColourCycle) == 0x10, "JfgColourCycle must be 16 bytes");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgColourCycle, table) == 0x0C, "JfgColourCycle.table offset mismatch");
 #endif
 
 /* 4-byte keyframe entry inside a scalar mix-cycle block. */
@@ -276,12 +276,12 @@ static inline u32 jfgTexKseg0ToSeg0(const void *ptr) {
     return (u32)(uintptr_t)ptr + JFG_TEX_KSEG0_TO_SEG0_OFFSET;
 }
 
-static inline u8 *jfgTexPixelBase(JfgTextureHeader *tex) {
+static inline u8 *jfgTexPixelBase(Wave3bMenuRenderJfgTextureHeader *tex) {
     u8 *base = (u8 *)tex;
     return base + JFG_TEX_HEADER_SIZE;
 }
 
-static inline u8 *jfgTexFrameBytes(JfgTextureHeader *tex, s32 frame_idx) {
+static inline u8 *jfgTexFrameBytes(Wave3bMenuRenderJfgTextureHeader *tex, s32 frame_idx) {
     return jfgTexPixelBase(tex) + ((u32)frame_idx * (u32)(s32)tex->frame_stride);
 }
 
@@ -315,8 +315,8 @@ static inline void jfgTexSetActiveModeTable(const JfgTexRenderModeEntry *table) 
     gEngineStateVar_386 = (s32 *)(uintptr_t)table;
 }
 
-static inline JfgColourCycleTable *jfgTexGetColourCycleTable(s32 table_id) {
-    return (JfgColourCycleTable *)(uintptr_t)(u32)objGetTable(table_id);
+static inline Wave3bMenuRenderJfgColourCycleTable *jfgTexGetColourCycleTable(s32 table_id) {
+    return (Wave3bMenuRenderJfgColourCycleTable *)(uintptr_t)(u32)objGetTable(table_id);
 }
 
 static inline BytePtr jfgTexSpriteProxyAsBytes(JfgSprite *sprite) {

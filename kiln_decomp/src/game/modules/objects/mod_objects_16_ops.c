@@ -4,7 +4,7 @@
 #include "game_api.h"
 #include "subsystems/wave8_mods_objects_b11.h"
 
-static void mineUpdateAttachedPosition(JfgMineObj *obj, JfgMineState *state) {
+static void mineUpdateAttachedPosition(Wave8ModsObjectsJfgMineObj *obj, Wave8ModsObjectsJfgMineState *state) {
     JfgMineAttachedObj *attached = state->attached_obj;
     s16 attached_type;
     JfgMineMtxState *attached_mtx;
@@ -49,7 +49,7 @@ static void mineUpdateAttachedPosition(JfgMineObj *obj, JfgMineState *state) {
     }
 }
 
-static void mineStepFlight(JfgMineObj *obj, JfgMineState *state, s32 dt) {
+static void mineStepFlight(Wave8ModsObjectsJfgMineObj *obj, Wave8ModsObjectsJfgMineState *state, s32 dt) {
     Vec3f prev_pos = obj->xfm.pos;
     s32 step_dt = dt;
     f32 step_dt_f;
@@ -176,7 +176,7 @@ static void mineStepFlight(JfgMineObj *obj, JfgMineState *state, s32 dt) {
     partUpdateTriggers(obj, dt);
 }
 
-static void mineStepProximity(JfgMineObj *obj, JfgMineState *state, s32 dt) {
+static void mineStepProximity(Wave8ModsObjectsJfgMineObj *obj, Wave8ModsObjectsJfgMineState *state, s32 dt) {
     s32 start_idx = 0;
     s32 end_idx = 0;
     BytePtr *obj_list = objGetObjList(&start_idx, &end_idx);
@@ -186,7 +186,7 @@ static void mineStepProximity(JfgMineObj *obj, JfgMineState *state, s32 dt) {
     state->pulse_phase = (u8)(state->pulse_phase + (dt * 4));
 
     for (idx = start_idx; (idx < end_idx) && (target_near == 0); idx++) {
-        JfgMineObj *other = jfgMineObjFromBytes(obj_list[idx]);
+        Wave8ModsObjectsJfgMineObj *other = jfgMineObjFromBytes(obj_list[idx]);
         s16 other_type = other->obj_type;
 
         if ((other_type == JFG_MINE_OBJ_PLAYER) ||
@@ -229,7 +229,7 @@ static void mineStepProximity(JfgMineObj *obj, JfgMineState *state, s32 dt) {
     }
 }
 
-static void mineDetonate(JfgMineObj *obj, JfgMineState *state) {
+static void mineDetonate(Wave8ModsObjectsJfgMineObj *obj, Wave8ModsObjectsJfgMineState *state) {
     f32 water_y = 0.0f;
     s32 poly_flags;
     JfgMineAttachedObj *blast_owner;
@@ -289,7 +289,7 @@ static void mineDetonate(JfgMineObj *obj, JfgMineState *state) {
     } else {
         Vec3f blast_dir;
         JfgMineExplosionSetup exp_setup = { 0 };
-        JfgMineObj *spawned;
+        Wave8ModsObjectsJfgMineObj *spawned;
 
         if (state->attached_obj != NULL) {
             JfgMineMtxState *attached_mtx = state->attached_obj->mtx_state;
@@ -358,8 +358,8 @@ static void mineDetonate(JfgMineObj *obj, JfgMineState *state) {
 }
 
 void mineControl(OpaquePtr obj_raw, s32 dt) {
-    JfgMineObj *obj = obj_raw;
-    JfgMineState *state = obj->state;
+    Wave8ModsObjectsJfgMineObj *obj = obj_raw;
+    Wave8ModsObjectsJfgMineState *state = obj->state;
     JfgMineHitbox *hitbox;
     u8 mode;
     JfgMineAttachedObj *attached;

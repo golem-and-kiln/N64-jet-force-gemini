@@ -117,12 +117,12 @@ typedef enum JfgMantisScriptCmd {
 #define JFG_MANTIS_PHASE_SCRIPT_COUNT       16
 
 /* Hitbox record pointed to by boss_obj->hitbox (+0x4C). */
-typedef struct JfgBossHitbox {
+typedef struct Wave6aModsBossesJfgBossHitbox {
     u8 reserved_00[0x06];       /* 0x00..0x05 */
     s16 hp;                     /* 0x06 */
-} JfgBossHitbox;
+} Wave6aModsBossesJfgBossHitbox;
 
-STATIC_ASSERT(offsetof(JfgBossHitbox, hp) == 0x06, "JfgBossHitbox.hp offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgBossHitbox, hp) == 0x06, "JfgBossHitbox.hp offset mismatch");
 
 /* Arena tether definition block pointed to by tether_obj->def (+0x3C). */
 typedef struct JfgBossTetherDef {
@@ -164,7 +164,7 @@ typedef struct JfgBossObj {
     u8 reserved_2C[0x0F];       /* 0x2C..0x3A */
     s8 anim_id_3B;              /* 0x3B */
     u8 reserved_3C[0x10];       /* 0x3C..0x4B */
-    JfgBossHitbox *hitbox;      /* 0x4C */
+    Wave6aModsBossesJfgBossHitbox *hitbox;      /* 0x4C */
 } JfgBossObj;
 
 STATIC_ASSERT(offsetof(JfgBossObj, pos) == 0x0C, "JfgBossObj.pos offset mismatch");

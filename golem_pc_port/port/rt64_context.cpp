@@ -27,6 +27,7 @@ std::atomic<uint64_t> g_frame_count{0};
 std::atomic<uint32_t> g_screen_updates{0};
 std::atomic<uint32_t> g_screen_fb{0};
 std::atomic<int> g_chosen_api_enum{0}; /* 0=Vulkan, 1=D3D12, 2=Auto */
+std::atomic<bool> g_fast_forward_mode{false};
 HWND g_active_hwnd = nullptr;
 
 static uint8_t s_dmem[0x1000]{};
@@ -75,7 +76,11 @@ static void apply_video_to_rt64(const JfgVideoSettings &vs, RT64::UserConfigurat
     uc.upscale2D = RT64::UserConfiguration::Upscale2D::ScaledOnly;
     uc.threePointFiltering = true;
 
-    if (vs.fps_cap == 0) {
+    if (g_fast_forward_mode.load(std::memory_order_acquire)) {
+        uc.presentWait = RT64::UserConfiguration::PresentWait::Disabled;
+        uc.refreshRate = RT64::UserConfiguration::RefreshRate::Original;
+        uc.refreshRateTarget = 180;
+    } else if (vs.fps_cap == 0) {
         uc.refreshRate = RT64::UserConfiguration::RefreshRate::Display;
         uc.refreshRateTarget = 60;
     } else if (vs.fps_cap > 60) {
@@ -295,6 +300,27 @@ void JfgRenderer_SetVideoSettings(const JfgVideoSettings *vs) {
         g_vs_set = true;
     }
     jfg_host_set_fov((vs->fov >= 45.0f && vs->fov <= 90.0f) ? vs->fov : 60.0f);
+}
+
+void JfgRenderer_SetFastForward(bool enabled) {
+    g_fast_forward_mode.store(enabled, std::memory_order_release);
+}
+
+void JfgRenderer_GetLiveClientSize(int *out_w, int *out_h) {
+    int w = 1280;
+    int h = 720;
+#ifdef _WIN32
+    HWND hwnd = g_active_hwnd;
+    if (hwnd && IsWindow(hwnd)) {
+        RECT rc{};
+        if (GetClientRect(hwnd, &rc) && (rc.right - rc.left) > 0 && (rc.bottom - rc.top) > 0) {
+            w = rc.right - rc.left;
+            h = rc.bottom - rc.top;
+        }
+    }
+#endif
+    if (out_w) *out_w = w;
+    if (out_h) *out_h = h;
 }
 
 void JfgRenderer_SetDataDir(const char *dir) {

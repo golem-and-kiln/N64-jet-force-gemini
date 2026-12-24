@@ -6,9 +6,9 @@
 #include "subsystems/wave3b_menu_render_b01.h"
 
 void menu_helper_11(s32 path_id) {
-    JfgAnimPathEntry **paths = jfgGetAnimPathTable();
+    Wave3bMenuRenderJfgAnimPathEntry **paths = jfgGetAnimPathTable();
     s32 idx = path_id & 0xFF;
-    JfgAnimPathEntry *entry = paths[idx];
+    Wave3bMenuRenderJfgAnimPathEntry *entry = paths[idx];
 
     if (entry != NULL) {
         if (entry->obj != NULL) {
@@ -27,7 +27,7 @@ void menu_helper_12(
     BytePtr *out_nodes_end,
     BytePtr *out_stream_end
 ) {
-    JfgAnimPathNode *node = nodes_raw;
+    Wave3bMenuRenderJfgAnimPathNode *node = nodes_raw;
     BytePtr stream = stream_raw;
     s32 remaining = node_count;
 
@@ -89,7 +89,7 @@ void menu_helper_13(void) {
 
 void menu_helper_14(void) {
     const u32 *table = jfgGetAnimPathDataTable();
-    JfgAnimPathEntry **paths = jfgGetAnimPathTable();
+    Wave3bMenuRenderJfgAnimPathEntry **paths = jfgGetAnimPathTable();
     s32 path_count = (s32)((table[0] >> 24) & 0xFFU);
     s32 i;
 
@@ -100,7 +100,7 @@ void menu_helper_14(void) {
         u32 path_id = (desc >> 24) & 0xFFU;
         const JfgAnimPathRomHeader *src = jfgGetAnimPathRomHeader(table, byte_offset);
         s32 alloc_bytes = (s32)(((u32)src->node_count * 0x2CU) + 0x34U);
-        JfgAnimPathEntry *entry = mmAlloc(alloc_bytes, JFG_MM_TAG_ANIMPATH);
+        Wave3bMenuRenderJfgAnimPathEntry *entry = mmAlloc(alloc_bytes, JFG_MM_TAG_ANIMPATH);
 
         paths[path_id] = entry;
         if (entry != NULL) {

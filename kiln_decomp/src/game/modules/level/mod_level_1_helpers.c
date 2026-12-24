@@ -26,9 +26,9 @@ static void bridgePlayStrumSfx(
 
 void hitBridgeControl(OpaquePtr obj_raw, s32 delta_frames) {
     JfgBridgeObject *obj = obj_raw;
-    JfgBridgeModelInst *model_inst = obj->model_slots[obj->model_slot_idx];
+    Wave5ModsSmallJfgBridgeModelInst *model_inst = obj->model_slots[obj->model_slot_idx];
     JfgBridgeState *bridge = obj->bridge_state;
-    JfgBridgeModelDef *model_def = model_inst->def;
+    Wave5ModsSmallJfgBridgeModelDef *model_def = model_inst->def;
     OpaquePtr col_data = model_inst->col_data;
     JfgBridgeHitState *hit_state = obj->hit_state;
     JfgBridgeContact *contacts = hit_state->contacts;

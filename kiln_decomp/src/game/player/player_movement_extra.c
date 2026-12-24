@@ -12,7 +12,7 @@ s8 player_helper_13(
 ) {
     JfgShadowProjCtx *proj_ctx = shadowProjCtxFromBytesPtr(proj_ctx_raw);
     JfgShadowPolyClipVtx *poly_verts = shadowClipVertsFromF32Ptr(poly_verts_raw);
-    const JfgShadowVert2D *clip_verts = shadowVerts2DFromF32Ptr(clip_verts_raw);
+    const Wave4aPlayerJfgShadowVert2D *clip_verts = shadowVerts2DFromF32Ptr(clip_verts_raw);
     JfgShadowPolyClipVtx scratch_verts[JFG_SHADOW_MAX_POLY_CLIP_VERTS];
     JfgShadowPolyClipVtx *src_verts = poly_verts;
     JfgShadowPolyClipVtx *dst_verts = scratch_verts;
@@ -134,11 +134,11 @@ s32 player_helper_14(BytePtr *proj_ctx_raw, OpaquePtr dir_raw, f32 *shadow_raw) 
     const JfgPlayerShadowInfo *shadow = shadowInfoFromF32Ptr(shadow_raw);
     const JfgPlayerShadowObj *obj = proj_ctx->obj;
     const JfgPlayerShadowTex *tex = proj_ctx->texture;
-    const JfgShadowVertPlane *base_verts = shadowGetBaseVerts();
+    const Wave4aPlayerJfgShadowVertPlane *base_verts = shadowGetBaseVerts();
     const JfgShadowClipVert *clip_verts = shadowGetClipVertsFlat();
     const JfgShadowPoly *polys = shadowGetPolys();
     JfgShadowOutVtx *vtx_buf = shadowGetOutVtxBuf();
-    JfgShadowOutTri *tri_buf = shadowGetOutTriBuf();
+    Wave4aPlayerJfgShadowOutTri *tri_buf = shadowGetOutTriBuf();
     JfgShadowOutBatch *batch_buf = shadowGetOutBatchBuf();
     f32 sin_yaw;
     f32 cos_yaw;
@@ -238,7 +238,7 @@ s32 player_helper_14(BytePtr *proj_ctx_raw, OpaquePtr dir_raw, f32 *shadow_raw) 
                 vy = cv->y;
                 vz = cv->z;
             } else {
-                const JfgShadowVertPlane *bv = &base_verts[poly->vert_indices[v_idx]];
+                const Wave4aPlayerJfgShadowVertPlane *bv = &base_verts[poly->vert_indices[v_idx]];
                 vx = bv->x;
                 vy = bv->y;
                 vz = bv->z;
@@ -273,7 +273,7 @@ s32 player_helper_14(BytePtr *proj_ctx_raw, OpaquePtr dir_raw, f32 *shadow_raw) 
             s32 v2_idx = v1_idx + 1;
 
             for (tri_idx = 1; tri_idx < (vtx_in_poly - 1); tri_idx++) {
-                JfgShadowOutTri *out_tri = &tri_buf[tri_count];
+                Wave4aPlayerJfgShadowOutTri *out_tri = &tri_buf[tri_count];
 
                 out_tri->flags = 0U;
                 out_tri->v0 = (u8)v1_idx;

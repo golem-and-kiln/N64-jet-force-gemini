@@ -298,7 +298,7 @@ s32 camProjectPoint(
     w_neg = -(persp->m[2][3] * z);
     if (w_neg < JFG_CAM_PROJ_MIN_W_NEG) {
         s32 cam_idx = gEngineStateVar_205;
-        const JfgCamViewport *vp = &camViewports()[cam_idx];
+        const Wave3aCamLvlJfgCamViewport *vp = &camViewports()[cam_idx];
 
         if ((camUserViews()[cam_idx].flags & JFG_CAM_USERVIEW_ACTIVE) != 0U) {
             s32 vp_idx = (gEngineDataVar_171 * JFG_CAM_VP_USER_BUF_STRIDE) +
@@ -325,7 +325,7 @@ void camReversePoint(
     f32 *out_z,
     u8 apply_inv_rot
 ) {
-    const JfgCamViewport *vp = &camViewports()[gEngineStateVar_205];
+    const Wave3aCamLvlJfgCamViewport *vp = &camViewports()[gEngineStateVar_205];
     const Mtx44 *persp = camPerspMtx();
     f32 w_term = persp->m[2][3] * ((*out_z) * persp->m[2][2]);
     f32 center_y = (f32)(vp->vtrans[1] >> 2);

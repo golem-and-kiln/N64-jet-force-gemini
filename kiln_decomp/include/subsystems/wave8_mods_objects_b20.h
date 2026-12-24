@@ -182,7 +182,7 @@ STATIC_ASSERT(offsetof(JfgGirlHitbox, parts) == 0x40, "JfgGirlHitbox.parts misma
 #endif
 
 /* Player actor object instance passed as arg0 to girlCanFire and girlcontrol_step_*. */
-typedef struct JfgGirlActorObj {
+typedef struct Wave8ModsObjectsJfgGirlActorObj {
     s16 rot_x;                  /* 0x00 */
     s16 rot_y;                  /* 0x02 */
     s16 rot_z;                  /* 0x04 */
@@ -213,21 +213,21 @@ typedef struct JfgGirlActorObj {
     u8 reserved_70[0x0C];
 #endif
     s32 runtime_flags;          /* 0x84 */
-} JfgGirlActorObj;
+} Wave8ModsObjectsJfgGirlActorObj;
 
-STATIC_ASSERT(offsetof(JfgGirlActorObj, pos) == 0x0C, "JfgGirlActorObj.pos mismatch");
-STATIC_ASSERT(offsetof(JfgGirlActorObj, anim_time) == 0x28, "JfgGirlActorObj.anim_time mismatch");
-STATIC_ASSERT(offsetof(JfgGirlActorObj, lod_idx) == 0x3A, "JfgGirlActorObj.lod_idx mismatch");
-STATIC_ASSERT(offsetof(JfgGirlActorObj, anim_id) == 0x3B, "JfgGirlActorObj.anim_id mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlActorObj, pos) == 0x0C, "JfgGirlActorObj.pos mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlActorObj, anim_time) == 0x28, "JfgGirlActorObj.anim_time mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlActorObj, lod_idx) == 0x3A, "JfgGirlActorObj.lod_idx mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlActorObj, anim_id) == 0x3B, "JfgGirlActorObj.anim_id mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgGirlActorObj, parent_def) == 0x3C, "JfgGirlActorObj.parent_def mismatch");
-STATIC_ASSERT(offsetof(JfgGirlActorObj, hitbox) == 0x4C, "JfgGirlActorObj.hitbox mismatch");
-STATIC_ASSERT(offsetof(JfgGirlActorObj, model_insts) == 0x6C, "JfgGirlActorObj.model_insts mismatch");
-STATIC_ASSERT(offsetof(JfgGirlActorObj, runtime_flags) == 0x84, "JfgGirlActorObj.runtime_flags mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlActorObj, parent_def) == 0x3C, "JfgGirlActorObj.parent_def mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlActorObj, hitbox) == 0x4C, "JfgGirlActorObj.hitbox mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlActorObj, model_insts) == 0x6C, "JfgGirlActorObj.model_insts mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlActorObj, runtime_flags) == 0x84, "JfgGirlActorObj.runtime_flags mismatch");
 #endif
 
 /* Player controller state block passed to girlCanFire and girlcontrol_step_*. */
-typedef struct JfgGirlPlayerControl {
+typedef struct Wave8ModsObjectsJfgGirlPlayerControl {
     s8 player_id;               /* 0x00 */
     u8 reserved_01[0x03];       /* 0x01..0x03 */
     f32 forward_vel;            /* 0x04 */
@@ -270,32 +270,32 @@ typedef struct JfgGirlPlayerControl {
     f32 prev_head_y_5c4;        /* 0x5C4 */
     s16 invuln_flag_5c8;        /* 0x5C8 */
     s16 splash_timer_5ca;       /* 0x5CA */
-} JfgGirlPlayerControl;
+} Wave8ModsObjectsJfgGirlPlayerControl;
 
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, forward_vel) == 0x04, "JfgGirlPlayerControl.forward_vel mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, water_level_5c) == 0x5C, "JfgGirlPlayerControl.water_level_5c mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, water_depth_60) == 0x60, "JfgGirlPlayerControl.water_depth_60 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, vel_y_74) == 0x74, "JfgGirlPlayerControl.vel_y_74 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, snd_handle_d4) == 0xD4, "JfgGirlPlayerControl.snd_handle_d4 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, snd_handle_e8) == 0xE8, "JfgGirlPlayerControl.snd_handle_e8 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, snd_handle_ec) == 0xEC, "JfgGirlPlayerControl.snd_handle_ec mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, invis_or_blink_10d) == 0x10D, "JfgGirlPlayerControl.invis_or_blink_10d mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, half_turn_active) == 0x13E, "JfgGirlPlayerControl.half_turn_active mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, hurt_flash_timer_148) == 0x148, "JfgGirlPlayerControl.hurt_flash_timer_148 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, jet_active_mask) == 0x14A, "JfgGirlPlayerControl.jet_active_mask mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, damage_flash_190) == 0x190, "JfgGirlPlayerControl.damage_flash_190 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, blink_flag_19f) == 0x19F, "JfgGirlPlayerControl.blink_flag_19f mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, rumble_lo_timer_340) == 0x340, "JfgGirlPlayerControl.rumble_lo_timer_340 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, rumble_lo_shift_341) == 0x341, "JfgGirlPlayerControl.rumble_lo_shift_341 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, rumble_hi_timer_342) == 0x342, "JfgGirlPlayerControl.rumble_hi_timer_342 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, rumble_hi_shift_343) == 0x343, "JfgGirlPlayerControl.rumble_hi_shift_343 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, burst_delay_53d) == 0x53D, "JfgGirlPlayerControl.burst_delay_53d mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, move_state) == 0x568, "JfgGirlPlayerControl.move_state mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, hazard_hit_56f) == 0x56F, "JfgGirlPlayerControl.hazard_hit_56f mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, turn_anim_state) == 0x576, "JfgGirlPlayerControl.turn_anim_state mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, prev_head_y_5c4) == 0x5C4, "JfgGirlPlayerControl.prev_head_y_5c4 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, invuln_flag_5c8) == 0x5C8, "JfgGirlPlayerControl.invuln_flag_5c8 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, splash_timer_5ca) == 0x5CA, "JfgGirlPlayerControl.splash_timer_5ca mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControl, forward_vel) == 0x04, "JfgGirlPlayerControl.forward_vel mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControl, water_level_5c) == 0x5C, "JfgGirlPlayerControl.water_level_5c mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControl, water_depth_60) == 0x60, "JfgGirlPlayerControl.water_depth_60 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControl, vel_y_74) == 0x74, "JfgGirlPlayerControl.vel_y_74 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControl, snd_handle_d4) == 0xD4, "JfgGirlPlayerControl.snd_handle_d4 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControl, snd_handle_e8) == 0xE8, "JfgGirlPlayerControl.snd_handle_e8 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControl, snd_handle_ec) == 0xEC, "JfgGirlPlayerControl.snd_handle_ec mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControl, invis_or_blink_10d) == 0x10D, "JfgGirlPlayerControl.invis_or_blink_10d mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControl, half_turn_active) == 0x13E, "JfgGirlPlayerControl.half_turn_active mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControl, hurt_flash_timer_148) == 0x148, "JfgGirlPlayerControl.hurt_flash_timer_148 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControl, jet_active_mask) == 0x14A, "JfgGirlPlayerControl.jet_active_mask mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControl, damage_flash_190) == 0x190, "JfgGirlPlayerControl.damage_flash_190 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControl, blink_flag_19f) == 0x19F, "JfgGirlPlayerControl.blink_flag_19f mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControl, rumble_lo_timer_340) == 0x340, "JfgGirlPlayerControl.rumble_lo_timer_340 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControl, rumble_lo_shift_341) == 0x341, "JfgGirlPlayerControl.rumble_lo_shift_341 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControl, rumble_hi_timer_342) == 0x342, "JfgGirlPlayerControl.rumble_hi_timer_342 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControl, rumble_hi_shift_343) == 0x343, "JfgGirlPlayerControl.rumble_hi_shift_343 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControl, burst_delay_53d) == 0x53D, "JfgGirlPlayerControl.burst_delay_53d mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControl, move_state) == 0x568, "JfgGirlPlayerControl.move_state mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControl, hazard_hit_56f) == 0x56F, "JfgGirlPlayerControl.hazard_hit_56f mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControl, turn_anim_state) == 0x576, "JfgGirlPlayerControl.turn_anim_state mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControl, prev_head_y_5c4) == 0x5C4, "JfgGirlPlayerControl.prev_head_y_5c4 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControl, invuln_flag_5c8) == 0x5C8, "JfgGirlPlayerControl.invuln_flag_5c8 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControl, splash_timer_5ca) == 0x5CA, "JfgGirlPlayerControl.splash_timer_5ca mismatch");
 
 /* Water dive splash object setup descriptor passed to objSetupObject. */
 typedef struct JfgGirlSplashSetup {
@@ -332,7 +332,7 @@ static inline OpaquePtr jfgGirlTicksToOpaque(s32 ticks) {
     return (OpaquePtr)(intptr_t)ticks;
 }
 
-static inline JfgGirlActorObj *jfgGirlObjFromSetup(s32 *setup_res) {
+static inline Wave8ModsObjectsJfgGirlActorObj *jfgGirlObjFromSetup(s32 *setup_res) {
     void *raw = setup_res;
     return raw;
 }

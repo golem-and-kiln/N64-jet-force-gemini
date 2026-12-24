@@ -4,7 +4,7 @@
 #include "game_api.h"
 #include "subsystems/wave8_mods_objects_b22.h"
 
-static s32 girlSelectIdleFidgetAnim(const JfgGirlPlayerControl *ctrl) {
+static s32 girlSelectIdleFidgetAnim(const Wave8ModsObjectsJfgGirlPlayerControlV2 *ctrl) {
     if ((ctrl->fade_block_1FA != 0U) || (ctrl->fade_block_1F9 != 0U) || (ctrl->fade_block_198 != 0U)) {
         return JFG_GIRL_ANIM_FIDGET_BASE;
     }
@@ -20,7 +20,7 @@ static s32 girlSelectStrafeAnim(f32 strafe_vel) {
 
 void girlcontrol_step_16(OpaquePtr obj_raw, OpaquePtr ctrl_raw, s32 anim_state, f32 anim_progress) {
     JfgGirlPlayerObj *player_obj = obj_raw;
-    JfgGirlPlayerControl *ctrl = ctrl_raw;
+    Wave8ModsObjectsJfgGirlPlayerControlV2 *ctrl = ctrl_raw;
     const JfgGirlAnimEntry *anim_table = jfgGirlGetAnimTable();
     u8 target_anim;
     u8 rig_idx;
@@ -54,7 +54,7 @@ void girlcontrol_step_16(OpaquePtr obj_raw, OpaquePtr ctrl_raw, s32 anim_state, 
 
 void girlcontrol_step_17(OpaquePtr obj_raw, OpaquePtr ctrl_raw, f32 min_forward_vel, f32 dt) {
     JfgGirlPlayerObj *player_obj = obj_raw;
-    JfgGirlPlayerControl *ctrl = ctrl_raw;
+    Wave8ModsObjectsJfgGirlPlayerControlV2 *ctrl = ctrl_raw;
     const f32 *anim_speed_table = jfgGirlGetAnimSpeedTable();
     f32 forward_vel = ctrl->forward_vel;
     f32 abs_forward = (forward_vel < 0.0f) ? -forward_vel : forward_vel;

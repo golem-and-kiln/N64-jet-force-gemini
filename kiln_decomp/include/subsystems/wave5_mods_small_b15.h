@@ -148,23 +148,23 @@ STATIC_ASSERT(offsetof(JfgSprintMesh, sphere_count) == 0x32, "JfgSprintMesh.sphe
 STATIC_ASSERT(offsetof(JfgSprintMesh, spheres) == 0x40, "JfgSprintMesh.spheres offset mismatch");
 
 /* Hovercraft per-ship runtime state at obj->state (0x68). */
-typedef struct JfgSprintShipState {
+typedef struct Wave5ModsSmallJfgSprintShipState {
     s8 player_idx;              /* 0x00 */
     u8 reserved_01[0x353];      /* 0x01..0x353 */
     f32 pos_x;                  /* 0x354 */
     u32 reserved_358;           /* 0x358 */
     f32 pos_z;                  /* 0x35C */
-} JfgSprintShipState;
+} Wave5ModsSmallJfgSprintShipState;
 
-STATIC_ASSERT(offsetof(JfgSprintShipState, pos_x) == 0x354, "JfgSprintShipState.pos_x offset mismatch");
-STATIC_ASSERT(offsetof(JfgSprintShipState, pos_z) == 0x35C, "JfgSprintShipState.pos_z offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgSprintShipState, pos_x) == 0x354, "JfgSprintShipState.pos_x offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgSprintShipState, pos_z) == 0x35C, "JfgSprintShipState.pos_z offset mismatch");
 
 /* Hovercraft object prefix accessed by sprintShipCollision. */
 typedef struct JfgSprintShipObj {
     u8 reserved_00[0x4C];       /* 0x00..0x4B */
     JfgSprintMesh *mesh;        /* 0x4C */
     u8 reserved_50[0x18];       /* 0x50..0x67 */
-    JfgSprintShipState *state;  /* 0x68 */
+    Wave5ModsSmallJfgSprintShipState *state;  /* 0x68 */
 } JfgSprintShipObj;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU

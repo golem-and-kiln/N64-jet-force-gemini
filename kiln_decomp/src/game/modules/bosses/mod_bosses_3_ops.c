@@ -4,7 +4,7 @@
 #include "game_api.h"
 #include "subsystems/wave6a_mods_bosses_b05.h"
 
-static void mantisStepJump(JfgMantisObj *mantis_obj, JfgMantisCtrlState *mantis_state,
+static void mantisStepJump(Wave6aModsBossesJfgMantisObjV2 *mantis_obj, JfgMantisCtrlState *mantis_state,
                            f32 prev_frame, s32 dt, f32 t_start, f32 t_denom,
                            f32 arc_height, f32 land_frame) {
     s32 anim_done = objAnimDframe(mantis_obj, JFG_MANTIS_ANIM_SPD_JUMP, (f32)dt);
@@ -41,7 +41,7 @@ static void mantisStepJump(JfgMantisObj *mantis_obj, JfgMantisCtrlState *mantis_
     }
 }
 
-static void mantisSetupAimedShot(JfgMantisShotSetup *setup, JfgMantisObj *mantis_obj,
+static void mantisSetupAimedShot(JfgMantisShotSetup *setup, Wave6aModsBossesJfgMantisObjV2 *mantis_obj,
                                  const Vec3f *origin, const Vec3f *target,
                                  s16 obj_type, s8 kind, s8 param_0b,
                                  s32 yaw_offset, f32 scale, f32 speed) {
@@ -62,9 +62,9 @@ static void mantisSetupAimedShot(JfgMantisShotSetup *setup, JfgMantisObj *mantis
     setup->owner = mantis_obj;
 }
 
-static void mantisSyncHitboxAndJoints(JfgMantisObj *mantis_obj, JfgMantisCtrlState *mantis_state, s32 dt) {
+static void mantisSyncHitboxAndJoints(Wave6aModsBossesJfgMantisObjV2 *mantis_obj, JfgMantisCtrlState *mantis_state, s32 dt) {
     const JfgMantisPartMapEntry *part_map = jfg_mantis_part_map();
-    JfgMantisHitbox *hitbox = mantis_obj->hitbox;
+    Wave6aModsBossesJfgMantisHitbox *hitbox = mantis_obj->hitbox;
     JfgMantisHitboxPart *hitbox_part = hitbox->parts;
     JfgMantisJointCmd *cmd_cursor = &mantis_state->joint_cmds[JFG_MANTIS_JOINT_CMD_HEADER_COUNT];
     u8 hit_part_idx;
@@ -142,10 +142,10 @@ static void mantisSyncHitboxAndJoints(JfgMantisObj *mantis_obj, JfgMantisCtrlSta
     cmd_cursor->cmd_id = JFG_MANTIS_JOINT_CMD_END;
 }
 
-static void mantisSpawnProjectiles(JfgMantisObj *mantis_obj, JfgMantisCtrlState *mantis_state,
+static void mantisSpawnProjectiles(Wave6aModsBossesJfgMantisObjV2 *mantis_obj, JfgMantisCtrlState *mantis_state,
                                    JfgMantisPlayerObj *player, JfgMantisAnimModel *anim_model) {
     JfgMantisShotSetup shot_setup;
-    JfgMantisMissileSetup missile_setup;
+    Wave6aModsBossesJfgMantisMissileSetup missile_setup;
     const Vec3f *target_pos;
     JfgMantisSpawnedShot *spawned;
     s32 i;
@@ -261,12 +261,12 @@ static void mantisSpawnProjectiles(JfgMantisObj *mantis_obj, JfgMantisCtrlState 
 }
 
 void mantisControl(s16 *obj_raw, s32 dt) {
-    JfgMantisObj *mantis_obj = jfg_mantis_obj_from_s16(obj_raw);
+    Wave6aModsBossesJfgMantisObjV2 *mantis_obj = jfg_mantis_obj_from_s16(obj_raw);
     JfgMantisCtrlState *mantis_state = mantis_obj->state;
     JfgMantisPlayerObj *player = jfg_mantis_get_player(0);
     JfgMantisAnimModel *anim_model = *mantis_obj->model_slot;
-    JfgMantisObj **mantis_pair = jfg_mantis_pair_table();
-    const JfgMantisAnimEntry *anim_table = jfg_mantis_anim_table();
+    Wave6aModsBossesJfgMantisObjV2 **mantis_pair = jfg_mantis_pair_table();
+    const Wave6aModsBossesJfgMantisAnimEntry *anim_table = jfg_mantis_anim_table();
     s32 target_yaw;
     f32 prev_frame;
     s8 ai_state;
@@ -302,7 +302,7 @@ void mantisControl(s16 *obj_raw, s32 dt) {
                     jfg_mantis_step4(mantis_obj, mantis_state);
                 }
             } else {
-                JfgMantisObj *partner = mantis_pair[(mantis_state->mantis_id ^ 1) & 1];
+                Wave6aModsBossesJfgMantisObjV2 *partner = mantis_pair[(mantis_state->mantis_id ^ 1) & 1];
                 if ((partner != NULL) && (partner->state->idle_timer == -1)) {
                     mantis_state->idle_timer = JFG_MANTIS_IDLE_SYNC_TICKS;
                     partner->state->idle_timer = JFG_MANTIS_IDLE_SYNC_TICKS;

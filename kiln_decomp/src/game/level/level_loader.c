@@ -29,7 +29,7 @@ void level_helper_2(s16 *obj_raw_s16, OpaquePtr control_raw, f32 dt_f) {
     JfgLevelActorObj *obj = obj_opaque;
     JfgPlayerControl *control = control_raw;
     OpaquePtr char_raw = mainGetGameCharacter((s32)control->player_id, (s32)control->char_slot);
-    const JfgCharWeaponState *char_state = char_raw;
+    const Wave3aCamLvlJfgCharWeaponState *char_state = char_raw;
     JfgCamAimBlendState *aim_blend = jfgGetCamAimBlendState(control->player_id & 3);
     const JfgCamAimPreset *presets = jfgGetCamAimPresets();
     const JfgCamAimPreset *target_preset;

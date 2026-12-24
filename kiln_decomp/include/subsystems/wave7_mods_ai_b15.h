@@ -52,25 +52,25 @@
 #define JFG_SQUADDIE_LOOP_INFINITE           0x0F
 
 /* Animation group table entry at gMod003_squadstidyeventlist_data_3. */
-typedef struct JfgSquaddieAnimGroup {
+typedef struct Wave7ModsAiJfgSquaddieAnimGroup {
     u16 start_idx;                  /* 0x00 */
     u16 count;                      /* 0x02 */
-} JfgSquaddieAnimGroup;
+} Wave7ModsAiJfgSquaddieAnimGroup;
 
-STATIC_ASSERT(sizeof(JfgSquaddieAnimGroup) == 4, "JfgSquaddieAnimGroup must be 4 bytes");
+STATIC_ASSERT(sizeof(Wave7ModsAiJfgSquaddieAnimGroup) == 4, "JfgSquaddieAnimGroup must be 4 bytes");
 
 /* Animation rule table entry at gMod003_squadstidyeventlist_data_2. */
-typedef struct JfgSquaddieAnimRule {
+typedef struct Wave7ModsAiJfgSquaddieAnimRule {
     s16 duration_00;                /* 0x00 */
     u8 primary_state_02;            /* 0x02 */
     u8 secondary_state_03;          /* 0x03 */
     u32 flags_04;                   /* 0x04 */
-} JfgSquaddieAnimRule;
+} Wave7ModsAiJfgSquaddieAnimRule;
 
-STATIC_ASSERT(sizeof(JfgSquaddieAnimRule) == 8, "JfgSquaddieAnimRule must be 8 bytes");
-STATIC_ASSERT(offsetof(JfgSquaddieAnimRule, primary_state_02) == 0x02, "JfgSquaddieAnimRule.primary_state_02 mismatch");
-STATIC_ASSERT(offsetof(JfgSquaddieAnimRule, secondary_state_03) == 0x03, "JfgSquaddieAnimRule.secondary_state_03 mismatch");
-STATIC_ASSERT(offsetof(JfgSquaddieAnimRule, flags_04) == 0x04, "JfgSquaddieAnimRule.flags_04 mismatch");
+STATIC_ASSERT(sizeof(Wave7ModsAiJfgSquaddieAnimRule) == 8, "JfgSquaddieAnimRule must be 8 bytes");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieAnimRule, primary_state_02) == 0x02, "JfgSquaddieAnimRule.primary_state_02 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieAnimRule, secondary_state_03) == 0x03, "JfgSquaddieAnimRule.secondary_state_03 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieAnimRule, flags_04) == 0x04, "JfgSquaddieAnimRule.flags_04 mismatch");
 
 /* Squaddie hitbox slice at actor->hitbox_4C. */
 typedef struct JfgSquaddieAnimHitbox {
@@ -244,20 +244,20 @@ static inline s16 jfgAnimBaddyTypeIdx(void) {
     return *slot;
 }
 
-static inline const JfgSquaddieAnimGroup *jfgAnimGroupsTable(void) {
+static inline const Wave7ModsAiJfgSquaddieAnimGroup *jfgAnimGroupsTable(void) {
     const void *raw = &gMod003_squadstidyeventlist_data_3;
 
     return raw;
 }
 
-static inline const JfgSquaddieAnimRule *jfgAnimRulesTable(void) {
+static inline const Wave7ModsAiJfgSquaddieAnimRule *jfgAnimRulesTable(void) {
     const void *raw = &gMod003_squadstidyeventlist_data_2;
 
     return raw;
 }
 
-static inline const JfgSquaddieAnimRule *jfgGetAnimRuleForActor(OpaquePtr actor) {
-    return (const JfgSquaddieAnimRule *)(uintptr_t)(u32)GetAnimData(actor);
+static inline const Wave7ModsAiJfgSquaddieAnimRule *jfgGetAnimRuleForActor(OpaquePtr actor) {
+    return (const Wave7ModsAiJfgSquaddieAnimRule *)(uintptr_t)(u32)GetAnimData(actor);
 }
 
 /* TODO: game_api.h types FreeRAM as s32 * instead of s32 byte count. */

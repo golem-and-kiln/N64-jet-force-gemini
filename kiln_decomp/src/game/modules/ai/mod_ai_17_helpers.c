@@ -71,7 +71,7 @@ void FindBestPathInRegion(OpaquePtr obj_raw, s16 start_x, s16 start_z, s16 goal_
 
 void squadroncontrolsmart_step_17(OpaquePtr record_raw, s16 fallback_x, s16 fallback_z,
                                   s16 *out_x, s16 *out_z) {
-    JfgSquadSmartRecord *record = record_raw;
+    Wave7ModsAiJfgSquadSmartRecord *record = record_raw;
 
     if (record != NULL) {
         JfgSmartNavState *nav = jfgGetSmartNavState();
@@ -90,8 +90,8 @@ void squadroncontrolsmart_step_17(OpaquePtr record_raw, s16 fallback_x, s16 fall
 void squadroncontrolsmart_step_18(s16 fallback_x, s16 fallback_z, s16 *out_x, s16 *out_z) {
     JfgSmartObject *squaddie = jfgGetSmartSquaddieObj();
     s32 record_count = gMod155_squadroncontrolsmart_data_1;
-    JfgSquadSmartRecord *records = jfgGetSquadSmartRecords();
-    JfgSquadSmartRecord *best_record = NULL;
+    Wave7ModsAiJfgSquadSmartRecord *records = jfgGetSquadSmartRecords();
+    Wave7ModsAiJfgSquadSmartRecord *best_record = NULL;
     u32 best_dist_sq = 0xFFFFFFFFU;
     s16 sq_x = (s16)(s32)squaddie->pos.x;
     s16 sq_z = (s16)(s32)squaddie->pos.z;
@@ -113,9 +113,9 @@ void squadroncontrolsmart_step_18(s16 fallback_x, s16 fallback_z, s16 *out_x, s1
 
 OpaquePtr squadroncontrolsmart_step_19(s16 fallback_x, s16 fallback_z, s16 *out_x, s16 *out_z) {
     JfgSmartObject *squaddie = jfgGetSmartSquaddieObj();
-    JfgSquadSmartRecord *current_record = jfgGetCurrentSmartRecord();
-    JfgSquadSmartRecord *records = jfgGetSquadSmartRecords();
-    JfgSquadSmartRecord *best_record = NULL;
+    Wave7ModsAiJfgSquadSmartRecord *current_record = jfgGetCurrentSmartRecord();
+    Wave7ModsAiJfgSquadSmartRecord *records = jfgGetSquadSmartRecords();
+    Wave7ModsAiJfgSquadSmartRecord *best_record = NULL;
     s32 record_count = gMod155_squadroncontrolsmart_data_1;
     s32 sq_x = (s32)squaddie->pos.x;
     s32 sq_z = (s32)squaddie->pos.z;
@@ -156,8 +156,8 @@ OpaquePtr squadroncontrolsmart_step_19(s16 fallback_x, s16 fallback_z, s16 *out_
 
 OpaquePtr squadroncontrolsmart_step_20(s16 fallback_x, s16 fallback_z, s16 *out_x, s16 *out_z) {
     s32 record_count = gMod155_squadroncontrolsmart_data_1;
-    JfgSquadSmartRecord *records = jfgGetSquadSmartRecords();
-    JfgSquadSmartRecord *best_record = NULL;
+    Wave7ModsAiJfgSquadSmartRecord *records = jfgGetSquadSmartRecords();
+    Wave7ModsAiJfgSquadSmartRecord *best_record = NULL;
     u32 max_timestamp = 0;
     s32 i = 0;
 

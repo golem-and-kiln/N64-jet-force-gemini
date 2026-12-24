@@ -5,8 +5,8 @@
 #include "subsystems/wave6a_mods_bosses_b14.h"
 
 void rockstormHitCallBack(OpaquePtr hit_obj_raw, OpaquePtr boss_obj_raw, s32 unused_param) {
-    JfgBossActorObj *hit_obj = hit_obj_raw;
-    JfgBossActorObj *boss_obj = boss_obj_raw;
+    Wave6aModsBossesJfgBossActorObj *hit_obj = hit_obj_raw;
+    Wave6aModsBossesJfgBossActorObj *boss_obj = boss_obj_raw;
     JfgRockStormState *rock_state = boss_obj->state;
 
     (void)unused_param;
@@ -16,7 +16,7 @@ void rockstormHitCallBack(OpaquePtr hit_obj_raw, OpaquePtr boss_obj_raw, s32 unu
 }
 
 f32 mizarinit_step_59(OpaquePtr obj_raw, OpaquePtr doppler_raw, f32 dt) {
-    JfgBossActorObj *obj = obj_raw;
+    Wave6aModsBossesJfgBossActorObj *obj = obj_raw;
     JfgBossDopplerState *doppler = doppler_raw;
     JfgBossPosObj *cam = camGetPtr();
     const f32 *doppler_params = &gMod068_mizarinit_data_143;
@@ -42,7 +42,7 @@ f32 mizarinit_step_59(OpaquePtr obj_raw, OpaquePtr doppler_raw, f32 dt) {
 }
 
 void mizarRockStormDraw(BytePtr *dl_cursor, s32 mtx_cursor_raw, s32 unused_param, OpaquePtr obj_raw) {
-    JfgBossActorObj *obj = obj_raw;
+    Wave6aModsBossesJfgBossActorObj *obj = obj_raw;
     JfgRockStormObjDef *def = obj->def_40;
     JfgBossRockMeshSlot *mesh_slot = def->slots_AC[0];
     JfgBossRockModel *rock_model = mesh_slot->model_00;
@@ -77,7 +77,7 @@ void mizarRockStormDraw(BytePtr *dl_cursor, s32 mtx_cursor_raw, s32 unused_param
 }
 
 void mizarWingBitInit(OpaquePtr obj_raw, s16 *params_raw) {
-    JfgBossActorObj *obj = obj_raw;
+    Wave6aModsBossesJfgBossActorObj *obj = obj_raw;
     OpaquePtr params_opaque = params_raw;
     const JfgMizarBitInitParams *params = params_opaque;
     JfgMizarBitState *bit_state = obj->state;
@@ -107,7 +107,7 @@ void mizarWingBitInit(OpaquePtr obj_raw, s16 *params_raw) {
 }
 
 void mizarWingBitControl(OpaquePtr obj_raw, s32 dt) {
-    JfgBossActorObj *obj = obj_raw;
+    Wave6aModsBossesJfgBossActorObj *obj = obj_raw;
     JfgMizarBitState *bit_state = obj->state;
     f32 dt_f;
     s32 mode;
@@ -131,7 +131,7 @@ void mizarWingBitControl(OpaquePtr obj_raw, s32 dt) {
 
         if (obj->flag_ptr_7C == NULL) {
             Vec3f prev_pos = obj->pos;
-            JfgTrackHitResult hit;
+            Wave6aModsBossesJfgTrackHitResult hit;
 
             objMoveXYZ(obj, obj->vel_x * dt_f, obj->vel_y * dt_f, obj->vel_z * dt_f);
             obj->vel_y -= dt_f * bit_state->gravity;
@@ -177,7 +177,7 @@ void mizarWingBitControl(OpaquePtr obj_raw, s32 dt) {
 }
 
 void mizarHandBitInit(OpaquePtr obj_raw, s16 *params_raw) {
-    JfgBossActorObj *obj = obj_raw;
+    Wave6aModsBossesJfgBossActorObj *obj = obj_raw;
     OpaquePtr params_opaque = params_raw;
     const JfgMizarBitInitParams *params = params_opaque;
     JfgMizarBitState *bit_state = obj->state;
@@ -223,7 +223,7 @@ void mizarHandBitInit(OpaquePtr obj_raw, s16 *params_raw) {
 }
 
 void mizarHandBitPushMtx(BytePtr *dl_cursor, s32 mtx_cursor_raw, OpaquePtr obj_raw) {
-    JfgBossActorObj *obj = obj_raw;
+    Wave6aModsBossesJfgBossActorObj *obj = obj_raw;
     JfgMizarBitState *bit_state = obj->state;
     s32 *mtx_cursor = jfgBossWordToS32Ptr(mtx_cursor_raw);
     Mtx44 local_mtx;
@@ -236,7 +236,7 @@ void mizarHandBitPushMtx(BytePtr *dl_cursor, s32 mtx_cursor_raw, OpaquePtr obj_r
 }
 
 void mizarMonolithInit(OpaquePtr obj_raw, OpaquePtr params_raw) {
-    JfgBossActorObj *obj = obj_raw;
+    Wave6aModsBossesJfgBossActorObj *obj = obj_raw;
     const JfgMonolithInitParams *params = params_raw;
     const JfgBossSpriteObjDef *def = obj->def_40;
     const JfgMonolithAnimObj *anim = obj->child_list_6C[obj->owner_id];
@@ -268,7 +268,7 @@ void mizarMonolithInit(OpaquePtr obj_raw, OpaquePtr params_raw) {
 }
 
 void mizarMonolithControl(OpaquePtr obj_raw, s32 unused_dt) {
-    JfgBossActorObj *obj = obj_raw;
+    Wave6aModsBossesJfgBossActorObj *obj = obj_raw;
     const s32 *trigger_flag = obj->state;
 
     (void)unused_dt;
@@ -304,7 +304,7 @@ void mizarMonolithControl(OpaquePtr obj_raw, s32 unused_dt) {
             f32 dy;
             f32 dz;
             f32 dist;
-            JfgBossActorObj *fireball;
+            Wave6aModsBossesJfgBossActorObj *fireball;
 
             mathMtxXFMF(&bone_mtx, (f32)vtx->x, (f32)vtx->y, (f32)vtx->z, &world_x, &world_y, &world_z);
             bit_params.pos_x = (s16)(s32)world_x;

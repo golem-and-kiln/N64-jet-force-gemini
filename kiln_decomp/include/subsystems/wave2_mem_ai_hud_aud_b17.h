@@ -124,17 +124,17 @@ STATIC_ASSERT(offsetof(JfgAlEventListItem, delta) == 0x08, "JfgAlEventListItem.d
 STATIC_ASSERT(offsetof(JfgAlEventListItem, evt) == 0x0C, "JfgAlEventListItem.evt offset mismatch");
 #endif
 
-typedef struct JfgAlEventQueue {
+typedef struct Wave2MemAiJfgAlEventQueue {
     JfgAlLink free_list;
     JfgAlLink alloc_list;
     s16 event_count;
     s16 reserved_12;
-} JfgAlEventQueue;
+} Wave2MemAiJfgAlEventQueue;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgAlEventQueue, free_list) == 0x00, "JfgAlEventQueue.free_list offset mismatch");
-STATIC_ASSERT(offsetof(JfgAlEventQueue, alloc_list) == 0x08, "JfgAlEventQueue.alloc_list offset mismatch");
-STATIC_ASSERT(offsetof(JfgAlEventQueue, event_count) == 0x10, "JfgAlEventQueue.event_count offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgAlEventQueue, free_list) == 0x00, "JfgAlEventQueue.free_list offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgAlEventQueue, alloc_list) == 0x08, "JfgAlEventQueue.alloc_list offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgAlEventQueue, event_count) == 0x10, "JfgAlEventQueue.event_count offset mismatch");
 #endif
 
 typedef struct JfgAlCSeq {
@@ -163,34 +163,34 @@ STATIC_ASSERT(offsetof(JfgAlCSeq, last_status) == 0xA8, "JfgAlCSeq.last_status o
 STATIC_ASSERT(offsetof(JfgAlCSeq, evt_delta_ticks) == 0xB8, "JfgAlCSeq.evt_delta_ticks offset mismatch");
 #endif
 
-typedef struct JfgAlKeyMap {
+typedef struct Wave2MemAiJfgAlKeyMap {
     u8 velocity_min;
     u8 velocity_max;
     u8 key_min;
     u8 key_max;
     u8 key_base;
     s8 detune;
-} JfgAlKeyMap;
+} Wave2MemAiJfgAlKeyMap;
 
-STATIC_ASSERT(sizeof(JfgAlKeyMap) == 6, "JfgAlKeyMap must be 6 bytes");
+STATIC_ASSERT(sizeof(Wave2MemAiJfgAlKeyMap) == 6, "JfgAlKeyMap must be 6 bytes");
 
-typedef struct JfgAlSound {
+typedef struct Wave2MemAiJfgAlSound {
     OpaquePtr envelope;
-    JfgAlKeyMap *key_map;
+    Wave2MemAiJfgAlKeyMap *key_map;
     OpaquePtr wavetable;
     u8 sample_pan;
     u8 sample_volume;
     s16 flags;
-} JfgAlSound;
+} Wave2MemAiJfgAlSound;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(sizeof(JfgAlSound) == 0x10, "JfgAlSound must be 16 bytes");
-STATIC_ASSERT(offsetof(JfgAlSound, key_map) == 0x04, "JfgAlSound.key_map offset mismatch");
-STATIC_ASSERT(offsetof(JfgAlSound, sample_pan) == 0x0C, "JfgAlSound.sample_pan offset mismatch");
-STATIC_ASSERT(offsetof(JfgAlSound, sample_volume) == 0x0D, "JfgAlSound.sample_volume offset mismatch");
+STATIC_ASSERT(sizeof(Wave2MemAiJfgAlSound) == 0x10, "JfgAlSound must be 16 bytes");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgAlSound, key_map) == 0x04, "JfgAlSound.key_map offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgAlSound, sample_pan) == 0x0C, "JfgAlSound.sample_pan offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgAlSound, sample_volume) == 0x0D, "JfgAlSound.sample_volume offset mismatch");
 #endif
 
-typedef struct JfgAlInstrument {
+typedef struct Wave2MemAiJfgAlInstrument {
     u8 volume;
     u8 pan;
     u8 priority;
@@ -205,31 +205,31 @@ typedef struct JfgAlInstrument {
     u8 vib_delay;
     s16 bend_range;
     s16 sound_count;
-    JfgAlSound *sound_array[1];
-} JfgAlInstrument;
+    Wave2MemAiJfgAlSound *sound_array[1];
+} Wave2MemAiJfgAlInstrument;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgAlInstrument, bend_range) == 0x0C, "JfgAlInstrument.bend_range offset mismatch");
-STATIC_ASSERT(offsetof(JfgAlInstrument, sound_count) == 0x0E, "JfgAlInstrument.sound_count offset mismatch");
-STATIC_ASSERT(offsetof(JfgAlInstrument, sound_array) == 0x10, "JfgAlInstrument.sound_array offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgAlInstrument, bend_range) == 0x0C, "JfgAlInstrument.bend_range offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgAlInstrument, sound_count) == 0x0E, "JfgAlInstrument.sound_count offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgAlInstrument, sound_array) == 0x10, "JfgAlInstrument.sound_array offset mismatch");
 #endif
 
-typedef struct JfgAlBank {
+typedef struct Wave2MemAiJfgAlBank {
     s16 inst_count;
     u8 flags;
     u8 reserved_03;
     s32 sample_rate;
-    JfgAlInstrument *percussion;
-    JfgAlInstrument *inst_array[1];
-} JfgAlBank;
+    Wave2MemAiJfgAlInstrument *percussion;
+    Wave2MemAiJfgAlInstrument *inst_array[1];
+} Wave2MemAiJfgAlBank;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgAlBank, percussion) == 0x08, "JfgAlBank.percussion offset mismatch");
-STATIC_ASSERT(offsetof(JfgAlBank, inst_array) == 0x0C, "JfgAlBank.inst_array offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgAlBank, percussion) == 0x08, "JfgAlBank.percussion offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgAlBank, inst_array) == 0x0C, "JfgAlBank.inst_array offset mismatch");
 #endif
 
 typedef struct JfgAlChanState {
-    JfgAlInstrument *instrument;
+    Wave2MemAiJfgAlInstrument *instrument;
     s16 bend_range;
     u8 bank_num;
     u8 pan;
@@ -290,7 +290,7 @@ STATIC_ASSERT(offsetof(JfgNAlVoice, priority) == 0x16, "JfgNAlVoice.priority off
 typedef struct JfgAlVoiceState {
     struct JfgAlVoiceState *next;
     JfgNAlVoice voice;
-    JfgAlSound *sound;
+    Wave2MemAiJfgAlSound *sound;
     s32 env_end_time;
     f32 pitch;
     f32 vibrato;
@@ -338,7 +338,7 @@ typedef struct JfgAlCSPlayer {
     u8 max_channels;
     u8 debug_flags;
     u8 reserved_36[0x12];
-    JfgAlEventQueue evtq;
+    Wave2MemAiJfgAlEventQueue evtq;
     u32 reserved_5C[2];
     JfgAlChanState *chan_state;
     JfgAlVoiceState *v_alloc_head;

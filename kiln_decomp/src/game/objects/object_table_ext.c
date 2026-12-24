@@ -33,7 +33,7 @@ void objects_helper_3(s32 * obj_raw, s32 count, s32 asset_kind) {
 s32 objects_helper_4(s32 * obj_raw) {
     OpaquePtr raw = obj_raw;
     JfgTableObject *obj = raw;
-    JfgObjDef *def = obj->obj_def;
+    Wave4bObjectsJfgObjDef *def = obj->obj_def;
     JfgSubObjGroup *sub_group = NULL;
     JfgObjSprite *sprite_entries = NULL;
     s32 failed = 0;
@@ -111,7 +111,7 @@ s32 objects_helper_4(s32 * obj_raw) {
                 JfgTableObject *sub_obj = sub_group->entries[i];
 
                 if (sub_obj != NULL) {
-                    JfgObjDef *sub_def = sub_obj->obj_def;
+                    Wave4bObjectsJfgObjDef *sub_def = sub_obj->obj_def;
 
                     objects_helper_3(jfgObjAsS32Handle(sub_obj), (s32)sub_def->asset_count, (s32)sub_def->asset_kind);
                     objFreeObjdef(sub_obj->def_id);

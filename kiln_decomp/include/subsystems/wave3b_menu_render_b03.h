@@ -69,7 +69,7 @@
 #define JFG_HIT_SFX_PROJECTILE_HIT    0x98U
 #define JFG_HIT_SUB_ID_SPECIAL        0xB7
 
-typedef struct JfgHitObject JfgHitObject;
+typedef struct Wave3bMenuRenderJfgHitObject JfgHitObject;
 
 /* Object type definition header pointed to by obj->type_info (+0x40). */
 typedef struct JfgHitObjTypeInfo {
@@ -97,7 +97,7 @@ STATIC_ASSERT(offsetof(JfgHitPart, flags) == 0x30, "JfgHitPart.flags offset mism
 STATIC_ASSERT(sizeof(JfgHitPart) == 0x34, "JfgHitPart must be 52 bytes");
 
 /* Object hitbox block pointed to by obj->hitbox (+0x4C). */
-typedef struct JfgHitbox {
+typedef struct Wave3bMenuRenderJfgHitbox {
     s16 offset_x;
     s16 offset_y;
     s16 offset_z;
@@ -117,20 +117,20 @@ typedef struct JfgHitbox {
     u8 reserved_32[0x0A];
     s32 hit_timer;
     JfgHitPart *parts;
-} JfgHitbox;
+} Wave3bMenuRenderJfgHitbox;
 
-STATIC_ASSERT(offsetof(JfgHitbox, hp) == 0x06, "JfgHitbox.hp offset mismatch");
-STATIC_ASSERT(offsetof(JfgHitbox, hit_flags) == 0x08, "JfgHitbox.hit_flags offset mismatch");
-STATIC_ASSERT(offsetof(JfgHitbox, active_flags) == 0x09, "JfgHitbox.active_flags offset mismatch");
-STATIC_ASSERT(offsetof(JfgHitbox, state_flags) == 0x0A, "JfgHitbox.state_flags offset mismatch");
-STATIC_ASSERT(offsetof(JfgHitbox, pos) == 0x0C, "JfgHitbox.pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgHitbox, prev_pos) == 0x18, "JfgHitbox.prev_pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgHitbox, radius_xz) == 0x24, "JfgHitbox.radius_xz offset mismatch");
-STATIC_ASSERT(offsetof(JfgHitbox, half_height) == 0x28, "JfgHitbox.half_height offset mismatch");
-STATIC_ASSERT(offsetof(JfgHitbox, last_hit_part) == 0x31, "JfgHitbox.last_hit_part offset mismatch");
-STATIC_ASSERT(offsetof(JfgHitbox, hit_timer) == 0x3C, "JfgHitbox.hit_timer offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitbox, hp) == 0x06, "JfgHitbox.hp offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitbox, hit_flags) == 0x08, "JfgHitbox.hit_flags offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitbox, active_flags) == 0x09, "JfgHitbox.active_flags offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitbox, state_flags) == 0x0A, "JfgHitbox.state_flags offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitbox, pos) == 0x0C, "JfgHitbox.pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitbox, prev_pos) == 0x18, "JfgHitbox.prev_pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitbox, radius_xz) == 0x24, "JfgHitbox.radius_xz offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitbox, half_height) == 0x28, "JfgHitbox.half_height offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitbox, last_hit_part) == 0x31, "JfgHitbox.last_hit_part offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitbox, hit_timer) == 0x3C, "JfgHitbox.hit_timer offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgHitbox, parts) == 0x40, "JfgHitbox.parts offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitbox, parts) == 0x40, "JfgHitbox.parts offset mismatch");
 #endif
 
 /* Recorded object shadow transform block pointed to by obj->shadow (+0x5C). */
@@ -159,7 +159,7 @@ typedef struct JfgHitTargetState {
 STATIC_ASSERT(offsetof(JfgHitTargetState, flags_28) == 0x28, "JfgHitTargetState.flags_28 offset mismatch");
 
 /* Actor runtime state block referenced by obj->state_ptr when obj_type == 0x18. */
-typedef struct JfgHitActorState {
+typedef struct Wave3bMenuRenderJfgHitActorState {
     u32 flags;
     u8 reserved_04[0x20];
     JfgHitObject *target_obj;
@@ -169,13 +169,13 @@ typedef struct JfgHitActorState {
     JfgHitObject *attacker_obj;
     u8 reserved_68[0x3E];
     s16 health;
-} JfgHitActorState;
+} Wave3bMenuRenderJfgHitActorState;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgHitActorState, target_obj) == 0x24, "JfgHitActorState.target_obj offset mismatch");
-STATIC_ASSERT(offsetof(JfgHitActorState, inactive_flag) == 0x55, "JfgHitActorState.inactive_flag offset mismatch");
-STATIC_ASSERT(offsetof(JfgHitActorState, attacker_obj) == 0x64, "JfgHitActorState.attacker_obj offset mismatch");
-STATIC_ASSERT(offsetof(JfgHitActorState, health) == 0xA6, "JfgHitActorState.health offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitActorState, target_obj) == 0x24, "JfgHitActorState.target_obj offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitActorState, inactive_flag) == 0x55, "JfgHitActorState.inactive_flag offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitActorState, attacker_obj) == 0x64, "JfgHitActorState.attacker_obj offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitActorState, health) == 0xA6, "JfgHitActorState.health offset mismatch");
 #endif
 
 /* Beam state block referenced by obj->state_ptr when obj_type == 0x98. */
@@ -308,7 +308,7 @@ STATIC_ASSERT(offsetof(JfgHitPlayerState0, knockback_vz) == 0x70, "JfgHitPlayerS
 STATIC_ASSERT(offsetof(JfgHitPlayerState0, knockback_timer) == 0x149, "JfgHitPlayerState0.knockback_timer offset mismatch");
 
 /* Generic Rareware object layout used across hit detection and resolution. */
-struct JfgHitObject {
+struct Wave3bMenuRenderJfgHitObject {
     s16 rot_x;
     s16 rot_y;
     s16 rot_z;
@@ -324,7 +324,7 @@ struct JfgHitObject {
     u8 reserved_44[4];
     s16 obj_type;
     s16 model_id;
-    JfgHitbox *hitbox;
+    Wave3bMenuRenderJfgHitbox *hitbox;
     u8 reserved_50[4];
     f32 *health_ptr;
     u8 reserved_58[4];
@@ -365,31 +365,31 @@ typedef struct JfgHitTrackResult {
 STATIC_ASSERT(sizeof(JfgHitTrackResult) == 0x2C, "JfgHitTrackResult must be 44 bytes");
 
 /* Raycast query struct passed to hitVectorCheck (44 bytes). */
-typedef struct JfgHitRayQuery {
+typedef struct Wave3bMenuRenderJfgHitRayQuery {
     u8 reserved_00[0x0C];
     Vec3f end;
     Vec3f start;
     f32 scale_x;
     f32 scale_y;
-} JfgHitRayQuery;
+} Wave3bMenuRenderJfgHitRayQuery;
 
-STATIC_ASSERT(offsetof(JfgHitRayQuery, end) == 0x0C, "JfgHitRayQuery.end offset mismatch");
-STATIC_ASSERT(offsetof(JfgHitRayQuery, start) == 0x18, "JfgHitRayQuery.start offset mismatch");
-STATIC_ASSERT(offsetof(JfgHitRayQuery, scale_x) == 0x24, "JfgHitRayQuery.scale_x offset mismatch");
-STATIC_ASSERT(sizeof(JfgHitRayQuery) == 0x2C, "JfgHitRayQuery must be 44 bytes");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitRayQuery, end) == 0x0C, "JfgHitRayQuery.end offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitRayQuery, start) == 0x18, "JfgHitRayQuery.start offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitRayQuery, scale_x) == 0x24, "JfgHitRayQuery.scale_x offset mismatch");
+STATIC_ASSERT(sizeof(Wave3bMenuRenderJfgHitRayQuery) == 0x2C, "JfgHitRayQuery must be 44 bytes");
 
 /* Hit entry returned via out_hit from hitVectorCheck (28 bytes). */
-typedef struct JfgHitVectorResult {
+typedef struct Wave3bMenuRenderJfgHitVectorResult {
     JfgHitObject *hit_obj;
-    JfgHitbox *hitbox;
+    Wave3bMenuRenderJfgHitbox *hitbox;
     JfgHitPart *part;
     f32 t;
     Vec3f hit_pos;
-} JfgHitVectorResult;
+} Wave3bMenuRenderJfgHitVectorResult;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgHitVectorResult, hit_pos) == 0x10, "JfgHitVectorResult.hit_pos offset mismatch");
-STATIC_ASSERT(sizeof(JfgHitVectorResult) == 0x1C, "JfgHitVectorResult must be 28 bytes");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitVectorResult, hit_pos) == 0x10, "JfgHitVectorResult.hit_pos offset mismatch");
+STATIC_ASSERT(sizeof(Wave3bMenuRenderJfgHitVectorResult) == 0x1C, "JfgHitVectorResult must be 28 bytes");
 #endif
 
 /* Zero-cast typed global accessors and ABI adapters for game_api.h symbols. */
@@ -474,9 +474,9 @@ static inline void jfgHitPointListRPY(s32 count, const s16 *rpy, const Vec3f *sr
 
 static inline s32 jfgHitCheckObjectRay(
     JfgHitObject *atk_obj,
-    JfgHitbox *atk_hitbox,
+    Wave3bMenuRenderJfgHitbox *atk_hitbox,
     s32 defender_count,
-    JfgHitVectorResult **out_hits,
+    Wave3bMenuRenderJfgHitVectorResult **out_hits,
     JfgHitObject *source_obj
 ) {
     BytePtr hit_bytes = NULL;
@@ -488,14 +488,14 @@ static inline s32 jfgHitCheckObjectRay(
         &hit_bytes,
         (f32 *)(OpaquePtr)source_obj
     );
-    *out_hits = (JfgHitVectorResult *)(OpaquePtr)hit_bytes;
+    *out_hits = (Wave3bMenuRenderJfgHitVectorResult *)(OpaquePtr)hit_bytes;
     return hits;
 }
 
 static inline s32 jfgHitCheckLineRay(
-    JfgHitRayQuery *query,
+    Wave3bMenuRenderJfgHitRayQuery *query,
     s32 candidate_count,
-    JfgHitVectorResult **out_hit,
+    Wave3bMenuRenderJfgHitVectorResult **out_hit,
     JfgHitObject *ignore_obj
 ) {
     BytePtr hit_bytes = NULL;
@@ -507,16 +507,16 @@ static inline s32 jfgHitCheckLineRay(
         &hit_bytes,
         (f32 *)(OpaquePtr)ignore_obj
     );
-    *out_hit = (JfgHitVectorResult *)(OpaquePtr)hit_bytes;
+    *out_hit = (Wave3bMenuRenderJfgHitVectorResult *)(OpaquePtr)hit_bytes;
     return hits;
 }
 
 /* TODO: game_api.h mistypes menu_helper_20 arg 3 as f32 instead of OpaquePtr (JfgHitbox *). */
 static inline s32 jfgHitResolveOverlap(
     JfgHitObject *obj_a,
-    JfgHitbox *hitbox_a,
+    Wave3bMenuRenderJfgHitbox *hitbox_a,
     JfgHitObject *obj_b,
-    JfgHitbox *hitbox_b
+    Wave3bMenuRenderJfgHitbox *hitbox_b
 ) {
     return menu_helper_20(
         (BytePtr)(OpaquePtr)obj_a,
@@ -562,13 +562,13 @@ static inline void jfgTrapSpawnHitEffect(Vec3f hit_pos, s32 alpha, u8 effect_typ
 static inline void jfgTrapHitObjectCallback(
     JfgHitObject *hit_obj,
     JfgHitObject *atk_obj,
-    JfgHitVectorResult *hit
+    Wave3bMenuRenderJfgHitVectorResult *hit
 ) {
     (void)hit;
     TrapDanglingJump((OpaquePtr)hit_obj, (s32 *)(OpaquePtr)atk_obj, 0.0f);
 }
 
-static inline void jfgHitSetupObjectParts(JfgHitObject *obj, JfgHitbox *hitbox) {
+static inline void jfgHitSetupObjectParts(JfgHitObject *obj, Wave3bMenuRenderJfgHitbox *hitbox) {
     menu_helper_16((f32 *)(OpaquePtr)obj, (OpaquePtr)hitbox);
 }
 
@@ -581,7 +581,7 @@ static inline s32 jfgHitTrackNearestIntersection(
     return trackNearestIntersection(0, (OpaquePtr)start_pos, (OpaquePtr)end_pos, (OpaquePtr)out_result, track_flags, 0);
 }
 
-static inline s32 jfgHitPartIsRootHitbox(const JfgHitPart *part, const JfgHitbox *hitbox) {
+static inline s32 jfgHitPartIsRootHitbox(const JfgHitPart *part, const Wave3bMenuRenderJfgHitbox *hitbox) {
     const void *part_raw = part;
     const void *hitbox_raw = hitbox;
     return part_raw == hitbox_raw;

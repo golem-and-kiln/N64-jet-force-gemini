@@ -90,33 +90,33 @@
 #define JFG_TILT_QUARTER_TURN               16384.0f
 #define JFG_TILT_PART_BIT_COUNT             15
 
-typedef struct JfgSquadActorObj JfgSquadActorObj;
+typedef struct Wave7ModsAiJfgSquadActorObj JfgSquadActorObj;
 typedef struct JfgSquaddieState JfgSquaddieState;
-typedef struct JfgSquadronObj JfgSquadronObj;
-typedef struct JfgSquadronState JfgSquadronState;
+typedef struct Wave7ModsAiJfgSquadronObj JfgSquadronObj;
+typedef struct Wave7ModsAiJfgSquadronStateV4 JfgSquadronState;
 
 /* 52-byte patrol waypoint entry in PatrolNodes[]. */
-typedef struct JfgPatrolNode {
+typedef struct Wave7ModsAiJfgPatrolNodeV2 {
     Vec3f pos;                      /* 0x00..0x0B */
     u8 reserved_0C[0x28];           /* 0x0C..0x33 */
-} JfgPatrolNode;
+} Wave7ModsAiJfgPatrolNodeV2;
 
-STATIC_ASSERT(sizeof(JfgPatrolNode) == 0x34, "JfgPatrolNode must be 52 bytes");
+STATIC_ASSERT(sizeof(Wave7ModsAiJfgPatrolNodeV2) == 0x34, "JfgPatrolNode must be 52 bytes");
 
 /* 8-byte detachable baddy body-part descriptor at JfgBaddyData::parts (+0x40). */
-typedef struct JfgBaddyPartDef {
+typedef struct Wave7ModsAiJfgBaddyPartDef {
     u8 bit_idx;                     /* 0x00 */
     u8 reserved_01;                 /* 0x01 */
     u8 reserved_02;                 /* 0x02 */
     u8 joint_idx;                   /* 0x03 */
     u8 reserved_04[0x04];           /* 0x04..0x07 */
-} JfgBaddyPartDef;
+} Wave7ModsAiJfgBaddyPartDef;
 
-STATIC_ASSERT(sizeof(JfgBaddyPartDef) == 8, "JfgBaddyPartDef must be 8 bytes");
-STATIC_ASSERT(offsetof(JfgBaddyPartDef, joint_idx) == 0x03, "JfgBaddyPartDef.joint_idx mismatch");
+STATIC_ASSERT(sizeof(Wave7ModsAiJfgBaddyPartDef) == 8, "JfgBaddyPartDef must be 8 bytes");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgBaddyPartDef, joint_idx) == 0x03, "JfgBaddyPartDef.joint_idx mismatch");
 
 /* 128-byte baddy configuration entry in BaddyDataArray[] (gMod003_squadstidyeventlist_bss_21). */
-typedef struct JfgBaddyData {
+typedef struct Wave7ModsAiJfgBaddyData {
     u8 reserved_00[0x24];           /* 0x00..0x23 */
     u32 flags_24;                   /* 0x24 */
     u8 turn_accel;                  /* 0x28 */
@@ -137,17 +137,17 @@ typedef struct JfgBaddyData {
     u8 upper_joint;                 /* 0x3D */
     u8 upper_yaw_max;               /* 0x3E */
     u8 upper_yaw_min;               /* 0x3F */
-    JfgBaddyPartDef parts[8];       /* 0x40..0x7F */
-} JfgBaddyData;
+    Wave7ModsAiJfgBaddyPartDef parts[8];       /* 0x40..0x7F */
+} Wave7ModsAiJfgBaddyData;
 
-STATIC_ASSERT(sizeof(JfgBaddyData) == 0x80, "JfgBaddyData must be 128 bytes");
-STATIC_ASSERT(offsetof(JfgBaddyData, flags_24) == 0x24, "JfgBaddyData.flags_24 mismatch");
-STATIC_ASSERT(offsetof(JfgBaddyData, turn_accel) == 0x28, "JfgBaddyData.turn_accel mismatch");
-STATIC_ASSERT(offsetof(JfgBaddyData, baddy_class) == 0x2B, "JfgBaddyData.baddy_class mismatch");
-STATIC_ASSERT(offsetof(JfgBaddyData, tilt_joint_a) == 0x34, "JfgBaddyData.tilt_joint_a mismatch");
-STATIC_ASSERT(offsetof(JfgBaddyData, head_joint) == 0x3A, "JfgBaddyData.head_joint mismatch");
-STATIC_ASSERT(offsetof(JfgBaddyData, upper_joint) == 0x3D, "JfgBaddyData.upper_joint mismatch");
-STATIC_ASSERT(offsetof(JfgBaddyData, parts) == 0x40, "JfgBaddyData.parts mismatch");
+STATIC_ASSERT(sizeof(Wave7ModsAiJfgBaddyData) == 0x80, "JfgBaddyData must be 128 bytes");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgBaddyData, flags_24) == 0x24, "JfgBaddyData.flags_24 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgBaddyData, turn_accel) == 0x28, "JfgBaddyData.turn_accel mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgBaddyData, baddy_class) == 0x2B, "JfgBaddyData.baddy_class mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgBaddyData, tilt_joint_a) == 0x34, "JfgBaddyData.tilt_joint_a mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgBaddyData, head_joint) == 0x3A, "JfgBaddyData.head_joint mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgBaddyData, upper_joint) == 0x3D, "JfgBaddyData.upper_joint mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgBaddyData, parts) == 0x40, "JfgBaddyData.parts mismatch");
 
 /* Animation metadata record returned by GetAnimData(). */
 typedef struct JfgSquaddieAnimInfo {
@@ -160,7 +160,7 @@ STATIC_ASSERT(offsetof(JfgSquaddieAnimInfo, anim_type) == 0x03, "JfgSquaddieAnim
 STATIC_ASSERT(offsetof(JfgSquaddieAnimInfo, flags) == 0x04, "JfgSquaddieAnimInfo.flags mismatch");
 
 /* Actor object definition slice at squaddie->def_40 (+0x40). */
-typedef struct JfgSquaddieDef {
+typedef struct Wave7ModsAiJfgSquaddieDef {
     u8 reserved_00[0xB4];           /* 0x00..0xB3 */
     s16 hit_off_x;                  /* 0xB4 */
     s16 hit_off_y;                  /* 0xB6 */
@@ -169,23 +169,23 @@ typedef struct JfgSquaddieDef {
     u8 reserved_BB;                 /* 0xBB */
     f32 hit_radius;                 /* 0xBC */
     f32 hit_height;                 /* 0xC0 */
-} JfgSquaddieDef;
+} Wave7ModsAiJfgSquaddieDef;
 
-STATIC_ASSERT(offsetof(JfgSquaddieDef, hit_off_x) == 0xB4, "JfgSquaddieDef.hit_off_x mismatch");
-STATIC_ASSERT(offsetof(JfgSquaddieDef, hit_shape) == 0xBA, "JfgSquaddieDef.hit_shape mismatch");
-STATIC_ASSERT(offsetof(JfgSquaddieDef, hit_radius) == 0xBC, "JfgSquaddieDef.hit_radius mismatch");
-STATIC_ASSERT(offsetof(JfgSquaddieDef, hit_height) == 0xC0, "JfgSquaddieDef.hit_height mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieDef, hit_off_x) == 0xB4, "JfgSquaddieDef.hit_off_x mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieDef, hit_shape) == 0xBA, "JfgSquaddieDef.hit_shape mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieDef, hit_radius) == 0xBC, "JfgSquaddieDef.hit_radius mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieDef, hit_height) == 0xC0, "JfgSquaddieDef.hit_height mismatch");
 
 /* Hitbox slice at obj->hitbox_4C (+0x4C). */
-typedef struct JfgSquaddieHitbox {
+typedef struct Wave7ModsAiJfgSquaddieHitbox {
     u8 reserved_00[0x08];           /* 0x00..0x07 */
     u8 hit_status;                  /* 0x08 */
     u8 reserved_09[0x03];           /* 0x09..0x0B */
     Vec3f pos;                      /* 0x0C..0x17 */
-} JfgSquaddieHitbox;
+} Wave7ModsAiJfgSquaddieHitbox;
 
-STATIC_ASSERT(offsetof(JfgSquaddieHitbox, hit_status) == 0x08, "JfgSquaddieHitbox.hit_status mismatch");
-STATIC_ASSERT(offsetof(JfgSquaddieHitbox, pos) == 0x0C, "JfgSquaddieHitbox.pos mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieHitbox, hit_status) == 0x08, "JfgSquaddieHitbox.hit_status mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquaddieHitbox, pos) == 0x0C, "JfgSquaddieHitbox.pos mismatch");
 
 /* Squadron controller link record at squadron->def_3C (+0x3C). */
 typedef struct JfgSquadronDef3C {
@@ -196,7 +196,7 @@ typedef struct JfgSquadronDef3C {
 STATIC_ASSERT(offsetof(JfgSquadronDef3C, active_mode) == 0x24, "JfgSquadronDef3C.active_mode mismatch");
 
 /* ROM definition block passed to SquaddieInitFromRomdef(). */
-typedef struct JfgSquadRomdef {
+typedef struct Wave7ModsAiJfgSquadRomdef {
     u8 reserved_00[0x04];           /* 0x00..0x03 */
     s16 pos_x;                      /* 0x04 */
     s16 pos_y;                      /* 0x06 */
@@ -213,13 +213,13 @@ typedef struct JfgSquadRomdef {
     s16 target_y;                   /* 0x14 */
     s16 target_z;                   /* 0x16 */
     u8 link_slot;                   /* 0x18 */
-} JfgSquadRomdef;
+} Wave7ModsAiJfgSquadRomdef;
 
-STATIC_ASSERT(offsetof(JfgSquadRomdef, pos_x) == 0x04, "JfgSquadRomdef.pos_x mismatch");
-STATIC_ASSERT(offsetof(JfgSquadRomdef, move_yaw) == 0x0A, "JfgSquadRomdef.move_yaw mismatch");
-STATIC_ASSERT(offsetof(JfgSquadRomdef, def_index) == 0x10, "JfgSquadRomdef.def_index mismatch");
-STATIC_ASSERT(offsetof(JfgSquadRomdef, target_x) == 0x12, "JfgSquadRomdef.target_x mismatch");
-STATIC_ASSERT(offsetof(JfgSquadRomdef, link_slot) == 0x18, "JfgSquadRomdef.link_slot mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadRomdef, pos_x) == 0x04, "JfgSquadRomdef.pos_x mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadRomdef, move_yaw) == 0x0A, "JfgSquadRomdef.move_yaw mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadRomdef, def_index) == 0x10, "JfgSquadRomdef.def_index mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadRomdef, target_x) == 0x12, "JfgSquadRomdef.target_x mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadRomdef, link_slot) == 0x18, "JfgSquadRomdef.link_slot mismatch");
 
 /* Stack setup descriptor passed to objSetupObject() when spawning a squaddie. */
 typedef struct JfgSquaddieSpawnSetup {
@@ -344,7 +344,7 @@ STATIC_ASSERT(offsetof(JfgSquaddieState, electro_obj_C8) == 0xC8, "JfgSquaddieSt
 #endif
 
 /* Squaddie / target actor object instance (gMod003_squadstidyeventlist_bss_16). */
-struct JfgSquadActorObj {
+struct Wave7ModsAiJfgSquadActorObj {
     Vec3s rot;                      /* 0x00..0x05 */
     s16 flags_06;                   /* 0x06 */
     f32 scale;                      /* 0x08 */
@@ -357,11 +357,11 @@ struct JfgSquadActorObj {
     u8 def_index;                   /* 0x3A */
     u8 reserved_3B;                 /* 0x3B */
     OpaquePtr def_3C;               /* 0x3C */
-    JfgSquaddieDef *def_40;         /* 0x40 */
+    Wave7ModsAiJfgSquaddieDef *def_40;         /* 0x40 */
     u8 reserved_44[0x04];           /* 0x44..0x47 */
     s16 obj_type;                   /* 0x48 */
     s16 model_id;                   /* 0x4A */
-    JfgSquaddieHitbox *hitbox_4C;   /* 0x4C */
+    Wave7ModsAiJfgSquaddieHitbox *hitbox_4C;   /* 0x4C */
     u8 reserved_50[0x18];           /* 0x50..0x67 */
     JfgSquaddieState *state_68;     /* 0x68 */
 };
@@ -380,7 +380,7 @@ STATIC_ASSERT(offsetof(JfgSquadActorObj, state_68) == 0x68, "JfgSquadActorObj.st
 #endif
 
 /* Squadron controller runtime state (gMod003_squadstidyeventlist_bss_19). */
-struct JfgSquadronState {
+struct Wave7ModsAiJfgSquadronStateV4 {
     u8 squad_count_00;              /* 0x00 */
     u8 reserved_01;                 /* 0x01 */
     u8 scale_02;                    /* 0x02 */
@@ -426,7 +426,7 @@ STATIC_ASSERT(offsetof(JfgSquadronState, next_slot_8C) == 0x8C, "JfgSquadronStat
 #endif
 
 /* Squadron controller object (gMod003_squadstidyeventlist_bss_18). */
-struct JfgSquadronObj {
+struct Wave7ModsAiJfgSquadronObj {
     Vec3s rot;                      /* 0x00..0x05 */
     s16 flags_06;                   /* 0x06 */
     f32 scale;                      /* 0x08 */
@@ -467,7 +467,7 @@ static inline JfgSquadronState *jfgActiveSquadronState(void) {
     return gMod003_squadstidyeventlist_bss_19;
 }
 
-static inline JfgBaddyData *jfgActiveBaddyData(void) {
+static inline Wave7ModsAiJfgBaddyData *jfgActiveBaddyData(void) {
     return gMod003_squadstidyeventlist_bss_21;
 }
 
@@ -502,11 +502,11 @@ static inline void jfgSetBaddyTypeIdx(s16 idx) {
 }
 
 /* TODO: game_api.h types BaddyDataArray as s32 instead of JfgBaddyData *. */
-static inline JfgBaddyData *jfgGetBaddyDataTable(void) {
-    return (JfgBaddyData *)(uintptr_t)(u32)BaddyDataArray;
+static inline Wave7ModsAiJfgBaddyData *jfgGetBaddyDataTable(void) {
+    return (Wave7ModsAiJfgBaddyData *)(uintptr_t)(u32)BaddyDataArray;
 }
 
-static inline s32 jfgBaddyDataToWord(const JfgBaddyData *data) {
+static inline s32 jfgBaddyDataToWord(const Wave7ModsAiJfgBaddyData *data) {
     return (s32)(intptr_t)data;
 }
 
@@ -515,7 +515,7 @@ static inline const JfgSquaddieAnimInfo *jfgGetAnimData(OpaquePtr obj) {
     return (const JfgSquaddieAnimInfo *)(uintptr_t)(u32)GetAnimData(obj);
 }
 
-static inline const JfgPatrolNode *jfgGetPatrolNodes(void) {
+static inline const Wave7ModsAiJfgPatrolNodeV2 *jfgGetPatrolNodes(void) {
     return PatrolNodes;
 }
 

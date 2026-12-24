@@ -92,7 +92,7 @@
 #define JFG_OPT_TEXT_HDR_1               (0x4C0 / 4)
 
 /* 32-byte frontend object slot in currentobjects[]. */
-typedef struct JfgMenuFrontSlot {
+typedef struct Wave6bModsMenuJfgMenuFrontSlot {
     s16 rot_x;
     s16 rot_y;
     s16 rot_z;
@@ -104,12 +104,12 @@ typedef struct JfgMenuFrontSlot {
     s8 flags_1D;
     s8 flags_1E;
     s8 flags_1F;
-} JfgMenuFrontSlot;
+} Wave6bModsMenuJfgMenuFrontSlot;
 
-STATIC_ASSERT(sizeof(JfgMenuFrontSlot) == 0x20, "JfgMenuFrontSlot must be 32 bytes");
-STATIC_ASSERT(offsetof(JfgMenuFrontSlot, def_idx) == 0x06, "JfgMenuFrontSlot.def_idx offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuFrontSlot, scale) == 0x08, "JfgMenuFrontSlot.scale offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuFrontSlot, pos) == 0x0C, "JfgMenuFrontSlot.pos offset mismatch");
+STATIC_ASSERT(sizeof(Wave6bModsMenuJfgMenuFrontSlot) == 0x20, "JfgMenuFrontSlot must be 32 bytes");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMenuFrontSlot, def_idx) == 0x06, "JfgMenuFrontSlot.def_idx offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMenuFrontSlot, scale) == 0x08, "JfgMenuFrontSlot.scale offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMenuFrontSlot, pos) == 0x0C, "JfgMenuFrontSlot.pos offset mismatch");
 
 /* Player state slice pointed to by player_obj->state_ptr (+0x68). */
 typedef struct JfgMenuPlayerState {
@@ -118,7 +118,7 @@ typedef struct JfgMenuPlayerState {
 } JfgMenuPlayerState;
 
 /* Game state header returned by mainGetGame(). */
-typedef struct JfgMenuGameState {
+typedef struct Wave6bModsMenuJfgMenuGameState {
     s8 active_char_flags;
     u8 reserved_01[2];
     s8 save_slot;
@@ -126,11 +126,11 @@ typedef struct JfgMenuGameState {
     u8 progress_flags_09;
     u8 reserved_0A[0x1E];
     u8 ship_parts[JFG_MENU_INV_SLOT_COUNT];
-} JfgMenuGameState;
+} Wave6bModsMenuJfgMenuGameState;
 
-STATIC_ASSERT(offsetof(JfgMenuGameState, save_slot) == 0x03, "JfgMenuGameState.save_slot offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuGameState, progress_flags_09) == 0x09, "JfgMenuGameState.progress_flags_09 offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuGameState, ship_parts) == 0x28, "JfgMenuGameState.ship_parts offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMenuGameState, save_slot) == 0x03, "JfgMenuGameState.save_slot offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMenuGameState, progress_flags_09) == 0x09, "JfgMenuGameState.progress_flags_09 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMenuGameState, ship_parts) == 0x28, "JfgMenuGameState.ship_parts offset mismatch");
 
 /* Per-character save stats returned by mainGetGameCharacter(). */
 typedef struct JfgMenuGameChar {
@@ -383,8 +383,8 @@ static inline BytePtr *jfgMenuVtxCursor(void) {
     return (BytePtr *)(void *)&frontvtx;
 }
 
-static inline JfgMenuFrontSlot *jfgMenuCurrentSlots(void) {
-    return (JfgMenuFrontSlot *)(void *)&currentobjects;
+static inline Wave6bModsMenuJfgMenuFrontSlot *jfgMenuCurrentSlots(void) {
+    return (Wave6bModsMenuJfgMenuFrontSlot *)(void *)&currentobjects;
 }
 
 static inline JfgMenuObj *jfgMenuFrontendObj(s32 index) {

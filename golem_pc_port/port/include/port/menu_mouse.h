@@ -90,6 +90,7 @@ void JfgMenuMouse_OnKey(int sdl_scancode, bool is_repeat);
 void JfgMenuMouse_ClearInput(void);
 
 bool JfgMenuMouse_IsInMenu(const uint8_t *rdram);
+bool JfgMenuMouse_IsInGameplay(const uint8_t *rdram);
 bool JfgMenuMouse_IsTypingMode(const uint8_t *rdram);
 bool JfgMenuMouse_ApplyToPad(
     uint8_t *rdram,

@@ -42,7 +42,7 @@ typedef struct JfgTrackBounds16 {
 STATIC_ASSERT(sizeof(JfgTrackBounds16) == 0x0C, "JfgTrackBounds16 must be 12 bytes");
 
 /* 10-byte track vertex with 16-bit position and RGBA8 vertex color. */
-typedef struct JfgTrackVertex {
+typedef struct Wave4aPlayerJfgTrackVertexV4 {
     s16 x;
     s16 y;
     s16 z;
@@ -50,28 +50,28 @@ typedef struct JfgTrackVertex {
     u8 g;
     u8 b;
     u8 a;
-} JfgTrackVertex;
+} Wave4aPlayerJfgTrackVertexV4;
 
-STATIC_ASSERT(sizeof(JfgTrackVertex) == 0x0A, "JfgTrackVertex must be 10 bytes");
+STATIC_ASSERT(sizeof(Wave4aPlayerJfgTrackVertexV4) == 0x0A, "JfgTrackVertex must be 10 bytes");
 
 /* 8-byte collision triangle entry referenced by PLlist. */
-typedef struct JfgTrackTri {
+typedef struct Wave4aPlayerJfgTrackTriV4 {
     u8 raw_00[8];
-} JfgTrackTri;
+} Wave4aPlayerJfgTrackTriV4;
 
-STATIC_ASSERT(sizeof(JfgTrackTri) == 0x08, "JfgTrackTri must be 8 bytes");
+STATIC_ASSERT(sizeof(Wave4aPlayerJfgTrackTriV4) == 0x08, "JfgTrackTri must be 8 bytes");
 
 /* 16-byte track polygon group descriptor (sentinel entry follows last group). */
-typedef struct JfgTrackGroup {
+typedef struct Wave4aPlayerJfgTrackGroup {
     u8 reserved_00[0x08];
     u16 tri_start;      /* 0x08 */
     u16 reserved_0A;    /* 0x0A */
     s32 flags;          /* 0x0C */
-} JfgTrackGroup;
+} Wave4aPlayerJfgTrackGroup;
 
-STATIC_ASSERT(sizeof(JfgTrackGroup) == 0x10, "JfgTrackGroup must be 16 bytes");
-STATIC_ASSERT(offsetof(JfgTrackGroup, tri_start) == 0x08, "JfgTrackGroup.tri_start offset mismatch");
-STATIC_ASSERT(offsetof(JfgTrackGroup, flags) == 0x0C, "JfgTrackGroup.flags offset mismatch");
+STATIC_ASSERT(sizeof(Wave4aPlayerJfgTrackGroup) == 0x10, "JfgTrackGroup must be 16 bytes");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrackGroup, tri_start) == 0x08, "JfgTrackGroup.tri_start offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrackGroup, flags) == 0x0C, "JfgTrackGroup.flags offset mismatch");
 
 /* Dynamic lighting backing store allocated per track block at block->light_buf. */
 typedef struct JfgTrackLightBuf {
@@ -84,13 +84,13 @@ STATIC_ASSERT(offsetof(JfgTrackLightBuf, lit_mask_words) == 0x04, "JfgTrackLight
 #endif
 
 /* 72-byte (0x48) track block record stored in track->blocks. */
-typedef struct JfgTrackBlock {
-    JfgTrackVertex *vertices;   /* 0x00 */
+typedef struct Wave4aPlayerJfgTrackBlockV3 {
+    Wave4aPlayerJfgTrackVertexV4 *vertices;   /* 0x00 */
     u8 reserved_04[0x08];       /* 0x04..0x0B */
-    JfgTrackGroup *groups;      /* 0x0C */
+    Wave4aPlayerJfgTrackGroup *groups;      /* 0x0C */
     u32 *tri_xz_masks;          /* 0x10 */
     u8 *tri_y_masks;            /* 0x14 */
-    JfgTrackTri *tris;          /* 0x18 */
+    Wave4aPlayerJfgTrackTriV4 *tris;          /* 0x18 */
     u8 reserved_1C[0x08];       /* 0x1C..0x23 */
     s16 vtx_count;              /* 0x24 */
     s16 tri_count;              /* 0x26 */
@@ -100,24 +100,24 @@ typedef struct JfgTrackBlock {
     u8 reserved_33;             /* 0x33 */
     JfgTrackLightBuf *light_buf; /* 0x34 */
     u8 reserved_38[0x10];       /* 0x38..0x47 */
-} JfgTrackBlock;
+} Wave4aPlayerJfgTrackBlockV3;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgTrackBlock, groups) == 0x0C, "JfgTrackBlock.groups offset mismatch");
-STATIC_ASSERT(offsetof(JfgTrackBlock, tri_xz_masks) == 0x10, "JfgTrackBlock.tri_xz_masks offset mismatch");
-STATIC_ASSERT(offsetof(JfgTrackBlock, tri_y_masks) == 0x14, "JfgTrackBlock.tri_y_masks offset mismatch");
-STATIC_ASSERT(offsetof(JfgTrackBlock, tris) == 0x18, "JfgTrackBlock.tris offset mismatch");
-STATIC_ASSERT(offsetof(JfgTrackBlock, vtx_count) == 0x24, "JfgTrackBlock.vtx_count offset mismatch");
-STATIC_ASSERT(offsetof(JfgTrackBlock, group_count) == 0x28, "JfgTrackBlock.group_count offset mismatch");
-STATIC_ASSERT(offsetof(JfgTrackBlock, lit_flags) == 0x32, "JfgTrackBlock.lit_flags offset mismatch");
-STATIC_ASSERT(offsetof(JfgTrackBlock, light_buf) == 0x34, "JfgTrackBlock.light_buf offset mismatch");
-STATIC_ASSERT(sizeof(JfgTrackBlock) == 0x48, "JfgTrackBlock must be 72 bytes");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrackBlockV3, groups) == 0x0C, "JfgTrackBlock.groups offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrackBlockV3, tri_xz_masks) == 0x10, "JfgTrackBlock.tri_xz_masks offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrackBlockV3, tri_y_masks) == 0x14, "JfgTrackBlock.tri_y_masks offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrackBlockV3, tris) == 0x18, "JfgTrackBlock.tris offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrackBlockV3, vtx_count) == 0x24, "JfgTrackBlock.vtx_count offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrackBlockV3, group_count) == 0x28, "JfgTrackBlock.group_count offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrackBlockV3, lit_flags) == 0x32, "JfgTrackBlock.lit_flags offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrackBlockV3, light_buf) == 0x34, "JfgTrackBlock.light_buf offset mismatch");
+STATIC_ASSERT(sizeof(Wave4aPlayerJfgTrackBlockV3) == 0x48, "JfgTrackBlock must be 72 bytes");
 #endif
 
 /* Loaded level track geometry header pointed to by global `track`. */
 typedef struct JfgTrackHeader {
     OpaquePtr textures;             /* 0x00 */
-    JfgTrackBlock *blocks;          /* 0x04 */
+    Wave4aPlayerJfgTrackBlockV3 *blocks;          /* 0x04 */
     JfgTrackBounds16 *block_bounds; /* 0x08 */
     u8 reserved_0C[0x0E];           /* 0x0C..0x19 */
     s16 block_count;                /* 0x1A */
@@ -176,12 +176,12 @@ static inline u16 *trackGetPolylistTris(void) {
 }
 
 /* Polylist entry tagging: N64 clears bit 31 on block pointers so (> 0) distinguishes them from KSEG0 tri pointers. */
-static inline BytePtr trackEncodePolylistBlock(JfgTrackBlock *block) {
+static inline BytePtr trackEncodePolylistBlock(Wave4aPlayerJfgTrackBlockV3 *block) {
     uintptr_t addr = (uintptr_t)block;
     return (BytePtr)(addr & 0x7FFFFFFFU);
 }
 
-static inline BytePtr trackEncodePolylistTri(JfgTrackTri *tri) {
+static inline BytePtr trackEncodePolylistTri(Wave4aPlayerJfgTrackTriV4 *tri) {
     OpaquePtr raw = tri;
     return raw;
 }

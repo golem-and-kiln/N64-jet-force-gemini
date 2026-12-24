@@ -71,7 +71,7 @@ typedef struct JfgBridgeJointRef {
 STATIC_ASSERT(sizeof(JfgBridgeJointRef) == 0x04, "JfgBridgeJointRef must be 4 bytes");
 
 /* Model definition header referenced by model_inst->def (+0x00). */
-typedef struct JfgBridgeModelDef {
+typedef struct Wave5ModsSmallJfgBridgeModelDef {
     u8 reserved_00[0x12];               /* 0x00..0x11 */
     s16 num_vertices;                   /* 0x12 */
     u8 reserved_14[0x08];               /* 0x14..0x1B */
@@ -80,18 +80,18 @@ typedef struct JfgBridgeModelDef {
     u8 num_joints;                      /* 0x2D */
     u8 reserved_2E[0x02];               /* 0x2E..0x2F */
     JfgBridgeJointRef *joints;          /* 0x30 */
-} JfgBridgeModelDef;
+} Wave5ModsSmallJfgBridgeModelDef;
 
-STATIC_ASSERT(offsetof(JfgBridgeModelDef, num_vertices) == 0x12, "JfgBridgeModelDef.num_vertices offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgBridgeModelDef, num_vertices) == 0x12, "JfgBridgeModelDef.num_vertices offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgBridgeModelDef, base_vertices) == 0x1C, "JfgBridgeModelDef.base_vertices offset mismatch");
-STATIC_ASSERT(offsetof(JfgBridgeModelDef, num_joints) == 0x2D, "JfgBridgeModelDef.num_joints offset mismatch");
-STATIC_ASSERT(offsetof(JfgBridgeModelDef, joints) == 0x30, "JfgBridgeModelDef.joints offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgBridgeModelDef, base_vertices) == 0x1C, "JfgBridgeModelDef.base_vertices offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgBridgeModelDef, num_joints) == 0x2D, "JfgBridgeModelDef.num_joints offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgBridgeModelDef, joints) == 0x30, "JfgBridgeModelDef.joints offset mismatch");
 #endif
 
 /* Per-instance bridge model slot referenced by obj->model_slots[slot_idx]. */
-typedef struct JfgBridgeModelInst {
-    JfgBridgeModelDef *def;             /* 0x00 */
+typedef struct Wave5ModsSmallJfgBridgeModelInst {
+    Wave5ModsSmallJfgBridgeModelDef *def;             /* 0x00 */
     JfgBridgeVertex10 *active_verts;    /* 0x04 */
     u8 reserved_08[0x03];               /* 0x08..0x0A */
     s8 vtx_buf_idx;                     /* 0x0B */
@@ -103,16 +103,16 @@ typedef struct JfgBridgeModelInst {
     s16 reserved_90;                    /* 0x90 */
     s16 max_x;                          /* 0x92 */
     s16 max_y;                          /* 0x94 */
-} JfgBridgeModelInst;
+} Wave5ModsSmallJfgBridgeModelInst;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgBridgeModelInst, active_verts) == 0x04, "JfgBridgeModelInst.active_verts offset mismatch");
-STATIC_ASSERT(offsetof(JfgBridgeModelInst, vtx_buf_idx) == 0x0B, "JfgBridgeModelInst.vtx_buf_idx offset mismatch");
-STATIC_ASSERT(offsetof(JfgBridgeModelInst, col_data) == 0x0C, "JfgBridgeModelInst.col_data offset mismatch");
-STATIC_ASSERT(offsetof(JfgBridgeModelInst, vtx_bufs) == 0x18, "JfgBridgeModelInst.vtx_bufs offset mismatch");
-STATIC_ASSERT(offsetof(JfgBridgeModelInst, min_y) == 0x8E, "JfgBridgeModelInst.min_y offset mismatch");
-STATIC_ASSERT(offsetof(JfgBridgeModelInst, max_x) == 0x92, "JfgBridgeModelInst.max_x offset mismatch");
-STATIC_ASSERT(offsetof(JfgBridgeModelInst, max_y) == 0x94, "JfgBridgeModelInst.max_y offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgBridgeModelInst, active_verts) == 0x04, "JfgBridgeModelInst.active_verts offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgBridgeModelInst, vtx_buf_idx) == 0x0B, "JfgBridgeModelInst.vtx_buf_idx offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgBridgeModelInst, col_data) == 0x0C, "JfgBridgeModelInst.col_data offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgBridgeModelInst, vtx_bufs) == 0x18, "JfgBridgeModelInst.vtx_bufs offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgBridgeModelInst, min_y) == 0x8E, "JfgBridgeModelInst.min_y offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgBridgeModelInst, max_x) == 0x92, "JfgBridgeModelInst.max_x offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgBridgeModelInst, max_y) == 0x94, "JfgBridgeModelInst.max_y offset mismatch");
 #endif
 
 /* 40-byte simulation node for each bridge segment joint. */
@@ -249,7 +249,7 @@ typedef struct JfgBridgeObject {
     JfgBridgeHitState *hit_state;       /* 0x5C */
     u8 reserved_60[0x08];               /* 0x60..0x67 */
     JfgBridgeState *bridge_state;       /* 0x68 */
-    JfgBridgeModelInst **model_slots;   /* 0x6C */
+    Wave5ModsSmallJfgBridgeModelInst **model_slots;   /* 0x6C */
 } JfgBridgeObject;
 
 STATIC_ASSERT(offsetof(JfgBridgeObject, scale) == 0x08, "JfgBridgeObject.scale offset mismatch");

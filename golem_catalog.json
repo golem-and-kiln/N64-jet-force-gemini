@@ -14,5 +14,7 @@
   "libretroSystem": "Nintendo_-_Nintendo_64",
   "libretroName": "Jet Force Gemini (USA)",
   "wikipediaSlug": "Jet_Force_Gemini",
-  "steamGridDbGameId": 12854
+  "steamGridDbGameId": 12854,
+  "isPlayable": false,
+  "isFinished": false
 }

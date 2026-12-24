@@ -30,7 +30,7 @@ static void hoovertankUpdateCone(
 
 static void hoovertankUpdateVelocityAndTilt(
     JfgHooverObj *tank,
-    JfgHooverTankState *state,
+    Wave5ModsSmallJfgHooverTankState *state,
     s32 delta_frames
 ) {
     f32 delta_f = (f32)delta_frames;
@@ -121,7 +121,7 @@ static void hoovertankUpdateVelocityAndTilt(
 
 static void hoovertankStepGroundCollision(
     JfgHooverObj *tank,
-    JfgHooverTankState *state,
+    Wave5ModsSmallJfgHooverTankState *state,
     Vec3f *prev_pos,
     f32 delta_f
 ) {
@@ -175,7 +175,7 @@ static void hoovertankStepGroundCollision(
 
 static f32 hoovertankVacuumGems(
     JfgHooverObj *tank,
-    JfgHooverTankState *state,
+    Wave5ModsSmallJfgHooverTankState *state,
     s32 delta_frames
 ) {
     s32 obj_idx = 0;
@@ -258,7 +258,7 @@ static f32 hoovertankVacuumGems(
 }
 
 static void hoovertankUpdateDayfactorAndTakeoff(
-    JfgHooverTankState *state,
+    Wave5ModsSmallJfgHooverTankState *state,
     s32 delta_frames
 ) {
     if (state->takeoff_timer == 0) {
@@ -307,7 +307,7 @@ static void hoovertankUpdateDayfactorAndTakeoff(
 
 static void hoovertankUpdateThrusterAndAudio(
     JfgHooverObj *tank,
-    JfgHooverTankState *state,
+    Wave5ModsSmallJfgHooverTankState *state,
     s32 delta_frames
 ) {
     s32 thruster_target;
@@ -377,7 +377,7 @@ static void hoovertankUpdateThrusterAndAudio(
 
 void hoovertankControl(OpaquePtr tank_raw, s32 delta_frames) {
     JfgHooverObj *tank = tank_raw;
-    JfgHooverTankState *state = tank->state_ptr;
+    Wave5ModsSmallJfgHooverTankState *state = tank->state_ptr;
     OpaquePtr hit_players[JFG_HOOVERTANK_MAX_HIT_PLAYERS];
     Vec3f prev_pos;
     Vec3f local_intake;

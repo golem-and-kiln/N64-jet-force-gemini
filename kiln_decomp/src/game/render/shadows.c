@@ -11,7 +11,7 @@ OpaquePtr render_helper_36(OpaquePtr owner_raw, OpaquePtr emitter_raw, s16 overr
     u32 list_type = (u32)(part_type->type_and_subtype >> 4);
     s16 tex_id = override_tex_id;
     JfgPartEmitterDef *emitter_def;
-    JfgParticle *particle;
+    Wave3bMenuRenderJfgParticle *particle;
     f32 scale_x;
     f32 scale_y;
     u32 color_jitter_flags;
@@ -273,12 +273,12 @@ OpaquePtr render_helper_36(OpaquePtr owner_raw, OpaquePtr emitter_raw, s16 overr
 }
 
 OpaquePtr render_helper_37(s16 list_idx, s32 search_mode) {
-    JfgParticleList *plist;
+    Wave3bMenuRenderJfgParticleListV2 *plist;
     s32 word_idx = 0;
     s32 bit_idx;
     u32 word_val;
     s32 slot_idx;
-    JfgParticle *particle;
+    Wave3bMenuRenderJfgParticle *particle;
 
     if (list_idx >= JFG_PART_LIST_MAX_TYPES) {
         return NULL;

@@ -92,7 +92,7 @@ STATIC_ASSERT(offsetof(JfgShardPiece, local_y) == 0x1E, "JfgShardPiece.local_y o
 STATIC_ASSERT(offsetof(JfgShardPiece, local_z) == 0x24, "JfgShardPiece.local_z offset mismatch");
 
 /* Shard cluster instance state stored at obj->cluster_state (offset 0x68). */
-typedef struct JfgShardClusterState {
+typedef struct Wave5ModsSmallJfgShardClusterState {
     JfgShardPiece *pieces;      /* 0x00 */
     JfgShardVtx *vtx_buf;       /* 0x04 */
     JfgShardTri *tris;          /* 0x08 */
@@ -103,14 +103,14 @@ typedef struct JfgShardClusterState {
     s16 fade_delay;             /* 0x1A */
     s32 reserved_1C;            /* 0x1C */
     Vec3f center;               /* 0x20..0x2B */
-} JfgShardClusterState;
+} Wave5ModsSmallJfgShardClusterState;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgShardClusterState, source_obj) == 0x10, "JfgShardClusterState.source_obj offset mismatch");
-STATIC_ASSERT(offsetof(JfgShardClusterState, floor_y_fp) == 0x14, "JfgShardClusterState.floor_y_fp offset mismatch");
-STATIC_ASSERT(offsetof(JfgShardClusterState, shard_count) == 0x18, "JfgShardClusterState.shard_count offset mismatch");
-STATIC_ASSERT(offsetof(JfgShardClusterState, fade_delay) == 0x1A, "JfgShardClusterState.fade_delay offset mismatch");
-STATIC_ASSERT(offsetof(JfgShardClusterState, center) == 0x20, "JfgShardClusterState.center offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgShardClusterState, source_obj) == 0x10, "JfgShardClusterState.source_obj offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgShardClusterState, floor_y_fp) == 0x14, "JfgShardClusterState.floor_y_fp offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgShardClusterState, shard_count) == 0x18, "JfgShardClusterState.shard_count offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgShardClusterState, fade_delay) == 0x1A, "JfgShardClusterState.fade_delay offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgShardClusterState, center) == 0x20, "JfgShardClusterState.center offset mismatch");
 #endif
 
 /* Texture descriptor header referenced by JfgShardTexSlot. */
@@ -165,7 +165,7 @@ STATIC_ASSERT(offsetof(JfgShardModelPart, tex_anim_shift) == 0x0B, "JfgShardMode
 STATIC_ASSERT(offsetof(JfgShardModelPart, flags) == 0x0C, "JfgShardModelPart.flags offset mismatch");
 
 /* Model definition slice accessed by shardclusterdestroy_step_1. */
-typedef struct JfgShardModel {
+typedef struct Wave5ModsSmallJfgShardModel {
     u8 reserved_00[0x11];       /* 0x00..0x10 */
     u8 has_tex_anim;            /* 0x11 */
     u8 reserved_12[0x04];       /* 0x12..0x15 */
@@ -175,11 +175,11 @@ typedef struct JfgShardModel {
     JfgShardTri *tris;          /* 0x20 */
     JfgShardModelPart *parts;   /* 0x24 */
     JfgShardTexAnim *tex_anims; /* 0x28 */
-} JfgShardModel;
+} Wave5ModsSmallJfgShardModel;
 
 /* Model instance slice accessed by shardclusterdestroy_step_1. */
 typedef struct JfgShardModelInst {
-    JfgShardModel *model;       /* 0x00 */
+    Wave5ModsSmallJfgShardModel *model;       /* 0x00 */
     JfgShardVtx *vertices;      /* 0x04 */
     u8 reserved_08[0x03];       /* 0x08..0x0A */
     s8 active_mtx_bank;         /* 0x0B */
@@ -193,7 +193,7 @@ typedef struct JfgShardObj {
     u8 alpha;                   /* 0x39 */
     s8 mesh_idx;                /* 0x3A */
     u8 reserved_3B[0x2D];       /* 0x3B..0x67 */
-    JfgShardClusterState *cluster_state; /* 0x68 */
+    Wave5ModsSmallJfgShardClusterState *cluster_state; /* 0x68 */
     JfgShardModelInst **model_insts;     /* 0x6C */
 } JfgShardObj;
 

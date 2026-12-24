@@ -69,7 +69,7 @@ void objObjectsTick(OpaquePtr delta_frames_raw) {
         if ((obj_type != JFG_OBJ_TYPE_SKIP_30) &&
             (obj_type != JFG_OBJ_TYPE_DEFER_9) &&
             (obj_type != JFG_OBJ_TYPE_DEFER_37)) {
-            JfgObjHitState *hit_state = obj->hit_state;
+            Wave4bObjectsJfgObjHitState *hit_state = obj->hit_state;
             JfgObjDefHeader *def_header = obj->def_header;
             JfgObjAnimTexCtrl *anim_tex_ctrl = obj->anim_tex_ctrl;
             JfgObjSpriteAnimEntry *sprite_anims = obj->sprite_anims;

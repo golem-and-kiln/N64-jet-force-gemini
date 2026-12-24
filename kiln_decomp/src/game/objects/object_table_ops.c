@@ -78,7 +78,7 @@ void objLoadObjList(s32 list_id, s32 slot_idx) {
 
 void objSetupPlayers(s32 start_entrance) {
     OpaquePtr level_raw = levelGetLevel();
-    JfgLevelHeader *level = level_raw;
+    Wave4bObjectsJfgLevelHeader *level = level_raw;
     BytePtr game_bytes;
     s32 num_players;
     OpaquePtr spawn_anchor_obj = NULL;
@@ -106,7 +106,7 @@ void objSetupPlayers(s32 start_entrance) {
     for (player_i = 0; player_i < num_players; player_i++) {
         u8 char_flags = mainGetPlayerCharacter(player_i);
         OpaquePtr game_char_raw = mainGetGameCharacter(player_i, char_flags);
-        JfgGameCharData *game_char = game_char_raw;
+        Wave4bObjectsJfgGameCharData *game_char = game_char_raw;
         u32 armor_tier;
         const s16 *char_table;
         s32 char_slot;
@@ -150,7 +150,7 @@ void objSetupPlayers(s32 start_entrance) {
 
     for (obj_i = 0; obj_i < gEngineStateVar_73; obj_i++) {
         OpaquePtr obj_raw = ObjList[obj_i];
-        JfgTableObject *obj = obj_raw;
+        Wave4bObjectsJfgTableObject *obj = obj_raw;
 
         if ((obj->obj_type == JFG_PLAYER_SPAWN_OBJ_TYPE) &&
             (start_entrance == obj->spawn_entrance) &&
@@ -167,7 +167,7 @@ void objSetupPlayers(s32 start_entrance) {
 
     for (obj_i = 0; obj_i < gEngineStateVar_73; obj_i++) {
         OpaquePtr obj_raw = ObjList[obj_i];
-        JfgTableObject *obj = obj_raw;
+        Wave4bObjectsJfgTableObject *obj = obj_raw;
 
         if (obj->obj_type == JFG_PLAYER_ANCHOR_OBJ_TYPE) {
             JfgRomDefEntry *romdef = obj->romdef;
@@ -190,7 +190,7 @@ void objSetupPlayers(s32 start_entrance) {
     for (player_i = 0; player_i < num_players; player_i++) {
         OpaquePtr setup_raw = &player_setups[player_i];
         OpaquePtr player_raw = objSetupObject(setup_raw, 1);
-        JfgTableObject *player_obj = player_raw;
+        Wave4bObjectsJfgTableObject *player_obj = player_raw;
 
         playerlist[player_i] = player_raw;
         if (player_obj != NULL) {
@@ -202,7 +202,7 @@ void objSetupPlayers(s32 start_entrance) {
                     JfgFloydSetupDesc floyd_desc;
                     OpaquePtr floyd_desc_raw = &floyd_desc;
                     OpaquePtr floyd_raw;
-                    JfgTableObject *floyd_obj;
+                    Wave4bObjectsJfgTableObject *floyd_obj;
 
                     floyd_desc.type_id = JFG_PLAYER_FLOYD_OBJ_TYPE;
                     floyd_desc.entry_size = JFG_PLAYER_FLOYD_DESC_SIZE;
@@ -230,7 +230,7 @@ void objSetupPlayers(s32 start_entrance) {
 
     for (obj_i = 0; obj_i < gEngineStateVar_73; obj_i++) {
         OpaquePtr obj_raw = ObjList[obj_i];
-        JfgTableObject *obj = obj_raw;
+        Wave4bObjectsJfgTableObject *obj = obj_raw;
 
         if (obj->obj_type == JFG_PLAYER_AUX_SCAN_OBJ_TYPE) {
             s32 *saved_temp_buf = objTempBuf;
@@ -301,7 +301,7 @@ void objDeleteRomDef(BytePtr romdef) {
 
     for (i = 0; i < gEngineStateVar_73; i++) {
         OpaquePtr obj_raw = ObjList[i];
-        JfgTableObject *obj = obj_raw;
+        Wave4bObjectsJfgTableObject *obj = obj_raw;
 
         if (obj != NULL) {
             OpaquePtr def_raw = obj->romdef;

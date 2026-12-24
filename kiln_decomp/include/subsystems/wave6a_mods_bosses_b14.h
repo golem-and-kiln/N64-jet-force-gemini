@@ -369,12 +369,12 @@ STATIC_ASSERT(offsetof(JfgMonolithBoneSource, mats_80) == 0x80, "JfgMonolithBone
 STATIC_ASSERT(offsetof(JfgMonolithBoneSource, active_buf_12B) == 0x12B, "JfgMonolithBoneSource.active_buf_12B offset mismatch");
 
 /* Track raycast intersection output block. */
-typedef struct JfgTrackHitResult {
+typedef struct Wave6aModsBossesJfgTrackHitResult {
     s32 hit_flags;              /* 0x00 */
     Vec3f pos;                  /* 0x04..0x0F */
-} JfgTrackHitResult;
+} Wave6aModsBossesJfgTrackHitResult;
 
-STATIC_ASSERT(offsetof(JfgTrackHitResult, pos) == 0x04, "JfgTrackHitResult.pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgTrackHitResult, pos) == 0x04, "JfgTrackHitResult.pos offset mismatch");
 
 /* Maggot bomb state and explosion setup descriptor. */
 typedef struct JfgMaggotBombState {
@@ -455,7 +455,7 @@ typedef struct JfgWaterBossInnerState {
 STATIC_ASSERT(offsetof(JfgWaterBossInnerState, yaw_byte_1B) == 0x1B, "JfgWaterBossInnerState.yaw_byte_1B offset mismatch");
 
 /* Generic boss object layout matching JfgObject offsets. */
-typedef struct JfgBossActorObj {
+typedef struct Wave6aModsBossesJfgBossActorObj {
     s16 rot_x;                  /* 0x00 */
     s16 rot_y;                  /* 0x02 */
     s16 rot_z;                  /* 0x04 */
@@ -491,31 +491,31 @@ typedef struct JfgBossActorObj {
     u8 *flag_ptr_7C;            /* 0x7C */
     u8 reserved_80[0x04];       /* 0x80..0x83 */
     s32 runtime_flags;          /* 0x84 */
-} JfgBossActorObj;
+} Wave6aModsBossesJfgBossActorObj;
 
-STATIC_ASSERT(offsetof(JfgBossActorObj, pos) == 0x0C, "JfgBossActorObj.pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgBossActorObj, vel_x) == 0x1C, "JfgBossActorObj.vel_x offset mismatch");
-STATIC_ASSERT(offsetof(JfgBossActorObj, block_id_2E) == 0x2E, "JfgBossActorObj.block_id_2E offset mismatch");
-STATIC_ASSERT(offsetof(JfgBossActorObj, radius_34) == 0x34, "JfgBossActorObj.radius_34 offset mismatch");
-STATIC_ASSERT(offsetof(JfgBossActorObj, owner_id) == 0x3A, "JfgBossActorObj.owner_id offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgBossActorObj, pos) == 0x0C, "JfgBossActorObj.pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgBossActorObj, vel_x) == 0x1C, "JfgBossActorObj.vel_x offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgBossActorObj, block_id_2E) == 0x2E, "JfgBossActorObj.block_id_2E offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgBossActorObj, radius_34) == 0x34, "JfgBossActorObj.radius_34 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgBossActorObj, owner_id) == 0x3A, "JfgBossActorObj.owner_id offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgBossActorObj, sub_data) == 0x3C, "JfgBossActorObj.sub_data offset mismatch");
-STATIC_ASSERT(offsetof(JfgBossActorObj, def_40) == 0x40, "JfgBossActorObj.def_40 offset mismatch");
-STATIC_ASSERT(offsetof(JfgBossActorObj, obj_type) == 0x48, "JfgBossActorObj.obj_type offset mismatch");
-STATIC_ASSERT(offsetof(JfgBossActorObj, mesh_ptr) == 0x4C, "JfgBossActorObj.mesh_ptr offset mismatch");
-STATIC_ASSERT(offsetof(JfgBossActorObj, bone_src_5C) == 0x5C, "JfgBossActorObj.bone_src_5C offset mismatch");
-STATIC_ASSERT(offsetof(JfgBossActorObj, state) == 0x68, "JfgBossActorObj.state offset mismatch");
-STATIC_ASSERT(offsetof(JfgBossActorObj, child_list_6C) == 0x6C, "JfgBossActorObj.child_list_6C offset mismatch");
-STATIC_ASSERT(offsetof(JfgBossActorObj, trail_74) == 0x74, "JfgBossActorObj.trail_74 offset mismatch");
-STATIC_ASSERT(offsetof(JfgBossActorObj, flag_ptr_7C) == 0x7C, "JfgBossActorObj.flag_ptr_7C offset mismatch");
-STATIC_ASSERT(offsetof(JfgBossActorObj, runtime_flags) == 0x84, "JfgBossActorObj.runtime_flags offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgBossActorObj, sub_data) == 0x3C, "JfgBossActorObj.sub_data offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgBossActorObj, def_40) == 0x40, "JfgBossActorObj.def_40 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgBossActorObj, obj_type) == 0x48, "JfgBossActorObj.obj_type offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgBossActorObj, mesh_ptr) == 0x4C, "JfgBossActorObj.mesh_ptr offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgBossActorObj, bone_src_5C) == 0x5C, "JfgBossActorObj.bone_src_5C offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgBossActorObj, state) == 0x68, "JfgBossActorObj.state offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgBossActorObj, child_list_6C) == 0x6C, "JfgBossActorObj.child_list_6C offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgBossActorObj, trail_74) == 0x74, "JfgBossActorObj.trail_74 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgBossActorObj, flag_ptr_7C) == 0x7C, "JfgBossActorObj.flag_ptr_7C offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgBossActorObj, runtime_flags) == 0x84, "JfgBossActorObj.runtime_flags offset mismatch");
 #endif
 
 typedef struct JfgSlugBossState {
     u8 reserved_00[0x5A];       /* 0x00..0x59 */
     u16 flags_5A;               /* 0x5A */
     u8 reserved_5C[0x08];       /* 0x5C..0x63 */
-    JfgBossActorObj *target_64; /* 0x64 */
+    Wave6aModsBossesJfgBossActorObj *target_64; /* 0x64 */
     u8 reserved_68[0x40];       /* 0x68..0xA7 */
     JfgSlugMoveState *move_A8;  /* 0xA8 */
 } JfgSlugBossState;
@@ -528,7 +528,7 @@ STATIC_ASSERT(offsetof(JfgSlugBossState, move_A8) == 0xA8, "JfgSlugBossState.mov
 
 typedef struct JfgWaterBossState {
     u8 reserved_00[0x24];          /* 0x00..0x23 */
-    JfgBossActorObj *inner_obj_24; /* 0x24 */
+    Wave6aModsBossesJfgBossActorObj *inner_obj_24; /* 0x24 */
 } JfgWaterBossState;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
@@ -564,15 +564,15 @@ static inline s32 jfgBossOpaqueWord(OpaquePtr ptr) {
     return (s32)(intptr_t)ptr;
 }
 
-static inline s32 jfgBossObjWord(JfgBossActorObj *obj) {
+static inline s32 jfgBossObjWord(Wave6aModsBossesJfgBossActorObj *obj) {
     return (s32)(intptr_t)obj;
 }
 
-static inline f32 *jfgBossObjAsF32(JfgBossActorObj *obj) {
+static inline f32 *jfgBossObjAsF32(Wave6aModsBossesJfgBossActorObj *obj) {
     return (f32 *)(void *)obj;
 }
 
-static inline s16 *jfgBossObjAngles(JfgBossActorObj *obj) {
+static inline s16 *jfgBossObjAngles(Wave6aModsBossesJfgBossActorObj *obj) {
     return &obj->rot_x;
 }
 
@@ -592,12 +592,12 @@ static inline s32 *jfgBossWordToS32Ptr(s32 raw_word) {
     return (s32 *)(uintptr_t)(u32)raw_word;
 }
 
-static inline JfgBossActorObj *jfgBossObjFromWord(s32 raw_word) {
-    return (JfgBossActorObj *)(uintptr_t)(u32)raw_word;
+static inline Wave6aModsBossesJfgBossActorObj *jfgBossObjFromWord(s32 raw_word) {
+    return (Wave6aModsBossesJfgBossActorObj *)(uintptr_t)(u32)raw_word;
 }
 
-static inline JfgBossActorObj *jfgBossObjFromS32Ptr(s32 *raw_ptr) {
-    return (JfgBossActorObj *)(void *)raw_ptr;
+static inline Wave6aModsBossesJfgBossActorObj *jfgBossObjFromS32Ptr(s32 *raw_ptr) {
+    return (Wave6aModsBossesJfgBossActorObj *)(void *)raw_ptr;
 }
 
 static inline s32 jfgBossSpriteWord(JfgBossSpriteDef *spr) {
@@ -611,7 +611,7 @@ static inline void jfgBossEmitGfx(BytePtr *dl_cursor, u32 word0, u32 word1) {
     *dl_cursor += sizeof(JfgGfxCommand);
 }
 
-static inline void jfgBossBuildScaleRpyXyzMtx(const JfgBossActorObj *obj, Mtx44 *out_mtx) {
+static inline void jfgBossBuildScaleRpyXyzMtx(const Wave6aModsBossesJfgBossActorObj *obj, Mtx44 *out_mtx) {
     f32 sin_r = Sinf((u32)(s32)obj->rot_x);
     f32 cos_r = Cosf((s32)obj->rot_x);
     f32 sin_p = Sinf((u32)(s32)obj->rot_y);

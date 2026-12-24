@@ -166,8 +166,8 @@ typedef struct JfgSeqOscState {
     f32 neg_depth_cents;
 } JfgSeqOscState;
 
-typedef struct JfgSeqVoiceState {
-    struct JfgSeqVoiceState *next;
+typedef struct Wave2MemAiJfgSeqVoiceState {
+    struct Wave2MemAiJfgSeqVoiceState *next;
     JfgSeqAlVoice voice;
     JfgSeqSound *sound;
     s32 env_end_time;
@@ -183,9 +183,9 @@ typedef struct JfgSeqVoiceState {
     u8 flags;
     OpaquePtr trem_osc;
     JfgSeqOscState *vib_osc;
-} JfgSeqVoiceState;
+} Wave2MemAiJfgSeqVoiceState;
 
-typedef struct JfgSeqChanState {
+typedef struct Wave2MemAiJfgSeqChanState {
     JfgSeqInstrument *instrument;
     s16 bend_range;
     u8 reserved_06;
@@ -222,7 +222,7 @@ typedef struct JfgSeqChanState {
     u8 osc_param;
     u8 bank_select;
     u8 reserved_33;
-} JfgSeqChanState;
+} Wave2MemAiJfgSeqChanState;
 
 typedef struct JfgSeqMidiMsg {
     OpaquePtr reserved_00;
@@ -262,17 +262,17 @@ typedef union JfgSeqEventMsg {
     JfgSeqEnvMsg env;
 } JfgSeqEventMsg;
 
-typedef struct JfgSeqEvent {
+typedef struct Wave2MemAiJfgSeqEvent {
     s16 type;
     u16 reserved_02;
     JfgSeqEventMsg msg;
-} JfgSeqEvent;
+} Wave2MemAiJfgSeqEvent;
 
 typedef struct JfgSeqEventListItem {
     struct JfgSeqEventListItem *next;
     struct JfgSeqEventListItem *prev;
     s32 delta;
-    JfgSeqEvent evt;
+    Wave2MemAiJfgSeqEvent evt;
 } JfgSeqEventListItem;
 
 typedef struct JfgSeqEventQueue {
@@ -310,10 +310,10 @@ typedef struct JfgCSeqPlayer {
     u8 reserved_35[0x13];
     JfgSeqEventQueue evtq;
     u8 reserved_5C[0x08];
-    JfgSeqChanState *chan_state;
-    JfgSeqVoiceState *voice_head;
-    JfgSeqVoiceState *voice_tail;
-    JfgSeqVoiceState *voice_free;
+    Wave2MemAiJfgSeqChanState *chan_state;
+    Wave2MemAiJfgSeqVoiceState *voice_head;
+    Wave2MemAiJfgSeqVoiceState *voice_tail;
+    Wave2MemAiJfgSeqVoiceState *voice_free;
     JfgCSeqOscStartFn osc_start;
     u8 reserved_78[0x08];
     f32 reverb_send;
@@ -353,7 +353,7 @@ static inline void cseqSetChanNoteEndTime(u8 chan, s32 delay) {
     table[chan] = delay;
 }
 
-static inline void cseqPostEvent(JfgSeqEventQueue *evtq, JfgSeqEvent *evt, s32 delta) {
+static inline void cseqPostEvent(JfgSeqEventQueue *evtq, Wave2MemAiJfgSeqEvent *evt, s32 delta) {
     /* TODO: game_api.h types n_alEvtqPostEvent arg 0 as s32 and arg 1 as s16 *. */
     OpaquePtr evt_raw = evt;
     n_alEvtqPostEvent((s32)(intptr_t)evtq, evt_raw, delta);
@@ -365,12 +365,12 @@ static inline JfgSeqSound *cseqLookupSoundQuick(JfgCSeqPlayer *seqp, u8 key, u8 
     return raw;
 }
 
-static inline JfgSeqVoiceState *cseqMapVoice(JfgCSeqPlayer *seqp, u8 key, u8 vel, u8 chan) {
+static inline Wave2MemAiJfgSeqVoiceState *cseqMapVoice(JfgCSeqPlayer *seqp, u8 key, u8 vel, u8 chan) {
     OpaquePtr raw = __n_mapVoice(seqp, (s32)key, (s32)vel, (s32)chan);
     return raw;
 }
 
-static inline JfgSeqVoiceState *cseqLookupVoice(JfgCSeqPlayer *seqp, u8 key, u8 chan) {
+static inline Wave2MemAiJfgSeqVoiceState *cseqLookupVoice(JfgCSeqPlayer *seqp, u8 key, u8 chan) {
     return __n_lookupVoice(seqp, (s32)key, (s32)chan);
 }
 

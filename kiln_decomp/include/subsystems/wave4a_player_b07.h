@@ -39,39 +39,39 @@ typedef struct JfgTrackBox16 {
 STATIC_ASSERT(sizeof(JfgTrackBox16) == 0x0C, "JfgTrackBox16 must be 12 bytes");
 
 /* 10-byte track vertex record. */
-typedef struct JfgTrackVertex {
+typedef struct Wave4aPlayerJfgTrackVertexV2 {
     s16 x;
     s16 y;
     s16 z;
     u8 color[4];
-} JfgTrackVertex;
+} Wave4aPlayerJfgTrackVertexV2;
 
-STATIC_ASSERT(sizeof(JfgTrackVertex) == 0x0A, "JfgTrackVertex must be 10 bytes");
+STATIC_ASSERT(sizeof(Wave4aPlayerJfgTrackVertexV2) == 0x0A, "JfgTrackVertex must be 10 bytes");
 
 /* 16-byte track triangle record holding 3 batch-relative vertex indices. */
-typedef struct JfgTrackTri {
+typedef struct Wave4aPlayerJfgTrackTriV2 {
     u8 flags_00;
     u8 vtx_indices[3];
     u8 pad_04[0x0C];
-} JfgTrackTri;
+} Wave4aPlayerJfgTrackTriV2;
 
-STATIC_ASSERT(sizeof(JfgTrackTri) == 0x10, "JfgTrackTri must be 16 bytes");
-STATIC_ASSERT(offsetof(JfgTrackTri, vtx_indices) == 0x01, "JfgTrackTri.vtx_indices offset mismatch");
+STATIC_ASSERT(sizeof(Wave4aPlayerJfgTrackTriV2) == 0x10, "JfgTrackTri must be 16 bytes");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrackTriV2, vtx_indices) == 0x01, "JfgTrackTri.vtx_indices offset mismatch");
 
 /* 16-byte track batch header; tri_end is batches[i + 1].tri_start (+0x18 from batch i). */
-typedef struct JfgTrackBatch {
+typedef struct Wave4aPlayerJfgTrackBatch {
     u8 surface_idx;
     u8 pad_01[5];
     s16 vtx_start;
     s16 tri_start;
     u16 pad_0A;
     s32 flags;
-} JfgTrackBatch;
+} Wave4aPlayerJfgTrackBatch;
 
-STATIC_ASSERT(sizeof(JfgTrackBatch) == 0x10, "JfgTrackBatch must be 16 bytes");
-STATIC_ASSERT(offsetof(JfgTrackBatch, vtx_start) == 0x06, "JfgTrackBatch.vtx_start offset mismatch");
-STATIC_ASSERT(offsetof(JfgTrackBatch, tri_start) == 0x08, "JfgTrackBatch.tri_start offset mismatch");
-STATIC_ASSERT(offsetof(JfgTrackBatch, flags) == 0x0C, "JfgTrackBatch.flags offset mismatch");
+STATIC_ASSERT(sizeof(Wave4aPlayerJfgTrackBatch) == 0x10, "JfgTrackBatch must be 16 bytes");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrackBatch, vtx_start) == 0x06, "JfgTrackBatch.vtx_start offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrackBatch, tri_start) == 0x08, "JfgTrackBatch.tri_start offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrackBatch, flags) == 0x0C, "JfgTrackBatch.flags offset mismatch");
 
 /* 8-byte triangle face plane and edge-plane index table entry. */
 typedef struct JfgTrackTriPlanes {
@@ -91,11 +91,11 @@ STATIC_ASSERT(sizeof(JfgTrackSurfaceEntry) == 0x08, "JfgTrackSurfaceEntry must b
 STATIC_ASSERT(offsetof(JfgTrackSurfaceEntry, attr_07) == 0x07, "JfgTrackSurfaceEntry.attr_07 offset mismatch");
 
 /* 0x48-byte track block geometry and spatial acceleration tables. */
-typedef struct JfgTrackBlock {
-    JfgTrackVertex *vertices;
-    JfgTrackTri *tris;
+typedef struct Wave4aPlayerJfgTrackBlockV2 {
+    Wave4aPlayerJfgTrackVertexV2 *vertices;
+    Wave4aPlayerJfgTrackTriV2 *tris;
     u32 pad_08;
-    JfgTrackBatch *batches;
+    Wave4aPlayerJfgTrackBatch *batches;
     s32 *tri_xz_masks;
     u8 *tri_y_masks;
     JfgTrackTriPlanes *tri_planes;
@@ -104,33 +104,33 @@ typedef struct JfgTrackBlock {
     u32 pad_24;
     s16 num_batches;
     u8 pad_2A[0x1E];
-} JfgTrackBlock;
+} Wave4aPlayerJfgTrackBlockV2;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgTrackBlock, tris) == 0x04, "JfgTrackBlock.tris offset mismatch");
-STATIC_ASSERT(offsetof(JfgTrackBlock, batches) == 0x0C, "JfgTrackBlock.batches offset mismatch");
-STATIC_ASSERT(offsetof(JfgTrackBlock, tri_xz_masks) == 0x10, "JfgTrackBlock.tri_xz_masks offset mismatch");
-STATIC_ASSERT(offsetof(JfgTrackBlock, tri_y_masks) == 0x14, "JfgTrackBlock.tri_y_masks offset mismatch");
-STATIC_ASSERT(offsetof(JfgTrackBlock, tri_planes) == 0x18, "JfgTrackBlock.tri_planes offset mismatch");
-STATIC_ASSERT(offsetof(JfgTrackBlock, planes) == 0x1C, "JfgTrackBlock.planes offset mismatch");
-STATIC_ASSERT(offsetof(JfgTrackBlock, tri_flags) == 0x20, "JfgTrackBlock.tri_flags offset mismatch");
-STATIC_ASSERT(offsetof(JfgTrackBlock, num_batches) == 0x28, "JfgTrackBlock.num_batches offset mismatch");
-STATIC_ASSERT(sizeof(JfgTrackBlock) == 0x48, "JfgTrackBlock must be 72 bytes");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrackBlockV2, tris) == 0x04, "JfgTrackBlock.tris offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrackBlockV2, batches) == 0x0C, "JfgTrackBlock.batches offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrackBlockV2, tri_xz_masks) == 0x10, "JfgTrackBlock.tri_xz_masks offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrackBlockV2, tri_y_masks) == 0x14, "JfgTrackBlock.tri_y_masks offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrackBlockV2, tri_planes) == 0x18, "JfgTrackBlock.tri_planes offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrackBlockV2, planes) == 0x1C, "JfgTrackBlock.planes offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrackBlockV2, tri_flags) == 0x20, "JfgTrackBlock.tri_flags offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrackBlockV2, num_batches) == 0x28, "JfgTrackBlock.num_batches offset mismatch");
+STATIC_ASSERT(sizeof(Wave4aPlayerJfgTrackBlockV2) == 0x48, "JfgTrackBlock must be 72 bytes");
 #endif
 
 /* Root track header referenced by global `track`. */
-typedef struct JfgTrack {
+typedef struct Wave4aPlayerJfgTrack {
     JfgTrackSurfaceEntry *surfaces;
-    JfgTrackBlock *blocks;
+    Wave4aPlayerJfgTrackBlockV2 *blocks;
     JfgTrackBox16 *block_bounds;
     u8 pad_0C[0x0E];
     s16 num_blocks;
-} JfgTrack;
+} Wave4aPlayerJfgTrack;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgTrack, blocks) == 0x04, "JfgTrack.blocks offset mismatch");
-STATIC_ASSERT(offsetof(JfgTrack, block_bounds) == 0x08, "JfgTrack.block_bounds offset mismatch");
-STATIC_ASSERT(offsetof(JfgTrack, num_blocks) == 0x1A, "JfgTrack.num_blocks offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrack, blocks) == 0x04, "JfgTrack.blocks offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrack, block_bounds) == 0x08, "JfgTrack.block_bounds offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrack, num_blocks) == 0x1A, "JfgTrack.num_blocks offset mismatch");
 #endif
 
 /* 32-byte ledge edge query/output record used by trackGetLedgeCrossed and trackGetAdjacentLedge. */
@@ -167,7 +167,7 @@ STATIC_ASSERT(offsetof(JfgTrackRayHit, surface_flags) == 0x24, "JfgTrackRayHit.s
 STATIC_ASSERT(offsetof(JfgTrackRayHit, surface_attr) == 0x28, "JfgTrackRayHit.surface_attr offset mismatch");
 
 /* Zero-cast ABI adapters for track globals and game_api.h placeholder types. */
-static inline JfgTrack *trackGetGlobalTrack(void) {
+static inline Wave4aPlayerJfgTrack *trackGetGlobalTrack(void) {
     OpaquePtr raw = track;
     return raw;
 }
@@ -187,9 +187,9 @@ static inline const s16 *trackGetPolylistTris(void) {
     return raw;
 }
 
-static inline const JfgTrackBlock *trackDecodePolylistBlock(s32 entry_word) {
+static inline const Wave4aPlayerJfgTrackBlockV2 *trackDecodePolylistBlock(s32 entry_word) {
     u32 block_addr = ((u32)entry_word) | JFG_TRACK_KSEG0_BIT;
-    return (const JfgTrackBlock *)(uintptr_t)block_addr;
+    return (const Wave4aPlayerJfgTrackBlockV2 *)(uintptr_t)block_addr;
 }
 
 static inline s32 trackPlaneToWord(const Vec4f *plane) {
@@ -214,9 +214,9 @@ static inline u8 trackGetYCompareMask(const JfgTrackBox16 *bounds, s16 min_y, s1
 static inline s32 trackMathXZInTri(
     s32 x,
     s32 z,
-    const JfgTrackVertex *v0,
-    const JfgTrackVertex *v1,
-    const JfgTrackVertex *v2
+    const Wave4aPlayerJfgTrackVertexV2 *v0,
+    const Wave4aPlayerJfgTrackVertexV2 *v1,
+    const Wave4aPlayerJfgTrackVertexV2 *v2
 ) {
     return mathXZInTri(x, z, (OpaquePtr)(uintptr_t)v0, (OpaquePtr)(uintptr_t)v1, (OpaquePtr)(uintptr_t)v2);
 }

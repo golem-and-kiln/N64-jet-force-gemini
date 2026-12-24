@@ -14,8 +14,8 @@ s32 trackNearestIntersection(
     const Vec3f *ray_start = ray_start_raw;
     const Vec3f *ray_end = ray_end_raw;
     JfgTrackRayHit *out_hit = out_hit_raw;
-    JfgTrack *cur_track = trackGetGlobalTrack();
-    JfgTrackBlock *cand_blocks[JFG_TRACK_MAX_CANDIDATES];
+    Wave4aPlayerJfgTrack *cur_track = trackGetGlobalTrack();
+    Wave4aPlayerJfgTrackBlockV2 *cand_blocks[JFG_TRACK_MAX_CANDIDATES];
     u32 cand_xz_masks[JFG_TRACK_MAX_CANDIDATES];
     u8 cand_y_masks[JFG_TRACK_MAX_CANDIDATES];
     f32 cand_t[JFG_TRACK_MAX_CANDIDATES];
@@ -93,7 +93,7 @@ s32 trackNearestIntersection(
 
             for (j = cand_count; (j > 0) && (cand_t[j] < cand_t[j - 1]); j--) {
                 f32 swap_t = cand_t[j];
-                JfgTrackBlock *swap_block = cand_blocks[j];
+                Wave4aPlayerJfgTrackBlockV2 *swap_block = cand_blocks[j];
                 u32 swap_xz = cand_xz_masks[j];
                 u8 swap_y = cand_y_masks[j];
 
@@ -121,14 +121,14 @@ s32 trackNearestIntersection(
     eff_filter_flags = (s32)((u32)filter_flags | JFG_TRACK_RAY_FILTER_MASK);
 
     for (cand_idx = 0; (cand_idx < cand_count) && (hit_found == 0); cand_idx++) {
-        const JfgTrackBlock *block = cand_blocks[cand_idx];
+        const Wave4aPlayerJfgTrackBlockV2 *block = cand_blocks[cand_idx];
         u32 cand_xz = cand_xz_masks[cand_idx];
         u8 cand_y = cand_y_masks[cand_idx];
         const Vec4f *planes = block->planes;
         s32 batch_idx;
 
         for (batch_idx = 0; batch_idx < block->num_batches; batch_idx++) {
-            const JfgTrackBatch *batch = &block->batches[batch_idx];
+            const Wave4aPlayerJfgTrackBatch *batch = &block->batches[batch_idx];
             s32 batch_flags = batch->flags;
             s16 tri_start = batch->tri_start;
             s16 tri_end = block->batches[batch_idx + 1].tri_start;

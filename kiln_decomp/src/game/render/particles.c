@@ -5,7 +5,7 @@
 #include "subsystems/wave3b_menu_render_b12.h"
 
 void render_helper_25(BytePtr *dl_ptr, s32 mtx_ptr, s32 vtx_ptr, OpaquePtr particle_list_raw) {
-    JfgParticleList *particle_list = particle_list_raw;
+    Wave3bMenuRenderJfgParticleList *particle_list = particle_list_raw;
     JfgParticle *particles;
     s32 i;
 
@@ -99,7 +99,7 @@ void render_helper_25(BytePtr *dl_ptr, s32 mtx_ptr, s32 vtx_ptr, OpaquePtr parti
 }
 
 void render_helper_26(BytePtr *dl_ptr, s32 mtx_ptr, s32 vtx_ptr, OpaquePtr particle_list_raw) {
-    JfgParticleList *particle_list = particle_list_raw;
+    Wave3bMenuRenderJfgParticleList *particle_list = particle_list_raw;
     JfgParticle *particles;
     s32 i;
 

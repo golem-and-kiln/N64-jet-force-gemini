@@ -309,7 +309,7 @@ STATIC_ASSERT(offsetof(JfgSpinlightInitParams, lod_param) == 0x0A, "JfgSpinlight
 STATIC_ASSERT(offsetof(JfgSpinlightInitParams, spin_mode) == 0x18, "JfgSpinlightInitParams.spin_mode mismatch");
 STATIC_ASSERT(offsetof(JfgSpinlightInitParams, spin_period) == 0x1A, "JfgSpinlightInitParams.spin_period mismatch");
 
-typedef struct JfgSpinlightState {
+typedef struct Wave8ModsObjectsJfgSpinlightState {
     OpaquePtr obj_light;        /* 0x00 */
     s32 *cam_light;             /* 0x04 */
     u8 spin_mode;               /* 0x08 */
@@ -318,29 +318,29 @@ typedef struct JfgSpinlightState {
     s8 base_rot_z;              /* 0x0B */
     s16 timer;                  /* 0x0C */
     s16 spin_period;            /* 0x0E */
-} JfgSpinlightState;
+} Wave8ModsObjectsJfgSpinlightState;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgSpinlightState, cam_light) == 0x04, "JfgSpinlightState.cam_light mismatch");
-STATIC_ASSERT(offsetof(JfgSpinlightState, spin_mode) == 0x08, "JfgSpinlightState.spin_mode mismatch");
-STATIC_ASSERT(offsetof(JfgSpinlightState, timer) == 0x0C, "JfgSpinlightState.timer mismatch");
-STATIC_ASSERT(offsetof(JfgSpinlightState, spin_period) == 0x0E, "JfgSpinlightState.spin_period mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgSpinlightState, cam_light) == 0x04, "JfgSpinlightState.cam_light mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgSpinlightState, spin_mode) == 0x08, "JfgSpinlightState.spin_mode mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgSpinlightState, timer) == 0x0C, "JfgSpinlightState.timer mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgSpinlightState, spin_period) == 0x0E, "JfgSpinlightState.spin_period mismatch");
 #endif
 
-typedef struct JfgSpinlightObj {
+typedef struct Wave8ModsObjectsJfgSpinlightObj {
     JfgTransform xfm;           /* 0x00..0x17 */
     u8 reserved_18[0x22];       /* 0x18..0x39 */
     u8 lod_idx;                 /* 0x3A */
     u8 reserved_3B[0x05];       /* 0x3B..0x3F */
     JfgShirukenModelDef *model_def; /* 0x40 */
     u8 reserved_44[0x24];       /* 0x44..0x67 */
-    JfgSpinlightState *state;   /* 0x68 */
-} JfgSpinlightObj;
+    Wave8ModsObjectsJfgSpinlightState *state;   /* 0x68 */
+} Wave8ModsObjectsJfgSpinlightObj;
 
-STATIC_ASSERT(offsetof(JfgSpinlightObj, lod_idx) == 0x3A, "JfgSpinlightObj.lod_idx mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgSpinlightObj, lod_idx) == 0x3A, "JfgSpinlightObj.lod_idx mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgSpinlightObj, model_def) == 0x40, "JfgSpinlightObj.model_def mismatch");
-STATIC_ASSERT(offsetof(JfgSpinlightObj, state) == 0x68, "JfgSpinlightObj.state mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgSpinlightObj, model_def) == 0x40, "JfgSpinlightObj.model_def mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgSpinlightObj, state) == 0x68, "JfgSpinlightObj.state mismatch");
 #endif
 
 typedef struct JfgSpinlightObjLightDesc {
@@ -821,7 +821,7 @@ static inline void jfgShirukenBridgeMoveWith(JfgShirukenCtrlObj *obj, JfgShiruke
     );
 }
 
-static inline f32 *jfgSpinlightObjAsF32Ptr(JfgSpinlightObj *obj) {
+static inline f32 *jfgSpinlightObjAsF32Ptr(Wave8ModsObjectsJfgSpinlightObj *obj) {
     void *raw = obj;
     return raw;
 }

@@ -8,7 +8,7 @@ void mizarHitCallBack(OpaquePtr obj_raw, OpaquePtr hit_raw, OpaquePtr part_raw) 
     JfgMizarObj *mizar_obj = obj_raw;
     JfgMizarHitInfo *hit_info = hit_raw;
     JfgMizarHitRecord *hit_part = part_raw;
-    JfgMizarState *mizar_state = mizar_obj->state;
+    Wave6aModsBossesJfgMizarState *mizar_state = mizar_obj->state;
 
     if (hit_part->def->active_flag <= 0) {
         return;

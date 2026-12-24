@@ -4,7 +4,7 @@
 #include "game_api.h"
 #include "subsystems/wave7_mods_ai_b09.h"
 
-static void jfgPopulatePatrolNodeLinks(JfgPatrolNode *node, const u8 *level_items, s32 data_size) {
+static void jfgPopulatePatrolNodeLinks(Wave7ModsAiJfgPatrolNode *node, const u8 *level_items, s32 data_size) {
     s32 link_count = 0;
     s32 offset = 0;
 
@@ -45,7 +45,7 @@ static void jfgPopulatePatrolNodeLinks(JfgPatrolNode *node, const u8 *level_item
     }
 }
 
-static void jfgAssignPatrolRegionGroups(JfgPatrolNode *nodes, s32 node_count) {
+static void jfgAssignPatrolRegionGroups(Wave7ModsAiJfgPatrolNode *nodes, s32 node_count) {
     u8 group_id = 1;
 
     while (1) {
@@ -93,7 +93,7 @@ void PerformNodeCommand(s16 *out_cmd_param, OpaquePtr cmd_node_raw) {
     JfgSquadBaddyState *baddy_state = jfgGetCurrentBaddyState();
     JfgNodeCommand *cmd = cmd_node_raw;
     JfgObject *leader_obj = baddy_state->leader_obj;
-    JfgSquadMemberState *leader_state = leader_obj->state_ptr;
+    Wave7ModsAiJfgSquadMemberState *leader_state = leader_obj->state_ptr;
 
     switch (cmd->cmd_type) {
         case JFG_NODE_CMD_SET_BEHAVIOUR: {
@@ -119,7 +119,7 @@ void PerformNodeCommand(s16 *out_cmd_param, OpaquePtr cmd_node_raw) {
             break;
         case JFG_NODE_CMD_DISBAND: {
             JfgObject *curr_obj = leader_obj;
-            JfgSquadMemberState *curr_state = leader_state;
+            Wave7ModsAiJfgSquadMemberState *curr_state = leader_state;
             s32 i = 0;
 
             for (i = 0; i < (s32)baddy_state->squad_count; i++) {
@@ -146,8 +146,8 @@ void PerformNodeCommand(s16 *out_cmd_param, OpaquePtr cmd_node_raw) {
 
 s32 EnsureValidNode(void) {
     JfgSquadBaddyState *baddy_state = jfgGetCurrentBaddyState();
-    JfgPatrolNode *nodes = jfgGetPatrolNodes();
-    JfgPatrolNode *node = NULL;
+    Wave7ModsAiJfgPatrolNode *nodes = jfgGetPatrolNodes();
+    Wave7ModsAiJfgPatrolNode *node = NULL;
 
     if ((baddy_state->patrol_node_pair & 0xFF) != 0) {
         return 1;
@@ -172,7 +172,7 @@ s32 EnsureValidNode(void) {
 
 s32 PatrolPathsInit(OpaquePtr level_items_raw, s32 data_size) {
     const u8 *level_items = level_items_raw;
-    JfgPatrolNode *nodes = NULL;
+    Wave7ModsAiJfgPatrolNode *nodes = NULL;
     s32 offset = 0;
 
     MaxPatrolNodes = 1;
@@ -186,7 +186,7 @@ s32 PatrolPathsInit(OpaquePtr level_items_raw, s32 data_size) {
     }
 
     if (MaxPatrolNodes >= 2) {
-        PatrolNodes = mmAlloc(MaxPatrolNodes * (s32)sizeof(JfgPatrolNode), JFG_PATROL_ALLOC_TAG);
+        PatrolNodes = mmAlloc(MaxPatrolNodes * (s32)sizeof(Wave7ModsAiJfgPatrolNode), JFG_PATROL_ALLOC_TAG);
     } else {
         MaxPatrolNodes = 0;
         PatrolNodes = NULL;
@@ -203,7 +203,7 @@ s32 PatrolPathsInit(OpaquePtr level_items_raw, s32 data_size) {
 
         if (hdr->type == JFG_PATROL_ITEM_TYPE_NODE) {
             const JfgLevelPatrolNodeDef *node_def = jfgLevelPatrolNodeAt(level_items + offset);
-            JfgPatrolNode *node = &nodes[node_def->node_id];
+            Wave7ModsAiJfgPatrolNode *node = &nodes[node_def->node_id];
             u8 flags_hi = (u8)((u8)(node_def->flags_15 << JFG_PATROL_NODE_HI_SHIFT) & JFG_PATROL_NODE_HI_MASK);
             s32 tag_idx = 0;
 

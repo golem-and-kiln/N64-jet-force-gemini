@@ -9,7 +9,7 @@ void trackbeamInit(OpaquePtr obj_raw, OpaquePtr def_raw) {
     JfgTrackbeamState *state = obj->base.state_ptr;
     JfgTrackbeamBeamSetup beam_setup = {0};
     OpaquePtr beam_obj_raw;
-    JfgRenderObject *beam_obj;
+    Wave5ModsSmallJfgRenderObject *beam_obj;
 
     beam_setup.type_id = JFG_OBJ_TYPE_SHRINKBEAM_CHILD;
     beam_setup.size_flags_hi = JFG_TRACKBEAM_CHILD_SIZE_HI;
@@ -56,7 +56,7 @@ void trackbeamInit(OpaquePtr obj_raw, OpaquePtr def_raw) {
 void trackbeamControl(OpaquePtr obj_raw, s32 delta_time) {
     JfgTrackbeamObj *obj = obj_raw;
     JfgTrackbeamState *state = obj->base.state_ptr;
-    JfgRenderObject *beam_obj = state->beam_obj;
+    Wave5ModsSmallJfgRenderObject *beam_obj = state->beam_obj;
     JfgShrinkbeamState *beam_state = beam_obj->state_ptr;
 
     (void)delta_time;
@@ -80,14 +80,14 @@ void trackbeamControl(OpaquePtr obj_raw, s32 delta_time) {
 
 void shrinkbeamSoundUpdate(void) {
     f32 min_dist_sq = gMod028_shrinkbeamsoundupdate_data_16;
-    JfgRenderObject *closest_beam = NULL;
+    Wave5ModsSmallJfgRenderObject *closest_beam = NULL;
     s32 num_cams;
     OpaquePtr cam_list_raw;
     JfgShrinkbeamCamEntry *cams;
     s32 obj_start = 0;
     s32 obj_end = 0;
     OpaquePtr obj_list_raw;
-    JfgRenderObject **obj_list;
+    Wave5ModsSmallJfgRenderObject **obj_list;
     s32 cam_idx;
 
     if (levelGetNumber() == JFG_SHRINKBEAM_SKIP_LEVEL) {
@@ -104,7 +104,7 @@ void shrinkbeamSoundUpdate(void) {
         s32 obj_idx;
 
         for (obj_idx = obj_start; obj_idx < obj_end; obj_idx++) {
-            JfgRenderObject *obj = obj_list[obj_idx];
+            Wave5ModsSmallJfgRenderObject *obj = obj_list[obj_idx];
 
             if (obj->obj_type == JFG_OBJ_TYPE_SHRINKBEAM) {
                 JfgShrinkbeamState *beam_state = obj->state_ptr;
@@ -269,7 +269,7 @@ OpaquePtr objInitExplosions(void) {
 }
 
 void windowfxInit(OpaquePtr obj_raw, OpaquePtr def_raw, s32 reload_flag) {
-    JfgRenderObject *obj = obj_raw;
+    Wave5ModsSmallJfgRenderObject *obj = obj_raw;
     const JfgWindowfxDef *def = def_raw;
     JfgWindowfxState *state = obj->state_ptr;
 
@@ -308,7 +308,7 @@ void windowfxInit(OpaquePtr obj_raw, OpaquePtr def_raw, s32 reload_flag) {
 }
 
 void windowfxControl(OpaquePtr obj_raw, s32 delta_time) {
-    JfgRenderObject *obj = obj_raw;
+    Wave5ModsSmallJfgRenderObject *obj = obj_raw;
     JfgWindowfxState *state = obj->state_ptr;
 
     (void)delta_time;
@@ -320,7 +320,7 @@ void windowfxControl(OpaquePtr obj_raw, s32 delta_time) {
 
         obj->flags_06 |= JFG_WINDOWFX_FLAG_HIDDEN;
         if ((path != NULL) && ((path->flags_16 & JFG_WINDOWFX_PATH_ACTIVE) != 0U)) {
-            JfgRenderObject *target = path->target_obj;
+            Wave5ModsSmallJfgRenderObject *target = path->target_obj;
 
             if (target != NULL) {
                 obj->rot_x = target->rot_x;

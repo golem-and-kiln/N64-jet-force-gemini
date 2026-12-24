@@ -4,7 +4,7 @@
 #include "subsystems/wave2_mem_ai_hud_aud_b04.h"
 
 void ai_helper_3(OpaquePtr trail_raw, f32 pos_x, f32 pos_y, f32 pos_z, s16 angle, s32 dt) {
-    JfgWakeTrail *trail = trail_raw;
+    Wave2MemAiJfgWakeTrail *trail = trail_raw;
     u8 head_idx = trail->head_idx;
     u8 node_count = trail->node_count;
     s32 is_new_segment = 0;
@@ -15,7 +15,7 @@ void ai_helper_3(OpaquePtr trail_raw, f32 pos_x, f32 pos_y, f32 pos_z, s16 angle
         s32 remaining = (s32)node_count - 1;
 
         while (1) {
-            JfgWakeNode *node = &trail->nodes[scan_idx];
+            Wave2MemAiJfgWakeNode *node = &trail->nodes[scan_idx];
 
             scan_idx++;
             if ((s32)scan_idx >= (s32)trail->max_nodes) {
@@ -59,7 +59,7 @@ void ai_helper_3(OpaquePtr trail_raw, f32 pos_x, f32 pos_y, f32 pos_z, s16 angle
     }
 
     if ((trail->intensity != 0) && ((s32)trail->node_count < (s32)trail->max_nodes)) {
-        JfgWakeNode *tail_node = &trail->nodes[trail->tail_idx];
+        Wave2MemAiJfgWakeNode *tail_node = &trail->nodes[trail->tail_idx];
         u8 alpha_flags = (u8)(trail->intensity >> 1);
 
         tail_node->lifetime = trail->node_lifetime;
@@ -88,7 +88,7 @@ void ai_helper_3(OpaquePtr trail_raw, f32 pos_x, f32 pos_y, f32 pos_z, s16 angle
     if (trail->node_count != 0U) {
         JfgWakeVertex *vtx_main = trail->vtx_main_bufs[buf_idx];
         JfgWakeVertex *vtx_center = trail->vtx_center_bufs[buf_idx];
-        JfgWakeTri *tris = trail->tri_bufs[buf_idx];
+        Wave2MemAiJfgWakeTri *tris = trail->tri_bufs[buf_idx];
         s16 tex_u_max = (s16)(((s32)trail->texture->width - 1) << 5);
         u8 cur_idx = trail->head_idx;
         s8 tri_vtx_idx = 0;
@@ -100,7 +100,7 @@ void ai_helper_3(OpaquePtr trail_raw, f32 pos_x, f32 pos_y, f32 pos_z, s16 angle
             f32 dt_f = (f32)dt;
 
             do {
-                JfgWakeNode *node = &trail->nodes[cur_idx];
+                Wave2MemAiJfgWakeNode *node = &trail->nodes[cur_idx];
                 f32 sin_offset;
                 f32 cos_offset;
                 s8 vtx_alpha;
@@ -211,7 +211,7 @@ void ai_helper_3(OpaquePtr trail_raw, f32 pos_x, f32 pos_y, f32 pos_z, s16 angle
 
 void wakeUpdateRipple(OpaquePtr obj_raw, s32 dt) {
     JfgObject *obj = obj_raw;
-    JfgWakeRipple *ripple = obj->state_ptr;
+    Wave2MemAiJfgWakeRipple *ripple = obj->state_ptr;
     s16 heading;
 
     if (ripple == NULL) {
@@ -269,7 +269,7 @@ void wakeUpdateRipple(OpaquePtr obj_raw, s32 dt) {
 }
 
 void ai_helper_4(OpaquePtr trail_raw, BytePtr *dl_cursor) {
-    JfgWakeTrail *trail = trail_raw;
+    Wave2MemAiJfgWakeTrail *trail = trail_raw;
     u32 env_byte;
     u32 env_rgba;
     s32 seg_idx;
@@ -290,11 +290,11 @@ void ai_helper_4(OpaquePtr trail_raw, BytePtr *dl_cursor) {
     fxEmitGfxCmd(dl_cursor, JFG_GFX_SETPRIMCOLOR, 0xFFFFFFFFU);
 
     for (seg_idx = 0; seg_idx < (s32)trail->segment_count; seg_idx++) {
-        JfgWakeSegment *seg = &trail->segments[seg_idx];
+        Wave2MemAiJfgWakeSegment *seg = &trail->segments[seg_idx];
         s16 rem_tris = seg->tri_count;
         JfgWakeVertex *vtx_main = seg->vtx_main;
         JfgWakeVertex *vtx_center = seg->vtx_center;
-        JfgWakeTri *tris = seg->tris;
+        Wave2MemAiJfgWakeTri *tris = seg->tris;
 
         while (rem_tris != 0) {
             s16 batch_tris = (rem_tris < (JFG_WAKE_MAX_VTX_CHUNK_TRIS + 1)) ? rem_tris : JFG_WAKE_MAX_VTX_CHUNK_TRIS;
@@ -330,7 +330,7 @@ void ai_helper_4(OpaquePtr trail_raw, BytePtr *dl_cursor) {
 }
 
 void wakeDrawRipple(OpaquePtr ripple_raw, BytePtr *dl_cursor) {
-    JfgWakeRipple *ripple = ripple_raw;
+    Wave2MemAiJfgWakeRipple *ripple = ripple_raw;
 
     if ((ripple == NULL) || (ripple->texture == NULL)) {
         return;

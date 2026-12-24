@@ -145,7 +145,7 @@ typedef enum JfgFireExplosionMode {
 } JfgFireExplosionMode;
 
 /* Core object header fields shared across render/effect modules in this batch. */
-typedef struct JfgRenderObject {
+typedef struct Wave5ModsSmallJfgRenderObject {
     s16 rot_x;                  /* 0x00 */
     s16 rot_y;                  /* 0x02 */
     s16 rot_z;                  /* 0x04 */
@@ -176,33 +176,33 @@ typedef struct JfgRenderObject {
     OpaquePtr state_ptr;        /* 0x68 */
     OpaquePtr link_6C;          /* 0x6C */
     u8 reserved_70[0x08];       /* 0x70..0x77 */
-    struct JfgRenderObject **shadow_slot; /* 0x78 */
+    struct Wave5ModsSmallJfgRenderObject **shadow_slot; /* 0x78 */
     u8 reserved_7C[0x08];       /* 0x7C..0x83 */
     s32 runtime_flags;          /* 0x84 */
-} JfgRenderObject;
+} Wave5ModsSmallJfgRenderObject;
 
-STATIC_ASSERT(offsetof(JfgRenderObject, flags_06) == 0x06, "JfgRenderObject.flags_06 offset mismatch");
-STATIC_ASSERT(offsetof(JfgRenderObject, scale) == 0x08, "JfgRenderObject.scale offset mismatch");
-STATIC_ASSERT(offsetof(JfgRenderObject, pos) == 0x0C, "JfgRenderObject.pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgRenderObject, vel_y) == 0x20, "JfgRenderObject.vel_y offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgRenderObject, flags_06) == 0x06, "JfgRenderObject.flags_06 offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgRenderObject, scale) == 0x08, "JfgRenderObject.scale offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgRenderObject, pos) == 0x0C, "JfgRenderObject.pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgRenderObject, vel_y) == 0x20, "JfgRenderObject.vel_y offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgRenderObject, anim_frame) == 0x28, "JfgRenderObject.anim_frame offset mismatch");
-STATIC_ASSERT(offsetof(JfgRenderObject, param_2E) == 0x2E, "JfgRenderObject.param_2E offset mismatch");
-STATIC_ASSERT(offsetof(JfgRenderObject, model_idx) == 0x3A, "JfgRenderObject.model_idx offset mismatch");
-STATIC_ASSERT(offsetof(JfgRenderObject, shadow_alpha_3B) == 0x3B, "JfgRenderObject.shadow_alpha_3B offset mismatch");
-STATIC_ASSERT(offsetof(JfgRenderObject, timer_3C) == 0x3C, "JfgRenderObject.timer_3C offset mismatch");
-STATIC_ASSERT(offsetof(JfgRenderObject, base_scale_ptr) == 0x40, "JfgRenderObject.base_scale_ptr offset mismatch");
-STATIC_ASSERT(offsetof(JfgRenderObject, obj_type) == 0x48, "JfgRenderObject.obj_type offset mismatch");
-STATIC_ASSERT(offsetof(JfgRenderObject, state_ptr) == 0x68, "JfgRenderObject.state_ptr offset mismatch");
-STATIC_ASSERT(offsetof(JfgRenderObject, link_6C) == 0x6C, "JfgRenderObject.link_6C offset mismatch");
-STATIC_ASSERT(offsetof(JfgRenderObject, shadow_slot) == 0x78, "JfgRenderObject.shadow_slot offset mismatch");
-STATIC_ASSERT(offsetof(JfgRenderObject, runtime_flags) == 0x84, "JfgRenderObject.runtime_flags offset mismatch");
-STATIC_ASSERT(sizeof(JfgRenderObject) == 0x88, "JfgRenderObject must be 136 bytes");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgRenderObject, anim_frame) == 0x28, "JfgRenderObject.anim_frame offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgRenderObject, param_2E) == 0x2E, "JfgRenderObject.param_2E offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgRenderObject, model_idx) == 0x3A, "JfgRenderObject.model_idx offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgRenderObject, shadow_alpha_3B) == 0x3B, "JfgRenderObject.shadow_alpha_3B offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgRenderObject, timer_3C) == 0x3C, "JfgRenderObject.timer_3C offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgRenderObject, base_scale_ptr) == 0x40, "JfgRenderObject.base_scale_ptr offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgRenderObject, obj_type) == 0x48, "JfgRenderObject.obj_type offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgRenderObject, state_ptr) == 0x68, "JfgRenderObject.state_ptr offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgRenderObject, link_6C) == 0x6C, "JfgRenderObject.link_6C offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgRenderObject, shadow_slot) == 0x78, "JfgRenderObject.shadow_slot offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgRenderObject, runtime_flags) == 0x84, "JfgRenderObject.runtime_flags offset mismatch");
+STATIC_ASSERT(sizeof(Wave5ModsSmallJfgRenderObject) == 0x88, "JfgRenderObject must be 136 bytes");
 #endif
 
 /* Trackbeam object instance with inline beam length at +0x8C. */
 typedef struct JfgTrackbeamObj {
-    JfgRenderObject base;       /* 0x00..0x87 */
+    Wave5ModsSmallJfgRenderObject base;       /* 0x00..0x87 */
     s32 reserved_88;            /* 0x88 */
     s32 beam_length;            /* 0x8C */
 } JfgTrackbeamObj;
@@ -269,7 +269,7 @@ STATIC_ASSERT(offsetof(JfgTrackbeamBeamSetup, is_alt_type) == 0x2A, "JfgTrackbea
 
 /* Trackbeam object state block (obj->state_ptr). */
 typedef struct JfgTrackbeamState {
-    JfgRenderObject *beam_obj;  /* 0x00 */
+    Wave5ModsSmallJfgRenderObject *beam_obj;  /* 0x00 */
 } JfgTrackbeamState;
 
 /* Shrinkbeam state slice referenced by trackbeamControl and shrinkbeamSoundUpdate. */
@@ -394,7 +394,7 @@ typedef struct JfgWindowfxModelRef {
 /* Animpath entry referenced by windowfxControl. */
 typedef struct JfgWindowfxAnimPath {
     u8 reserved_00[0x08];       /* 0x00..0x07 */
-    JfgRenderObject *target_obj;/* 0x08 */
+    Wave5ModsSmallJfgRenderObject *target_obj;/* 0x08 */
     u8 reserved_0C[0x0A];       /* 0x0C..0x15 */
     u8 flags_16;                /* 0x16 */
 } JfgWindowfxAnimPath;
@@ -534,7 +534,7 @@ STATIC_ASSERT(sizeof(JfgSmokingFireLightDesc) == 0x18, "JfgSmokingFireLightDesc 
 
 /* Smoking fire object with inline light handle, timer, and alpha at +0x88..+0x8F. */
 typedef struct JfgSmokingFireObj {
-    JfgRenderObject base;       /* 0x00..0x87 */
+    Wave5ModsSmallJfgRenderObject base;       /* 0x00..0x87 */
     OpaquePtr obj_light;        /* 0x88 */
     s16 timer;                  /* 0x8C */
     s16 alpha;                  /* 0x8E */
@@ -548,7 +548,7 @@ STATIC_ASSERT(offsetof(JfgSmokingFireObj, alpha) == 0x8E, "JfgSmokingFireObj.alp
 
 /* Fire ring object with inline scale rate, timer, and alpha at +0x88..+0x8F. */
 typedef struct JfgFireRingObj {
-    JfgRenderObject base;       /* 0x00..0x87 */
+    Wave5ModsSmallJfgRenderObject base;       /* 0x00..0x87 */
     f32 scale_rate;             /* 0x88 */
     s16 timer;                  /* 0x8C */
     s16 alpha;                  /* 0x8E */
@@ -566,7 +566,7 @@ typedef struct JfgShardClusterDef {
     u8 part_min;                /* 0x0A */
     u8 part_max;                /* 0x0B */
     f32 param_0C;               /* 0x0C */
-    JfgRenderObject *src_obj;   /* 0x10 */
+    Wave5ModsSmallJfgRenderObject *src_obj;   /* 0x10 */
 } JfgShardClusterDef;
 
 STATIC_ASSERT(offsetof(JfgShardClusterDef, part_min) == 0x0A, "JfgShardClusterDef.part_min offset mismatch");
@@ -622,7 +622,7 @@ typedef struct JfgShardClusterState {
     OpaquePtr tris;             /* 0x04 */
     OpaquePtr verts;            /* 0x08 */
     s32 shard_count;            /* 0x0C */
-    JfgRenderObject *src_obj;   /* 0x10 */
+    Wave5ModsSmallJfgRenderObject *src_obj;   /* 0x10 */
     s32 param_14;               /* 0x14 */
     u16 total_tris;             /* 0x18 */
     s16 timer;                  /* 0x1A */

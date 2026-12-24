@@ -140,14 +140,14 @@ STATIC_ASSERT(sizeof(OpaquePtr) != 4 || offsetof(JfgPlayerControl, weapon_mode_5
 STATIC_ASSERT(sizeof(OpaquePtr) != 4 || offsetof(JfgPlayerControl, smooth_cam) == 0x574, "JfgPlayerControl.smooth_cam offset mismatch");
 
 /* Character weapon state returned by mainGetGameCharacter(). */
-typedef struct JfgCharWeaponState {
+typedef struct Wave3aCamLvlJfgCharWeaponState {
     u8 reserved_00[0x14];
     u16 weapon_ammo[16];
     u8 reserved_34[0x3C];
     u8 weapon_id;
-} JfgCharWeaponState;
-STATIC_ASSERT(offsetof(JfgCharWeaponState, weapon_ammo) == 0x14, "JfgCharWeaponState.weapon_ammo offset mismatch");
-STATIC_ASSERT(offsetof(JfgCharWeaponState, weapon_id) == 0x70, "JfgCharWeaponState.weapon_id offset mismatch");
+} Wave3aCamLvlJfgCharWeaponState;
+STATIC_ASSERT(offsetof(Wave3aCamLvlJfgCharWeaponState, weapon_ammo) == 0x14, "JfgCharWeaponState.weapon_ammo offset mismatch");
+STATIC_ASSERT(offsetof(Wave3aCamLvlJfgCharWeaponState, weapon_id) == 0x70, "JfgCharWeaponState.weapon_id offset mismatch");
 
 /* Weapon shot definition passed to level_helper_24. */
 typedef struct JfgWeaponShotDef {

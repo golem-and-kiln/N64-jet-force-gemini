@@ -187,7 +187,7 @@ STATIC_ASSERT(offsetof(JfgMineModelInst, mtx_bufs) == 0x10, "JfgMineModelInst.mt
 #endif
 
 /* Mine object private state block at obj->state (+0x68). */
-typedef struct JfgMineState {
+typedef struct Wave8ModsObjectsJfgMineState {
     u8 mine_type;               /* 0x00 */
     u8 mode;                    /* 0x01 */
     s8 beep_timer;              /* 0x02 */
@@ -206,26 +206,26 @@ typedef struct JfgMineState {
     s32 snd_handle;             /* 0xA8 */
     s8 snd_pending;             /* 0xAC */
     u8 reserved_AD[0x03];       /* 0xAD..0xAF */
-} JfgMineState;
+} Wave8ModsObjectsJfgMineState;
 
-STATIC_ASSERT(offsetof(JfgMineState, mine_type) == 0x00, "JfgMineState.mine_type mismatch");
-STATIC_ASSERT(offsetof(JfgMineState, mode) == 0x01, "JfgMineState.mode mismatch");
-STATIC_ASSERT(offsetof(JfgMineState, flight_timer) == 0x06, "JfgMineState.flight_timer mismatch");
-STATIC_ASSERT(offsetof(JfgMineState, rel_mtx) == 0x08, "JfgMineState.rel_mtx mismatch");
-STATIC_ASSERT(offsetof(JfgMineState, world_mtx) == 0x48, "JfgMineState.world_mtx mismatch");
-STATIC_ASSERT(offsetof(JfgMineState, hit_plane) == 0x88, "JfgMineState.hit_plane mismatch");
-STATIC_ASSERT(offsetof(JfgMineState, stuck_flag) == 0x98, "JfgMineState.stuck_flag mismatch");
-STATIC_ASSERT(offsetof(JfgMineState, damaged_flag) == 0x9A, "JfgMineState.damaged_flag mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgMineState, mine_type) == 0x00, "JfgMineState.mine_type mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgMineState, mode) == 0x01, "JfgMineState.mode mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgMineState, flight_timer) == 0x06, "JfgMineState.flight_timer mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgMineState, rel_mtx) == 0x08, "JfgMineState.rel_mtx mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgMineState, world_mtx) == 0x48, "JfgMineState.world_mtx mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgMineState, hit_plane) == 0x88, "JfgMineState.hit_plane mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgMineState, stuck_flag) == 0x98, "JfgMineState.stuck_flag mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgMineState, damaged_flag) == 0x9A, "JfgMineState.damaged_flag mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgMineState, owner_obj) == 0x9C, "JfgMineState.owner_obj mismatch");
-STATIC_ASSERT(offsetof(JfgMineState, blast_owner) == 0xA0, "JfgMineState.blast_owner mismatch");
-STATIC_ASSERT(offsetof(JfgMineState, attached_obj) == 0xA4, "JfgMineState.attached_obj mismatch");
-STATIC_ASSERT(offsetof(JfgMineState, snd_handle) == 0xA8, "JfgMineState.snd_handle mismatch");
-STATIC_ASSERT(offsetof(JfgMineState, snd_pending) == 0xAC, "JfgMineState.snd_pending mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgMineState, owner_obj) == 0x9C, "JfgMineState.owner_obj mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgMineState, blast_owner) == 0xA0, "JfgMineState.blast_owner mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgMineState, attached_obj) == 0xA4, "JfgMineState.attached_obj mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgMineState, snd_handle) == 0xA8, "JfgMineState.snd_handle mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgMineState, snd_pending) == 0xAC, "JfgMineState.snd_pending mismatch");
 #endif
 
 /* Mine world object layout passed to mineControl. */
-typedef struct JfgMineObj {
+typedef struct Wave8ModsObjectsJfgMineObj {
     JfgTransform xfm;           /* 0x00..0x17 */
     u8 reserved_18[0x04];       /* 0x18..0x1B */
     Vec3f vel;                  /* 0x1C..0x27 */
@@ -250,7 +250,7 @@ typedef struct JfgMineObj {
 #else
     u8 reserved_58[0x0C];
 #endif
-    JfgMineState *state;        /* 0x68 */
+    Wave8ModsObjectsJfgMineState *state;        /* 0x68 */
     JfgMineModelInst **model_insts; /* 0x6C */
 #if UINTPTR_MAX <= 0xFFFFFFFFU
     u8 reserved_70[0x14];       /* 0x70..0x83 */
@@ -260,20 +260,20 @@ typedef struct JfgMineObj {
     s32 part_trigger_flags;     /* 0x84 */
     s32 water_flag;             /* 0x88 */
     s32 fade_alpha;             /* 0x8C */
-} JfgMineObj;
+} Wave8ModsObjectsJfgMineObj;
 
-STATIC_ASSERT(offsetof(JfgMineObj, vel) == 0x1C, "JfgMineObj.vel mismatch");
-STATIC_ASSERT(offsetof(JfgMineObj, lod_idx) == 0x3A, "JfgMineObj.lod_idx mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgMineObj, vel) == 0x1C, "JfgMineObj.vel mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgMineObj, lod_idx) == 0x3A, "JfgMineObj.lod_idx mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgMineObj, parent_def) == 0x3C, "JfgMineObj.parent_def mismatch");
-STATIC_ASSERT(offsetof(JfgMineObj, obj_type) == 0x48, "JfgMineObj.obj_type mismatch");
-STATIC_ASSERT(offsetof(JfgMineObj, hitbox) == 0x4C, "JfgMineObj.hitbox mismatch");
-STATIC_ASSERT(offsetof(JfgMineObj, light_state) == 0x54, "JfgMineObj.light_state mismatch");
-STATIC_ASSERT(offsetof(JfgMineObj, state) == 0x68, "JfgMineObj.state mismatch");
-STATIC_ASSERT(offsetof(JfgMineObj, model_insts) == 0x6C, "JfgMineObj.model_insts mismatch");
-STATIC_ASSERT(offsetof(JfgMineObj, part_trigger_flags) == 0x84, "JfgMineObj.part_trigger_flags mismatch");
-STATIC_ASSERT(offsetof(JfgMineObj, water_flag) == 0x88, "JfgMineObj.water_flag mismatch");
-STATIC_ASSERT(offsetof(JfgMineObj, fade_alpha) == 0x8C, "JfgMineObj.fade_alpha mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgMineObj, parent_def) == 0x3C, "JfgMineObj.parent_def mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgMineObj, obj_type) == 0x48, "JfgMineObj.obj_type mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgMineObj, hitbox) == 0x4C, "JfgMineObj.hitbox mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgMineObj, light_state) == 0x54, "JfgMineObj.light_state mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgMineObj, state) == 0x68, "JfgMineObj.state mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgMineObj, model_insts) == 0x6C, "JfgMineObj.model_insts mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgMineObj, part_trigger_flags) == 0x84, "JfgMineObj.part_trigger_flags mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgMineObj, water_flag) == 0x88, "JfgMineObj.water_flag mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgMineObj, fade_alpha) == 0x8C, "JfgMineObj.fade_alpha mismatch");
 #endif
 
 /* 44-byte raycast intersection output populated by trackNearestIntersection. */
@@ -328,26 +328,26 @@ typedef struct JfgRobotTargetObj {
 STATIC_ASSERT(offsetof(JfgRobotTargetObj, state) == 0x68, "JfgRobotTargetObj.state mismatch");
 
 /* Player state slice used by robot collectables, checkpoints, and tokens. */
-typedef struct JfgRobotPlayerState {
+typedef struct Wave8ModsObjectsJfgRobotPlayerState {
     s8 player_idx;              /* 0x00 */
     s8 char_slot;               /* 0x01 */
     u8 reserved_02[0x10B];      /* 0x02..0x10C */
     u8 robot_active;            /* 0x10D */
     u8 reserved_10E[0x3FE];     /* 0x10E..0x50B */
     OpaquePtr partner_obj;      /* 0x50C */
-} JfgRobotPlayerState;
+} Wave8ModsObjectsJfgRobotPlayerState;
 
-STATIC_ASSERT(offsetof(JfgRobotPlayerState, player_idx) == 0x00, "JfgRobotPlayerState.player_idx mismatch");
-STATIC_ASSERT(offsetof(JfgRobotPlayerState, char_slot) == 0x01, "JfgRobotPlayerState.char_slot mismatch");
-STATIC_ASSERT(offsetof(JfgRobotPlayerState, robot_active) == 0x10D, "JfgRobotPlayerState.robot_active mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgRobotPlayerState, player_idx) == 0x00, "JfgRobotPlayerState.player_idx mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgRobotPlayerState, char_slot) == 0x01, "JfgRobotPlayerState.char_slot mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgRobotPlayerState, robot_active) == 0x10D, "JfgRobotPlayerState.robot_active mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgRobotPlayerState, partner_obj) == 0x50C, "JfgRobotPlayerState.partner_obj mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgRobotPlayerState, partner_obj) == 0x50C, "JfgRobotPlayerState.partner_obj mismatch");
 #endif
 
 typedef struct JfgRobotPlayerObj {
     JfgTransform xfm;           /* 0x00..0x17 */
     u8 reserved_18[0x50];       /* 0x18..0x67 */
-    JfgRobotPlayerState *state; /* 0x68 */
+    Wave8ModsObjectsJfgRobotPlayerState *state; /* 0x68 */
 } JfgRobotPlayerObj;
 
 STATIC_ASSERT(offsetof(JfgRobotPlayerObj, state) == 0x68, "JfgRobotPlayerObj.state mismatch");
@@ -567,12 +567,12 @@ static inline JfgMineAttachedObj *jfgMineAttachedFromWord(s32 word) {
     return (JfgMineAttachedObj *)(uintptr_t)(u32)word;
 }
 
-static inline JfgMineObj *jfgMineObjFromBytes(BytePtr raw) {
+static inline Wave8ModsObjectsJfgMineObj *jfgMineObjFromBytes(BytePtr raw) {
     void *ptr = raw;
     return ptr;
 }
 
-static inline JfgMineObj *jfgMineObjFromSetup(s32 *setup_res) {
+static inline Wave8ModsObjectsJfgMineObj *jfgMineObjFromSetup(s32 *setup_res) {
     void *ptr = setup_res;
     return ptr;
 }
@@ -601,7 +601,7 @@ static inline s32 *jfgMineMtxAsS32Ptr(Mtx44 *mtx) {
     return raw;
 }
 
-static inline void jfgMineBridgeMoveWith(JfgMineObj *obj, JfgMineAttachedObj *attached, f32 *local_xyz) {
+static inline void jfgMineBridgeMoveWith(Wave8ModsObjectsJfgMineObj *obj, JfgMineAttachedObj *attached, f32 *local_xyz) {
     /*
      * TODO: game_api.h types hitBridgeMoveWith args 0, 1, 3, 5, 6 as f32/BytePtr/s32
      * instead of typed pointers for object, input vec3, and output vec3.

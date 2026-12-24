@@ -107,22 +107,22 @@ STATIC_ASSERT(offsetof(JfgPlayerShadowInfo, active_shadows) == 0x0F, "JfgPlayerS
 STATIC_ASSERT(offsetof(JfgPlayerShadowInfo, batch_indices) == 0x10, "JfgPlayerShadowInfo.batch_indices offset mismatch");
 
 /* 8-byte 2D XZ shadow quad corner. */
-typedef struct JfgShadowVert2D {
+typedef struct Wave4aPlayerJfgShadowVert2D {
     f32 x;
     f32 z;
-} JfgShadowVert2D;
+} Wave4aPlayerJfgShadowVert2D;
 
-STATIC_ASSERT(sizeof(JfgShadowVert2D) == 0x08, "JfgShadowVert2D must be 8 bytes");
+STATIC_ASSERT(sizeof(Wave4aPlayerJfgShadowVert2D) == 0x08, "JfgShadowVert2D must be 8 bytes");
 
 /* 16-byte plane equation (a*x + b*y + c*z + d = 0). */
-typedef struct JfgShadowPlane {
+typedef struct Wave4aPlayerJfgShadowPlane {
     f32 a;
     f32 b;
     f32 c;
     f32 d;
-} JfgShadowPlane;
+} Wave4aPlayerJfgShadowPlane;
 
-STATIC_ASSERT(sizeof(JfgShadowPlane) == 0x10, "JfgShadowPlane must be 16 bytes");
+STATIC_ASSERT(sizeof(Wave4aPlayerJfgShadowPlane) == 0x10, "JfgShadowPlane must be 16 bytes");
 
 /* 16-byte polygon vertex used during 2D clipping against the shadow quad. */
 typedef struct JfgShadowPolyClipVtx {
@@ -138,14 +138,14 @@ STATIC_ASSERT(offsetof(JfgShadowPolyClipVtx, z) == 0x08, "JfgShadowPolyClipVtx.z
 STATIC_ASSERT(offsetof(JfgShadowPolyClipVtx, clip_vert_idx) == 0x0E, "JfgShadowPolyClipVtx.clip_vert_idx offset mismatch");
 
 /* 16-byte staged unclipped vertex paired with its plane pointer word. */
-typedef struct JfgShadowVertPlane {
+typedef struct Wave4aPlayerJfgShadowVertPlane {
     f32 x;
     f32 y;
     f32 z;
     s32 plane_word;
-} JfgShadowVertPlane;
+} Wave4aPlayerJfgShadowVertPlane;
 
-STATIC_ASSERT(sizeof(JfgShadowVertPlane) == 0x10, "JfgShadowVertPlane must be 16 bytes");
+STATIC_ASSERT(sizeof(Wave4aPlayerJfgShadowVertPlane) == 0x10, "JfgShadowVertPlane must be 16 bytes");
 
 /* 32-byte staged clipped edge-intersection vertex inside gEngineStateVar_136 slabs. */
 typedef struct JfgShadowClipVert {
@@ -190,7 +190,7 @@ typedef struct JfgShadowOutVtx {
 STATIC_ASSERT(sizeof(JfgShadowOutVtx) == 0x0A, "JfgShadowOutVtx must be 10 bytes");
 
 /* 16-byte output shadow triangle stored in gEngineDataVar_84 buffer. */
-typedef struct JfgShadowOutTri {
+typedef struct Wave4aPlayerJfgShadowOutTri {
     u8 flags;
     u8 v0;
     u8 v1;
@@ -198,9 +198,9 @@ typedef struct JfgShadowOutTri {
     u32 uv0;
     u32 uv1;
     u32 uv2;
-} JfgShadowOutTri;
+} Wave4aPlayerJfgShadowOutTri;
 
-STATIC_ASSERT(sizeof(JfgShadowOutTri) == 0x10, "JfgShadowOutTri must be 16 bytes");
+STATIC_ASSERT(sizeof(Wave4aPlayerJfgShadowOutTri) == 0x10, "JfgShadowOutTri must be 16 bytes");
 
 /* 8-byte output shadow batch stored in gEngineDataVar_85 buffer. */
 typedef struct JfgShadowOutBatch {
@@ -305,7 +305,7 @@ typedef struct JfgShadowTrackBlock {
     u32 *tri_xz_masks;
     u8 pad_14[0x04];
     JfgShadowTriPlaneRef *tri_plane_refs;
-    JfgShadowPlane *planes;
+    Wave4aPlayerJfgShadowPlane *planes;
     u8 pad_20[0x08];
     s16 batch_count;
     u8 pad_2A[0x1E];
@@ -338,7 +338,7 @@ static inline JfgShadowTrack *shadowGetTrack(void) {
     return gEngineStateVar_148;
 }
 
-static inline JfgShadowVertPlane *shadowGetBaseVerts(void) {
+static inline Wave4aPlayerJfgShadowVertPlane *shadowGetBaseVerts(void) {
     OpaquePtr raw = &gEngineStateVar_134;
     return raw;
 }
@@ -366,8 +366,8 @@ static inline JfgShadowOutVtx *shadowGetOutVtxBuf(void) {
     return (JfgShadowOutVtx *)(intptr_t)gEngineDataVar_83;
 }
 
-static inline JfgShadowOutTri *shadowGetOutTriBuf(void) {
-    return (JfgShadowOutTri *)(intptr_t)gEngineDataVar_84;
+static inline Wave4aPlayerJfgShadowOutTri *shadowGetOutTriBuf(void) {
+    return (Wave4aPlayerJfgShadowOutTri *)(intptr_t)gEngineDataVar_84;
 }
 
 static inline JfgShadowOutBatch *shadowGetOutBatchBuf(void) {
@@ -382,7 +382,7 @@ static inline s32 shadowTexToWord(JfgPlayerShadowTex *tex) {
     return (s32)(intptr_t)tex;
 }
 
-static inline s32 shadowPlaneToWord(const JfgShadowPlane *plane) {
+static inline s32 shadowPlaneToWord(const Wave4aPlayerJfgShadowPlane *plane) {
     return (s32)(intptr_t)plane;
 }
 
@@ -416,12 +416,12 @@ static inline f32 *shadowClipVertsAsF32Ptr(JfgShadowPolyClipVtx *verts) {
     return tmp;
 }
 
-static inline JfgShadowVert2D *shadowVerts2DFromF32Ptr(f32 *raw) {
+static inline Wave4aPlayerJfgShadowVert2D *shadowVerts2DFromF32Ptr(f32 *raw) {
     OpaquePtr tmp = raw;
     return tmp;
 }
 
-static inline f32 *shadowVerts2DAsF32Ptr(JfgShadowVert2D *verts) {
+static inline f32 *shadowVerts2DAsF32Ptr(Wave4aPlayerJfgShadowVert2D *verts) {
     OpaquePtr tmp = verts;
     return tmp;
 }

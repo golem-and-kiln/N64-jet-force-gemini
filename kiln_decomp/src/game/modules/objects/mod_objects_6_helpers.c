@@ -4,7 +4,7 @@
 #include "game_api.h"
 #include "subsystems/wave8_mods_objects_b30.h"
 
-static void dogUpdateHoverFuelSfx(JfgDogCtrlState *ctrl, s32 prev_fuel) {
+static void dogUpdateHoverFuelSfx(Wave8ModsObjectsJfgDogCtrlState *ctrl, s32 prev_fuel) {
     s32 fuel_thresh = JFG_DOG_HOVER_FUEL_THRESH_INIT;
     s32 sfx_id = JFG_DOG_HOVER_SFX_BASE;
 
@@ -27,7 +27,7 @@ static void dogUpdateHoverFuelSfx(JfgDogCtrlState *ctrl, s32 prev_fuel) {
     }
 }
 
-static void dogEmitJetpackBones(const JfgDogActorObj *actor_obj, const JfgDogCtrlState *ctrl) {
+static void dogEmitJetpackBones(const Wave8ModsObjectsJfgDogActorObjV2 *actor_obj, const Wave8ModsObjectsJfgDogCtrlState *ctrl) {
     s16 *cursor = jfgDogBoneCursorGet();
     s16 roll = actor_obj->rot_z;
     s16 wing_angle = (s16)(roll + (roll >> 1));
@@ -52,7 +52,7 @@ static void dogEmitJetpackBones(const JfgDogActorObj *actor_obj, const JfgDogCtr
     jfgDogBoneCursorSet(&cursor[16]);
 }
 
-static void dogCheckHighFallAnim(JfgDogActorObj *actor_obj, JfgDogCtrlState *ctrl) {
+static void dogCheckHighFallAnim(Wave8ModsObjectsJfgDogActorObjV2 *actor_obj, Wave8ModsObjectsJfgDogCtrlState *ctrl) {
     if ((actor_obj->pos.y < (ctrl->jump_start_y - JFG_DOG_HOVER_FALL_DIST_LAND)) &&
         (actor_obj->anim_id != JFG_DOG_ANIM_FALL)) {
         jfgDogStep15(actor_obj, ctrl, JFG_DOG_ANIM_FALL, 0.0f);
@@ -60,9 +60,9 @@ static void dogCheckHighFallAnim(JfgDogActorObj *actor_obj, JfgDogCtrlState *ctr
 }
 
 static void dogUpdateHoverAltForm(
-    JfgDogActorObj *actor_obj,
-    JfgDogCtrlState *ctrl,
-    const JfgDogControlModeKeys *mode_keys,
+    Wave8ModsObjectsJfgDogActorObjV2 *actor_obj,
+    Wave8ModsObjectsJfgDogCtrlState *ctrl,
+    const Wave8ModsObjectsJfgDogControlModeKeys *mode_keys,
     s32 frames
 ) {
     s32 prev_fuel = (s32)ctrl->hover_fuel;
@@ -111,9 +111,9 @@ static void dogUpdateHoverAltForm(
 }
 
 static void dogUpdateHoverDefault(
-    JfgDogActorObj *actor_obj,
-    JfgDogCtrlState *ctrl,
-    const JfgDogControlModeKeys *mode_keys,
+    Wave8ModsObjectsJfgDogActorObjV2 *actor_obj,
+    Wave8ModsObjectsJfgDogCtrlState *ctrl,
+    const Wave8ModsObjectsJfgDogControlModeKeys *mode_keys,
     s32 frames
 ) {
     if ((mode_keys->jump_key & (u32)controlKeys) != 0U) {
@@ -171,9 +171,9 @@ void dogcontrol_step_9(
     s16 stick_yaw,
     f32 dt
 ) {
-    JfgDogActorObj *actor_obj = (void *)actor_obj_raw;
-    JfgDogCtrlState *ctrl = (void *)ctrl_raw;
-    const JfgDogControlModeKeys *mode_keys = jfgDogGetControlModeKeys();
+    Wave8ModsObjectsJfgDogActorObjV2 *actor_obj = (void *)actor_obj_raw;
+    Wave8ModsObjectsJfgDogCtrlState *ctrl = (void *)ctrl_raw;
+    const Wave8ModsObjectsJfgDogControlModeKeys *mode_keys = jfgDogGetControlModeKeys();
     s32 frames = (s32)dt;
     s16 prev_yaw;
     s32 yaw_delta;
@@ -230,7 +230,7 @@ void dogcontrol_step_9(
             }
 
             if (ctrl->water_depth < JFG_DOG_LAND_WATER_DEPTH_MAX) {
-                const JfgDogLevelHeader *level = jfgDogGetLevelHeader();
+                const Wave8ModsObjectsJfgDogLevelHeader *level = jfgDogGetLevelHeader();
                 actor_obj->runtime_flags |= jfgDogGetWorldLandingFlag(level->world_id);
             }
         }
@@ -318,7 +318,7 @@ void dogcontrol_step_9(
 }
 
 void dogcontrol_step_10(f32 *ctrl_raw, s16 unused_roll, s16 head_pitch, s16 head_yaw) {
-    const JfgDogCtrlState *ctrl = (void *)ctrl_raw;
+    const Wave8ModsObjectsJfgDogCtrlState *ctrl = (void *)ctrl_raw;
     s16 *cursor = jfgDogBoneCursorGet();
 
     (void)unused_roll;

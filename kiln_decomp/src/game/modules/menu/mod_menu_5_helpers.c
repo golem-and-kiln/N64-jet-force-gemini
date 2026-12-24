@@ -28,8 +28,8 @@ OpaquePtr frontGetSelectableCharacter(s32 current_char, s32 step) {
 }
 
 void frontmenupodiumgettiltlist_step_7(s32 slot_idx, s8 step_count) {
-    JfgMenuObject *podium_root = jfgMenuFrontAssetObj(JFG_MENU_ASSET_PODIUM_ROOT);
-    JfgMenuModelInst *root_model = podium_root->models[0];
+    Wave6bModsMenuJfgMenuObjectV2 *podium_root = jfgMenuFrontAssetObj(JFG_MENU_ASSET_PODIUM_ROOT);
+    Wave6bModsMenuJfgMenuModelInst *root_model = podium_root->models[0];
     const Mtx44 *src_mtx_buf = root_model->mtx_bufs[root_model->active_buf_idx];
     u16 mtx_idx = root_model->model_data->parts[slot_idx].mtx_idx;
     const f32 *src_mtx = &src_mtx_buf[mtx_idx].m[0][0];
@@ -37,8 +37,8 @@ void frontmenupodiumgettiltlist_step_7(s32 slot_idx, s8 step_count) {
     f32 target_elev = 0.0f;
     Mtx44 mtx;
     f32 *dst_mtx = &mtx.m[0][0];
-    JfgMenuObject *podium_obj;
-    JfgMenuModelInst *model_inst;
+    Wave6bModsMenuJfgMenuObjectV2 *podium_obj;
+    Wave6bModsMenuJfgMenuModelInst *model_inst;
     s32 i;
 
     if (slot_idx == (s32)jfgMenuGetPodiumSelectedB()) {
@@ -171,8 +171,8 @@ void frontmenupodiumgettiltlist_step_8(f32 delta_time, s32 start_slot_idx) {
 
         for (slot_offset = 0; slot_offset < JFG_MENU_PODIUM_FRAME_SLOT_COUNT; slot_offset++) {
             s16 def_idx = slots[start_slot_idx + slot_offset].def_idx;
-            JfgMenuObject *obj = jfgMenuFrontAssetObj((s32)def_idx);
-            JfgMenuModelInst *model_inst = obj->models[0];
+            Wave6bModsMenuJfgMenuObjectV2 *obj = jfgMenuFrontAssetObj((s32)def_idx);
+            Wave6bModsMenuJfgMenuModelInst *model_inst = obj->models[0];
             JfgMenuModelData *model_data = model_inst->model_data;
             s16 *tex_frames = model_inst->tex_frame_ptrs[model_inst->active_buf_idx];
             JfgMenuTexSlotAnim *tex_slot = model_inst->tex_slots;
@@ -205,7 +205,7 @@ void frontmenupodiumgettiltlist_step_8(f32 delta_time, s32 start_slot_idx) {
 
 void healthScreenInit(void) {
     JfgMenuFrontSlot *slots = jfgMenuCurrentObjects();
-    JfgMenuObject *player_obj;
+    Wave6bModsMenuJfgMenuObjectV2 *player_obj;
     s32 char_idx;
 
     loadFrontEndList(jfgMenuFrontEndList(&gMod018_frontmenupodiumgettiltli_data_19));
@@ -228,7 +228,7 @@ void healthScreenInit(void) {
 }
 
 void healthScreenCleanup(void) {
-    JfgMenuObject *player_obj = jfgMenuPlayerObj(0);
+    Wave6bModsMenuJfgMenuObjectV2 *player_obj = jfgMenuPlayerObj(0);
     s32 char_idx = (s32)frontmenupodiumgettiltlist_step_6(player_obj->char_data);
 
     freeFrontEndList(jfgMenuFrontEndList(&gMod018_frontmenupodiumgettiltli_data_19));
@@ -237,7 +237,7 @@ void healthScreenCleanup(void) {
 
 void healthScreen(s32 frame_delta) {
     JfgMenuFrontSlot *slots = jfgMenuCurrentObjects();
-    JfgMenuObject *player_obj;
+    Wave6bModsMenuJfgMenuObjectV2 *player_obj;
     BytePtr char_data;
     s32 char_idx;
     JfgMenuCharProfile *char_profile;
@@ -252,10 +252,10 @@ void healthScreen(s32 frame_delta) {
     s8 *shown_pips_ptr = jfgMenuHealthShownPips();
     s16 anim_timer;
     s8 prev_pips;
-    JfgMenuObject *gemini_obj;
-    JfgMenuModelInst *gemini_model;
-    JfgMenuObject *health_obj;
-    JfgMenuModelInst *health_model;
+    Wave6bModsMenuJfgMenuObjectV2 *gemini_obj;
+    Wave6bModsMenuJfgMenuModelInst *gemini_model;
+    Wave6bModsMenuJfgMenuObjectV2 *health_obj;
+    Wave6bModsMenuJfgMenuModelInst *health_model;
     const s8 *gemini_tex_slots = jfgMenuGeminiTexSlots();
     s16 rot_delta;
     s32 tier;
@@ -362,7 +362,7 @@ void healthScreen(s32 frame_delta) {
 
     if (max_health_units >= JFG_MENU_HEALTH_BASE_PIPS + 1) {
         for (i = JFG_MENU_HEALTH_BASE_PIPS; i != max_health_units; i++) {
-            JfgMenuModelInst *cell_model;
+            Wave6bModsMenuJfgMenuModelInst *cell_model;
 
             health_obj->model_idx++;
             cell_model = health_obj->models[health_obj->model_idx];
@@ -405,8 +405,8 @@ void shipScreenInit(void) {
     JfgMenuFrontSlot *slots = jfgMenuCurrentObjects();
     const JfgMenuShipDataBlock *ship_data = jfgMenuShipData();
     s32 was_mod_loaded = runlinkIsModuleLoaded(JFG_MENU_SHIP_RUNLINK_MOD_A);
-    JfgMenuObject *ship_obj;
-    JfgMenuModelInst *ship_model;
+    Wave6bModsMenuJfgMenuObjectV2 *ship_obj;
+    Wave6bModsMenuJfgMenuModelInst *ship_model;
     s8 ship_idx;
     s8 part_idx;
     s16 rot_x;

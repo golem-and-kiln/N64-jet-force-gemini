@@ -36,7 +36,7 @@ s32 dogCanFire(s32 unused_arg, OpaquePtr ctrl_raw) {
 }
 
 void dogcontrol_step_1(OpaquePtr actor_obj_raw, OpaquePtr ctrl_raw, s32 dt) {
-    JfgDogActorObj *actor_obj = actor_obj_raw;
+    Wave8ModsObjectsJfgDogActorObj *actor_obj = actor_obj_raw;
     JfgDogPlayerControl *ctrl = ctrl_raw;
     s32 dive_vol = (s32)(-ctrl->vel_y_74 * JFG_DOG_SPLASH_VOL_SCALE);
 
@@ -49,7 +49,7 @@ void dogcontrol_step_1(OpaquePtr actor_obj_raw, OpaquePtr ctrl_raw, s32 dt) {
 
     if (ctrl->vel_y_74 < JFG_DOG_SPLASH_MIN_VEL_Y) {
         JfgDogSplashSetup setup;
-        JfgDogActorObj *spawned;
+        Wave8ModsObjectsJfgDogActorObj *spawned;
         f32 intensity = -(ctrl->vel_y_74 + (-JFG_DOG_SPLASH_MIN_VEL_Y));
 
         if (intensity > JFG_DOG_SPLASH_INTENSITY_MAX) {
@@ -89,7 +89,7 @@ void dogcontrol_step_1(OpaquePtr actor_obj_raw, OpaquePtr ctrl_raw, s32 dt) {
 }
 
 void dogcontrol_step_2(OpaquePtr actor_obj_raw, f32 *ctrl_raw, f32 prev_anim_time, f32 anim_speed) {
-    JfgDogActorObj *actor_obj = actor_obj_raw;
+    Wave8ModsObjectsJfgDogActorObj *actor_obj = actor_obj_raw;
     JfgDogPlayerControl *ctrl = jfgDogCtrlFromF32Ptr(ctrl_raw);
     f32 t_min;
     f32 t_max;
@@ -168,9 +168,9 @@ void dogcontrol_step_2(OpaquePtr actor_obj_raw, f32 *ctrl_raw, f32 prev_anim_tim
 }
 
 void dogcontrol_step_3(f32 *actor_obj_raw, OpaquePtr ctrl_raw, s32 dt) {
-    JfgDogActorObj *actor_obj = jfgDogObjFromF32Ptr(actor_obj_raw);
+    Wave8ModsObjectsJfgDogActorObj *actor_obj = jfgDogObjFromF32Ptr(actor_obj_raw);
     JfgDogPlayerControl *ctrl = ctrl_raw;
-    JfgDogHitbox *hitbox = actor_obj->hitbox;
+    Wave8ModsObjectsJfgDogHitbox *hitbox = actor_obj->hitbox;
     s16 part_count = hitbox->part_count;
     JfgDogHitPart *part = hitbox->parts;
     s32 part_idx = 0;
@@ -317,8 +317,8 @@ void dogcontrol_step_3(f32 *actor_obj_raw, OpaquePtr ctrl_raw, s32 dt) {
 }
 
 void dogcontrol_step_4(OpaquePtr model_data_raw, OpaquePtr model_inst_raw, OpaquePtr ctrl_raw, s32 tex_step) {
-    JfgDogModelData *model_data = model_data_raw;
-    JfgDogModelInst *model_inst = model_inst_raw;
+    Wave8ModsObjectsJfgDogModelData *model_data = model_data_raw;
+    Wave8ModsObjectsJfgDogModelInst *model_inst = model_inst_raw;
     JfgDogPlayerControl *ctrl = ctrl_raw;
     JfgDogTexAnimSlot *slot = model_inst->tex_slots;
     s16 *frame_out = model_inst->tex_frame_ptrs[model_inst->active_buf_idx];
@@ -379,7 +379,7 @@ void dogcontrol_step_4(OpaquePtr model_data_raw, OpaquePtr model_inst_raw, Opaqu
 }
 
 void dogcontrol_step_5(f32 *actor_obj_raw, f32 *ctrl_raw, f32 dt) {
-    JfgDogActorObj *actor_obj = jfgDogObjFromF32Ptr(actor_obj_raw);
+    Wave8ModsObjectsJfgDogActorObj *actor_obj = jfgDogObjFromF32Ptr(actor_obj_raw);
     JfgDogPlayerControl *ctrl = jfgDogCtrlFromF32Ptr(ctrl_raw);
     u8 move_state = ctrl->move_state;
 

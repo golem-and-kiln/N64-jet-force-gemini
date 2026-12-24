@@ -142,6 +142,9 @@ void JfgCursor_Init(int desktop_h) {
 }
 
 void JfgCursor_NoteActivity(void) {
+    if (g_relative_active) {
+        return;
+    }
     g_last_activity_ticks = SDL_GetTicks();
     g_has_activity = true;
 }
@@ -173,15 +176,11 @@ void JfgCursor_Reapply(void) {
     }
 }
 
-void JfgCursor_Update(void *sdl_window, bool mouse_aim_profile, bool overlay_open, bool in_menu) {
+void JfgCursor_Update(void *sdl_window, bool want_relative, bool wake_cursor_on_release) {
     SDL_Window *win = static_cast<SDL_Window *>(sdl_window);
     if (!win) return;
 
     ensure_blank_cursor();
-    const Uint32 flags = SDL_GetWindowFlags(win);
-    const bool has_focus = (flags & (SDL_WINDOW_INPUT_FOCUS | SDL_WINDOW_MOUSE_FOCUS)) != 0;
-    const bool want_relative = mouse_aim_profile && !overlay_open && !in_menu && has_focus;
-
     if (want_relative != g_relative_active) {
         SDL_SetRelativeMouseMode(want_relative ? SDL_TRUE : SDL_FALSE);
         g_relative_active = want_relative;
@@ -191,7 +190,7 @@ void JfgCursor_Update(void *sdl_window, bool mouse_aim_profile, bool overlay_ope
                 SDL_SetCursor(g_blank_cursor);
             }
             SDL_ShowCursor(SDL_DISABLE);
-        } else {
+        } else if (wake_cursor_on_release) {
             JfgCursor_NoteActivity();
         }
     }

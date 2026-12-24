@@ -85,7 +85,7 @@ void hitMakePolylist(OpaquePtr box_min_raw, OpaquePtr box_max_raw, s32 exclude_f
     for (match_idx = 0; match_idx < matched_count; match_idx++) {
         JfgHitObj *obj = matched_objs[match_idx];
         JfgHitRenderState *render_state = obj->render_state;
-        JfgHitModelInst *model_inst = obj->model_insts[render_state->cur_lod];
+        Wave3bMenuRenderJfgHitModelInstV2 *model_inst = obj->model_insts[render_state->cur_lod];
         f32 tx_min[4];
         f32 tx_max[4];
 
@@ -116,8 +116,8 @@ void hitMakePolylist(OpaquePtr box_min_raw, OpaquePtr box_max_raw, s32 exclude_f
     for (match_idx = 0; match_idx < matched_count; match_idx++) {
         JfgHitObj *obj = matched_objs[match_idx];
         JfgHitRenderState *render_state = obj->render_state;
-        JfgHitModelInst *model_inst = obj->model_insts[render_state->cur_lod];
-        JfgHitModelDef *model_def = model_inst->model_def;
+        Wave3bMenuRenderJfgHitModelInstV2 *model_inst = obj->model_insts[render_state->cur_lod];
+        Wave3bMenuRenderJfgHitModelDefV2 *model_def = model_inst->model_def;
         JfgHitMeshData *col_mesh = (model_inst->col_mesh != NULL) ? model_inst->col_mesh : model_def->col_mesh;
         s32 obj_mask = compare_masks[match_idx];
         s16 group_idx;

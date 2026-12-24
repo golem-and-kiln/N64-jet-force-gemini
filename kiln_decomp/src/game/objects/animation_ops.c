@@ -194,7 +194,7 @@ s16 objPrintCustomObject(BytePtr *obj_raw) {
 
 void objDrawDoor(BytePtr *obj_raw) {
     JfgObjInstance *obj = jfgObjFromRaw(obj_raw);
-    JfgDoorState *door_state = obj->state_ptr;
+    Wave4bObjectsJfgDoorState *door_state = obj->state_ptr;
 
     if (door_state->door_mode_42 == JFG_DOOR_MODE_DOUBLE_SLIDE) {
         f32 slide_dist;

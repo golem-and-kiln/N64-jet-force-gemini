@@ -33,15 +33,15 @@
 #define JFG_HIT_KILL_SFX_ID       0x9F
 
 /* 12-byte 16-bit axis-aligned bounding box (track block or local hit model). */
-typedef struct JfgHitBox16 {
+typedef struct Wave3bMenuRenderJfgHitBox16 {
     s16 min_x;
     s16 min_y;
     s16 min_z;
     s16 max_x;
     s16 max_y;
     s16 max_z;
-} JfgHitBox16;
-STATIC_ASSERT(sizeof(JfgHitBox16) == 0x0C, "JfgHitBox16 must be 12 bytes");
+} Wave3bMenuRenderJfgHitBox16;
+STATIC_ASSERT(sizeof(Wave3bMenuRenderJfgHitBox16) == 0x0C, "JfgHitBox16 must be 12 bytes");
 
 /* Dual Vec3f ray endpoints stored in ray-object state_ptr (obj_type == 2). */
 typedef struct JfgHitRayState {
@@ -51,16 +51,16 @@ typedef struct JfgHitRayState {
 STATIC_ASSERT(sizeof(JfgHitRayState) == 0x18, "JfgHitRayState must be 24 bytes");
 
 /* Raycast query descriptor passed to menu_helper_21. */
-typedef struct JfgHitRayQuery {
+typedef struct Wave3bMenuRenderJfgHitRayQueryV2 {
     u8 reserved_00[0x0C];
     Vec3f end;
     Vec3f start;
     f32 scale_24;
     f32 scale_28;
-} JfgHitRayQuery;
-STATIC_ASSERT(offsetof(JfgHitRayQuery, end) == 0x0C, "JfgHitRayQuery.end offset mismatch");
-STATIC_ASSERT(offsetof(JfgHitRayQuery, start) == 0x18, "JfgHitRayQuery.start offset mismatch");
-STATIC_ASSERT(sizeof(JfgHitRayQuery) == 0x2C, "JfgHitRayQuery must be 44 bytes");
+} Wave3bMenuRenderJfgHitRayQueryV2;
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitRayQueryV2, end) == 0x0C, "JfgHitRayQuery.end offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitRayQueryV2, start) == 0x18, "JfgHitRayQuery.start offset mismatch");
+STATIC_ASSERT(sizeof(Wave3bMenuRenderJfgHitRayQueryV2) == 0x2C, "JfgHitRayQuery must be 44 bytes");
 
 /* Double-buffered inverse/forward hit-model transform & world AABB state (0x134 bytes). */
 typedef struct JfgHitModelState {
@@ -95,12 +95,12 @@ STATIC_ASSERT(offsetof(JfgHitModelState, active_model_idx) == 0x133, "JfgHitMode
 STATIC_ASSERT(sizeof(JfgHitModelState) == 0x134, "JfgHitModelState must be 308 bytes");
 
 /* 14-byte collision triangle plane & edge-plane indices. */
-typedef struct JfgHitTri {
+typedef struct Wave3bMenuRenderJfgHitTri {
     u16 plane_idx;
     u16 edge_planes[3];
     u16 reserved_08[3];
-} JfgHitTri;
-STATIC_ASSERT(sizeof(JfgHitTri) == 0x0E, "JfgHitTri must be 14 bytes");
+} Wave3bMenuRenderJfgHitTri;
+STATIC_ASSERT(sizeof(Wave3bMenuRenderJfgHitTri) == 0x0E, "JfgHitTri must be 14 bytes");
 
 /* 16-byte model batch descriptor; tri_end is batches[i + 1].tri_start (+0x18 from batch i). */
 typedef struct JfgHitBatch {
@@ -115,7 +115,7 @@ STATIC_ASSERT(offsetof(JfgHitBatch, flags) == 0x0C, "JfgHitBatch.flags offset mi
 
 /* Collision mesh data block referenced by slot->hit_data or model_def->hit_data. */
 typedef struct JfgHitData {
-    JfgHitTri *tris;
+    Wave3bMenuRenderJfgHitTri *tris;
     s32 *tri_masks;
     u32 reserved_08;
     Vec4f *planes;
@@ -125,27 +125,27 @@ STATIC_ASSERT(offsetof(JfgHitData, planes) == 0x0C, "JfgHitData.planes offset mi
 #endif
 
 /* Model definition header referenced by slot->def (+0x00). */
-typedef struct JfgHitModelDef {
+typedef struct Wave3bMenuRenderJfgHitModelDefV3 {
     u8 reserved_00[0x16];
     s16 num_batches;
     u8 reserved_18[0x0C];
     JfgHitBatch *batches;
     u8 reserved_28[0x38];
     JfgHitData *hit_data;
-} JfgHitModelDef;
-STATIC_ASSERT(offsetof(JfgHitModelDef, num_batches) == 0x16, "JfgHitModelDef.num_batches offset mismatch");
+} Wave3bMenuRenderJfgHitModelDefV3;
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitModelDefV3, num_batches) == 0x16, "JfgHitModelDef.num_batches offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgHitModelDef, batches) == 0x24, "JfgHitModelDef.batches offset mismatch");
-STATIC_ASSERT(offsetof(JfgHitModelDef, hit_data) == 0x60, "JfgHitModelDef.hit_data offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitModelDefV3, batches) == 0x24, "JfgHitModelDef.batches offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitModelDefV3, hit_data) == 0x60, "JfgHitModelDef.hit_data offset mismatch");
 #endif
 
 /* Per-slot collision model entry pointed to by obj->model_slots[idx]. */
 typedef struct JfgHitModelSlot {
-    JfgHitModelDef *def;
+    Wave3bMenuRenderJfgHitModelDefV3 *def;
     u8 reserved_04[0x08];
     JfgHitData *hit_data;
     u8 reserved_10[0x7C];
-    JfgHitBox16 local_bounds;
+    Wave3bMenuRenderJfgHitBox16 local_bounds;
 } JfgHitModelSlot;
 #if UINTPTR_MAX == 0xFFFFFFFFU
 STATIC_ASSERT(offsetof(JfgHitModelSlot, hit_data) == 0x0C, "JfgHitModelSlot.hit_data offset mismatch");
@@ -153,11 +153,11 @@ STATIC_ASSERT(offsetof(JfgHitModelSlot, local_bounds) == 0x8C, "JfgHitModelSlot.
 #endif
 
 /* Object type definition slice pointed to by obj->type_info (+0x40). */
-typedef struct JfgHitObjTypeInfo {
+typedef struct Wave3bMenuRenderJfgHitObjTypeInfo {
     u8 reserved_00[0x71];
     s8 default_model_idx;
-} JfgHitObjTypeInfo;
-STATIC_ASSERT(offsetof(JfgHitObjTypeInfo, default_model_idx) == 0x71, "JfgHitObjTypeInfo.default_model_idx offset mismatch");
+} Wave3bMenuRenderJfgHitObjTypeInfo;
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitObjTypeInfo, default_model_idx) == 0x71, "JfgHitObjTypeInfo.default_model_idx offset mismatch");
 
 /* Object instance definition slice pointed to by obj->def (+0x4C). */
 typedef struct JfgHitObjDef {
@@ -203,7 +203,7 @@ typedef struct JfgHitEntity {
     u8 reserved_30[0x0A];
     s8 model_slot_idx;
     u8 reserved_3B[5];
-    JfgHitObjTypeInfo *type_info;
+    Wave3bMenuRenderJfgHitObjTypeInfo *type_info;
     u32 reserved_44;
     s16 obj_type;
     s16 model_id;
@@ -227,21 +227,21 @@ STATIC_ASSERT(offsetof(JfgHitEntity, model_slots) == 0x6C, "JfgHitEntity.model_s
 #endif
 
 /* Raycast intersection output record populated by hitNearestIntersection (44 bytes). */
-typedef struct JfgHitResult {
+typedef struct Wave3bMenuRenderJfgHitResult {
     JfgHitEntity *hit_obj;
     Vec3f hit_pos;
     Vec4f hit_plane;
     f32 hit_dist;
     s32 surface_flags;
     s32 hit_sub_id;
-} JfgHitResult;
+} Wave3bMenuRenderJfgHitResult;
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgHitResult, hit_pos) == 0x04, "JfgHitResult.hit_pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgHitResult, hit_plane) == 0x10, "JfgHitResult.hit_plane offset mismatch");
-STATIC_ASSERT(offsetof(JfgHitResult, hit_dist) == 0x20, "JfgHitResult.hit_dist offset mismatch");
-STATIC_ASSERT(offsetof(JfgHitResult, surface_flags) == 0x24, "JfgHitResult.surface_flags offset mismatch");
-STATIC_ASSERT(offsetof(JfgHitResult, hit_sub_id) == 0x28, "JfgHitResult.hit_sub_id offset mismatch");
-STATIC_ASSERT(sizeof(JfgHitResult) == 0x2C, "JfgHitResult must be 44 bytes");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitResult, hit_pos) == 0x04, "JfgHitResult.hit_pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitResult, hit_plane) == 0x10, "JfgHitResult.hit_plane offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitResult, hit_dist) == 0x20, "JfgHitResult.hit_dist offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitResult, surface_flags) == 0x24, "JfgHitResult.surface_flags offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgHitResult, hit_sub_id) == 0x28, "JfgHitResult.hit_sub_id offset mismatch");
+STATIC_ASSERT(sizeof(Wave3bMenuRenderJfgHitResult) == 0x2C, "JfgHitResult must be 44 bytes");
 #endif
 
 /* Multiplayer scoreboard slot (0xA0 bytes per player at &multiPlayer). */
@@ -281,8 +281,8 @@ static inline JfgHitEntity **hitEntityArrayFromWord(s32 list_addr_word) {
     return (JfgHitEntity **)(intptr_t)list_addr_word;
 }
 
-static inline const JfgHitBox16 *hitGetBlockBounds(s16 block_id) {
-    return (const JfgHitBox16 *)(intptr_t)trackBlockDim((s32)block_id);
+static inline const Wave3bMenuRenderJfgHitBox16 *hitGetBlockBounds(s16 block_id) {
+    return (const Wave3bMenuRenderJfgHitBox16 *)(intptr_t)trackBlockDim((s32)block_id);
 }
 
 static inline JfgHitMultiPlayer *hitGetMultiPlayers(void) {

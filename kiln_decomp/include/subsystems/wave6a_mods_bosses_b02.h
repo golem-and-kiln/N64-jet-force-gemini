@@ -397,7 +397,7 @@ typedef struct JfgMantisNodeState {
 STATIC_ASSERT(offsetof(JfgMantisNodeState, node_id) == 0x14, "JfgMantisNodeState.node_id offset mismatch");
 
 /* Mantis boss / jump-node object layout. */
-typedef struct JfgMantisObj {
+typedef struct Wave6aModsBossesJfgMantisObj {
     s16 rot_x;                  /* 0x00 */
     s16 rot_y;                  /* 0x02 */
     s16 rot_z;                  /* 0x04 */
@@ -408,16 +408,16 @@ typedef struct JfgMantisObj {
     s16 obj_type;               /* 0x48 */
     u8 pad_4A[0x1E];       /* 0x4A..0x67: unreferenced padding */
     JfgMantisNodeState *state;  /* 0x68 */
-} JfgMantisObj;
+} Wave6aModsBossesJfgMantisObj;
 
-STATIC_ASSERT(offsetof(JfgMantisObj, pos) == 0x0C, "JfgMantisObj.pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgMantisObj, obj_type) == 0x48, "JfgMantisObj.obj_type offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMantisObj, pos) == 0x0C, "JfgMantisObj.pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMantisObj, obj_type) == 0x48, "JfgMantisObj.obj_type offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgMantisObj, state) == 0x68, "JfgMantisObj.state offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMantisObj, state) == 0x68, "JfgMantisObj.state offset mismatch");
 #endif
 
 /* Mantis boss jump-state block (state_raw passed to mantisJump). */
-typedef struct JfgMantisState {
+typedef struct Wave6aModsBossesJfgMantisState {
     s8 flags_00;                /* 0x00 */
     s8 anim_action;             /* 0x01 */
     s8 cur_node;                /* 0x02 */
@@ -428,16 +428,16 @@ typedef struct JfgMantisState {
     Vec3f delta_pos;            /* 0x20..0x2B */
     s16 delta_rot_x;            /* 0x2C */
     s16 delta_rot_y;            /* 0x2E */
-} JfgMantisState;
+} Wave6aModsBossesJfgMantisState;
 
-STATIC_ASSERT(offsetof(JfgMantisState, anim_action) == 0x01, "JfgMantisState.anim_action offset mismatch");
-STATIC_ASSERT(offsetof(JfgMantisState, cur_node) == 0x02, "JfgMantisState.cur_node offset mismatch");
-STATIC_ASSERT(offsetof(JfgMantisState, start_pos) == 0x10, "JfgMantisState.start_pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgMantisState, start_rot_x) == 0x1C, "JfgMantisState.start_rot_x offset mismatch");
-STATIC_ASSERT(offsetof(JfgMantisState, start_rot_y) == 0x1E, "JfgMantisState.start_rot_y offset mismatch");
-STATIC_ASSERT(offsetof(JfgMantisState, delta_pos) == 0x20, "JfgMantisState.delta_pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgMantisState, delta_rot_x) == 0x2C, "JfgMantisState.delta_rot_x offset mismatch");
-STATIC_ASSERT(offsetof(JfgMantisState, delta_rot_y) == 0x2E, "JfgMantisState.delta_rot_y offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMantisState, anim_action) == 0x01, "JfgMantisState.anim_action offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMantisState, cur_node) == 0x02, "JfgMantisState.cur_node offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMantisState, start_pos) == 0x10, "JfgMantisState.start_pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMantisState, start_rot_x) == 0x1C, "JfgMantisState.start_rot_x offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMantisState, start_rot_y) == 0x1E, "JfgMantisState.start_rot_y offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMantisState, delta_pos) == 0x20, "JfgMantisState.delta_pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMantisState, delta_rot_x) == 0x2C, "JfgMantisState.delta_rot_x offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMantisState, delta_rot_y) == 0x2E, "JfgMantisState.delta_rot_y offset mismatch");
 
 /* Zero-cast ABI adapters and overlay global accessors. */
 static inline const JfgGirlControlModeKeyTable *jfgGirlGetControlModeKeys(void) {
@@ -561,7 +561,7 @@ static inline s16 jfgGirlScaleToFixed15(f32 scale) {
     return (s16)raw;
 }
 
-static inline JfgMantisObj *const *jfgMantisGetObjList(s32 *start_idx, s32 *end_idx) {
+static inline Wave6aModsBossesJfgMantisObj *const *jfgMantisGetObjList(s32 *start_idx, s32 *end_idx) {
     OpaquePtr raw = objGetObjList(start_idx, end_idx);
     return raw;
 }

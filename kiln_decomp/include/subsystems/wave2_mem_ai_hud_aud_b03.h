@@ -30,18 +30,18 @@
 #define JFG_GFX_CMD_FILLRECT_HEAD       0xF6000000U
 
 /* Texture header returned by texLoadTexture (dimensions and animation flags). */
-typedef struct JfgTextureHeader {
+typedef struct Wave2MemAiJfgTextureHeader {
     u8 width;
     u8 height;
     u8 reserved_02[4];
     s16 flags;
     u8 reserved_08[0x0A];
     u16 anim_limit;
-} JfgTextureHeader;
-STATIC_ASSERT(offsetof(JfgTextureHeader, width) == 0x00, "JfgTextureHeader.width offset mismatch");
-STATIC_ASSERT(offsetof(JfgTextureHeader, height) == 0x01, "JfgTextureHeader.height offset mismatch");
-STATIC_ASSERT(offsetof(JfgTextureHeader, flags) == 0x06, "JfgTextureHeader.flags offset mismatch");
-STATIC_ASSERT(offsetof(JfgTextureHeader, anim_limit) == 0x12, "JfgTextureHeader.anim_limit offset mismatch");
+} Wave2MemAiJfgTextureHeader;
+STATIC_ASSERT(offsetof(Wave2MemAiJfgTextureHeader, width) == 0x00, "JfgTextureHeader.width offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgTextureHeader, height) == 0x01, "JfgTextureHeader.height offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgTextureHeader, flags) == 0x06, "JfgTextureHeader.flags offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgTextureHeader, anim_limit) == 0x12, "JfgTextureHeader.anim_limit offset mismatch");
 
 /* Rareware 10-byte compressed vertex (position + RGBA color). */
 typedef struct JfgWakeVtx {
@@ -116,7 +116,7 @@ typedef struct JfgWakeTrail {
     JfgWakeNode *nodes;
     JfgWakeVtx *vtx_buffers[4];
     JfgWakeTri *tris[2];
-    JfgTextureHeader *texture;
+    Wave2MemAiJfgTextureHeader *texture;
     s16 scroll_pos;
     s16 scroll_speed;
     u8 segment_count;
@@ -165,7 +165,7 @@ STATIC_ASSERT(offsetof(JfgWakeObjDef, trail_scroll_speed) == 0x8E, "JfgWakeObjDe
 typedef struct JfgWakeRipple {
     JfgWakeTri tris[2];
     JfgWakeVtx vtx_buffers[2][4];
-    JfgTextureHeader *texture;
+    Wave2MemAiJfgTextureHeader *texture;
     u8 frame_idx;
     u8 active;
     s16 alpha;

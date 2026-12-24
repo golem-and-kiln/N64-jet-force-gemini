@@ -5,8 +5,8 @@
 #include "subsystems/wave8_mods_objects_b30.h"
 
 static void dogUpdateAimOrientation(
-    JfgDogActorObj *actor_obj,
-    JfgDogCtrlState *ctrl,
+    Wave8ModsObjectsJfgDogActorObjV2 *actor_obj,
+    Wave8ModsObjectsJfgDogCtrlState *ctrl,
     s16 target_yaw,
     s16 target_pitch,
     f32 damp_rate,
@@ -41,7 +41,7 @@ static void dogUpdateAimOrientation(
     jfgDogStep10(ctrl, (s16)(-actor_obj->rot_z), head_pitch, head_yaw);
 }
 
-static s16 dogSelectIdleFidgetAnim(const JfgDogCtrlState *ctrl) {
+static s16 dogSelectIdleFidgetAnim(const Wave8ModsObjectsJfgDogCtrlState *ctrl) {
     if ((ctrl->fade_block_1FA != 0U) || (ctrl->fade_block_1F9 != 0U) || (ctrl->fade_block_198 != 0U)) {
         return JFG_DOG_ANIM_FIDGET_BASE;
     }
@@ -55,8 +55,8 @@ void dogcontrol_step_12(
     s32 unused_yaw,
     f32 dt
 ) {
-    JfgDogActorObj *actor_obj = (void *)actor_obj_raw;
-    JfgDogCtrlState *ctrl = (void *)ctrl_raw;
+    Wave8ModsObjectsJfgDogActorObjV2 *actor_obj = (void *)actor_obj_raw;
+    Wave8ModsObjectsJfgDogCtrlState *ctrl = (void *)ctrl_raw;
     s32 frames;
     s16 target_yaw = 0;
     s16 target_pitch = 0;
@@ -113,10 +113,10 @@ void dogcontrol_step_13(
     s32 unused_yaw,
     f32 dt
 ) {
-    JfgDogActorObj *actor_obj = (void *)actor_obj_raw;
-    JfgDogCtrlState *ctrl = (void *)ctrl_raw;
-    const JfgDogCharState *char_state = jfgDogGetGameCharacter(ctrl->player_id, ctrl->char_slot);
-    const JfgDogControlModeKeys *mode_keys = jfgDogGetControlModeKeys();
+    Wave8ModsObjectsJfgDogActorObjV2 *actor_obj = (void *)actor_obj_raw;
+    Wave8ModsObjectsJfgDogCtrlState *ctrl = (void *)ctrl_raw;
+    const Wave8ModsObjectsJfgDogCharState *char_state = jfgDogGetGameCharacter(ctrl->player_id, ctrl->char_slot);
+    const Wave8ModsObjectsJfgDogControlModeKeys *mode_keys = jfgDogGetControlModeKeys();
     s32 frames;
     s16 target_yaw = 0;
     s16 target_pitch = 0;
@@ -186,7 +186,7 @@ void dogcontrol_step_13(
 }
 
 s16 dogcontrol_step_14(f32 *ctrl_raw, f32 *out_anim_phase) {
-    const JfgDogCtrlState *ctrl = (void *)ctrl_raw;
+    const Wave8ModsObjectsJfgDogCtrlState *ctrl = (void *)ctrl_raw;
     f32 abs_fwd = (ctrl->forward_vel < 0.0f) ? -ctrl->forward_vel : ctrl->forward_vel;
     f32 abs_side = (ctrl->side_vel < 0.0f) ? -ctrl->side_vel : ctrl->side_vel;
     f32 max_speed = (abs_fwd < abs_side) ? abs_side : abs_fwd;
@@ -209,8 +209,8 @@ s16 dogcontrol_step_14(f32 *ctrl_raw, f32 *out_anim_phase) {
 }
 
 void dogcontrol_step_15(OpaquePtr actor_obj_raw, f32 *ctrl_raw, s32 anim_state, s32 anim_phase_bits) {
-    JfgDogActorObj *actor_obj = actor_obj_raw;
-    JfgDogCtrlState *ctrl = (void *)ctrl_raw;
+    Wave8ModsObjectsJfgDogActorObjV2 *actor_obj = actor_obj_raw;
+    Wave8ModsObjectsJfgDogCtrlState *ctrl = (void *)ctrl_raw;
     const JfgDogAnimEntry *anim_map = jfgDogGetAnimMapTable();
     u8 target_anim;
 
@@ -229,8 +229,8 @@ void dogcontrol_step_15(OpaquePtr actor_obj_raw, f32 *ctrl_raw, s32 anim_state, 
 }
 
 void dogcontrol_step_16(OpaquePtr actor_obj_raw, f32 *ctrl_raw, s32 unused_arg, f32 dt) {
-    JfgDogActorObj *actor_obj = actor_obj_raw;
-    JfgDogCtrlState *ctrl = (void *)ctrl_raw;
+    Wave8ModsObjectsJfgDogActorObjV2 *actor_obj = actor_obj_raw;
+    Wave8ModsObjectsJfgDogCtrlState *ctrl = (void *)ctrl_raw;
     f32 abs_fwd = (ctrl->forward_vel < 0.0f) ? -ctrl->forward_vel : ctrl->forward_vel;
     f32 abs_side = (ctrl->side_vel < 0.0f) ? -ctrl->side_vel : ctrl->side_vel;
     f32 max_speed = (abs_fwd < abs_side) ? abs_side : abs_fwd;
@@ -380,8 +380,8 @@ static f32 dogClampGroundVel(f32 vel) {
 }
 
 void dogcontrol_step_17(OpaquePtr actor_obj_raw, OpaquePtr ctrl_raw, f32 dt) {
-    JfgDogActorObj *actor_obj = actor_obj_raw;
-    JfgDogCtrlState *ctrl = ctrl_raw;
+    Wave8ModsObjectsJfgDogActorObjV2 *actor_obj = actor_obj_raw;
+    Wave8ModsObjectsJfgDogCtrlState *ctrl = ctrl_raw;
     s16 move_yaw;
     s16 side_yaw;
     f32 move_x;

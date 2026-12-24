@@ -5,9 +5,9 @@
 #include "subsystems/wave7_mods_ai_b17.h"
 
 static s32 aiPointIsMemberInRange(
-    const JfgAiObject *ai_point,
+    const Wave7ModsAiJfgAiObject *ai_point,
     const JfgAiPointState *point_state,
-    JfgAiObject *member
+    Wave7ModsAiJfgAiObject *member
 ) {
     f32 dist_xz = GetRange2D(ai_point->pos.x, ai_point->pos.z, member->pos.x, member->pos.z);
     f32 dy = ai_point->pos.y - member->pos.y;
@@ -27,17 +27,17 @@ void RemoveSquaddie(BytePtr squaddie_raw) {
     s32 obj_start = 0;
     s32 obj_end = 0;
     s32 squad_count = 0;
-    JfgAiObject **obj_list = jfgAiGetObjList(&obj_start, &obj_end);
-    JfgAiObject **squad_list = jfgAiGetSquadronList(&squad_count);
-    JfgAiObject *squaddie = jfgAiObjFromBytes(squaddie_raw);
+    Wave7ModsAiJfgAiObject **obj_list = jfgAiGetObjList(&obj_start, &obj_end);
+    Wave7ModsAiJfgAiObject **squad_list = jfgAiGetSquadronList(&squad_count);
+    Wave7ModsAiJfgAiObject *squaddie = jfgAiObjFromBytes(squaddie_raw);
     JfgSquaddieState *squaddie_state = squaddie->state;
-    JfgAiObject *owner_obj = squaddie_state->owner_obj;
+    Wave7ModsAiJfgAiObject *owner_obj = squaddie_state->owner_obj;
     s32 i;
 
     squaddie_state->flags_07 |= JFG_SQUADDIE_FLAG07_REMOVED;
 
     if (owner_obj != NULL) {
-        JfgSquadronState *owner_squad = owner_obj->state;
+        Wave7ModsAiJfgSquadronStateV2 *owner_squad = owner_obj->state;
 
         if ((owner_squad->active_level == 1U) && (owner_squad->group_id == owner_squad->count_63)) {
             if (owner_squad->path_idx != JFG_AI_PATH_INDEX_NONE) {
@@ -52,7 +52,7 @@ void RemoveSquaddie(BytePtr squaddie_raw) {
     }
 
     for (i = obj_start; i < obj_end; i++) {
-        JfgAiObject *obj = obj_list[i];
+        Wave7ModsAiJfgAiObject *obj = obj_list[i];
 
         if (obj->obj_type == JFG_AI_OBJ_TYPE_ACTOR) {
             JfgSquaddieState *actor_state = obj->state;
@@ -64,11 +64,11 @@ void RemoveSquaddie(BytePtr squaddie_raw) {
     }
 
     for (i = squad_count - 1; i >= 0; i--) {
-        JfgAiObject *squad_obj = squad_list[i];
-        JfgSquadronState *squad = squad_obj->state;
+        Wave7ModsAiJfgAiObject *squad_obj = squad_list[i];
+        Wave7ModsAiJfgSquadronStateV2 *squad = squad_obj->state;
 
         if (squad->leader_obj == squaddie) {
-            JfgAiObject *member = squad->member_head;
+            Wave7ModsAiJfgAiObject *member = squad->member_head;
 
             squad->leader_obj = NULL;
             squad->behaviour = 0;
@@ -85,7 +85,7 @@ void RemoveSquaddie(BytePtr squaddie_raw) {
 }
 
 OpaquePtr squadstidyeventlist_step_67(OpaquePtr squaddie_raw) {
-    JfgAiObject *squaddie = squaddie_raw;
+    Wave7ModsAiJfgAiObject *squaddie = squaddie_raw;
     JfgSquaddieState *squaddie_state = squaddie->state;
     f32 impact_vx = 0.0f;
     f32 impact_vy = 0.0f;
@@ -144,7 +144,7 @@ OpaquePtr squadstidyeventlist_step_67(OpaquePtr squaddie_raw) {
 
             if (jfgAiGetFreeRam() >= JFG_AI_FREE_RAM_DEBRIS_MIN) {
                 JfgDebrisSetup setup = {0};
-                JfgAiObject *debris;
+                Wave7ModsAiJfgAiObject *debris;
 
                 setup.type_id = 0x89;
                 setup.size_flags = 0x14;
@@ -169,8 +169,8 @@ OpaquePtr squadstidyeventlist_step_67(OpaquePtr squaddie_raw) {
 }
 
 void squadsKillSquaddie(BytePtr squaddie_raw) {
-    JfgAiObject *squaddie = jfgAiObjFromBytes(squaddie_raw);
-    const JfgSquadronState *squad = jfgAiGetCurrentSquadronState();
+    Wave7ModsAiJfgAiObject *squaddie = jfgAiObjFromBytes(squaddie_raw);
+    const Wave7ModsAiJfgSquadronStateV2 *squad = jfgAiGetCurrentSquadronState();
 
     if ((squad->active_level == 1U) && (squad->group_id == squad->count_63)) {
         objCreateBonusItem(
@@ -183,7 +183,7 @@ void squadsKillSquaddie(BytePtr squaddie_raw) {
     }
 
     if (squad->squad_type == JFG_AI_SQUAD_TYPE_EXPLODE_DEATH) {
-        const JfgAiHitbox *hitbox = jfgAiGetCurrentSquaddie()->hitbox;
+        const Wave7ModsAiJfgAiHitboxV3 *hitbox = jfgAiGetCurrentSquaddie()->hitbox;
 
         explosionStart(
             0x10,
@@ -199,17 +199,17 @@ void squadsKillSquaddie(BytePtr squaddie_raw) {
 }
 
 void AIPointControl(OpaquePtr ai_point_raw, s32 unused_delta) {
-    JfgAiObject *ai_point = ai_point_raw;
+    Wave7ModsAiJfgAiObject *ai_point = ai_point_raw;
     const JfgAiPointState *point_state = ai_point->state;
     s32 squad_count = 0;
-    JfgAiObject **squad_list = jfgAiGetSquadronList(&squad_count);
+    Wave7ModsAiJfgAiObject **squad_list = jfgAiGetSquadronList(&squad_count);
     s32 i;
 
     (void)unused_delta;
 
     for (i = squad_count - 1; i >= 0; i--) {
-        const JfgSquadronState *squad = squad_list[i]->state;
-        JfgAiObject *member;
+        const Wave7ModsAiJfgSquadronStateV2 *squad = squad_list[i]->state;
+        Wave7ModsAiJfgAiObject *member;
 
         if ((point_state->squad_id != JFG_AI_SQUAD_ID_ANY) &&
             (squad->squad_id != point_state->squad_id)) {
@@ -277,7 +277,7 @@ void AIPointControl(OpaquePtr ai_point_raw, s32 unused_delta) {
 }
 
 void squadstidyeventlist_step_68(void) {
-    JfgAiObject *squaddie = jfgAiGetCurrentSquaddie();
+    Wave7ModsAiJfgAiObject *squaddie = jfgAiGetCurrentSquaddie();
     s16 yaw_diff = (s16)mathDiffAngle((s32)squaddie->rot_x, (s32)jfgAiGetTargetYaw());
 
     if (yaw_diff < -JFG_AI_TURN_STEP_MAX) {
@@ -291,7 +291,7 @@ void squadstidyeventlist_step_68(void) {
 }
 
 void squadstidyeventlist_step_69(void) {
-    JfgAiObject *squaddie = jfgAiGetCurrentSquaddie();
+    Wave7ModsAiJfgAiObject *squaddie = jfgAiGetCurrentSquaddie();
     s16 yaw_diff = (s16)mathDiffAngle((s32)squaddie->rot_x, (s32)jfgAiGetTargetYaw());
     s16 turn_accel = (s16)jfgAiGetCurrentBaddyData()->turn_accel;
     const JfgAiAnimData *anim_data = jfgAiGetAnimData(squaddie);

@@ -4,12 +4,12 @@
 #include "game_api.h"
 #include "subsystems/wave6b_mods_menu_b14.h"
 
-static void creditsUpdateActiveLines(JfgCreditLine *credits, s32 delta, s32 *all_settled_out) {
+static void creditsUpdateActiveLines(Wave6bModsMenuJfgCreditLine *credits, s32 delta, s32 *all_settled_out) {
     s32 all_settled = 1;
     s32 i;
 
     for (i = 0; i < JFG_CREDITS_LINE_COUNT; i++) {
-        JfgCreditLine *line = &credits[i];
+        Wave6bModsMenuJfgCreditLine *line = &credits[i];
         s32 step_x;
 
         if (line->text == 0) {
@@ -57,7 +57,7 @@ static void creditsUpdateActiveLines(JfgCreditLine *credits, s32 delta, s32 *all
     *all_settled_out = all_settled;
 }
 
-static void creditsStepScript(JfgCreditLine *credits, s32 all_settled) {
+static void creditsStepScript(Wave6bModsMenuJfgCreditLine *credits, s32 all_settled) {
     const s32 *str_table = jfgMod059StringTable();
     s16 *script = jfgMod059GetScriptPtr();
     s16 cmd = script[0];
@@ -124,7 +124,7 @@ static void creditsStepScript(JfgCreditLine *credits, s32 all_settled) {
 }
 
 void frontCredits(s32 delta) {
-    JfgCreditLine *credits = jfgMod059CreditLines();
+    Wave6bModsMenuJfgCreditLine *credits = jfgMod059CreditLines();
     s32 all_settled = 1;
     s32 i;
 
@@ -144,7 +144,7 @@ void frontCredits(s32 delta) {
 
         fontUseFont(JFG_CREDITS_FONT_ID);
         for (i = 0; i < JFG_CREDITS_LINE_COUNT; i++) {
-            JfgCreditLine *line = &credits[i];
+            Wave6bModsMenuJfgCreditLine *line = &credits[i];
 
             if (line->text != 0) {
                 fontColour(0, 0, 0, (s8)0xFF, 0xFF);
@@ -163,7 +163,7 @@ void frontCredits(s32 delta) {
 }
 
 void frontInitMultiInstruments(void) {
-    JfgMenuFrontSlot *slots = jfgMenuCurrentSlots();
+    Wave6bModsMenuJfgMenuFrontSlotV2 *slots = jfgMenuCurrentSlots();
     JfgMultiMeterVtx *outer_verts = jfgMod061OuterRingVerts();
     JfgMultiMeterVtx *inner_verts = jfgMod061InnerRingVerts();
     JfgMultiDialQuad *dial_quads = jfgMod061DialQuads();

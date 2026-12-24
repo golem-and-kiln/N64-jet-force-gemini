@@ -6,7 +6,7 @@
 
 void shardClusterControl(OpaquePtr obj_raw, s32 delta_frames) {
     JfgShardObj *obj = obj_raw;
-    JfgShardClusterState *state = obj->cluster_state;
+    Wave5ModsSmallJfgShardClusterState *state = obj->cluster_state;
     JfgShardPiece *piece = state->pieces;
     JfgShardVtx *vtx = state->vtx_buf;
     s32 floor_y = state->floor_y_fp;
@@ -66,7 +66,7 @@ void shardClusterControl(OpaquePtr obj_raw, s32 delta_frames) {
 
 void shardClusterDestroy(OpaquePtr obj_raw) {
     JfgShardObj *obj = obj_raw;
-    JfgShardClusterState *state = obj->cluster_state;
+    Wave5ModsSmallJfgShardClusterState *state = obj->cluster_state;
 
     if (state->vtx_buf != NULL) {
         /* TODO: binary passes state->vtx_buf in $a0; game_api.h types mmFree(void). */
@@ -126,8 +126,8 @@ void shardclusterdestroy_step_1(
     JfgShardObj *cluster_obj = cluster_obj_raw;
     JfgShardObj *source_obj = source_obj_raw;
     JfgShardModelInst *model_inst = source_obj->model_insts[source_obj->mesh_idx];
-    JfgShardModel *model = model_inst->model;
-    JfgShardClusterState *state = cluster_obj->cluster_state;
+    Wave5ModsSmallJfgShardModel *model = model_inst->model;
+    Wave5ModsSmallJfgShardClusterState *state = cluster_obj->cluster_state;
     JfgShardModelPart *part = model->parts;
     JfgShardPiece *piece_cursor = state->pieces;
     JfgShardVtx *vtx_cursor = state->vtx_buf;

@@ -6,7 +6,7 @@
 
 void girlControl(OpaquePtr obj_raw, s32 frames) {
     JfgGirlCtrlObj *obj = obj_raw;
-    JfgGirlCtrlState *ctrl = obj->state;
+    Wave8ModsObjectsJfgGirlCtrlState *ctrl = obj->state;
     JfgGirlCtrlCharState *char_state = mainGetGameCharacter((s32)ctrl->player_id, (s32)ctrl->char_slot);
     const JfgGirlCtrlModeKeyTable *mode_keys = jfgGirlCtrlGetModeKeys();
     const JfgGirlCtrlWeaponDef *weapon_table = jfgGirlCtrlGetWeaponTable();

@@ -31,7 +31,7 @@ static void realReflectDrawWeaponOverlay(
     s32 vtx_cursor_word,
     JfgB14ReflectObj *obj
 ) {
-    JfgB14PlayerState *player_state = NULL;
+    Wave8ModsObjectsJfgB14PlayerState *player_state = NULL;
     Mtx44 *weapon_mtx;
     u8 weapon_idx;
 
@@ -47,7 +47,7 @@ static void realReflectDrawWeaponOverlay(
     }
 
     if ((obj->extra != NULL) && (obj->extra->weapon_obj != NULL)) {
-        JfgB14ModelInst *w_inst;
+        Wave8ModsObjectsJfgB14ModelInst *w_inst;
 
         if (weapon_idx > JFG_B14_WEAPON_SLOT_MAX) {
             weapon_idx = JFG_B14_WEAPON_SLOT_MAX;
@@ -95,11 +95,11 @@ static void realReflectDrawModelObj(
     Mtx44 *proj_mtx,
     s32 *need_restore_proj
 ) {
-    JfgB14ModelInst *base_inst = obj->model_insts[obj->lod_idx];
+    Wave8ModsObjectsJfgB14ModelInst *base_inst = obj->model_insts[obj->lod_idx];
     JfgB14ModelData *base_model = base_inst->model;
     s32 has_tex_anim = (base_model->tex_anim_flag != 0U) ? 1 : 0;
     s32 lod_bias = 0;
-    JfgB14ModelInst *draw_inst;
+    Wave8ModsObjectsJfgB14ModelInst *draw_inst;
     JfgB14ModelData *draw_model;
     u32 model_dl;
     s32 drew_mtx = 0;

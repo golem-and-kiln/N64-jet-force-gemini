@@ -34,7 +34,7 @@ void controlRestartPlayer(OpaquePtr obj_raw, BytePtr player_info_raw) {
     const JfgPlayerInputInfo *info = info_raw;
     JfgPlayerObject *player_obj = obj_raw;
     OpaquePtr char_stats_raw = mainGetGameCharacter((s32)info->player_index, (s32)info->character_id);
-    JfgGameCharStats *char_stats = char_stats_raw;
+    Wave4aPlayerJfgGameCharStats *char_stats = char_stats_raw;
     JfgPlayerObject *candidates[16];
     JfgPlayerObject *spawn_obj;
     BytePtr *obj_list;
@@ -96,7 +96,7 @@ void controlRestartPlayer(OpaquePtr obj_raw, BytePtr player_info_raw) {
 }
 
 void controlFadePlayer(OpaquePtr player_raw, OpaquePtr weapon_raw, s32 dt) {
-    JfgPlayerControl *player = player_raw;
+    Wave4aPlayerJfgPlayerControl *player = player_raw;
     const JfgFadeWeapon *weapon = weapon_raw;
     u32 fade_active = (u32)player->state_flags_540 & 0x0FU;
     s32 max_alpha = JFG_FADE_ALPHA_DEFAULT_MAX;
@@ -153,7 +153,7 @@ void controlWalkingBack(
     f32 forward_max_speed,
     f32 backward_max_speed
 ) {
-    JfgPlayerControl *player = player_raw;
+    Wave4aPlayerJfgPlayerControl *player = player_raw;
     s16 yaw_diff = (s16)(aim_yaw - player->facing_yaw);
     f32 max_speed;
 
@@ -201,7 +201,7 @@ s32 controlThrowWeapon(s32 weapon_id) {
 }
 
 void controlMakeGravity(OpaquePtr player_raw) {
-    const JfgPlayerControl *player = player_raw;
+    const Wave4aPlayerJfgPlayerControl *player = player_raw;
     const f32 *mode_grav_table = jfgFloatTableFromWord(objGetTable(1));
     const f32 *char_grav_table = jfgFloatTableFromWord(objGetTable(2));
 
@@ -244,7 +244,7 @@ void controlFSUvels(OpaquePtr player_raw, s32 out_obj_addr) {
 
 void controlUpdateJetFlames(OpaquePtr obj_raw, OpaquePtr player_raw, s32 burn_flags, s32 ignite_flags, s32 dt) {
     JfgPlayerObject *player_obj = obj_raw;
-    JfgPlayerControl *player = player_raw;
+    Wave4aPlayerJfgPlayerControl *player = player_raw;
     JfgJetLight *light = NULL;
     s32 bit_mask = 1;
     s32 i;
@@ -359,7 +359,7 @@ void controlHalfTurn(
     s32 *out_flip_flag,
     f32 speed_scale
 ) {
-    JfgPlayerControl *player = player_raw;
+    Wave4aPlayerJfgPlayerControl *player = player_raw;
     const u32 *mode_keys = jfgGetControlModeKeys();
 
     *out_flip_flag = 0;
@@ -433,7 +433,7 @@ void controlHalfTurn(
 }
 
 void controlUpdateBreathing(OpaquePtr player_raw, f32 dt) {
-    JfgPlayerControl *player = player_raw;
+    Wave4aPlayerJfgPlayerControl *player = player_raw;
     f32 abs_fwd;
     f32 abs_side;
     f32 max_speed;

@@ -243,7 +243,7 @@ STATIC_ASSERT(offsetof(JfgRockDebrisSetup, alpha) == 0x1C, "JfgRockDebrisSetup.a
 STATIC_ASSERT(offsetof(JfgRockDebrisSetup, param_20) == 0x20, "JfgRockDebrisSetup.param_20 offset mismatch");
 
 /* Mizar impact ring setup descriptor passed to objSetupObject() and mizarImpactInit() (20 bytes). */
-typedef struct JfgMizarImpactSetup {
+typedef struct Wave6aModsBossesJfgMizarImpactSetup {
     s16 type_id;                /* 0x00 */
     s16 flags_02;               /* 0x02 */
     s16 pos_x;                  /* 0x04 */
@@ -252,15 +252,15 @@ typedef struct JfgMizarImpactSetup {
     s16 damage;                 /* 0x0A */
     f32 start_time;             /* 0x0C */
     f32 end_time;               /* 0x10 */
-} JfgMizarImpactSetup;
+} Wave6aModsBossesJfgMizarImpactSetup;
 
-STATIC_ASSERT(sizeof(JfgMizarImpactSetup) == 0x14, "JfgMizarImpactSetup must be 20 bytes");
-STATIC_ASSERT(offsetof(JfgMizarImpactSetup, damage) == 0x0A, "JfgMizarImpactSetup.damage offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarImpactSetup, start_time) == 0x0C, "JfgMizarImpactSetup.start_time offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarImpactSetup, end_time) == 0x10, "JfgMizarImpactSetup.end_time offset mismatch");
+STATIC_ASSERT(sizeof(Wave6aModsBossesJfgMizarImpactSetup) == 0x14, "JfgMizarImpactSetup must be 20 bytes");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarImpactSetup, damage) == 0x0A, "JfgMizarImpactSetup.damage offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarImpactSetup, start_time) == 0x0C, "JfgMizarImpactSetup.start_time offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarImpactSetup, end_time) == 0x10, "JfgMizarImpactSetup.end_time offset mismatch");
 
 /* Mizar impact ring runtime state at obj->state (0x68). */
-typedef struct JfgMizarImpactState {
+typedef struct Wave6aModsBossesJfgMizarImpactState {
     s32 sfx_handle;             /* 0x00 */
     f32 timer;                  /* 0x04 */
     f32 start_time;             /* 0x08 */
@@ -268,13 +268,13 @@ typedef struct JfgMizarImpactState {
     f32 expand_speed;           /* 0x10 */
     f32 scale;                  /* 0x14 */
     s32 damage;                 /* 0x18 */
-} JfgMizarImpactState;
+} Wave6aModsBossesJfgMizarImpactState;
 
-STATIC_ASSERT(sizeof(JfgMizarImpactState) == 0x1C, "JfgMizarImpactState must be 28 bytes");
-STATIC_ASSERT(offsetof(JfgMizarImpactState, start_time) == 0x08, "JfgMizarImpactState.start_time offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarImpactState, expand_speed) == 0x10, "JfgMizarImpactState.expand_speed offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarImpactState, scale) == 0x14, "JfgMizarImpactState.scale offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarImpactState, damage) == 0x18, "JfgMizarImpactState.damage offset mismatch");
+STATIC_ASSERT(sizeof(Wave6aModsBossesJfgMizarImpactState) == 0x1C, "JfgMizarImpactState must be 28 bytes");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarImpactState, start_time) == 0x08, "JfgMizarImpactState.start_time offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarImpactState, expand_speed) == 0x10, "JfgMizarImpactState.expand_speed offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarImpactState, scale) == 0x14, "JfgMizarImpactState.scale offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarImpactState, damage) == 0x18, "JfgMizarImpactState.damage offset mismatch");
 
 /* Track intersection result filled by trackGetIntersect() (40 bytes). */
 typedef struct JfgRockTrackHit {

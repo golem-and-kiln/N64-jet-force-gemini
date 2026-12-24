@@ -21,7 +21,7 @@ void squadstidyeventlist_step_92(void) {
 void SetSquaddieOnFire(OpaquePtr squaddie_raw) {
     JfgSquadActorObj *squaddie = squaddie_raw;
     JfgSquadronState *squadron_state = NULL;
-    JfgBaddyData *baddy_data = NULL;
+    Wave7ModsAiJfgBaddyData *baddy_data = NULL;
     JfgSquaddieState *squaddie_state = NULL;
 
     if (squadsPrepareToProcessSquaddie(squaddie) == 0) {
@@ -36,7 +36,7 @@ void SetSquaddieOnFire(OpaquePtr squaddie_raw) {
     baddy_data = jfgActiveBaddyData();
     if ((baddy_data->baddy_class == JFG_BADDY_CLASS_INSTAKILL_FIRE) ||
         ((baddy_data->flags_24 & JFG_BADDY_FLAG24_INSTAKILL_FIRE) != 0U)) {
-        JfgSquaddieHitbox *hitbox = squaddie->hitbox_4C;
+        Wave7ModsAiJfgSquaddieHitbox *hitbox = squaddie->hitbox_4C;
 
         hitbox->hit_status = (u8)((hitbox->hit_status & 0xF0U) | JFG_HITBOX_STATUS_FIRE_DEATH);
         SquaddiePassesAway(squaddie);
@@ -141,8 +141,8 @@ void squadstidyeventlist_step_93(OpaquePtr squadron_raw) {
     JfgSquaddieState *squaddie_state = jfgActiveSquaddieState();
     JfgSquadronObj *squadron = squadron_raw;
     JfgSquadronState *squadron_state = jfgActiveSquadronState();
-    JfgBaddyData *baddy_data = NULL;
-    JfgSquaddieDef *squaddie_def = NULL;
+    Wave7ModsAiJfgBaddyData *baddy_data = NULL;
+    Wave7ModsAiJfgSquaddieDef *squaddie_def = NULL;
     s32 is_tribal = 0;
     s32 slot_num = 0;
     u8 spawn_mode = 0U;

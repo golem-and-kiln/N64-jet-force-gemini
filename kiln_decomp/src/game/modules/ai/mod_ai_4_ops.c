@@ -12,7 +12,7 @@ OpaquePtr squadstidyeventlist_step_56(f32 x, f32 y, f32 z) {
 
     while (player_count-- != 0) {
         JfgAiActor *player = *players++;
-        JfgAiPlayerState *player_state = player->state;
+        Wave7ModsAiJfgAiPlayerState *player_state = player->state;
         f32 dist_sq = GetRangeSquared(player->pos.x, player->pos.y, player->pos.z, x, y, z);
 
         if (dist_sq < best_dist_sq) {
@@ -40,13 +40,13 @@ s32 squadsGetClosestPlayer(void) {
 
 void squadstidyeventlist_step_57(OpaquePtr squaddie_raw) {
     JfgAiActor *squaddie = squaddie_raw;
-    JfgSquaddieState *squaddie_state = squaddie->state;
+    Wave7ModsAiJfgSquaddieStateV2 *squaddie_state = squaddie->state;
 
     if (squaddie_state->target_obj == NULL) {
         if (squaddie->model_id == JFG_B16_BLACK_ANT_MODEL_ID) {
             BTSBBlackAnt(squaddie);
         } else {
-            JfgSquadronState *squadron_state = gMod003_squadstidyeventlist_bss_19;
+            Wave7ModsAiJfgSquadronState *squadron_state = gMod003_squadstidyeventlist_bss_19;
 
             if ((squadron_state->flags_91 & JFG_B16_MISSION_FLAG91_TARGET_PLR) != 0U) {
                 squaddie_state->target_obj = gMod003_squadstidyeventlist_bss_23;
@@ -59,9 +59,9 @@ void squadstidyeventlist_step_57(OpaquePtr squaddie_raw) {
 
 s32 squadsPrepareToProcessSquaddie(OpaquePtr squaddie_raw) {
     JfgAiActor *squaddie = squaddie_raw;
-    JfgSquaddieState *squaddie_state;
+    Wave7ModsAiJfgSquaddieStateV2 *squaddie_state;
     JfgAiActor *squadron;
-    JfgSquadronState *squadron_state;
+    Wave7ModsAiJfgSquadronState *squadron_state;
 
     gMod003_squadstidyeventlist_bss_17 = NULL;
     gMod003_squadstidyeventlist_bss_18 = NULL;
@@ -101,7 +101,7 @@ s32 squadsPrepareToProcessSquaddie(OpaquePtr squaddie_raw) {
 
 void squadstidyeventlist_step_58(OpaquePtr squadron_raw) {
     JfgAiActor *squadron = squadron_raw;
-    JfgSquadronState *squadron_state = squadron->state;
+    Wave7ModsAiJfgSquadronState *squadron_state = squadron->state;
     JfgAiActor *squaddie = squadron_state->member_head;
 
     gMod003_squadstidyeventlist_bss_18 = squadron;
@@ -109,7 +109,7 @@ void squadstidyeventlist_step_58(OpaquePtr squadron_raw) {
     gMod003_squadstidyeventlist_bss_16 = squaddie;
 
     if (squaddie != NULL) {
-        JfgSquaddieState *squaddie_state = squaddie->state;
+        Wave7ModsAiJfgSquaddieStateV2 *squaddie_state = squaddie->state;
 
         gMod003_squadstidyeventlist_bss_17 = squaddie_state;
         gMod003_squadstidyeventlist_bss_22 = squaddie_state->target_obj;
@@ -179,13 +179,13 @@ s32 WhichRegionIsPointIn(s16 x, s16 z) {
 
 s32 IsPointInSibling(f32 x, f32 z) {
     JfgAiActor *squaddie = gMod003_squadstidyeventlist_bss_16;
-    JfgSquadronState *squadron_state = gMod003_squadstidyeventlist_bss_19;
+    Wave7ModsAiJfgSquadronState *squadron_state = gMod003_squadstidyeventlist_bss_19;
     f32 radius = squaddie->hitbox->radius_xz;
     f32 radius_sq = radius * radius;
     JfgAiActor *member = squadron_state->member_head;
 
     while (member != NULL) {
-        JfgSquaddieState *member_state = member->state;
+        Wave7ModsAiJfgSquaddieStateV2 *member_state = member->state;
 
         if ((member != gMod003_squadstidyeventlist_bss_16) &&
             (GetRangeSquared2D(member->pos.x, member->pos.z, x, z) <= radius_sq)) {
@@ -199,8 +199,8 @@ s32 IsPointInSibling(f32 x, f32 z) {
 
 void SquaddieLightAndAnimate(OpaquePtr squaddie_raw) {
     JfgAiActor *squaddie = squaddie_raw;
-    JfgSquaddieState *squaddie_state = squaddie->state;
-    JfgAiModelInst *inst;
+    Wave7ModsAiJfgSquaddieStateV2 *squaddie_state = squaddie->state;
+    Wave7ModsAiJfgAiModelInst *inst;
     JfgAiActor *owner;
 
     if (squaddie->def_40->render_mode_1E == JFG_B16_ACTOR_RENDER_SKIP_MODE) {
@@ -229,7 +229,7 @@ void SquaddieLightAndAnimate(OpaquePtr squaddie_raw) {
 
     owner = squaddie_state->owner_obj;
     if (owner != NULL) {
-        JfgSquadronState *owner_state = owner->state;
+        Wave7ModsAiJfgSquadronState *owner_state = owner->state;
 
         if (owner_state->baddy_type_2C == JFG_B16_SQUAD_BADDY_TYPE_GLOW) {
             const Vec3f *joint_pos = inst->joint_positions_68;
@@ -426,7 +426,7 @@ void SquaddieLightAndAnimate(OpaquePtr squaddie_raw) {
 
 void squadsGetChildPolyPosition(s32 child_idx, f32 *out_x, f32 *out_y, f32 *out_z) {
     JfgAiActor *squaddie = gMod003_squadstidyeventlist_bss_16;
-    JfgAiModelInst *inst = squaddie->inst_list_6C[(s32)squaddie->active_lod_3A];
+    Wave7ModsAiJfgAiModelInst *inst = squaddie->inst_list_6C[(s32)squaddie->active_lod_3A];
 
     if (inst != NULL) {
         if (inst->dirty_0A != 0) {

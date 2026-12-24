@@ -257,8 +257,8 @@ void mizarDeathDraw(BytePtr *dl_cursor, s32 mtx_cursor, BytePtr *obj_raw) {
 
 void mizarImpactInit(OpaquePtr obj_raw, OpaquePtr setup_raw) {
     JfgMizarCommonObj *obj = jfgMizarObjFromOpaque(obj_raw);
-    JfgMizarImpactState *state = obj->state;
-    const JfgMizarImpactSetup *setup = setup_raw;
+    Wave6aModsBossesJfgMizarImpactState *state = obj->state;
+    const Wave6aModsBossesJfgMizarImpactSetup *setup = setup_raw;
 
     state->scale = gMod068_mizarinit_data_137;
     state->damage = (s32)setup->damage;

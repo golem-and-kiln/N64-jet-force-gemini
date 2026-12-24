@@ -222,7 +222,7 @@ typedef struct JfgWeatherParticle {
 STATIC_ASSERT(sizeof(JfgWeatherParticle) == 0x10, "JfgWeatherParticle must be 16 bytes");
 
 /* 10-byte weather vertex entry (gEngineDataVar_361[0..1]). */
-typedef struct JfgWeatherVtx {
+typedef struct Wave3bMenuRenderJfgWeatherVtx {
     s16 x;
     s16 y;
     s16 z;
@@ -230,9 +230,9 @@ typedef struct JfgWeatherVtx {
     u8 g;
     u8 b;
     u8 a;
-} JfgWeatherVtx;
+} Wave3bMenuRenderJfgWeatherVtx;
 
-STATIC_ASSERT(sizeof(JfgWeatherVtx) == 0x0A, "JfgWeatherVtx must be 10 bytes");
+STATIC_ASSERT(sizeof(Wave3bMenuRenderJfgWeatherVtx) == 0x0A, "JfgWeatherVtx must be 10 bytes");
 
 /* 16-byte weather triangle descriptor (gEngineDataVar_359). */
 typedef struct JfgWeatherTri {
@@ -432,8 +432,8 @@ static inline u32 *jfgWeatherVtxBufWords(void) {
     return (u32 *)(void *)&gEngineDataVar_361;
 }
 
-static inline JfgWeatherVtx *jfgWeatherVtxBufPtr(u32 word) {
-    return (JfgWeatherVtx *)(uintptr_t)word;
+static inline Wave3bMenuRenderJfgWeatherVtx *jfgWeatherVtxBufPtr(u32 word) {
+    return (Wave3bMenuRenderJfgWeatherVtx *)(uintptr_t)word;
 }
 
 static inline JfgWeatherParticle *jfgWeatherParticles(void) {

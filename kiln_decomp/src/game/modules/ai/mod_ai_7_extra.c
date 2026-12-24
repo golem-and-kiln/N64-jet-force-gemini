@@ -114,7 +114,7 @@ static void jfgUpdateAimChannel(
 
 static void jfgAppendDetachedPartTilts(
     const JfgSquaddieState *squaddie_state,
-    const JfgBaddyData *baddy_data,
+    const Wave7ModsAiJfgBaddyData *baddy_data,
     s16 **tilt_cursor
 ) {
     s32 part_bit = 0;
@@ -149,7 +149,7 @@ s32 SquaddieGetTiltList(s16 *squaddie_raw) {
     OpaquePtr raw_obj = squaddie_raw;
     JfgSquadActorObj *squaddie = raw_obj;
     JfgSquaddieState *squaddie_state = squaddie->state_68;
-    JfgBaddyData *baddy_data = NULL;
+    Wave7ModsAiJfgBaddyData *baddy_data = NULL;
     const JfgSquaddieAnimInfo *anim_data = NULL;
     s16 *tilt_list = jfgTiltListBuffer();
     s16 *tilt_cursor = tilt_list;

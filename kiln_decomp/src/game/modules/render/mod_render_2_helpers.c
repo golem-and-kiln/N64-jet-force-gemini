@@ -104,7 +104,7 @@ void beamScroll(s32 step) {
     scroll = *scroll_accum;
 
     for (pass = 0; pass < 3; pass++) {
-        JfgBeamTri *dst_tris = (pass == 0) ? jfgBeamOuterTris() : jfgBeamSecondaryTris();
+        Wave5ModsSmallJfgBeamTri *dst_tris = (pass == 0) ? jfgBeamOuterTris() : jfgBeamSecondaryTris();
         const JfgBeamScrollCoords *src_coords = (pass == 0)
             ? jfgBeamOuterBaseCoords()
             : jfgBeamSecondaryBaseCoords();
@@ -170,7 +170,7 @@ void beamDraw(BytePtr *dl_cursor, s32 mtx_ptr, OpaquePtr obj_raw) {
 void fireExplosionInit(OpaquePtr obj_raw, OpaquePtr setup_raw) {
     JfgFireExplosionObject *obj = obj_raw;
     const JfgFireExplosionSetup *setup = setup_raw;
-    JfgFireExplosionState *state = obj->state;
+    Wave5ModsSmallJfgFireExplosionState *state = obj->state;
 
     state->mode = JFG_FIRE_EXP_MODE_INIT;
     state->substate = 0;

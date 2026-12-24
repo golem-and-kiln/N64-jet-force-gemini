@@ -180,14 +180,14 @@ void render_helper_5(OpaquePtr src_hdr_raw, OpaquePtr sprite_raw, s16 frame_idx)
     s32 tex_idx = start_tex;
 
     if ((frame_idx == 0) || (start_tex < end_tex)) {
-        JfgTextureHeader *first_tex = sprite->textures[start_tex];
+        Wave3bMenuRenderJfgTextureHeaderV2 *first_tex = sprite->textures[start_tex];
 
         sprite->anim_speed = first_tex->anim_speed;
         sprite->flags_06 = (s16)(first_tex->flags_06 & JFG_TEX_FLAG_MASK_COPY);
     }
 
     for (tex_idx = start_tex; tex_idx < end_tex; tex_idx++) {
-        JfgTextureHeader *tex = sprite->textures[tex_idx];
+        Wave3bMenuRenderJfgTextureHeaderV2 *tex = sprite->textures[tex_idx];
         JfgSpriteVtx *quad_vtx = vtx_cursor;
         u8 tex_w = tex->width;
         u8 tex_h = tex->height;
@@ -298,7 +298,7 @@ void render_helper_5(OpaquePtr src_hdr_raw, OpaquePtr sprite_raw, s16 frame_idx)
 }
 
 void render_helper_6(OpaquePtr tex_raw, OpaquePtr dl_buf_raw) {
-    JfgTextureHeader *tex = tex_raw;
+    Wave3bMenuRenderJfgTextureHeaderV2 *tex = tex_raw;
     BytePtr dl_start = dl_buf_raw;
     BytePtr dl_cursor = dl_buf_raw;
 

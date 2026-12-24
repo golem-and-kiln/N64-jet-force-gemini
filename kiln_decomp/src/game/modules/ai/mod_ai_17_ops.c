@@ -12,7 +12,7 @@ s32 squadroncontrolsmart_step_7(OpaquePtr obj_raw, s32 check_path) {
     JfgSmartObj *leader_obj = ctrl_state->leader_obj;
     JfgSmartLeaderState *leader_state = leader_obj->state_ptr;
     JfgSmartObj *target_obj = NULL;
-    JfgSmartNavState *nav_state = NULL;
+    Wave7ModsAiJfgSmartNavState *nav_state = NULL;
     s32 baddy_word = 0;
     s32 i = 0;
 
@@ -47,7 +47,7 @@ s32 squadroncontrolsmart_step_7(OpaquePtr obj_raw, s32 check_path) {
         s16 init_x;
         s16 init_z;
 
-        nav_state = mmAlloc((s32)sizeof(JfgSmartNavState), JFG_SMART_NAV_ALLOC_TAG);
+        nav_state = mmAlloc((s32)sizeof(Wave7ModsAiJfgSmartNavState), JFG_SMART_NAV_ALLOC_TAG);
         gMod155_squadroncontrolsmart_bss_17 = nav_state;
         ctrl_state->nav_state_B0 = nav_state;
 
@@ -115,10 +115,10 @@ s32 squadroncontrolsmart_step_8(OpaquePtr candidate_raw) {
 }
 
 u32 squadroncontrolsmart_step_9(void) {
-    JfgSmartPathNode *pool = jfgGetSmartPathPool();
-    JfgSmartPathNode *pool_end = &pool[JFG_SMART_PATH_POOL_CAP];
-    JfgSmartPathNode *alloc_slot = jfgGetSmartPathCursor();
-    JfgSmartPathNode *probe = alloc_slot + 1;
+    Wave7ModsAiJfgSmartPathNode *pool = jfgGetSmartPathPool();
+    Wave7ModsAiJfgSmartPathNode *pool_end = &pool[JFG_SMART_PATH_POOL_CAP];
+    Wave7ModsAiJfgSmartPathNode *alloc_slot = jfgGetSmartPathCursor();
+    Wave7ModsAiJfgSmartPathNode *probe = alloc_slot + 1;
     s32 search_gen = gMod155_squadroncontrolsmart_bss_6;
 
     for (;;) {
@@ -145,8 +145,8 @@ u32 squadroncontrolsmart_step_9(void) {
 
 u32 squadroncontrolsmart_step_10(s32 *src_raw) {
     u32 dst_addr = squadroncontrolsmart_step_9();
-    JfgSmartPathNode *src = jfgS32PtrToSmartPathNode(src_raw);
-    JfgSmartPathNode *dst;
+    Wave7ModsAiJfgSmartPathNode *src = jfgS32PtrToSmartPathNode(src_raw);
+    Wave7ModsAiJfgSmartPathNode *dst;
 
     if (dst_addr == 0U) {
         return 0U;
@@ -184,7 +184,7 @@ s32 squadroncontrolsmart_step_11(s16 x, s16 z, f32 dist) {
 }
 
 void squadroncontrolsmart_step_12(s32 *path_raw, s16 x, s16 z, u8 edge_idx, u8 region_idx) {
-    JfgSmartPathNode *path = jfgS32PtrToSmartPathNode(path_raw);
+    Wave7ModsAiJfgSmartPathNode *path = jfgS32PtrToSmartPathNode(path_raw);
     u8 prev_idx = path->count_78;
     u8 next_idx = (u8)(prev_idx + 1U);
     s32 dx = (s32)(s16)(x - path->x[prev_idx]);
@@ -221,12 +221,12 @@ void squadroncontrolsmart_step_12(s32 *path_raw, s16 x, s16 z, u8 edge_idx, u8 r
 
 void squadroncontrolsmart_step_13(s16 *out_x, s16 *out_z, u8 vert_idx, u8 region_id) {
     JfgSmartAiRegion *region = jfgGetSmartRegionById((s32)region_id);
-    JfgRegionVertex *verts = region->verts;
-    JfgRegionVertex *cur = &verts[vert_idx];
+    Wave7ModsAiJfgRegionVertexV2 *verts = region->verts;
+    Wave7ModsAiJfgRegionVertexV2 *cur = &verts[vert_idx];
     s32 prev_idx = (vert_idx != 0U) ? ((s32)vert_idx - 1) : ((s32)region->vert_count - 1);
     s32 next_idx = ((u32)vert_idx >= region->vert_count) ? 0 : ((s32)vert_idx + 1);
-    JfgRegionVertex *prev = &verts[prev_idx];
-    JfgRegionVertex *next = &verts[next_idx];
+    Wave7ModsAiJfgRegionVertexV2 *prev = &verts[prev_idx];
+    Wave7ModsAiJfgRegionVertexV2 *next = &verts[next_idx];
     s16 angle_prev = (s16)(Arctanf((f32)(cur->z - prev->z), (f32)(cur->x - prev->x)) - JFG_SMART_ANGLE_HALF_TURN);
     s16 angle_next = (s16)(Arctanf((f32)(cur->z - next->z), (f32)(cur->x - next->x)) - JFG_SMART_ANGLE_HALF_TURN);
     s16 bisector = (s16)((mathDiffAngle((s32)angle_prev, (s32)angle_next) >> 1) + (s32)angle_prev);
@@ -238,7 +238,7 @@ void squadroncontrolsmart_step_13(s16 *out_x, s16 *out_z, u8 vert_idx, u8 region
 }
 
 s32 squadroncontrolsmart_step_14(s32 *path_raw) {
-    JfgSmartPathNode *path = jfgS32PtrToSmartPathNode(path_raw);
+    Wave7ModsAiJfgSmartPathNode *path = jfgS32PtrToSmartPathNode(path_raw);
     u8 step_count = path->count_78;
     s16 cur_x = path->x[step_count];
     s16 cur_z = path->z[step_count];
@@ -281,8 +281,8 @@ s32 squadroncontrolsmart_step_14(s32 *path_raw) {
     if ((cross.adj_edge_a != cross.edge_idx) && (gMod155_squadroncontrolsmart_bss_8 == 0)) {
         u32 child_addr = squadroncontrolsmart_step_10(path_raw);
         if (child_addr != 0U) {
-            JfgSmartPathNode *child = jfgU32ToSmartPathNode(child_addr);
-            JfgRegionVertex *vert = &hit_region->verts[cross.adj_edge_a];
+            Wave7ModsAiJfgSmartPathNode *child = jfgU32ToSmartPathNode(child_addr);
+            Wave7ModsAiJfgRegionVertexV2 *vert = &hit_region->verts[cross.adj_edge_a];
 
             squadroncontrolsmart_step_12(jfgSmartPathNodeToS32Ptr(child),
                                          vert->x,
@@ -296,8 +296,8 @@ s32 squadroncontrolsmart_step_14(s32 *path_raw) {
     if ((cross.adj_edge_b != cross.edge_idx) && (gMod155_squadroncontrolsmart_bss_8 == 0)) {
         u32 child_addr = squadroncontrolsmart_step_10(path_raw);
         if (child_addr != 0U) {
-            JfgSmartPathNode *child = jfgU32ToSmartPathNode(child_addr);
-            JfgRegionVertex *vert = &hit_region->verts[cross.adj_edge_b];
+            Wave7ModsAiJfgSmartPathNode *child = jfgU32ToSmartPathNode(child_addr);
+            Wave7ModsAiJfgRegionVertexV2 *vert = &hit_region->verts[cross.adj_edge_b];
 
             squadroncontrolsmart_step_12(jfgSmartPathNodeToS32Ptr(child),
                                          vert->x,
@@ -312,8 +312,8 @@ s32 squadroncontrolsmart_step_14(s32 *path_raw) {
 }
 
 s32 * squadroncontrolsmart_step_15(void) {
-    JfgSmartPathNode *pool = jfgGetSmartPathPool();
-    JfgSmartPathNode *best_node = NULL;
+    Wave7ModsAiJfgSmartPathNode *pool = jfgGetSmartPathPool();
+    Wave7ModsAiJfgSmartPathNode *best_node = NULL;
     u32 best_dist = JFG_SMART_DIST_INFINITE;
     s32 search_gen = gMod155_squadroncontrolsmart_bss_6;
     s32 i = 0;
@@ -335,7 +335,7 @@ s32 * squadroncontrolsmart_step_15(void) {
 
 s32 * squadroncontrolsmart_step_16(s16 start_x, s16 start_z, s16 goal_x, s16 goal_z) {
     u32 root_addr = squadroncontrolsmart_step_9();
-    JfgSmartPathNode *node;
+    Wave7ModsAiJfgSmartPathNode *node;
     s32 dx;
     s32 dz;
 

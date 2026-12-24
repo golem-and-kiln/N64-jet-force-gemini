@@ -689,6 +689,59 @@ bool JfgMenuMouse_IsInMenu(const uint8_t *rdram) {
            (front_mode == kFrontModeRareIntro && jfg_overlays_find_ram_by_rom(kRomMod057RareIntro) != 0u);
 }
 
+bool JfgMenuMouse_IsInGameplay(const uint8_t *rdram) {
+    if (!rdram) return false;
+
+    /* Layer 2: Frontend mode, pause, engine mode, demo & level-type gate */
+    if (rdram_s8(rdram, kAddrPauseMode) != 0) return false;
+    if (rdram_u8(rdram, kAddrFrontMode) != kFrontModeIngameHud) return false;
+    if (rdram_s32(rdram, 0x800FD7C4u /* mainMode */) != 0) return false;
+    if (rdram_s32(rdram, 0x800A3328u /* gEngineDataVar_242 */) != 0) return false;
+    if (rdram_s32(rdram, 0x800A32B0u /* joyfail / mainDemoOnly */) == -1) return false;
+    if (rdram_u32(rdram, 0x800A32B8u /* arcadeScreen */) != 0u) return false;
+
+    const uint32_t level_ptr = rdram_u32(rdram, 0x800FB118u /* gEngineStateVar_247 */);
+    if (!is_valid_va(level_ptr, 0x70u)) return false;
+    const int8_t level_type = rdram_s8(rdram, level_ptr + 0x6Cu);
+    if (level_type == 1 || level_type == 2) return false;
+
+    /* Layer 3: Non-gameplay runlink overlay exclusions.
+     * Note: JFG's runlink lazily caches frontend overlays (e.g. mod_042 File Select, mod_055 FMV)
+     * in RDRAM even after transitioning into live gameplay (front_mode == 16, mainMode == 0,
+     * level_type == 0), so only check mod_019_pauseupdate here which mainSetPauseMode(0) explicitly frees.
+     * All frontend screens are already excluded by Layer 2 (front_mode / mainMode / pauseMode / level_type). */
+    if (jfg_overlays_find_ram_by_rom(0x01F39F30u /* mod_019_pauseupdate */) != 0u) return false;
+
+    /* Layer 4: Cutscene / rail / multiplayer-finished exclusions */
+    const bool in_duckshoot = (jfg_overlays_find_ram_by_rom(0x01FA34E8u /* mod_069_duckshootinit */) != 0u);
+    if (!in_duckshoot && rdram_u32(rdram, 0x801045B8u /* animcamera[0] */) != 0u) return false;
+    if (rdram_s32(rdram, 0x800A38FCu /* gEngineDataVar_311 */) == 0) return false;
+    if (rdram_u8(rdram, 0x800A4FC4u /* multiPlayerGame */) != 0u &&
+        rdram_u8(rdram, 0x800A4FECu /* multiFinished */) != 0u) return false;
+
+    /* Layer 5: Player-instance alive & control-ready gate */
+    if (rdram_s32(rdram, 0x800F2D10u /* player_count */) < 1) return false;
+    const uint32_t player_list_ptr = rdram_u32(rdram, 0x800F2D0Cu /* JfgObject **playerlist */);
+    if (!is_valid_va(player_list_ptr, 4u)) return false;
+    const uint32_t p0_obj = rdram_u32(rdram, player_list_ptr /* playerlist[0] */);
+    if (!is_valid_va(p0_obj, 0x70u)) return false;
+    const uint32_t p0_ctrl = rdram_u32(rdram, p0_obj + 0x68u);
+    if (!is_valid_va(p0_ctrl, 0x5D0u)) return false;
+    const uint32_t p0_hitbox = rdram_u32(rdram, p0_obj + 0x4Cu);
+    if (!is_valid_va(p0_hitbox, 0x10u)) return false;
+    if (rdram_s16(rdram, p0_hitbox + 0x06u) < 0x0100) return false;
+    if (rdram_u8(rdram, p0_ctrl + 0x568u /* move_state */) == 0x0Au /* DEAD */) return false;
+
+    if (rdram_s32(rdram, p0_ctrl + 0x5C0u /* cam_override_5C0 */) != 0) return false;
+    if (rdram_u8(rdram, p0_ctrl + 0x198u /* fade_block_198 */) != 0u) return false;
+    if (rdram_u8(rdram, p0_ctrl + 0x1F9u /* fade_block_1F9 */) != 0u) return false;
+    if (rdram_u8(rdram, p0_ctrl + 0x1FAu /* fade_block_1FA */) != 0u) return false;
+    if (rdram_u8(rdram, p0_ctrl + 0x19Fu /* transformer_active */) != 0u) return false;
+    if (rdram_u8(rdram, p0_ctrl + 0x19Du /* cam_mode_19D */) >= 2u) return false;
+
+    return true;
+}
+
 bool JfgMenuMouse_IsTypingMode(const uint8_t *rdram) {
     if (!rdram) return false;
     if (rdram_s8(rdram, kAddrPauseMode) != 0) {

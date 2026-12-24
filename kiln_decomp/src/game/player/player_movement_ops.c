@@ -33,8 +33,8 @@ s32 trackMakePolylist(
     Vec3f box_max;
     JfgTrackHeader *track_hdr;
     JfgTrackBounds16 *block_bounds;
-    JfgTrackBlock *blocks;
-    JfgTrackBlock *matched_blocks[JFG_TRACK_MAX_MATCHED_BLOCKS];
+    Wave4aPlayerJfgTrackBlockV3 *blocks;
+    Wave4aPlayerJfgTrackBlockV3 *matched_blocks[JFG_TRACK_MAX_MATCHED_BLOCKS];
     u32 xz_masks[JFG_TRACK_MAX_MATCHED_BLOCKS];
     u8 y_masks[JFG_TRACK_MAX_MATCHED_BLOCKS];
     s32 matched_count = 0;
@@ -177,7 +177,7 @@ s32 trackMakePolylist(
     pl_polys = trackGetPolylistTris();
 
     for (match_idx = 0; match_idx < matched_count; match_idx++) {
-        JfgTrackBlock *block = matched_blocks[match_idx];
+        Wave4aPlayerJfgTrackBlockV3 *block = matched_blocks[match_idx];
         u32 xz_mask = xz_masks[match_idx];
         u8 y_mask = y_masks[match_idx];
         u16 grp_idx;
@@ -186,7 +186,7 @@ s32 trackMakePolylist(
         pl_count++;
 
         for (grp_idx = 0; grp_idx < block->group_count; grp_idx++) {
-            JfgTrackGroup *group = &block->groups[grp_idx];
+            Wave4aPlayerJfgTrackGroup *group = &block->groups[grp_idx];
             s32 grp_flags = group->flags;
             u16 tri_start;
             u16 tri_end;
@@ -356,7 +356,7 @@ void trackLightAsm(
     const JfgTrackLight *light = light_raw;
     const u8 *block_visible = vis_flags;
     const u8 *peak_rgb = light->color_ramp[JFG_TRACK_LIGHT_PEAK_IDX];
-    JfgTrackBlock *matched_blocks[JFG_TRACK_LIGHT_MAX_BLOCKS];
+    Wave4aPlayerJfgTrackBlockV3 *matched_blocks[JFG_TRACK_LIGHT_MAX_BLOCKS];
     s32 matched_count = 0;
     s32 rad_i;
     s32 lx_i;
@@ -417,10 +417,10 @@ void trackLightAsm(
     diameter = (u32)(rad_i << 1);
 
     for (match_idx = 0; match_idx < matched_count; match_idx++) {
-        JfgTrackBlock *block = matched_blocks[match_idx];
+        Wave4aPlayerJfgTrackBlockV3 *block = matched_blocks[match_idx];
         s32 vtx_count = block->vtx_count;
         u16 *mask_ptr = block->light_buf->lit_mask_words;
-        JfgTrackVertex *verts = block->vertices;
+        Wave4aPlayerJfgTrackVertexV4 *verts = block->vertices;
         u32 cur_word = *mask_ptr;
         u32 bit = 1U;
         u8 lit_any = 0U;
@@ -431,7 +431,7 @@ void trackLightAsm(
         }
 
         for (vtx_idx = 0; vtx_idx < vtx_count; vtx_idx++) {
-            JfgTrackVertex *vtx = &verts[vtx_idx];
+            Wave4aPlayerJfgTrackVertexV4 *vtx = &verts[vtx_idx];
             s32 vx = vtx->x;
             s32 vy = vtx->y;
             s32 vz = vtx->z;

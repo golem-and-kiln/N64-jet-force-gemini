@@ -181,7 +181,7 @@ void level_helper_10(s8 char_id, f32 scale) {
 
 void level_helper_11(s16 *unused_param, s32 *sidekick_state_raw, s32 dt) {
     OpaquePtr state_ptr_raw = sidekick_state_raw;
-    JfgSidekickState *state = state_ptr_raw;
+    Wave3aCamLvlJfgSidekickState *state = state_ptr_raw;
     JfgActorObj *player_obj;
     JfgCamPlayerState *player_state;
     u8 char_mode;
@@ -215,7 +215,7 @@ void level_helper_11(s16 *unused_param, s32 *sidekick_state_raw, s32 dt) {
 void sidekickInit(OpaquePtr sidekick_obj_raw, OpaquePtr setup_raw) {
     JfgActorObj *sidekick = sidekick_obj_raw;
     JfgSidekickInitDesc *setup = setup_raw;
-    JfgSidekickState *state = sidekick->state_ptr;
+    Wave3aCamLvlJfgSidekickState *state = sidekick->state_ptr;
     OpaquePtr sidekick_s16_raw = sidekick;
     s16 *sidekick_s16 = sidekick_s16_raw;
 

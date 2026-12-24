@@ -4,7 +4,7 @@
 #include "game_api.h"
 #include "subsystems/wave6a_mods_bosses_b07.h"
 
-static void mizarUpdateGroundHeight(const JfgMizarState *state) {
+static void mizarUpdateGroundHeight(const Wave6aModsBossesJfgMizarStateV3 *state) {
     s16 *ground_dirty = mizarGetGroundHeightDirtyPtr();
     const Vec3f *arena_center = mizarGetArenaCenter();
     BytePtr track_hits = NULL;
@@ -40,7 +40,7 @@ static void mizarUpdateGroundHeight(const JfgMizarState *state) {
 
 static void mizarUpdatePhase2(
     JfgMizarObject *mizar_obj,
-    JfgMizarState *state,
+    Wave6aModsBossesJfgMizarStateV3 *state,
     OpaquePtr anim_data,
     JfgMizarModelInst *model_inst,
     const JfgMizarPlayerState *player_state,
@@ -104,7 +104,7 @@ static void mizarUpdatePhase2(
 
 static void mizarUpdatePhase1(
     JfgMizarObject *mizar_obj,
-    JfgMizarState *state,
+    Wave6aModsBossesJfgMizarStateV3 *state,
     OpaquePtr anim_data,
     JfgMizarModelInst *model_inst,
     const JfgMizarPlayerState *player_state,
@@ -191,7 +191,7 @@ static void mizarUpdatePhase1(
     mizarCallStep45(mizar_obj, state, delta_ticks, delta_f);
 }
 
-static void mizarCollectLimbDamage(JfgMizarObject *mizar_obj, JfgMizarState *state) {
+static void mizarCollectLimbDamage(JfgMizarObject *mizar_obj, Wave6aModsBossesJfgMizarStateV3 *state) {
     JfgMizarMeshHit *mesh_hit = mizar_obj->mesh_hit;
     const JfgMizarLimbConfig *limb_configs = mizarGetLimbConfigs();
     JfgMizarLimbState *limb_states = mizarGetLimbStates();
@@ -227,7 +227,7 @@ static void mizarCollectLimbDamage(JfgMizarObject *mizar_obj, JfgMizarState *sta
     mesh_hit->hit_state = MIZAR_HIT_CLEARED_MARKER;
 }
 
-static s16 *mizarEmitLimbAnimCmds(const JfgMizarState *state, s32 delta_ticks) {
+static s16 *mizarEmitLimbAnimCmds(const Wave6aModsBossesJfgMizarStateV3 *state, s32 delta_ticks) {
     const JfgMizarLimbConfig *limb_configs = mizarGetLimbConfigs();
     JfgMizarLimbState *limb_states = mizarGetLimbStates();
     s16 *cursor = mizarGetAnimCmdCursor();
@@ -293,7 +293,7 @@ static s16 *mizarEmitLimbAnimCmds(const JfgMizarState *state, s32 delta_ticks) {
     return cursor;
 }
 
-static void mizarSyncBoneOutputs(const JfgMizarState *state, const JfgMtx44Cols *bone_matrices) {
+static void mizarSyncBoneOutputs(const Wave6aModsBossesJfgMizarStateV3 *state, const JfgMtx44Cols *bone_matrices) {
     const JfgMizarLimbConfig *limb_configs = mizarGetLimbConfigs();
     const JfgMizarLimbState *limb_states = mizarGetLimbStates();
     Vec3f *bone_positions = mizarGetBonePositions();
@@ -336,8 +336,8 @@ void mizarControl(OpaquePtr obj_raw, s32 delta_ticks) {
     JfgMizarObject *mizar_obj = mizarObjFromOpaque(obj_raw);
     JfgMizarModelInst *model_inst = mizar_obj->model_insts[(s32)mizar_obj->model_idx];
     OpaquePtr anim_data = model_inst->anim_data;
-    JfgMizarState *state = mizar_obj->state;
-    const JfgMizarPlayerObj *player_obj = NULL;
+    Wave6aModsBossesJfgMizarStateV3 *state = mizar_obj->state;
+    const Wave6aModsBossesJfgMizarPlayerObj *player_obj = NULL;
     JfgMizarLimbState *limb_states = mizarGetLimbStates();
     s16 *anim_cmd_cursor = NULL;
     const JfgMtx44Cols *bone_matrices = NULL;

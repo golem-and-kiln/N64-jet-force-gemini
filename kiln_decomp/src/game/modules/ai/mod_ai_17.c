@@ -107,8 +107,8 @@ void squadroncontrolsmart_step_4(s16 x, s16 z, BytePtr *region_raw) {
 
     for (edge_idx = vertex_count - 1; edge_idx >= 0; edge_idx--) {
         s32 v0_idx = (vertex_count - 1) - edge_idx;
-        JfgRegionVertex *v0 = &region->vertices[v0_idx];
-        JfgRegionVertex *v1 = (edge_idx != 0) ? (v0 + 1) : &region->vertices[0];
+        Wave7ModsAiJfgRegionVertex *v0 = &region->vertices[v0_idx];
+        Wave7ModsAiJfgRegionVertex *v1 = (edge_idx != 0) ? (v0 + 1) : &region->vertices[0];
         s16 angle0 = (s16)(Arctanf((f32)(z - v0->z), (f32)(x - v0->x)) - 0x8000);
         s16 angle1 = (s16)(Arctanf((f32)(z - v1->z), (f32)(x - v1->x)) - 0x8000);
         s32 dx0 = v0->x - x;
@@ -117,8 +117,8 @@ void squadroncontrolsmart_step_4(s16 x, s16 z, BytePtr *region_raw) {
         s32 dz1 = v1->z - z;
         u32 dist0_sq = (u32)((dx0 * dx0) + (dz0 * dz0));
         u32 dist1_sq = (u32)((dx1 * dx1) + (dz1 * dz1));
-        JfgRegionVertex *v_near = NULL;
-        JfgRegionVertex *v_far = NULL;
+        Wave7ModsAiJfgRegionVertex *v_near = NULL;
+        Wave7ModsAiJfgRegionVertex *v_far = NULL;
         s16 near_angle = 0;
         s16 edge_angle = 0;
         s16 half_diff = 0;
@@ -257,7 +257,7 @@ void squadroncontrolsmart_step_5(s16 target_x, s16 target_z, BytePtr *target_obj
 
             if ((member->queued_for_removal == 0) && (member_state->target_obj == target_obj)) {
                 s32 record_count = gMod155_squadroncontrolsmart_data_1;
-                JfgSquadSmartRecord *records = jfgGetSquadSmartRecords();
+                Wave7ModsAiJfgSquadSmartRecord *records = jfgGetSquadSmartRecords();
                 JfgSmartNavState *nav = member_state->nav_state;
                 s32 rec_idx = 0;
 

@@ -5,7 +5,7 @@
 #include "subsystems/wave6a_mods_bosses_b14.h"
 
 void mizarEyeBeamDraw(BytePtr *dl_cursor, BytePtr *mtx_cursor_raw, s32 vtx_cursor_raw, OpaquePtr obj_raw) {
-    JfgBossActorObj *obj = obj_raw;
+    Wave6aModsBossesJfgBossActorObj *obj = obj_raw;
     JfgElectroBeamState *beam = obj->state;
     JfgElectroTarget *target = obj->mesh_ptr;
     JfgBossSpriteObjDef *def = obj->def_40;
@@ -68,7 +68,7 @@ void mizarEyeBeamDraw(BytePtr *dl_cursor, BytePtr *mtx_cursor_raw, s32 vtx_curso
 }
 
 void mizarElectroInit(OpaquePtr obj_raw, OpaquePtr params_raw) {
-    JfgBossActorObj *obj = obj_raw;
+    Wave6aModsBossesJfgBossActorObj *obj = obj_raw;
     JfgElectroBeamState *beam = obj->state;
     const JfgElectroInitParams *params = params_raw;
     s32 buf_idx;
@@ -153,7 +153,7 @@ void mizarElectroInit(OpaquePtr obj_raw, OpaquePtr params_raw) {
 }
 
 void mizarElectroControl(OpaquePtr obj_raw, s32 dt) {
-    JfgBossActorObj *obj = obj_raw;
+    Wave6aModsBossesJfgBossActorObj *obj = obj_raw;
     JfgElectroBeamState *beam = obj->state;
     JfgElectroTarget *target = obj->mesh_ptr;
     const Vec3f *global_target = jfgBossTargetVec3(&gMod068_mizarinit_bss_86);

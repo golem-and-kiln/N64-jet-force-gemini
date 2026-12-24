@@ -104,7 +104,7 @@ STATIC_ASSERT(offsetof(JfgMizarPlayerObj, pos) == 0x0C, "JfgMizarPlayerObj.pos o
 STATIC_ASSERT(offsetof(JfgMizarPlayerObj, control) == 0x68, "JfgMizarPlayerObj.control offset mismatch");
 
 /* Mizar boss state structure attached at mizar_obj->state (+0x68). */
-typedef struct JfgMizarState {
+typedef struct Wave6aModsBossesJfgMizarStateV2 {
     u8 reserved_00[0x0F];       /* 0x00..0x0E */
     u8 phase2_flag_0F;          /* 0x0F */
     f32 timer_10;               /* 0x10 */
@@ -136,32 +136,32 @@ typedef struct JfgMizarState {
     u8 reserved_B8[0x04];       /* 0xB8..0xBB */
     s16 timer_BC;               /* 0xBC */
     s16 timer_BE;               /* 0xBE */
-} JfgMizarState;
+} Wave6aModsBossesJfgMizarStateV2;
 
-STATIC_ASSERT(offsetof(JfgMizarState, phase2_flag_0F) == 0x0F, "JfgMizarState.phase2_flag_0F offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, timer_10) == 0x10, "JfgMizarState.timer_10 offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, sub_phase_14) == 0x14, "JfgMizarState.sub_phase_14 offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, vel_x_2C) == 0x2C, "JfgMizarState.vel_x_2C offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, vel_z_30) == 0x30, "JfgMizarState.vel_z_30 offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, accel_x_38) == 0x38, "JfgMizarState.accel_x_38 offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, accel_z_3C) == 0x3C, "JfgMizarState.accel_z_3C offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, flags_48) == 0x48, "JfgMizarState.flags_48 offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, anim_flags_4C) == 0x4C, "JfgMizarState.anim_flags_4C offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, state_flags_50) == 0x50, "JfgMizarState.state_flags_50 offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, snd_handle_58) == 0x58, "JfgMizarState.snd_handle_58 offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, snd_handle_5C) == 0x5C, "JfgMizarState.snd_handle_5C offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, collision_mask_60) == 0x60, "JfgMizarState.collision_mask_60 offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, spin_angle_98) == 0x98, "JfgMizarState.spin_angle_98 offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, yaw_9A) == 0x9A, "JfgMizarState.yaw_9A offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, mode_A8) == 0xA8, "JfgMizarState.mode_A8 offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, phase_AA) == 0xAA, "JfgMizarState.phase_AA offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, sub_state_B0) == 0xB0, "JfgMizarState.sub_state_B0 offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, stage_B6) == 0xB6, "JfgMizarState.stage_B6 offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, timer_BC) == 0xBC, "JfgMizarState.timer_BC offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, timer_BE) == 0xBE, "JfgMizarState.timer_BE offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV2, phase2_flag_0F) == 0x0F, "JfgMizarState.phase2_flag_0F offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV2, timer_10) == 0x10, "JfgMizarState.timer_10 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV2, sub_phase_14) == 0x14, "JfgMizarState.sub_phase_14 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV2, vel_x_2C) == 0x2C, "JfgMizarState.vel_x_2C offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV2, vel_z_30) == 0x30, "JfgMizarState.vel_z_30 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV2, accel_x_38) == 0x38, "JfgMizarState.accel_x_38 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV2, accel_z_3C) == 0x3C, "JfgMizarState.accel_z_3C offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV2, flags_48) == 0x48, "JfgMizarState.flags_48 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV2, anim_flags_4C) == 0x4C, "JfgMizarState.anim_flags_4C offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV2, state_flags_50) == 0x50, "JfgMizarState.state_flags_50 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV2, snd_handle_58) == 0x58, "JfgMizarState.snd_handle_58 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV2, snd_handle_5C) == 0x5C, "JfgMizarState.snd_handle_5C offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV2, collision_mask_60) == 0x60, "JfgMizarState.collision_mask_60 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV2, spin_angle_98) == 0x98, "JfgMizarState.spin_angle_98 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV2, yaw_9A) == 0x9A, "JfgMizarState.yaw_9A offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV2, mode_A8) == 0xA8, "JfgMizarState.mode_A8 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV2, phase_AA) == 0xAA, "JfgMizarState.phase_AA offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV2, sub_state_B0) == 0xB0, "JfgMizarState.sub_state_B0 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV2, stage_B6) == 0xB6, "JfgMizarState.stage_B6 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV2, timer_BC) == 0xBC, "JfgMizarState.timer_BC offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV2, timer_BE) == 0xBE, "JfgMizarState.timer_BE offset mismatch");
 
 /* Mizar boss object instance slice accessed by step handlers. */
-typedef struct JfgMizarObj {
+typedef struct Wave6aModsBossesJfgMizarObj {
     u8 reserved_00[0x06];       /* 0x00..0x05 */
     s16 flags_06;               /* 0x06 */
     f32 scale;                  /* 0x08 */
@@ -169,17 +169,17 @@ typedef struct JfgMizarObj {
     u8 reserved_18[0x23];       /* 0x18..0x3A */
     s8 cur_anim_id;             /* 0x3B */
     u8 reserved_3C[0x2C];       /* 0x3C..0x67 */
-    JfgMizarState *state;       /* 0x68 */
+    Wave6aModsBossesJfgMizarStateV2 *state;       /* 0x68 */
     u8 reserved_6C[0x08];       /* 0x6C..0x73 */
     OpaquePtr *light_ptr;       /* 0x74 */
-} JfgMizarObj;
+} Wave6aModsBossesJfgMizarObj;
 
-STATIC_ASSERT(offsetof(JfgMizarObj, flags_06) == 0x06, "JfgMizarObj.flags_06 offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarObj, pos) == 0x0C, "JfgMizarObj.pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarObj, cur_anim_id) == 0x3B, "JfgMizarObj.cur_anim_id offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarObj, state) == 0x68, "JfgMizarObj.state offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarObj, flags_06) == 0x06, "JfgMizarObj.flags_06 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarObj, pos) == 0x0C, "JfgMizarObj.pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarObj, cur_anim_id) == 0x3B, "JfgMizarObj.cur_anim_id offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarObj, state) == 0x68, "JfgMizarObj.state offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgMizarObj, light_ptr) == 0x74, "JfgMizarObj.light_ptr offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarObj, light_ptr) == 0x74, "JfgMizarObj.light_ptr offset mismatch");
 #endif
 
 /* 12-byte body-part descriptor entry in gMod068_mizarinit_data_15 table. */

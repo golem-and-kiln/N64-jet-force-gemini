@@ -101,8 +101,8 @@ s32 hitGetHeights(f32 x, f32 z, s32 mask, BytePtr *out_hits) {
     for (cand_idx = 0; (cand_idx < cand_count) && (hit_count < JFG_HIT_MAX_HEIGHT_HITS); cand_idx++) {
         JfgHitColObj *obj = candidates[cand_idx];
         JfgHitObjState *state = obj->state;
-        JfgHitModelInst *model_inst = obj->models[state->model_slot_idx];
-        JfgHitModelDef *model_def = model_inst->model_def;
+        Wave3bMenuRenderJfgHitModelInst *model_inst = obj->models[state->model_slot_idx];
+        Wave3bMenuRenderJfgHitModelDef *model_def = model_inst->model_def;
         JfgHitCollisionData *col_data = (model_inst->col_override != NULL)
             ? model_inst->col_override
             : model_def->col_data;

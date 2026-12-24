@@ -8,7 +8,7 @@ void chestControl(OpaquePtr chest_raw, s32 delta_frames) {
     JfgChestObject *chest = chest_raw;
     JfgAiPlayerObject *player = jfgAiGetPlayerObject(0);
     JfgAiPlayerState *player_state = NULL;
-    JfgChestState *chest_state = NULL;
+    Wave7ModsAiJfgChestState *chest_state = NULL;
     JfgAiModelInst *model_inst = NULL;
 
     if (player == NULL) {
@@ -229,7 +229,7 @@ void chestControl(OpaquePtr chest_raw, s32 delta_frames) {
 void chestinit_step_2(OpaquePtr model_data_raw, OpaquePtr model_inst_raw, OpaquePtr chest_state_raw, s32 delta_frames) {
     JfgAiModelData *model_data = model_data_raw;
     JfgAiModelInst *model_inst = model_inst_raw;
-    JfgChestState *chest_state = chest_state_raw;
+    Wave7ModsAiJfgChestState *chest_state = chest_state_raw;
     s32 tex_count = (s32)model_data->anim_tex_count;
     JfgAiModelTexSlot *slot = model_inst->tex_slots;
     s16 *frame_out = model_inst->tex_frame_ptrs[model_inst->active_buf_idx];

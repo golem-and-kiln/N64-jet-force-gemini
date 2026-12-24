@@ -16,7 +16,7 @@ OpaquePtr level_helper_40(BytePtr model_raw, s32 vtx_buf_count) {
     s32 total_vtx_bytes;
     s32 total_mtx_bytes;
     s32 total_size;
-    JfgModelInstance *inst;
+    Wave3aCamLvlJfgModelInstance *inst;
     OpaquePtr cursor_opaque;
     BytePtr cursor;
     s32 rem;
@@ -57,7 +57,7 @@ OpaquePtr level_helper_40(BytePtr model_raw, s32 vtx_buf_count) {
 
     total_vtx_bytes = vtx_buf_bytes * vtx_buf_count;
     total_mtx_bytes = mtx_buf_bytes * 2;
-    total_size = (s32)sizeof(JfgModelInstance) + total_mtx_bytes + total_vtx_bytes +
+    total_size = (s32)sizeof(Wave3aCamLvlJfgModelInstance) + total_mtx_bytes + total_vtx_bytes +
                  attach_1_bytes + attach_2_bytes + attach_0_bytes + extra_bytes;
 
     inst = mmAlloc2(total_size, JFG_MM_COLOR_INSTANCE);
@@ -220,7 +220,7 @@ OpaquePtr level_helper_40(BytePtr model_raw, s32 vtx_buf_count) {
 
 void modFreeModel(BytePtr inst_raw) {
     OpaquePtr inst_opaque = inst_raw;
-    JfgModelInstance *inst = inst_opaque;
+    Wave3aCamLvlJfgModelInstance *inst = inst_opaque;
     JfgModelDef *model;
     s32 slot_idx;
 
@@ -249,7 +249,7 @@ void modFreeModel(BytePtr inst_raw) {
     model->ref_count -= 1;
     if (model->ref_count <= 0) {
         OpaquePtr cache_raw = gEngineStateVar_177;
-        JfgModelCacheEntry *model_cache = cache_raw;
+        Wave3aCamLvlJfgModelCacheEntry *model_cache = cache_raw;
         s32 found_slot = -1;
 
         for (slot_idx = 0; slot_idx < gEngineStateVar_179; slot_idx++) {
@@ -414,7 +414,7 @@ s32 level_helper_42(BytePtr model_raw, s32 model_id) {
 
 void level_helper_43(BytePtr inst_raw) {
     OpaquePtr inst_opaque = inst_raw;
-    JfgModelInstance *inst = inst_opaque;
+    Wave3aCamLvlJfgModelInstance *inst = inst_opaque;
     JfgModelDef *model = inst->model;
 
     inst->anim_id[0] = 0U;

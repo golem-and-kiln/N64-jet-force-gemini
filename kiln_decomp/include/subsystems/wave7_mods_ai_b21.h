@@ -205,7 +205,7 @@ STATIC_ASSERT(offsetof(JfgSquadBaddyData, behaviour_mode_2B) == 0x2B, "JfgSquadB
 STATIC_ASSERT(offsetof(JfgSquadBaddyData, parts) == 0x40, "JfgSquadBaddyData.parts mismatch");
 
 /* Per-squaddie runtime state (gMod003_squadstidyeventlist_bss_17 / obj->state_68). */
-typedef struct JfgSquadUnitRuntime {
+typedef struct Wave7ModsAiJfgSquadUnitRuntime {
     u8 flags_00;                    /* 0x00 */
     u8 flags_01;                    /* 0x01 */
     u8 flags_02;                    /* 0x02 */
@@ -240,30 +240,30 @@ typedef struct JfgSquadUnitRuntime {
     JfgSquadNavState *nav_state_B0; /* 0xB0 */
     struct JfgSquadActorObj *muzzle_obj_B4;   /* 0xB4 */
     s32 snd_handle_B8;              /* 0xB8 */
-} JfgSquadUnitRuntime;
+} Wave7ModsAiJfgSquadUnitRuntime;
 
-STATIC_ASSERT(offsetof(JfgSquadUnitRuntime, flags_08) == 0x08, "JfgSquadUnitRuntime.flags_08 mismatch");
-STATIC_ASSERT(offsetof(JfgSquadUnitRuntime, hit_flags_18) == 0x18, "JfgSquadUnitRuntime.hit_flags_18 mismatch");
-STATIC_ASSERT(offsetof(JfgSquadUnitRuntime, mission_id_1A) == 0x1A, "JfgSquadUnitRuntime.mission_id_1A mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadUnitRuntime, flags_08) == 0x08, "JfgSquadUnitRuntime.flags_08 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadUnitRuntime, hit_flags_18) == 0x18, "JfgSquadUnitRuntime.hit_flags_18 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadUnitRuntime, mission_id_1A) == 0x1A, "JfgSquadUnitRuntime.mission_id_1A mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgSquadUnitRuntime, leader_obj_24) == 0x24, "JfgSquadUnitRuntime.leader_obj_24 mismatch");
-STATIC_ASSERT(offsetof(JfgSquadUnitRuntime, next_squaddie_28) == 0x28, "JfgSquadUnitRuntime.next_squaddie_28 mismatch");
-STATIC_ASSERT(offsetof(JfgSquadUnitRuntime, prev_pos_2C) == 0x2C, "JfgSquadUnitRuntime.prev_pos_2C mismatch");
-STATIC_ASSERT(offsetof(JfgSquadUnitRuntime, fire_inhibit_4A) == 0x4A, "JfgSquadUnitRuntime.fire_inhibit_4A mismatch");
-STATIC_ASSERT(offsetof(JfgSquadUnitRuntime, anim_slot_4B) == 0x4B, "JfgSquadUnitRuntime.anim_slot_4B mismatch");
-STATIC_ASSERT(offsetof(JfgSquadUnitRuntime, disabled_child_mask_5A) == 0x5A, "JfgSquadUnitRuntime.disabled_child_mask_5A mismatch");
-STATIC_ASSERT(offsetof(JfgSquadUnitRuntime, target_obj_64) == 0x64, "JfgSquadUnitRuntime.target_obj_64 mismatch");
-STATIC_ASSERT(offsetof(JfgSquadUnitRuntime, aim_pos_68) == 0x68, "JfgSquadUnitRuntime.aim_pos_68 mismatch");
-STATIC_ASSERT(offsetof(JfgSquadUnitRuntime, look_yaw_9C) == 0x9C, "JfgSquadUnitRuntime.look_yaw_9C mismatch");
-STATIC_ASSERT(offsetof(JfgSquadUnitRuntime, detached_parts_A0) == 0xA0, "JfgSquadUnitRuntime.detached_parts_A0 mismatch");
-STATIC_ASSERT(offsetof(JfgSquadUnitRuntime, detached_parts_A2) == 0xA2, "JfgSquadUnitRuntime.detached_parts_A2 mismatch");
-STATIC_ASSERT(offsetof(JfgSquadUnitRuntime, nav_state_B0) == 0xB0, "JfgSquadUnitRuntime.nav_state_B0 mismatch");
-STATIC_ASSERT(offsetof(JfgSquadUnitRuntime, muzzle_obj_B4) == 0xB4, "JfgSquadUnitRuntime.muzzle_obj_B4 mismatch");
-STATIC_ASSERT(offsetof(JfgSquadUnitRuntime, snd_handle_B8) == 0xB8, "JfgSquadUnitRuntime.snd_handle_B8 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadUnitRuntime, leader_obj_24) == 0x24, "JfgSquadUnitRuntime.leader_obj_24 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadUnitRuntime, next_squaddie_28) == 0x28, "JfgSquadUnitRuntime.next_squaddie_28 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadUnitRuntime, prev_pos_2C) == 0x2C, "JfgSquadUnitRuntime.prev_pos_2C mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadUnitRuntime, fire_inhibit_4A) == 0x4A, "JfgSquadUnitRuntime.fire_inhibit_4A mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadUnitRuntime, anim_slot_4B) == 0x4B, "JfgSquadUnitRuntime.anim_slot_4B mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadUnitRuntime, disabled_child_mask_5A) == 0x5A, "JfgSquadUnitRuntime.disabled_child_mask_5A mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadUnitRuntime, target_obj_64) == 0x64, "JfgSquadUnitRuntime.target_obj_64 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadUnitRuntime, aim_pos_68) == 0x68, "JfgSquadUnitRuntime.aim_pos_68 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadUnitRuntime, look_yaw_9C) == 0x9C, "JfgSquadUnitRuntime.look_yaw_9C mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadUnitRuntime, detached_parts_A0) == 0xA0, "JfgSquadUnitRuntime.detached_parts_A0 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadUnitRuntime, detached_parts_A2) == 0xA2, "JfgSquadUnitRuntime.detached_parts_A2 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadUnitRuntime, nav_state_B0) == 0xB0, "JfgSquadUnitRuntime.nav_state_B0 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadUnitRuntime, muzzle_obj_B4) == 0xB4, "JfgSquadUnitRuntime.muzzle_obj_B4 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadUnitRuntime, snd_handle_B8) == 0xB8, "JfgSquadUnitRuntime.snd_handle_B8 mismatch");
 #endif
 
 /* Squadron controller state (gMod003_squadstidyeventlist_bss_19 / leader->state_68). */
-typedef struct JfgSquadBaddyCtrl {
+typedef struct Wave7ModsAiJfgSquadBaddyCtrl {
     u8 reserved_00[0x0C];           /* 0x00..0x0B */
     u8 aggro_chance_0C;             /* 0x0C */
     u8 alert_chance_0D;             /* 0x0D */
@@ -285,19 +285,19 @@ typedef struct JfgSquadBaddyCtrl {
 #endif
     u8 disguise_seen_90;            /* 0x90 */
     u8 alert_state_91;              /* 0x91 */
-} JfgSquadBaddyCtrl;
+} Wave7ModsAiJfgSquadBaddyCtrl;
 
-STATIC_ASSERT(offsetof(JfgSquadBaddyCtrl, aggro_chance_0C) == 0x0C, "JfgSquadBaddyCtrl.aggro_chance_0C mismatch");
-STATIC_ASSERT(offsetof(JfgSquadBaddyCtrl, alert_chance_0D) == 0x0D, "JfgSquadBaddyCtrl.alert_chance_0D mismatch");
-STATIC_ASSERT(offsetof(JfgSquadBaddyCtrl, sight_range_1F) == 0x1F, "JfgSquadBaddyCtrl.sight_range_1F mismatch");
-STATIC_ASSERT(offsetof(JfgSquadBaddyCtrl, fov_20) == 0x20, "JfgSquadBaddyCtrl.fov_20 mismatch");
-STATIC_ASSERT(offsetof(JfgSquadBaddyCtrl, flags_28) == 0x28, "JfgSquadBaddyCtrl.flags_28 mismatch");
-STATIC_ASSERT(offsetof(JfgSquadBaddyCtrl, baddy_type_2C) == 0x2C, "JfgSquadBaddyCtrl.baddy_type_2C mismatch");
-STATIC_ASSERT(offsetof(JfgSquadBaddyCtrl, status_30) == 0x30, "JfgSquadBaddyCtrl.status_30 mismatch");
-STATIC_ASSERT(offsetof(JfgSquadBaddyCtrl, head_obj_58) == 0x58, "JfgSquadBaddyCtrl.head_obj_58 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadBaddyCtrl, aggro_chance_0C) == 0x0C, "JfgSquadBaddyCtrl.aggro_chance_0C mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadBaddyCtrl, alert_chance_0D) == 0x0D, "JfgSquadBaddyCtrl.alert_chance_0D mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadBaddyCtrl, sight_range_1F) == 0x1F, "JfgSquadBaddyCtrl.sight_range_1F mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadBaddyCtrl, fov_20) == 0x20, "JfgSquadBaddyCtrl.fov_20 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadBaddyCtrl, flags_28) == 0x28, "JfgSquadBaddyCtrl.flags_28 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadBaddyCtrl, baddy_type_2C) == 0x2C, "JfgSquadBaddyCtrl.baddy_type_2C mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadBaddyCtrl, status_30) == 0x30, "JfgSquadBaddyCtrl.status_30 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadBaddyCtrl, head_obj_58) == 0x58, "JfgSquadBaddyCtrl.head_obj_58 mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgSquadBaddyCtrl, disguise_seen_90) == 0x90, "JfgSquadBaddyCtrl.disguise_seen_90 mismatch");
-STATIC_ASSERT(offsetof(JfgSquadBaddyCtrl, alert_state_91) == 0x91, "JfgSquadBaddyCtrl.alert_state_91 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadBaddyCtrl, disguise_seen_90) == 0x90, "JfgSquadBaddyCtrl.disguise_seen_90 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadBaddyCtrl, alert_state_91) == 0x91, "JfgSquadBaddyCtrl.alert_state_91 mismatch");
 #endif
 
 /* Actor / target object instance. */
@@ -384,11 +384,11 @@ static inline JfgSquadActorObj *jfgSquadCurrentActor(void) {
     return gMod003_squadstidyeventlist_bss_16;
 }
 
-static inline JfgSquadUnitRuntime *jfgSquadCurrentRuntime(void) {
+static inline Wave7ModsAiJfgSquadUnitRuntime *jfgSquadCurrentRuntime(void) {
     return gMod003_squadstidyeventlist_bss_17;
 }
 
-static inline JfgSquadBaddyCtrl *jfgSquadCurrentCtrl(void) {
+static inline Wave7ModsAiJfgSquadBaddyCtrl *jfgSquadCurrentCtrl(void) {
     return gMod003_squadstidyeventlist_bss_19;
 }
 

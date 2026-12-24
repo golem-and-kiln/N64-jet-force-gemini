@@ -5,8 +5,8 @@
 #include "subsystems/wave2_mem_ai_hud_aud_b10.h"
 
 void fontPrintWindowXY(s32 window_id, s16 x, s16 y, s32 text, s32 number) {
-    JfgFontWindow *windows = jfgFontWindows();
-    JfgFontWindow *win;
+    Wave2MemAiJfgFontWindow *windows = jfgFontWindows();
+    Wave2MemAiJfgFontWindow *win;
     BytePtr dl_cursor = NULL;
 
     if ((window_id >= 0) && (window_id < JFG_FONT_WINDOW_COUNT)) {
@@ -27,8 +27,8 @@ void fontPrintWindowXY(s32 window_id, s16 x, s16 y, s32 text, s32 number) {
 }
 
 s32 fontStringWidth(BytePtr text, s32 font_id, s32 convert) {
-    JfgFontInfo *fonts = Font;
-    JfgFontInfo *font = &fonts[font_id];
+    Wave2MemAiJfgFontInfo *fonts = Font;
+    Wave2MemAiJfgFontInfo *font = &fonts[font_id];
     const u8 *dx_table = jfgFontDxTable(font_id);
     BytePtr cursor = text;
     s32 total_width = 0;
@@ -63,8 +63,8 @@ s32 fontStringWidth(BytePtr text, s32 font_id, s32 convert) {
 }
 
 void fontWindowSize(s32 window_id, s16 x1, s16 y1, s16 x2, s32 y2) {
-    JfgFontWindow *windows = jfgFontWindows();
-    JfgFontWindow *win;
+    Wave2MemAiJfgFontWindow *windows = jfgFontWindows();
+    Wave2MemAiJfgFontWindow *win;
 
     if ((window_id > 0) && (window_id < JFG_FONT_WINDOW_COUNT)) {
         win = &windows[window_id];
@@ -93,7 +93,7 @@ void fontWindowSize(s32 window_id, s16 x1, s16 y1, s16 x2, s32 y2) {
 }
 
 void fontWindowUseFont(s32 window_id, s8 font_id) {
-    JfgFontWindow *windows = jfgFontWindows();
+    Wave2MemAiJfgFontWindow *windows = jfgFontWindows();
 
     windows[window_id].font_id = (u8)font_id;
 }

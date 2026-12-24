@@ -1,6 +1,7 @@
 #include "recomp.h"
 #include "librecomp_funcs.h"
 #include "rt64_context.hpp"
+#include <ultramodern/ultramodern.hpp>
 
 #include <algorithm>
 #include <atomic>
@@ -167,7 +168,8 @@ int jfg_hook_sc_task_ready(uint8_t *rdram, recomp_context *ctx) {
         ctx->r2 = 0;
         return 1;
     }
-    if (!g_swap_pending.load(std::memory_order_acquire)) {
+    if (!g_swap_pending.load(std::memory_order_acquire) || ultramodern::get_speed_multiplier() > 1u) {
+        g_swap_pending.store(false, std::memory_order_release);
         ctx->r2 = ctx->r4;
         return 1;
     }
@@ -325,6 +327,18 @@ int jfg_hook_squad_cadence_a0(uint8_t *rdram, recomp_context *ctx) {
     }
     ctx->r4 = static_cast<gpr>(static_cast<int32_t>(g_squad_frames));
     return 0;
+}
+
+void jfg_hook_menu_frame_tick_entry(uint8_t *rdram, recomp_context *ctx) {
+    (void)rdram;
+    if (!ctx) return;
+    const int32_t dt = static_cast<int32_t>(ctx->r4);
+    /* On N64 (20fps) frontMenuFrameTick runs with dt=3; at 60fps (dt=1) its quadratic height step
+     * (height_dir * dt^2) stalls 3x slower and the full multi-stage border transition takes ~3s.
+     * Stepping with dt=3 (the exact N64-tested delta) at 60Hz keeps open/close crisp (~0.6s) and smooth. */
+    if (dt > 0 && dt < 3) {
+        ctx->r4 = static_cast<gpr>(3);
+    }
 }
 
 } /* extern "C" */

@@ -353,18 +353,18 @@ STATIC_ASSERT(offsetof(JfgSimpleCustomObjState, alpha_num_110) == 0x110, "JfgSim
 STATIC_ASSERT(offsetof(JfgSimpleCustomObjState, alpha_num_114) == 0x114, "JfgSimpleCustomObjState.alpha_num_114 offset mismatch");
 
 /* Door state slice referenced at obj->state_ptr (+0x68) by objDrawDoor. */
-typedef struct JfgDoorState {
+typedef struct Wave4bObjectsJfgDoorState {
     u8 reserved_00[0x04];  /* 0x00..0x03 */
     f32 scale_override_04; /* 0x04 */
     u8 pad_08[0x2C];  /* 0x08..0x33: unreferenced padding */
     s16 open_offset_34;    /* 0x34 */
     u8 reserved_36[0x0C];  /* 0x36..0x41 */
     u8 door_mode_42;       /* 0x42 */
-} JfgDoorState;
+} Wave4bObjectsJfgDoorState;
 
-STATIC_ASSERT(offsetof(JfgDoorState, scale_override_04) == 0x04, "JfgDoorState.scale_override_04 offset mismatch");
-STATIC_ASSERT(offsetof(JfgDoorState, open_offset_34) == 0x34, "JfgDoorState.open_offset_34 offset mismatch");
-STATIC_ASSERT(offsetof(JfgDoorState, door_mode_42) == 0x42, "JfgDoorState.door_mode_42 offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgDoorState, scale_override_04) == 0x04, "JfgDoorState.scale_override_04 offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgDoorState, open_offset_34) == 0x34, "JfgDoorState.open_offset_34 offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgDoorState, door_mode_42) == 0x42, "JfgDoorState.door_mode_42 offset mismatch");
 
 /* Player tumble state slice referenced at obj->state_ptr (+0x68) by objDoPlayerTumble. */
 typedef struct JfgPlayerTumbleState {

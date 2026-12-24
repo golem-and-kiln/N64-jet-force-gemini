@@ -327,12 +327,12 @@ s8 mantismissilefree_step_1(
 ) {
     s32 start_idx = 0;
     s32 end_idx = 0;
-    JfgMantisObj *const *obj_list = jfgMantisGetObjList(&start_idx, &end_idx);
+    Wave6aModsBossesJfgMantisObj *const *obj_list = jfgMantisGetObjList(&start_idx, &end_idx);
     s32 count = end_idx - start_idx;
     s32 i = 0;
 
     for (i = 0; i < count; i++) {
-        JfgMantisObj *cand = obj_list[start_idx + i];
+        Wave6aModsBossesJfgMantisObj *cand = obj_list[start_idx + i];
         if (cand->obj_type == JFG_MANTIS_NODE_OBJ_TYPE &&
             target_node == (s32)cand->state->node_id) {
             *out_x = cand->pos.x;
@@ -350,8 +350,8 @@ s8 mantismissilefree_step_1(
 }
 
 s32 mantisJump(s16 *obj_raw, OpaquePtr state_raw, s32 target_node) {
-    JfgMantisObj *obj = (OpaquePtr)obj_raw;
-    JfgMantisState *state = state_raw;
+    Wave6aModsBossesJfgMantisObj *obj = (OpaquePtr)obj_raw;
+    Wave6aModsBossesJfgMantisState *state = state_raw;
     s8 jump_type = mantismissilefree_step_1(
         (s32)state->cur_node,
         target_node,

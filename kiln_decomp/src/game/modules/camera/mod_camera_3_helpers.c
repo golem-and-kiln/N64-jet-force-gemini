@@ -51,7 +51,7 @@ static void menuCamRenderTvFeed(
 void menuCamFacingTVControl(OpaquePtr obj_raw, s32 delta_frames) {
     JfgMenuTvObj *tv_obj = obj_raw;
     JfgMenuTvState *tv_state = tv_obj->state;
-    JfgMenuCamState *cam_state = NULL;
+    Wave5ModsSmallJfgMenuCamState *cam_state = NULL;
     const JfgMenuCharDef *focus_def = NULL;
     OpaquePtr tex_raw;
     JfgTvTexture *tex;
@@ -157,7 +157,7 @@ void menuCamFacingTVCleanup(OpaquePtr obj_raw) {
 OpaquePtr menuCamGetObjPtr(void) {
     s32 start_idx = 0;
     s32 end_idx = 0;
-    JfgMenuCamObj **obj_list = jfgCamGetObjList(&start_idx, &end_idx);
+    Wave5ModsSmallJfgMenuCamObj **obj_list = jfgCamGetObjList(&start_idx, &end_idx);
     s32 i;
 
     for (i = start_idx; i < end_idx; i++) {

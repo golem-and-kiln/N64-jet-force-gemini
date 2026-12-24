@@ -12,7 +12,7 @@ void girlcontrol_step_12(
     f32 dt
 ) {
     JfgGirlCtrlObj *obj = obj_raw;
-    JfgGirlCtrlState *ctrl = ctrl_raw;
+    Wave8ModsObjectsJfgGirlCtrlState *ctrl = ctrl_raw;
     JfgGirlCtrlCharState *char_state = mainGetGameCharacter((s32)ctrl->player_id, (s32)ctrl->char_slot);
     const JfgGirlCtrlModeKeyTable *mode_keys = jfgGirlCtrlGetModeKeys();
     s32 frames = (s32)dt;
@@ -102,7 +102,7 @@ void girlcontrol_step_12(
 }
 
 void girlcontrol_step_13(OpaquePtr obj_raw, OpaquePtr ctrl_raw, s32 frames) {
-    JfgGirlCtrlState *ctrl = ctrl_raw;
+    Wave8ModsObjectsJfgGirlCtrlState *ctrl = ctrl_raw;
     f32 strafe = ctrl->strafe_speed;
     f32 abs_move = ctrl->move_speed_04;
     f32 abs_strafe = strafe;
@@ -136,7 +136,7 @@ void girlcontrol_step_13(OpaquePtr obj_raw, OpaquePtr ctrl_raw, s32 frames) {
 
 void girlcontrol_step_14(OpaquePtr obj_raw, OpaquePtr ctrl_raw, s32 mode, f32 dt) {
     JfgGirlCtrlObj *obj = obj_raw;
-    JfgGirlCtrlState *ctrl = ctrl_raw;
+    Wave8ModsObjectsJfgGirlCtrlState *ctrl = ctrl_raw;
     const s32 *curve_table = NULL;
     f32 anim_rate = 0.0f;
 
@@ -261,7 +261,7 @@ void girlcontrol_step_14(OpaquePtr obj_raw, OpaquePtr ctrl_raw, s32 mode, f32 dt
 }
 
 s16 girlcontrol_step_15(OpaquePtr ctrl_raw) {
-    JfgGirlCtrlState *ctrl = ctrl_raw;
+    Wave8ModsObjectsJfgGirlCtrlState *ctrl = ctrl_raw;
     f32 abs_move = ctrl->move_speed_04;
     f32 strafe = ctrl->strafe_speed;
     f32 abs_strafe = strafe;

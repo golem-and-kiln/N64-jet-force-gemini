@@ -104,7 +104,7 @@ STATIC_ASSERT(sizeof(JfgTexSlot) == 8, "JfgTexSlot must be 8 bytes");
 #endif
 
 /* Model triangle UV record (16 bytes per triangle in JfgModelData::tris). */
-typedef struct JfgModelTri {
+typedef struct Wave4bObjectsJfgModelTri {
     u8 reserved_00[4];          /* 0x00..0x03 */
     s16 u0;                     /* 0x04 */
     s16 v0;                     /* 0x06 */
@@ -112,50 +112,50 @@ typedef struct JfgModelTri {
     s16 v1;                     /* 0x0A */
     s16 u2;                     /* 0x0C */
     s16 v2;                     /* 0x0E */
-} JfgModelTri;
+} Wave4bObjectsJfgModelTri;
 
-STATIC_ASSERT(sizeof(JfgModelTri) == 0x10, "JfgModelTri must be 16 bytes");
-STATIC_ASSERT(offsetof(JfgModelTri, u0) == 0x04, "JfgModelTri.u0 offset mismatch");
-STATIC_ASSERT(offsetof(JfgModelTri, v0) == 0x06, "JfgModelTri.v0 offset mismatch");
-STATIC_ASSERT(offsetof(JfgModelTri, u1) == 0x08, "JfgModelTri.u1 offset mismatch");
-STATIC_ASSERT(offsetof(JfgModelTri, v1) == 0x0A, "JfgModelTri.v1 offset mismatch");
-STATIC_ASSERT(offsetof(JfgModelTri, u2) == 0x0C, "JfgModelTri.u2 offset mismatch");
-STATIC_ASSERT(offsetof(JfgModelTri, v2) == 0x0E, "JfgModelTri.v2 offset mismatch");
+STATIC_ASSERT(sizeof(Wave4bObjectsJfgModelTri) == 0x10, "JfgModelTri must be 16 bytes");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgModelTri, u0) == 0x04, "JfgModelTri.u0 offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgModelTri, v0) == 0x06, "JfgModelTri.v0 offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgModelTri, u1) == 0x08, "JfgModelTri.u1 offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgModelTri, v1) == 0x0A, "JfgModelTri.v1 offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgModelTri, u2) == 0x0C, "JfgModelTri.u2 offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgModelTri, v2) == 0x0E, "JfgModelTri.v2 offset mismatch");
 
 /* Model texture batch entry (16 bytes per batch; batches[i + 1].tri_start is end index). */
-typedef struct JfgModelBatch {
+typedef struct Wave4bObjectsJfgModelBatch {
     u8 tex_idx;                 /* 0x00 */
     u8 reserved_01[7];          /* 0x01..0x07 */
     s16 tri_start;              /* 0x08 */
     u8 reserved_0A[6];          /* 0x0A..0x0F */
-} JfgModelBatch;
+} Wave4bObjectsJfgModelBatch;
 
-STATIC_ASSERT(sizeof(JfgModelBatch) == 0x10, "JfgModelBatch must be 16 bytes");
-STATIC_ASSERT(offsetof(JfgModelBatch, tri_start) == 0x08, "JfgModelBatch.tri_start offset mismatch");
+STATIC_ASSERT(sizeof(Wave4bObjectsJfgModelBatch) == 0x10, "JfgModelBatch must be 16 bytes");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgModelBatch, tri_start) == 0x08, "JfgModelBatch.tri_start offset mismatch");
 
 /* Model geometry header pointed to by JfgModelRef::model. */
-typedef struct JfgModelData {
+typedef struct Wave4bObjectsJfgModelData {
     u8 reserved_00[0x10];       /* 0x00..0x0F */
     u8 num_textures;            /* 0x10 */
     u8 reserved_11[0x05];       /* 0x11..0x15 */
     s16 num_batches;            /* 0x16 */
     JfgTexSlot *textures;       /* 0x18 */
     u32 reserved_1C;            /* 0x1C */
-    JfgModelTri *tris;          /* 0x20 */
-    JfgModelBatch *batches;     /* 0x24 */
-} JfgModelData;
+    Wave4bObjectsJfgModelTri *tris;          /* 0x20 */
+    Wave4bObjectsJfgModelBatch *batches;     /* 0x24 */
+} Wave4bObjectsJfgModelData;
 
-STATIC_ASSERT(offsetof(JfgModelData, num_textures) == 0x10, "JfgModelData.num_textures offset mismatch");
-STATIC_ASSERT(offsetof(JfgModelData, num_batches) == 0x16, "JfgModelData.num_batches offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgModelData, num_textures) == 0x10, "JfgModelData.num_textures offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgModelData, num_batches) == 0x16, "JfgModelData.num_batches offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgModelData, textures) == 0x18, "JfgModelData.textures offset mismatch");
-STATIC_ASSERT(offsetof(JfgModelData, tris) == 0x20, "JfgModelData.tris offset mismatch");
-STATIC_ASSERT(offsetof(JfgModelData, batches) == 0x24, "JfgModelData.batches offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgModelData, textures) == 0x18, "JfgModelData.textures offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgModelData, tris) == 0x20, "JfgModelData.tris offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgModelData, batches) == 0x24, "JfgModelData.batches offset mismatch");
 #endif
 
 /* Wrapper node in JfgAnimObject::part_slots[i]. */
 typedef struct JfgModelRef {
-    JfgModelData *model;        /* 0x00 */
+    Wave4bObjectsJfgModelData *model;        /* 0x00 */
 } JfgModelRef;
 
 /* Object definition header pointed to by JfgAnimObject::def (at +0x40). */

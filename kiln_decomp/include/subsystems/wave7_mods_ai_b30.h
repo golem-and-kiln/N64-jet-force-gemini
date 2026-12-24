@@ -55,7 +55,7 @@ typedef struct JfgAiRegionVertex {
 STATIC_ASSERT(sizeof(JfgAiRegionVertex) == 4, "JfgAiRegionVertex must be 4 bytes");
 
 /* 44-byte AI navigation polygon region record (stride 0x2C). */
-typedef struct JfgAiRegion {
+typedef struct Wave7ModsAiJfgAiRegion {
     JfgAiRegionVertex *verts;   /* 0x00 */
     u32 vert_count;             /* 0x04 */
 #if UINTPTR_MAX <= 0xFFFFFFFFU
@@ -66,13 +66,13 @@ typedef struct JfgAiRegion {
     OpaquePtr root_bsp;         /* 0x18 */
     OpaquePtr edges;            /* 0x1C */
     u8 reserved_20[0x0C];       /* 0x20..0x2B */
-} JfgAiRegion;
+} Wave7ModsAiJfgAiRegion;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(sizeof(JfgAiRegion) == 0x2C, "JfgAiRegion must be 44 bytes");
-STATIC_ASSERT(offsetof(JfgAiRegion, vert_count) == 0x04, "JfgAiRegion.vert_count mismatch");
-STATIC_ASSERT(offsetof(JfgAiRegion, root_bsp) == 0x18, "JfgAiRegion.root_bsp mismatch");
-STATIC_ASSERT(offsetof(JfgAiRegion, edges) == 0x1C, "JfgAiRegion.edges mismatch");
+STATIC_ASSERT(sizeof(Wave7ModsAiJfgAiRegion) == 0x2C, "JfgAiRegion must be 44 bytes");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgAiRegion, vert_count) == 0x04, "JfgAiRegion.vert_count mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgAiRegion, root_bsp) == 0x18, "JfgAiRegion.root_bsp mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgAiRegion, edges) == 0x1C, "JfgAiRegion.edges mismatch");
 #endif
 
 /* Region crossing query output filled by DoesLineCrossRegion. */
@@ -320,12 +320,12 @@ STATIC_ASSERT(offsetof(JfgShadowLevelInfo, default_light_pitch_D6) == 0xD6, "Jfg
 STATIC_ASSERT(offsetof(JfgShadowLevelInfo, ambient_level_DE) == 0xDE, "JfgShadowLevelInfo.ambient_level_DE mismatch");
 
 /* Zero-cast ABI helpers for region operations. */
-static inline JfgAiRegion *jfgGetRegionPtr(s32 region_idx) {
-    return (JfgAiRegion *)(uintptr_t)(u32)GetRegion(region_idx);
+static inline Wave7ModsAiJfgAiRegion *jfgGetRegionPtr(s32 region_idx) {
+    return (Wave7ModsAiJfgAiRegion *)(uintptr_t)(u32)GetRegion(region_idx);
 }
 
-static inline JfgAiRegion *jfgRegionFromAddr(u32 region_addr) {
-    return (JfgAiRegion *)(uintptr_t)region_addr;
+static inline Wave7ModsAiJfgAiRegion *jfgRegionFromAddr(u32 region_addr) {
+    return (Wave7ModsAiJfgAiRegion *)(uintptr_t)region_addr;
 }
 
 static inline u32 jfgGetRegionAddrByIdx(s32 region_idx) {

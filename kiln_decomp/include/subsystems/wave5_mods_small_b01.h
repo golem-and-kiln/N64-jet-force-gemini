@@ -417,7 +417,7 @@ STATIC_ASSERT(offsetof(JfgGameCharWeapons, max_ammo) == 0x34, "JfgGameCharWeapon
 STATIC_ASSERT(offsetof(JfgGameCharWeapons, weapon_flags) == 0x54, "JfgGameCharWeapons.weapon_flags offset mismatch");
 STATIC_ASSERT(offsetof(JfgGameCharWeapons, weapon_count) == 0x6F, "JfgGameCharWeapons.weapon_count offset mismatch");
 
-typedef struct JfgWeaponDef {
+typedef struct Wave5ModsSmallJfgWeaponDef {
     u8 reserved_00[3];                /* 0x00..0x02 */
     u8 default_flag;                       /* 0x03 */
     u8 reserved_04[0x20];             /* 0x04..0x23 */
@@ -425,11 +425,11 @@ typedef struct JfgWeaponDef {
     s16 reserved_26;                  /* 0x26 */
     s16 initial_ammo;                 /* 0x28 */
     s16 pickup_ammo;                  /* 0x2A */
-} JfgWeaponDef;
+} Wave5ModsSmallJfgWeaponDef;
 
-STATIC_ASSERT(offsetof(JfgWeaponDef, default_max_ammo) == 0x24, "JfgWeaponDef.default_max_ammo offset mismatch");
-STATIC_ASSERT(offsetof(JfgWeaponDef, initial_ammo) == 0x28, "JfgWeaponDef.initial_ammo offset mismatch");
-STATIC_ASSERT(offsetof(JfgWeaponDef, pickup_ammo) == 0x2A, "JfgWeaponDef.pickup_ammo offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgWeaponDef, default_max_ammo) == 0x24, "JfgWeaponDef.default_max_ammo offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgWeaponDef, initial_ammo) == 0x28, "JfgWeaponDef.initial_ammo offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgWeaponDef, pickup_ammo) == 0x2A, "JfgWeaponDef.pickup_ammo offset mismatch");
 
 typedef struct JfgWeaponLevelDesc {
     u8 reserved_00[0xE2];             /* 0x00..0xE1 */

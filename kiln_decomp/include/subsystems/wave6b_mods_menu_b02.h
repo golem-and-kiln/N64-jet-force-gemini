@@ -232,16 +232,16 @@ STATIC_ASSERT(sizeof(JfgMapObjectSlot) == 0x20, "JfgMapObjectSlot must be 32 byt
 STATIC_ASSERT(offsetof(JfgMapObjectSlot, variant_idx) == 0x1C, "JfgMapObjectSlot.variant_idx mismatch");
 
 /* Per-character save block slice (0x76 bytes) inside game state from mainGetGame(). */
-typedef struct JfgMapCharSave {
+typedef struct Wave6bModsMenuJfgMapCharSaveV2 {
     u8 reserved_00[0x74];       /* 0x00..0x73 */
     u16 last_level_packed;      /* 0x74 */
-} JfgMapCharSave;
+} Wave6bModsMenuJfgMapCharSaveV2;
 
-STATIC_ASSERT(sizeof(JfgMapCharSave) == 0x76, "JfgMapCharSave must be 0x76 bytes");
+STATIC_ASSERT(sizeof(Wave6bModsMenuJfgMapCharSaveV2) == 0x76, "JfgMapCharSave must be 0x76 bytes");
 
 typedef struct JfgMapGameData {
     u8 reserved_00[0x15C];      /* 0x000..0x15B */
-    JfgMapCharSave chars[4];    /* 0x15C..0x333 */
+    Wave6bModsMenuJfgMapCharSaveV2 chars[4];    /* 0x15C..0x333 */
 } JfgMapGameData;
 
 STATIC_ASSERT(offsetof(JfgMapGameData, chars) == 0x15C, "JfgMapGameData.chars mismatch");

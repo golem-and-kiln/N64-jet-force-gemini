@@ -26,7 +26,7 @@ static void fontEmitTileLoadSequence(
 }
 
 void fontCreateDisplayList(OpaquePtr font_raw) {
-    JfgFontInfo *font = font_raw;
+    Wave2MemAiJfgFontInfo *font = font_raw;
     OpaquePtr dl_raw = mmAlloc(JFG_FONT_DL_ALLOC_SIZE, JFG_FONT_DL_ALLOC_TAG);
     JfgGfxCommand *cursor = dl_raw;
     const void *trailer = &gEngineDataVar_468;
@@ -174,7 +174,7 @@ void fontConvertString(BytePtr src, BytePtr dst) {
 }
 
 OpaquePtr fontGetLine(s32 font_id, BytePtr text, s32 max_width, BytePtr *out_line_start) {
-    JfgFontInfo *fonts = Font;
+    Wave2MemAiJfgFontInfo *fonts = Font;
     const u8 *dx_table = NULL;
     BytePtr cursor = text;
     s32 line_width = 0;
@@ -250,7 +250,7 @@ OpaquePtr fontGetLine(s32 font_id, BytePtr text, s32 max_width, BytePtr *out_lin
 }
 
 u8 fontYSpacing(s32 font_id) {
-    JfgFontInfo *fonts = Font;
+    Wave2MemAiJfgFontInfo *fonts = Font;
 
     return fonts[font_id].y_spacing;
 }

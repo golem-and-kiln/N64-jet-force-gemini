@@ -3,7 +3,7 @@
 #include "game_api.h"
 #include "subsystems/wave4a_player_b01.h"
 
-static void controlApplyGroundSlide(JfgPlayerControl *player, f32 dir_x, f32 dir_z, f32 speed, s8 timer) {
+static void controlApplyGroundSlide(Wave4aPlayerJfgPlayerControl *player, f32 dir_x, f32 dir_z, f32 speed, s8 timer) {
     f32 xz_sq = (dir_x * dir_x) + (dir_z * dir_z);
 
     if (xz_sq > 0.0f) {
@@ -17,7 +17,7 @@ static void controlApplyGroundSlide(JfgPlayerControl *player, f32 dir_x, f32 dir
 
 s32 controlGroundHits(OpaquePtr obj_raw, OpaquePtr player_raw, f32 dt) {
     JfgPlayerObject *player_obj = obj_raw;
-    JfgPlayerControl *player = player_raw;
+    Wave4aPlayerJfgPlayerControl *player = player_raw;
     JfgGroundHitInfo hit_infos[JFG_PLAYER_MAX_RIG_PARTS];
     Vec3f part_positions[JFG_PLAYER_MAX_RIG_PARTS];
     Vec3f part_deltas[JFG_PLAYER_MAX_RIG_PARTS];
@@ -235,7 +235,7 @@ s32 controlGroundHits(OpaquePtr obj_raw, OpaquePtr player_raw, f32 dt) {
 }
 
 void controlSetTransition(s32 unused, OpaquePtr player_raw, s32 rigs_base_addr, s32 rig_idx) {
-    JfgPlayerControl *player = player_raw;
+    Wave4aPlayerJfgPlayerControl *player = player_raw;
     const JfgControlRig *rig_table = jfgControlRigTableFromWord(rigs_base_addr);
     const JfgControlRig *new_rig = &rig_table[rig_idx & 0xFF];
     s32 i;

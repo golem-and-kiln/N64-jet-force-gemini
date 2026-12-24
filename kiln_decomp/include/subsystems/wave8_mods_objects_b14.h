@@ -177,7 +177,7 @@ STATIC_ASSERT(offsetof(JfgB14ModelData, has_bones) == 0x4E, "JfgB14ModelData.has
 STATIC_ASSERT(offsetof(JfgB14ModelData, opaque_dl) == 0x74, "JfgB14ModelData.opaque_dl mismatch");
 STATIC_ASSERT(offsetof(JfgB14ModelData, trans_dl) == 0x78, "JfgB14ModelData.trans_dl mismatch");
 
-typedef struct JfgB14ModelInst {
+typedef struct Wave8ModsObjectsJfgB14ModelInst {
     JfgB14ModelData *model;     /* 0x00 */
 #if UINTPTR_MAX <= 0xFFFFFFFFU
     u32 vtx_buf;                /* 0x04 */
@@ -194,15 +194,15 @@ typedef struct JfgB14ModelInst {
     u32 tex_table[2];           /* 0x78..0x7F */
     u8 reserved_80[0x14];       /* 0x80..0x93 */
     s16 height_offset_94;       /* 0x94 */
-} JfgB14ModelInst;
+} Wave8ModsObjectsJfgB14ModelInst;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgB14ModelInst, vtx_buf) == 0x04, "JfgB14ModelInst.vtx_buf mismatch");
-STATIC_ASSERT(offsetof(JfgB14ModelInst, dirty) == 0x0A, "JfgB14ModelInst.dirty mismatch");
-STATIC_ASSERT(offsetof(JfgB14ModelInst, mtx_buf_idx) == 0x0B, "JfgB14ModelInst.mtx_buf_idx mismatch");
-STATIC_ASSERT(offsetof(JfgB14ModelInst, vtx_dl) == 0x10, "JfgB14ModelInst.vtx_dl mismatch");
-STATIC_ASSERT(offsetof(JfgB14ModelInst, tex_table) == 0x78, "JfgB14ModelInst.tex_table mismatch");
-STATIC_ASSERT(offsetof(JfgB14ModelInst, height_offset_94) == 0x94, "JfgB14ModelInst.height_offset_94 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgB14ModelInst, vtx_buf) == 0x04, "JfgB14ModelInst.vtx_buf mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgB14ModelInst, dirty) == 0x0A, "JfgB14ModelInst.dirty mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgB14ModelInst, mtx_buf_idx) == 0x0B, "JfgB14ModelInst.mtx_buf_idx mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgB14ModelInst, vtx_dl) == 0x10, "JfgB14ModelInst.vtx_dl mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgB14ModelInst, tex_table) == 0x78, "JfgB14ModelInst.tex_table mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgB14ModelInst, height_offset_94) == 0x94, "JfgB14ModelInst.height_offset_94 mismatch");
 #endif
 
 /* Object definition slice referenced via obj->def (+0x40). */
@@ -267,7 +267,7 @@ typedef struct JfgB14ReflectObj {
     u8 reserved_64[0x04];       /* 0x64..0x67 */
 #endif
     OpaquePtr state;            /* 0x68 */
-    JfgB14ModelInst **model_insts; /* 0x6C */
+    Wave8ModsObjectsJfgB14ModelInst **model_insts; /* 0x6C */
 #if UINTPTR_MAX <= 0xFFFFFFFFU
     u8 reserved_70[0x1C];       /* 0x70..0x8B */
 #else
@@ -304,18 +304,18 @@ typedef struct JfgB14FlamethrowerState {
 
 STATIC_ASSERT(offsetof(JfgB14FlamethrowerState, flags_620) == 0x620, "JfgB14FlamethrowerState.flags_620 mismatch");
 
-typedef struct JfgB14PlayerState {
+typedef struct Wave8ModsObjectsJfgB14PlayerState {
     s8 player_idx;              /* 0x00 */
     s8 char_slot;               /* 0x01 */
     u8 reserved_02[0x76];       /* 0x02..0x77 */
     Mtx44 weapon_mtx;           /* 0x78..0xB7 */
     u8 reserved_B8[0x4AC];      /* 0xB8..0x563 */
     JfgB14FlamethrowerState *flamethrower; /* 0x564 */
-} JfgB14PlayerState;
+} Wave8ModsObjectsJfgB14PlayerState;
 
-STATIC_ASSERT(offsetof(JfgB14PlayerState, weapon_mtx) == 0x78, "JfgB14PlayerState.weapon_mtx mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgB14PlayerState, weapon_mtx) == 0x78, "JfgB14PlayerState.weapon_mtx mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgB14PlayerState, flamethrower) == 0x564, "JfgB14PlayerState.flamethrower mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgB14PlayerState, flamethrower) == 0x564, "JfgB14PlayerState.flamethrower mismatch");
 #endif
 
 typedef struct JfgB14ShirukenState {
@@ -754,7 +754,7 @@ static inline void jfgB14PrintObject(
 static inline void jfgB14DrawTracer(
     BytePtr *dl_cursor,
     s32 vtx_cursor_word,
-    JfgB14ModelInst *model_inst,
+    Wave8ModsObjectsJfgB14ModelInst *model_inst,
     JfgB14TracerState *tracer_state,
     Vec3f *start_pos,
     Vec3f *end_pos,

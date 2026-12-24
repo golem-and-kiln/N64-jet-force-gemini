@@ -11,7 +11,7 @@ s32 squadstidyeventlist_step_60(void) {
 
     while (squadron_count-- != 0) {
         JfgAiActor *squadron = squadrons[squadron_count];
-        JfgSquadronState *squadron_state = squadron->state;
+        Wave7ModsAiJfgSquadronState *squadron_state = squadron->state;
 
         used_ids_mask |= (1U << ((u32)(s32)squadron_state->squad_id_78 & 31U));
     }
@@ -27,8 +27,8 @@ s32 squadstidyeventlist_step_60(void) {
 
 OpaquePtr squadstidyeventlist_step_61(void) {
     JfgSquadEventEntry *events = jfgB16GetEventList();
-    JfgSquadronState *squadron_state = gMod003_squadstidyeventlist_bss_19;
-    JfgSquaddieState *squaddie_state = gMod003_squadstidyeventlist_bss_17;
+    Wave7ModsAiJfgSquadronState *squadron_state = gMod003_squadstidyeventlist_bss_19;
+    Wave7ModsAiJfgSquaddieStateV2 *squaddie_state = gMod003_squadstidyeventlist_bss_17;
     u32 best_dist_sq = 0xFFFFFFFFU;
     JfgSquadEventEntry *best_event = NULL;
     s32 best_event_type = -1;
@@ -154,8 +154,8 @@ OpaquePtr squadstidyeventlist_step_61(void) {
 
 OpaquePtr squadsGetLoudestEvent(OpaquePtr squaddie_raw, f32 *out_volume) {
     JfgAiActor *squaddie = squaddie_raw;
-    JfgSquaddieState *squaddie_state = squaddie->state;
-    JfgSquadronState *squadron_state = gMod003_squadstidyeventlist_bss_19;
+    Wave7ModsAiJfgSquaddieStateV2 *squaddie_state = squaddie->state;
+    Wave7ModsAiJfgSquadronState *squadron_state = gMod003_squadstidyeventlist_bss_19;
     JfgSquadEventEntry *events = jfgB16GetEventList();
     JfgSquadEventEntry *best_event = NULL;
     u32 best_dist_sq = 0xFFFFFFFFU;
@@ -217,8 +217,8 @@ OpaquePtr squadsGetLoudestEvent(OpaquePtr squaddie_raw, f32 *out_volume) {
 s32 squadstidyeventlist_step_62(void) {
     s32 found = 0;
     OpaquePtr saved_squaddie = gMod003_squadstidyeventlist_bss_16;
-    JfgSquadronState *squadron_state;
-    JfgSquaddieState *squaddie_state;
+    Wave7ModsAiJfgSquadronState *squadron_state;
+    Wave7ModsAiJfgSquaddieStateV2 *squaddie_state;
     JfgAiActor *squaddie;
     JfgAiActor *closest_player;
     s32 region_addr;

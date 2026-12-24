@@ -6,7 +6,7 @@
 void invincibilityShieldInit(OpaquePtr obj_raw, OpaquePtr def_raw) {
     JfgShieldObj *obj = obj_raw;
     const JfgShieldDef *def = def_raw;
-    JfgShieldState *state = obj->state;
+    Wave8ModsObjectsJfgShieldState *state = obj->state;
     const s16 *init_rot_z = jfgShieldOrbInitRotTable();
     s32 i;
 
@@ -102,7 +102,7 @@ void invincibilityShieldInit(OpaquePtr obj_raw, OpaquePtr def_raw) {
 
 void invincibilityShieldControl(OpaquePtr obj_raw, s32 delta_frames) {
     JfgShieldObj *obj = obj_raw;
-    JfgShieldState *state = obj->state;
+    Wave8ModsObjectsJfgShieldState *state = obj->state;
     JfgObject *owner = state->owner_obj;
     JfgShieldSinCos *sincos = jfgShieldSinCosTable();
     s32 i;
@@ -260,7 +260,7 @@ void invincibilityShieldTransform(
     s16 target_y_offset
 ) {
     JfgShieldObj *obj = obj_raw;
-    JfgShieldState *state = obj->state;
+    Wave8ModsObjectsJfgShieldState *state = obj->state;
 
     state->target_y_offset = target_y_offset;
     state->target_scale_xz = target_scale_xz;
@@ -269,7 +269,7 @@ void invincibilityShieldTransform(
 
 void objDrawInvincibilityShield(BytePtr *dl_ptr, s32 *mtx_ptr, s32 *vtx_ptr, OpaquePtr obj_raw) {
     JfgShieldObj *obj = obj_raw;
-    JfgShieldState *state;
+    Wave8ModsObjectsJfgShieldState *state;
     JfgObject *owner;
     BytePtr dl_cursor;
     s32 mtx_cursor;

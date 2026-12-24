@@ -41,8 +41,8 @@ void animseqGetPathNumbers(f32 x, f32 y, f32 z, s16 *out_paths, s16 *out_nodes) 
         const JfgAnimPathHeader *path = paths[path_idx];
 
         if (path != NULL) {
-            const JfgAnimPathNode *head = path->head;
-            const JfgAnimPathNode *node = head;
+            const Wave4bObjectsJfgAnimPathNode *head = path->head;
+            const Wave4bObjectsJfgAnimPathNode *node = head;
             s16 node_idx = 0;
 
             while (node != NULL) {

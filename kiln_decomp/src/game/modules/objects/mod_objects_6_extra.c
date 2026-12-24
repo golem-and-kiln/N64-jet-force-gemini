@@ -17,8 +17,8 @@ static f32 dogSampleSwimCurve(const f32 *curve, f32 speed) {
 }
 
 void dogcontrol_step_18(OpaquePtr actor_obj_raw, f32 *ctrl_raw, s32 frames) {
-    JfgDogActorObj *actor_obj = actor_obj_raw;
-    JfgDogCtrlState *ctrl = (void *)ctrl_raw;
+    Wave8ModsObjectsJfgDogActorObjV2 *actor_obj = actor_obj_raw;
+    Wave8ModsObjectsJfgDogCtrlState *ctrl = (void *)ctrl_raw;
     s16 target_pitch = (s16)(ctrl->aim_world_pitch - actor_obj->rot_y);
     s16 target_yaw = (s16)(ctrl->aim_world_yaw - actor_obj->rot_x);
     s16 recoil_pitch = 0;
@@ -86,9 +86,9 @@ void dogcontrol_step_19(
     s16 stick_yaw,
     f32 dt
 ) {
-    JfgDogActorObj *actor_obj = (void *)actor_obj_raw;
-    JfgDogCtrlState *ctrl = (void *)ctrl_raw;
-    const JfgDogControlModeKeys *mode_keys = jfgDogGetControlModeKeys();
+    Wave8ModsObjectsJfgDogActorObjV2 *actor_obj = (void *)actor_obj_raw;
+    Wave8ModsObjectsJfgDogCtrlState *ctrl = (void *)ctrl_raw;
+    const Wave8ModsObjectsJfgDogControlModeKeys *mode_keys = jfgDogGetControlModeKeys();
     f32 min_water_depth;
     f32 thrust_scale;
     f32 move_accel_rate;

@@ -94,7 +94,7 @@ void GenerateSpitTexture(s32 slot_idx, OpaquePtr tex_desc_raw, s32 is_init) {
 void SetBlockedNodes(void) {
     s32 squadron_count = 0;
     JfgObject **squad_list = jfgGetSquadronList(&squadron_count);
-    JfgPatrolNode *nodes = jfgGetPatrolNodes();
+    Wave7ModsAiJfgPatrolNode *nodes = jfgGetPatrolNodes();
     s32 i = 0;
 
     for (i = 0; i < MaxPatrolNodes; i++) {
@@ -102,7 +102,7 @@ void SetBlockedNodes(void) {
     }
 
     for (i = squadron_count - 1; i >= 0; i--) {
-        JfgSquadMemberState *member_state = squad_list[i]->state_ptr;
+        Wave7ModsAiJfgSquadMemberState *member_state = squad_list[i]->state_ptr;
 
         if ((member_state->status_30 < JFG_SQUAD_STATUS_ACTIVE_LIMIT) &&
             ((member_state->mode_32 == JFG_SQUAD_MODE_PATROL) || (member_state->mode_32 == JFG_SQUAD_MODE_ALT))) {
@@ -122,7 +122,7 @@ void SetBlockedNodes(void) {
 
 s16 GetClosestPatrolNode(f32 pos_x, f32 pos_y, u8 pos_z, s32 region_group) {
     f32 best_dist_sq = gMod154_getclosestpatrolnode_data_1;
-    JfgPatrolNode *nodes = jfgGetPatrolNodes();
+    Wave7ModsAiJfgPatrolNode *nodes = jfgGetPatrolNodes();
     s16 best_node = 0;
     s32 i = 0;
 
@@ -147,7 +147,7 @@ s16 GetClosestPatrolNode(f32 pos_x, f32 pos_y, u8 pos_z, s32 region_group) {
 
 s32 GetFurthestPatrolNode(f32 pos_x, f32 pos_y, u8 pos_z, s32 region_group) {
     f32 best_dist_sq = 0.0f;
-    JfgPatrolNode *nodes = jfgGetPatrolNodes();
+    Wave7ModsAiJfgPatrolNode *nodes = jfgGetPatrolNodes();
     s32 best_node = 0;
     s32 i = 0;
 

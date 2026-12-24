@@ -14,12 +14,12 @@ s32 DoesLineCrossRegion(
     s32 skip_edge_idx,
     u8 start_region_idx
 ) {
-    JfgAiRegion *start_region = jfgGetRegionPtr((s32)start_region_idx);
+    Wave7ModsAiJfgAiRegion *start_region = jfgGetRegionPtr((s32)start_region_idx);
     u32 region_base = (u32)gMod003_squadstidyeventlist_data_6;
-    JfgAiRegion *region = jfgRegionFromAddr(region_addr);
+    Wave7ModsAiJfgAiRegion *region = jfgRegionFromAddr(region_addr);
     JfgAiRegionCrossInfo *result = result_raw;
     u8 hit_region_idx = 0U;
-    JfgAiRegion *hit_region = NULL;
+    Wave7ModsAiJfgAiRegion *hit_region = NULL;
     JfgAiRegionVertex *hit_vert = NULL;
     u8 hit_edge_idx = 0U;
 
@@ -102,7 +102,7 @@ s32 DoesLineCrossRegion(
 
 s32 IsPointInRegionIdx(s32 region_idx) {
     /* TODO: game_api.h omits the two leading f32 (x, z) passthrough parameters ($f12, $f14). */
-    JfgAiRegion *region = jfgRegionFromAddr(jfgGetRegionAddrByIdx(region_idx));
+    Wave7ModsAiJfgAiRegion *region = jfgRegionFromAddr(jfgGetRegionAddrByIdx(region_idx));
 
     return IsPointInRegion(0.0f, 0.0f, region);
 }

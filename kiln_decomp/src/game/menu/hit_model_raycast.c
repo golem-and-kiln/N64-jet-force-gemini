@@ -7,7 +7,7 @@ s32 hitNearestIntersection(OpaquePtr attacker_raw, OpaquePtr ray_start_raw, Opaq
     JfgHitEntity *attacker = attacker_raw;
     const Vec3f *ray_start = ray_start_raw;
     const Vec3f *ray_end = ray_end_raw;
-    JfgHitResult *out_hit = out_hit_raw;
+    Wave3bMenuRenderJfgHitResult *out_hit = out_hit_raw;
     JfgHitEntity **hit_models = hitGetModelList();
     JfgHitEntity *cand_objs[JFG_HIT_MAX_CANDIDATES];
     s32 cand_masks[JFG_HIT_MAX_CANDIDATES];
@@ -164,7 +164,7 @@ s32 hitNearestIntersection(OpaquePtr attacker_raw, OpaquePtr ray_start_raw, Opaq
         s32 cand_mask = cand_masks[cand_idx];
         const Vec3f *cand_start = cand_starts[cand_idx];
         JfgHitModelSlot *model_slot = obj->model_slots[hit_state->active_model_idx];
-        JfgHitModelDef *model_def = model_slot->def;
+        Wave3bMenuRenderJfgHitModelDefV3 *model_def = model_slot->def;
         JfgHitData *hit_data = (model_slot->hit_data != NULL) ? model_slot->hit_data : model_def->hit_data;
         Vec4f *planes = hit_data->planes;
         Mtx44 *cur_inv_mtx = &hit_state->inv_mtx[hit_state->mtx_parity];
@@ -193,7 +193,7 @@ s32 hitNearestIntersection(OpaquePtr attacker_raw, OpaquePtr ray_start_raw, Opaq
             }
 
             for (tri_idx = tri_start; tri_idx < tri_end; tri_idx++) {
-                const JfgHitTri *tri = &hit_data->tris[tri_idx];
+                const Wave3bMenuRenderJfgHitTri *tri = &hit_data->tris[tri_idx];
                 u32 masked = (u32)hit_data->tri_masks[tri_idx] & (u32)cand_mask;
                 s32 test_tri = 0;
 

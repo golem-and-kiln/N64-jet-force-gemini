@@ -10,8 +10,8 @@ static void partEmitBatch(
     s32 batch_tri_count,
     s16 batch_alpha,
     s16 *prev_alpha,
-    JfgPartTexture *batch_tex,
-    JfgPartTexture **prev_tex,
+    Wave3bMenuRenderJfgPartTexture *batch_tex,
+    Wave3bMenuRenderJfgPartTexture **prev_tex,
     f32 batch_anim_frame,
     f32 *prev_anim_frame,
     const JfgPartBatchCtx *batch_ctx,
@@ -157,8 +157,8 @@ void render_helper_27(BytePtr *dl_ptr, BytePtr *vtx_ptr, OpaquePtr batch_ctx_raw
     BytePtr vtx_cursor;
     BytePtr vtx_batch_start;
     const JfgPartItem *item;
-    JfgPartTexture *prev_tex = NULL;
-    JfgPartTexture *batch_tex;
+    Wave3bMenuRenderJfgPartTexture *prev_tex = NULL;
+    Wave3bMenuRenderJfgPartTexture *batch_tex;
     f32 prev_anim_frame = 0.0f;
     f32 batch_anim_frame;
     s16 prev_alpha = JFG_PART_ALPHA_DEFAULT;

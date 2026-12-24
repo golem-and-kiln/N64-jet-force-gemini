@@ -111,7 +111,7 @@ STATIC_ASSERT(sizeof(JfgDogTexEntry) == 8, "JfgDogTexEntry must be 8 bytes");
 #endif
 
 /* Model definition header passed to dogcontrol_step_4. */
-typedef struct JfgDogModelData {
+typedef struct Wave8ModsObjectsJfgDogModelData {
     u8 reserved_00[0x18];       /* 0x00..0x17 */
     JfgDogTexEntry *tex_entries; /* 0x18 */
 #if UINTPTR_MAX <= 0xFFFFFFFFU
@@ -120,11 +120,11 @@ typedef struct JfgDogModelData {
     u8 reserved_1C[0x0C];
 #endif
     u8 tex_anim_count;          /* 0x2C */
-} JfgDogModelData;
+} Wave8ModsObjectsJfgDogModelData;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgDogModelData, tex_entries) == 0x18, "JfgDogModelData.tex_entries mismatch");
-STATIC_ASSERT(offsetof(JfgDogModelData, tex_anim_count) == 0x2C, "JfgDogModelData.tex_anim_count mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogModelData, tex_entries) == 0x18, "JfgDogModelData.tex_entries mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogModelData, tex_anim_count) == 0x2C, "JfgDogModelData.tex_anim_count mismatch");
 #endif
 
 /* 8-byte runtime texture animation slot in model_inst->tex_slots (+0x74). */
@@ -139,7 +139,7 @@ STATIC_ASSERT(offsetof(JfgDogTexAnimSlot, frame_b) == 0x02, "JfgDogTexAnimSlot.f
 STATIC_ASSERT(offsetof(JfgDogTexAnimSlot, flags_and_tex_idx) == 0x04, "JfgDogTexAnimSlot.flags_and_tex_idx mismatch");
 
 /* Model instance slice passed to dogcontrol_step_4. */
-typedef struct JfgDogModelInst {
+typedef struct Wave8ModsObjectsJfgDogModelInst {
     u8 reserved_00[0x0B];       /* 0x00..0x0A */
     s8 active_buf_idx;          /* 0x0B */
 #if UINTPTR_MAX <= 0xFFFFFFFFU
@@ -149,12 +149,12 @@ typedef struct JfgDogModelInst {
 #endif
     JfgDogTexAnimSlot *tex_slots; /* 0x74 */
     s16 *tex_frame_ptrs[2];     /* 0x78 */
-} JfgDogModelInst;
+} Wave8ModsObjectsJfgDogModelInst;
 
-STATIC_ASSERT(offsetof(JfgDogModelInst, active_buf_idx) == 0x0B, "JfgDogModelInst.active_buf_idx mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogModelInst, active_buf_idx) == 0x0B, "JfgDogModelInst.active_buf_idx mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgDogModelInst, tex_slots) == 0x74, "JfgDogModelInst.tex_slots mismatch");
-STATIC_ASSERT(offsetof(JfgDogModelInst, tex_frame_ptrs) == 0x78, "JfgDogModelInst.tex_frame_ptrs mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogModelInst, tex_slots) == 0x74, "JfgDogModelInst.tex_slots mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogModelInst, tex_frame_ptrs) == 0x78, "JfgDogModelInst.tex_frame_ptrs mismatch");
 #endif
 
 /* 52-byte hitbox sub-part entry in hitbox->parts (+0x40). */
@@ -168,7 +168,7 @@ STATIC_ASSERT(sizeof(JfgDogHitPart) == 0x34, "JfgDogHitPart must be 52 bytes");
 STATIC_ASSERT(offsetof(JfgDogHitPart, hit_flags_0a) == 0x0A, "JfgDogHitPart.hit_flags_0a mismatch");
 
 /* Player hitbox block pointed to by actor_obj->hitbox (+0x4C). */
-typedef struct JfgDogHitbox {
+typedef struct Wave8ModsObjectsJfgDogHitbox {
     u8 reserved_00[0x06];       /* 0x00..0x05 */
     s16 hp;                     /* 0x06 */
     u8 reserved_08[0x2A];       /* 0x08..0x31 */
@@ -179,16 +179,16 @@ typedef struct JfgDogHitbox {
     u8 reserved_34[0x08];
 #endif
     JfgDogHitPart *parts;       /* 0x40 */
-} JfgDogHitbox;
+} Wave8ModsObjectsJfgDogHitbox;
 
-STATIC_ASSERT(offsetof(JfgDogHitbox, hp) == 0x06, "JfgDogHitbox.hp mismatch");
-STATIC_ASSERT(offsetof(JfgDogHitbox, part_count) == 0x32, "JfgDogHitbox.part_count mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogHitbox, hp) == 0x06, "JfgDogHitbox.hp mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogHitbox, part_count) == 0x32, "JfgDogHitbox.part_count mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgDogHitbox, parts) == 0x40, "JfgDogHitbox.parts mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogHitbox, parts) == 0x40, "JfgDogHitbox.parts mismatch");
 #endif
 
 /* Lupus actor object instance passed as arg0 to dogcontrol_step_*. */
-typedef struct JfgDogActorObj {
+typedef struct Wave8ModsObjectsJfgDogActorObj {
     s16 rot_x;                  /* 0x00 */
     s16 rot_y;                  /* 0x02 */
     s16 rot_z;                  /* 0x04 */
@@ -205,22 +205,22 @@ typedef struct JfgDogActorObj {
 #else
     u8 reserved_40[0x04];
 #endif
-    JfgDogHitbox *hitbox;       /* 0x4C */
+    Wave8ModsObjectsJfgDogHitbox *hitbox;       /* 0x4C */
 #if UINTPTR_MAX <= 0xFFFFFFFFU
     u8 reserved_50[0x34];       /* 0x50..0x83 */
 #else
     u8 reserved_50[0x2C];
 #endif
     s32 runtime_flags;          /* 0x84 */
-} JfgDogActorObj;
+} Wave8ModsObjectsJfgDogActorObj;
 
-STATIC_ASSERT(offsetof(JfgDogActorObj, pos) == 0x0C, "JfgDogActorObj.pos mismatch");
-STATIC_ASSERT(offsetof(JfgDogActorObj, anim_time) == 0x28, "JfgDogActorObj.anim_time mismatch");
-STATIC_ASSERT(offsetof(JfgDogActorObj, anim_id) == 0x3B, "JfgDogActorObj.anim_id mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogActorObj, pos) == 0x0C, "JfgDogActorObj.pos mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogActorObj, anim_time) == 0x28, "JfgDogActorObj.anim_time mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogActorObj, anim_id) == 0x3B, "JfgDogActorObj.anim_id mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgDogActorObj, parent_def) == 0x3C, "JfgDogActorObj.parent_def mismatch");
-STATIC_ASSERT(offsetof(JfgDogActorObj, hitbox) == 0x4C, "JfgDogActorObj.hitbox mismatch");
-STATIC_ASSERT(offsetof(JfgDogActorObj, runtime_flags) == 0x84, "JfgDogActorObj.runtime_flags mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogActorObj, parent_def) == 0x3C, "JfgDogActorObj.parent_def mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogActorObj, hitbox) == 0x4C, "JfgDogActorObj.hitbox mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgDogActorObj, runtime_flags) == 0x84, "JfgDogActorObj.runtime_flags mismatch");
 #endif
 
 /* Lupus player controller state block passed to dogCanFire and dogcontrol_step_*. */
@@ -303,12 +303,12 @@ STATIC_ASSERT(offsetof(JfgDogSplashSetup, param_0a) == 0x0A, "JfgDogSplashSetup.
 STATIC_ASSERT(offsetof(JfgDogSplashSetup, intensity_0c) == 0x0C, "JfgDogSplashSetup.intensity_0c mismatch");
 
 /* Zero-cast ABI adapters. */
-static inline JfgDogActorObj *jfgDogObjFromSetup(s32 *setup_res) {
+static inline Wave8ModsObjectsJfgDogActorObj *jfgDogObjFromSetup(s32 *setup_res) {
     void *raw = setup_res;
     return raw;
 }
 
-static inline JfgDogActorObj *jfgDogObjFromF32Ptr(f32 *ptr) {
+static inline Wave8ModsObjectsJfgDogActorObj *jfgDogObjFromF32Ptr(f32 *ptr) {
     void *raw = ptr;
     return raw;
 }

@@ -234,7 +234,7 @@ void sparkSetGravity(f32 gravity) {
 }
 
 OpaquePtr sparkAdd(OpaquePtr desc_raw) {
-    JfgSparkSpawnDesc *desc = desc_raw;
+    Wave8ModsObjectsJfgSparkSpawnDesc *desc = desc_raw;
     JfgSpark **pool = jfgSparkGetPool();
     s32 max_sparks = (multiPlayerGame != 0U)
         ? JFG_SPARK_MAX_MULTIPLAYER

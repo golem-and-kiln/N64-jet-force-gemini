@@ -26,9 +26,9 @@ void weaponScreenFreeDpad(void) {
 
 void weaponScreenInit(void) {
     JfgHudPlayerObj *player = jfgHudGetPlayerNo(0);
-    JfgHudPlayerState *player_state = player->state;
+    Wave6bModsMenuJfgHudPlayerState *player_state = player->state;
     const f32 *weapon_scales = jfgWeaponScaleTable();
-    JfgHudObjSlot *slots = jfgHudObjSlots();
+    Wave6bModsMenuJfgHudObjSlot *slots = jfgHudObjSlots();
     s16 *dpad_slots = jfgWeaponDpadSlots();
     JfgHudSaveChar *save_char;
     s8 character_id;

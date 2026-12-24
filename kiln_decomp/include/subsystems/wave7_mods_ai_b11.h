@@ -225,16 +225,16 @@ STATIC_ASSERT(offsetof(JfgSmartObject, queued_for_removal) == 0xA0, "JfgSmartObj
 #endif
 
 /* 2D polygon vertex used by AI navigation regions. */
-typedef struct JfgRegionVertex {
+typedef struct Wave7ModsAiJfgRegionVertex {
     s16 x;                           /* 0x00 */
     s16 z;                           /* 0x02 */
-} JfgRegionVertex;
+} Wave7ModsAiJfgRegionVertex;
 
-STATIC_ASSERT(sizeof(JfgRegionVertex) == 4, "JfgRegionVertex must be 4 bytes");
+STATIC_ASSERT(sizeof(Wave7ModsAiJfgRegionVertex) == 4, "JfgRegionVertex must be 4 bytes");
 
 /* AI navigation region polygon node. */
 typedef struct JfgSmartRegion {
-    JfgRegionVertex *vertices;       /* 0x00 */
+    Wave7ModsAiJfgRegionVertex *vertices;       /* 0x00 */
     s32 vertex_count;                /* 0x04 */
     u8 pad_08[0x08];                 /* 0x08..0x0F */
     struct JfgSmartRegion *next;     /* 0x10 */
@@ -251,7 +251,7 @@ STATIC_ASSERT(offsetof(JfgSmartRegion, attached_obj) == 0x20, "JfgSmartRegion.at
 #endif
 
 /* 20-byte smart squadron navigation record at gMod155_squadroncontrolsmart_bss_2. */
-typedef struct JfgSquadSmartRecord {
+typedef struct Wave7ModsAiJfgSquadSmartRecord {
     s16 x0;                          /* 0x00 */
     s16 z0;                          /* 0x02 */
     s16 x1;                          /* 0x04 */
@@ -259,12 +259,12 @@ typedef struct JfgSquadSmartRecord {
     u32 timestamp;                   /* 0x08 */
     s32 param4;                      /* 0x0C */
     s32 flags_10;                    /* 0x10 */
-} JfgSquadSmartRecord;
+} Wave7ModsAiJfgSquadSmartRecord;
 
-STATIC_ASSERT(sizeof(JfgSquadSmartRecord) == 0x14, "JfgSquadSmartRecord must be 20 bytes");
-STATIC_ASSERT(offsetof(JfgSquadSmartRecord, timestamp) == 0x08, "JfgSquadSmartRecord.timestamp mismatch");
-STATIC_ASSERT(offsetof(JfgSquadSmartRecord, param4) == 0x0C, "JfgSquadSmartRecord.param4 mismatch");
-STATIC_ASSERT(offsetof(JfgSquadSmartRecord, flags_10) == 0x10, "JfgSquadSmartRecord.flags_10 mismatch");
+STATIC_ASSERT(sizeof(Wave7ModsAiJfgSquadSmartRecord) == 0x14, "JfgSquadSmartRecord must be 20 bytes");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadSmartRecord, timestamp) == 0x08, "JfgSquadSmartRecord.timestamp mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadSmartRecord, param4) == 0x0C, "JfgSquadSmartRecord.param4 mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgSquadSmartRecord, flags_10) == 0x10, "JfgSquadSmartRecord.flags_10 mismatch");
 
 /* 16-byte cached target slot at gMod155_squadroncontrolsmart_bss_24. */
 typedef struct JfgSquadSmartSlot {
@@ -351,11 +351,11 @@ static inline JfgSmartNavState *jfgGetSmartNavState(void) {
     return gMod155_squadroncontrolsmart_bss_17;
 }
 
-static inline JfgSquadSmartRecord *jfgGetCurrentSmartRecord(void) {
+static inline Wave7ModsAiJfgSquadSmartRecord *jfgGetCurrentSmartRecord(void) {
     return gMod155_squadroncontrolsmart_bss_19;
 }
 
-static inline JfgSquadSmartRecord *jfgGetSquadSmartRecords(void) {
+static inline Wave7ModsAiJfgSquadSmartRecord *jfgGetSquadSmartRecords(void) {
     return gMod155_squadroncontrolsmart_bss_2;
 }
 

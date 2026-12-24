@@ -5,8 +5,8 @@
 
 static void trackSetLedgeEndpoints(
     JfgTrackLedgeInfo *out_ledge,
-    const JfgTrackVertex *v0,
-    const JfgTrackVertex *v1
+    const Wave4aPlayerJfgTrackVertexV2 *v0,
+    const Wave4aPlayerJfgTrackVertexV2 *v1
 ) {
     out_ledge->v0.x = (f32)v0->x;
     out_ledge->v0.y = (f32)v0->y;
@@ -17,7 +17,7 @@ static void trackSetLedgeEndpoints(
 }
 
 s32 trackPolyHeight(f32 pos_x, f32 pos_z, f32 *out_y, s32 flags_mask) {
-    JfgTrack *cur_track = trackGetGlobalTrack();
+    Wave4aPlayerJfgTrack *cur_track = trackGetGlobalTrack();
     s16 block_list[JFG_TRACK_MAX_BLOCKS_AT_XZ];
     s32 ix = (s32)pos_x;
     s32 iz = (s32)pos_z;
@@ -38,15 +38,15 @@ s32 trackPolyHeight(f32 pos_x, f32 pos_z, f32 *out_y, s32 flags_mask) {
             (s16)ix,
             iz
         );
-        const JfgTrackBlock *block = &cur_track->blocks[block_id];
+        const Wave4aPlayerJfgTrackBlockV2 *block = &cur_track->blocks[block_id];
         s32 batch_idx;
 
         for (batch_idx = 0; batch_idx < block->num_batches; batch_idx++) {
-            const JfgTrackBatch *batch = &block->batches[batch_idx];
+            const Wave4aPlayerJfgTrackBatch *batch = &block->batches[batch_idx];
             s32 batch_flags = batch->flags;
             s16 tri_start;
             s16 tri_end;
-            const JfgTrackVertex *vtx_base;
+            const Wave4aPlayerJfgTrackVertexV2 *vtx_base;
             s32 tri_idx;
 
             if ((batch_flags & flags_mask) == 0) {
@@ -61,10 +61,10 @@ s32 trackPolyHeight(f32 pos_x, f32 pos_z, f32 *out_y, s32 flags_mask) {
                 u32 masked = (u32)block->tri_xz_masks[tri_idx] & xz_mask;
 
                 if (((masked >> 16) != 0U) && ((masked & JFG_TRACK_XZ_LO_MASK) != 0U)) {
-                    const JfgTrackTri *tri = &block->tris[tri_idx];
-                    const JfgTrackVertex *v0 = &vtx_base[tri->vtx_indices[0]];
-                    const JfgTrackVertex *v1 = &vtx_base[tri->vtx_indices[1]];
-                    const JfgTrackVertex *v2 = &vtx_base[tri->vtx_indices[2]];
+                    const Wave4aPlayerJfgTrackTriV2 *tri = &block->tris[tri_idx];
+                    const Wave4aPlayerJfgTrackVertexV2 *v0 = &vtx_base[tri->vtx_indices[0]];
+                    const Wave4aPlayerJfgTrackVertexV2 *v1 = &vtx_base[tri->vtx_indices[1]];
+                    const Wave4aPlayerJfgTrackVertexV2 *v2 = &vtx_base[tri->vtx_indices[2]];
 
                     if (trackMathXZInTri(ix, iz, v0, v1, v2) != 0) {
                         *out_y = (f32)v0->y;
@@ -85,7 +85,7 @@ s32 trackGetLedgeCrossed(OpaquePtr start_pos_raw, OpaquePtr end_pos_raw, OpaqueP
     const s32 *polylist_blocks = trackGetPolylistBlocks();
     const s16 *polylist_batches = trackGetPolylistBatches();
     const s16 *polylist_tris = trackGetPolylistTris();
-    const JfgTrackBlock *block = NULL;
+    const Wave4aPlayerJfgTrackBlockV2 *block = NULL;
     Vec3f delta;
     s32 crossing_side = 0;
     s32 poly_idx;
@@ -102,9 +102,9 @@ s32 trackGetLedgeCrossed(OpaquePtr start_pos_raw, OpaquePtr end_pos_raw, OpaqueP
         } else if (block != NULL) {
             s16 batch_idx = polylist_batches[poly_idx];
             s16 tri_idx = polylist_tris[poly_idx];
-            const JfgTrackTri *tri = &block->tris[tri_idx];
-            const JfgTrackBatch *batch = &block->batches[batch_idx];
-            const JfgTrackVertex *vtx_base = &block->vertices[batch->vtx_start];
+            const Wave4aPlayerJfgTrackTriV2 *tri = &block->tris[tri_idx];
+            const Wave4aPlayerJfgTrackBatch *batch = &block->batches[batch_idx];
+            const Wave4aPlayerJfgTrackVertexV2 *vtx_base = &block->vertices[batch->vtx_start];
             u8 ledge_mask = (u8)((u32)block->tri_flags[tri_idx] >> JFG_TRACK_LEDGE_SHIFT);
 
             if ((ledge_mask & JFG_TRACK_LEDGE_EDGE_MASK) != 0U) {
@@ -112,8 +112,8 @@ s32 trackGetLedgeCrossed(OpaquePtr start_pos_raw, OpaquePtr end_pos_raw, OpaqueP
 
                 for (edge_idx = 0; edge_idx < 3; edge_idx++) {
                     s32 next_edge;
-                    const JfgTrackVertex *v0_raw;
-                    const JfgTrackVertex *v1_raw;
+                    const Wave4aPlayerJfgTrackVertexV2 *v0_raw;
+                    const Wave4aPlayerJfgTrackVertexV2 *v1_raw;
                     f32 v0_x;
                     f32 v0_y;
                     f32 v0_z;
@@ -204,7 +204,7 @@ s32 trackGetAdjacentLedge(OpaquePtr ledge_raw, OpaquePtr out_ledge_raw) {
     s32 target_v1_x = (s32)ledge->v1.x;
     s32 target_v1_y = (s32)ledge->v1.y;
     s32 target_v1_z = (s32)ledge->v1.z;
-    const JfgTrackBlock *block = NULL;
+    const Wave4aPlayerJfgTrackBlockV2 *block = NULL;
     s32 found = 0;
     s32 poly_idx;
 
@@ -216,9 +216,9 @@ s32 trackGetAdjacentLedge(OpaquePtr ledge_raw, OpaquePtr out_ledge_raw) {
         } else if (block != NULL) {
             s16 batch_idx = polylist_batches[poly_idx];
             s16 tri_idx = polylist_tris[poly_idx];
-            const JfgTrackTri *tri = &block->tris[tri_idx];
-            const JfgTrackBatch *batch = &block->batches[batch_idx];
-            const JfgTrackVertex *vtx_base = &block->vertices[batch->vtx_start];
+            const Wave4aPlayerJfgTrackTriV2 *tri = &block->tris[tri_idx];
+            const Wave4aPlayerJfgTrackBatch *batch = &block->batches[batch_idx];
+            const Wave4aPlayerJfgTrackVertexV2 *vtx_base = &block->vertices[batch->vtx_start];
             u8 ledge_mask = (u8)((u32)block->tri_flags[tri_idx] >> JFG_TRACK_LEDGE_SHIFT);
 
             if ((ledge_mask & JFG_TRACK_LEDGE_EDGE_MASK) != 0U) {
@@ -226,8 +226,8 @@ s32 trackGetAdjacentLedge(OpaquePtr ledge_raw, OpaquePtr out_ledge_raw) {
 
                 for (edge_idx = 0; edge_idx < 3; edge_idx++) {
                     s32 next_edge;
-                    const JfgTrackVertex *v0_raw;
-                    const JfgTrackVertex *v1_raw;
+                    const Wave4aPlayerJfgTrackVertexV2 *v0_raw;
+                    const Wave4aPlayerJfgTrackVertexV2 *v1_raw;
                     s32 matched = 0;
 
                     if ((ledge_mask & (u8)(1U << edge_idx)) == 0U) {

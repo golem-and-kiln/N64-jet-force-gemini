@@ -5,7 +5,7 @@
 #include "subsystems/wave6a_mods_bosses_b10.h"
 
 static void mizarFinishLimbBreak(
-    JfgMizarObj *mizar_obj,
+    Wave6aModsBossesJfgMizarObjV4 *mizar_obj,
     const Vec3f *blood_origin,
     const Vec3f *blood_dir,
     f32 blood_speed_scale,
@@ -33,8 +33,8 @@ static void mizarFinishLimbBreak(
 }
 
 static void mizarUpdateLimbBleed(
-    const JfgMizarObj *mizar_obj,
-    JfgMizarState *state,
+    const Wave6aModsBossesJfgMizarObjV4 *mizar_obj,
+    Wave6aModsBossesJfgMizarStateV6 *state,
     const Vec3f *origin,
     const Vec3f *target,
     s8 bleed_anim_id,
@@ -55,9 +55,9 @@ static void mizarUpdateLimbBleed(
 }
 
 void mizarinit_step_53(OpaquePtr mizar_obj_raw, OpaquePtr state_raw, s32 unused_a2, OpaquePtr model_inst_raw) {
-    JfgMizarObj *mizar_obj = mizar_obj_raw;
-    JfgMizarState *state = state_raw;
-    const JfgMizarModelInst *model_inst = model_inst_raw;
+    Wave6aModsBossesJfgMizarObjV4 *mizar_obj = mizar_obj_raw;
+    Wave6aModsBossesJfgMizarStateV6 *state = state_raw;
+    const Wave6aModsBossesJfgMizarModelInst *model_inst = model_inst_raw;
     const Vec3f *bones = model_inst->bones_68;
 
     (void)unused_a2;
@@ -151,9 +151,9 @@ void mizarinit_step_53(OpaquePtr mizar_obj_raw, OpaquePtr state_raw, s32 unused_
 }
 
 void mizarinit_step_54(OpaquePtr mizar_obj_raw, OpaquePtr state_raw, s32 unused_a2, OpaquePtr model_inst_raw) {
-    JfgMizarObj *mizar_obj = mizar_obj_raw;
-    JfgMizarState *state = state_raw;
-    const JfgMizarModelInst *model_inst = model_inst_raw;
+    Wave6aModsBossesJfgMizarObjV4 *mizar_obj = mizar_obj_raw;
+    Wave6aModsBossesJfgMizarStateV6 *state = state_raw;
+    const Wave6aModsBossesJfgMizarModelInst *model_inst = model_inst_raw;
     const Vec3f *bones = model_inst->bones_68;
 
     (void)unused_a2;
@@ -247,8 +247,8 @@ void mizarinit_step_55(s32 unused_obj, OpaquePtr state_raw, s32 unused_a2, Opaqu
         { 0x1000U, JFG_MIZAR_BONE_HEAD,           0x227U, 4U, 0U },
         { 0x2000U, JFG_MIZAR_BONE_HEAD,           0x22BU, 4U, 0U }
     };
-    JfgMizarState *state = state_raw;
-    const JfgMizarModelInst *model_inst = model_inst_raw;
+    Wave6aModsBossesJfgMizarStateV6 *state = state_raw;
+    const Wave6aModsBossesJfgMizarModelInst *model_inst = model_inst_raw;
 
     (void)unused_obj;
     (void)unused_a2;

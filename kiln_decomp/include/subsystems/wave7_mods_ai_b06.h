@@ -143,7 +143,7 @@ typedef struct JfgDamageCrateSrc {
 STATIC_ASSERT(offsetof(JfgDamageCrateSrc, damage) == 0x130, "JfgDamageCrateSrc.damage offset mismatch");
 
 /* Damage-crate per-instance runtime state attached at obj->state (+0x68). */
-typedef struct JfgDamageCrateState {
+typedef struct Wave7ModsAiJfgDamageCrateState {
     s16 hp;                     /* 0x00 */
     s8 shake_timer;             /* 0x02 */
     s8 trigger_timer;           /* 0x03 */
@@ -157,13 +157,13 @@ typedef struct JfgDamageCrateState {
     OpaquePtr ground_obj;       /* 0x14 */
     s32 level_flag_id;          /* 0x18 */
     s32 hit_flag;               /* 0x1C */
-} JfgDamageCrateState;
+} Wave7ModsAiJfgDamageCrateState;
 
-STATIC_ASSERT(offsetof(JfgDamageCrateState, base_y) == 0x0C, "JfgDamageCrateState.base_y offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgDamageCrateState, base_y) == 0x0C, "JfgDamageCrateState.base_y offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(sizeof(JfgDamageCrateState) == 0x20, "JfgDamageCrateState must be 32 bytes");
-STATIC_ASSERT(offsetof(JfgDamageCrateState, ground_obj) == 0x14, "JfgDamageCrateState.ground_obj offset mismatch");
-STATIC_ASSERT(offsetof(JfgDamageCrateState, hit_flag) == 0x1C, "JfgDamageCrateState.hit_flag offset mismatch");
+STATIC_ASSERT(sizeof(Wave7ModsAiJfgDamageCrateState) == 0x20, "JfgDamageCrateState must be 32 bytes");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgDamageCrateState, ground_obj) == 0x14, "JfgDamageCrateState.ground_obj offset mismatch");
+STATIC_ASSERT(offsetof(Wave7ModsAiJfgDamageCrateState, hit_flag) == 0x1C, "JfgDamageCrateState.hit_flag offset mismatch");
 #endif
 
 /* Damage-crate object instance layout. */
@@ -193,7 +193,7 @@ typedef struct JfgDamageCrateObj {
     OpaquePtr reserved_58;      /* 0x58 */
     JfgDamageCrateSrc *damage_src; /* 0x5C */
     u8 reserved_60[0x08];       /* 0x60..0x67 */
-    JfgDamageCrateState *state; /* 0x68 */
+    Wave7ModsAiJfgDamageCrateState *state; /* 0x68 */
     OpaquePtr models;           /* 0x6C */
     u8 reserved_70[0x14];       /* 0x70..0x83 */
     s32 runtime_flags;          /* 0x84 */

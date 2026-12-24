@@ -50,7 +50,7 @@ s32 trackCylinderHeights(
 
     for (block_pos = 0; (block_pos < block_count) && (stop_search == 0); block_pos++) {
         s32 block_idx = block_indices[block_pos];
-        JfgTrackBlock *block = &trk->blocks[block_idx];
+        Wave4aPlayerJfgTrackBlock *block = &trk->blocks[block_idx];
         u32 xz_mask = jfgTrackXZCompareMask(
             &trk->block_boxes[block_idx],
             box_min_x,
@@ -62,7 +62,7 @@ s32 trackCylinderHeights(
 
         for (batch_idx = 0; (batch_idx < block->num_batches) && (stop_search == 0); batch_idx++) {
             JfgTrackBatch *batch = &block->batches[batch_idx];
-            JfgTrackVertex *vtx_base = &block->vertices[batch->vtx_base];
+            Wave4aPlayerJfgTrackVertex *vtx_base = &block->vertices[batch->vtx_base];
             s16 tri_idx = batch->tri_start;
             s16 tri_end = block->batches[batch_idx + 1].tri_start;
             s8 surface_type;
@@ -80,10 +80,10 @@ s32 trackCylinderHeights(
             for (; (tri_idx < tri_end) && (stop_search == 0); tri_idx++) {
                 u32 tri_xz = block->tri_xz_masks[tri_idx] & xz_mask;
                 Vec4f *plane = &block->planes[block->tri_plane_refs[tri_idx].plane_idx];
-                JfgTrackTri *tri;
-                JfgTrackVertex *v0;
-                JfgTrackVertex *v1;
-                JfgTrackVertex *v2;
+                Wave4aPlayerJfgTrackTri *tri;
+                Wave4aPlayerJfgTrackVertex *v0;
+                Wave4aPlayerJfgTrackVertex *v1;
+                Wave4aPlayerJfgTrackVertex *v2;
                 s32 in_tri;
 
                 if (((tri_xz >> 16) == 0U) || ((tri_xz & 0xFFFFU) == 0U)) {

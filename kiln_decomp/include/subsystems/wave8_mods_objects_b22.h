@@ -92,7 +92,7 @@ STATIC_ASSERT(offsetof(JfgGirlPlayerObj, models) == 0x6C, "JfgGirlPlayerObj.mode
 #endif
 
 /* Vela player controller state slice passed to girlcontrol_step_16 / girlcontrol_step_17. */
-typedef struct JfgGirlPlayerControl {
+typedef struct Wave8ModsObjectsJfgGirlPlayerControlV2 {
     u8 reserved_00[0x04];       /* 0x00..0x03 */
     f32 forward_vel;            /* 0x04 */
     u8 reserved_08[0x08];       /* 0x08..0x0F */
@@ -120,24 +120,24 @@ typedef struct JfgGirlPlayerControl {
     s8 climb_dir_584;           /* 0x584 */
     u8 reserved_585[0x47];      /* 0x585..0x5CB */
     OpaquePtr held_obj;         /* 0x5CC */
-} JfgGirlPlayerControl;
+} Wave8ModsObjectsJfgGirlPlayerControlV2;
 
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, forward_vel) == 0x04, "JfgGirlPlayerControl.forward_vel mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, strafe_speed) == 0x10, "JfgGirlPlayerControl.strafe_speed mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, robot_active_10D) == 0x10D, "JfgGirlPlayerControl.robot_active_10D mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, fade_block_198) == 0x198, "JfgGirlPlayerControl.fade_block_198 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, transformer_active) == 0x19F, "JfgGirlPlayerControl.transformer_active mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, target_lock_flag) == 0x1F4, "JfgGirlPlayerControl.target_lock_flag mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, fade_block_1F9) == 0x1F9, "JfgGirlPlayerControl.fade_block_1F9 mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, fade_block_1FA) == 0x1FA, "JfgGirlPlayerControl.fade_block_1FA mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, swim_flag_1FB) == 0x1FB, "JfgGirlPlayerControl.swim_flag_1FB mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, move_state) == 0x568, "JfgGirlPlayerControl.move_state mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, walking_back) == 0x569, "JfgGirlPlayerControl.walking_back mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, sprint_lock_56C) == 0x56C, "JfgGirlPlayerControl.sprint_lock_56C mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, turn_anim_state) == 0x576, "JfgGirlPlayerControl.turn_anim_state mismatch");
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, climb_dir_584) == 0x584, "JfgGirlPlayerControl.climb_dir_584 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControlV2, forward_vel) == 0x04, "JfgGirlPlayerControl.forward_vel mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControlV2, strafe_speed) == 0x10, "JfgGirlPlayerControl.strafe_speed mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControlV2, robot_active_10D) == 0x10D, "JfgGirlPlayerControl.robot_active_10D mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControlV2, fade_block_198) == 0x198, "JfgGirlPlayerControl.fade_block_198 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControlV2, transformer_active) == 0x19F, "JfgGirlPlayerControl.transformer_active mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControlV2, target_lock_flag) == 0x1F4, "JfgGirlPlayerControl.target_lock_flag mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControlV2, fade_block_1F9) == 0x1F9, "JfgGirlPlayerControl.fade_block_1F9 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControlV2, fade_block_1FA) == 0x1FA, "JfgGirlPlayerControl.fade_block_1FA mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControlV2, swim_flag_1FB) == 0x1FB, "JfgGirlPlayerControl.swim_flag_1FB mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControlV2, move_state) == 0x568, "JfgGirlPlayerControl.move_state mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControlV2, walking_back) == 0x569, "JfgGirlPlayerControl.walking_back mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControlV2, sprint_lock_56C) == 0x56C, "JfgGirlPlayerControl.sprint_lock_56C mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControlV2, turn_anim_state) == 0x576, "JfgGirlPlayerControl.turn_anim_state mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControlV2, climb_dir_584) == 0x584, "JfgGirlPlayerControl.climb_dir_584 mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgGirlPlayerControl, held_obj) == 0x5CC, "JfgGirlPlayerControl.held_obj mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGirlPlayerControlV2, held_obj) == 0x5CC, "JfgGirlPlayerControl.held_obj mismatch");
 #endif
 
 /* Zero-cast ABI helpers for mod_objects_4.c. */

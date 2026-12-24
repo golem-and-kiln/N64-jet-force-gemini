@@ -4,15 +4,15 @@
 #include "subsystems/wave5_mods_small_b21.h"
 
 void menuCamControlStepTail(OpaquePtr obj_raw, s32 delta_frames, JfgMenuCamControlState *st) {
-    JfgMenuCamObj *cam_obj = obj_raw;
-    JfgMenuCamState *cam_state = jfgMenuCamGetState(st);
+    Wave5ModsSmallJfgMenuCamObj *cam_obj = obj_raw;
+    Wave5ModsSmallJfgMenuCamState *cam_state = jfgMenuCamGetState(st);
     const JfgMenuCamDef *cam_def = jfgMenuCamGetDef(st);
     const JfgCamLevelHeader *level = jfgMenuCamGetLevel(st);
     s32 step = jfgMenuCamGetStep(st);
-    JfgMenuCamObj *active_cam;
+    Wave5ModsSmallJfgMenuCamObj *active_cam;
     JfgMenuCharObj *char_obj;
     const JfgMenuCharDef *char_def;
-    JfgMenuCamObj *look_target;
+    Wave5ModsSmallJfgMenuCamObj *look_target;
     f32 cam_dist;
     f32 base_x_off;
     f32 base_y_off;

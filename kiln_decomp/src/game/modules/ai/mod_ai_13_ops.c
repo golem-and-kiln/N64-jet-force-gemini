@@ -6,7 +6,7 @@
 
 void damagecrateControl(OpaquePtr obj_raw, s32 dt) {
     JfgDamageCrateObj *obj = obj_raw;
-    JfgDamageCrateState *state = obj->state;
+    Wave7ModsAiJfgDamageCrateState *state = obj->state;
 
     runlinkSetDestructTimer(gMod087_damagecrateinit_data_1, 2, 2);
 
@@ -244,7 +244,7 @@ void damagecrateControl(OpaquePtr obj_raw, s32 dt) {
 
     if (state->ground_obj != NULL) {
         JfgDamageCrateObj *ground_obj = state->ground_obj;
-        JfgDamageCrateState *ground_state = ground_obj->state;
+        Wave7ModsAiJfgDamageCrateState *ground_state = ground_obj->state;
 
         if ((ground_state->fall_state & 3) || (ground_state->is_shaking != 0)) {
             state->fall_check = 1;
@@ -355,7 +355,7 @@ void damagecrateChangeHitsmin(s16 hits_min) {
 
 void damagecrateRepair(OpaquePtr obj_raw) {
     JfgDamageCrateObj *obj = obj_raw;
-    JfgDamageCrateState *state = obj->state;
+    Wave7ModsAiJfgDamageCrateState *state = obj->state;
     const JfgDamageCrateStage *stage = jfgDamageCrateGetStageTable(obj->repair_model_id);
 
     state->hp = stage->hp_add;

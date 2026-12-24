@@ -48,7 +48,7 @@
 #define JFG_HIT_ACTOR_STATE_PUSH_BIT 0x80U
 
 /* Decoded animation path node (44 bytes on 32-bit N64). */
-typedef struct JfgAnimPathNode {
+typedef struct Wave3bMenuRenderJfgAnimPathNode {
     s16 rot_x;                      /* 0x00 */
     s16 rot_y;                      /* 0x02 */
     s16 rot_z;                      /* 0x04 */
@@ -62,23 +62,23 @@ typedef struct JfgAnimPathNode {
     u8 link_tag;                    /* 0x1E */
     u8 reserved_1F;                 /* 0x1F */
     f32 duration;                   /* 0x20 */
-    struct JfgAnimPathNode *prev;   /* 0x24 */
-    struct JfgAnimPathNode *next;   /* 0x28 */
-} JfgAnimPathNode;
+    struct Wave3bMenuRenderJfgAnimPathNode *prev;   /* 0x24 */
+    struct Wave3bMenuRenderJfgAnimPathNode *next;   /* 0x28 */
+} Wave3bMenuRenderJfgAnimPathNode;
 
-STATIC_ASSERT(offsetof(JfgAnimPathNode, speed) == 0x08, "JfgAnimPathNode.speed offset mismatch");
-STATIC_ASSERT(offsetof(JfgAnimPathNode, pos) == 0x0C, "JfgAnimPathNode.pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgAnimPathNode, ang_vel_x) == 0x18, "JfgAnimPathNode.ang_vel_x offset mismatch");
-STATIC_ASSERT(offsetof(JfgAnimPathNode, link_tag) == 0x1E, "JfgAnimPathNode.link_tag offset mismatch");
-STATIC_ASSERT(offsetof(JfgAnimPathNode, duration) == 0x20, "JfgAnimPathNode.duration offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgAnimPathNode, speed) == 0x08, "JfgAnimPathNode.speed offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgAnimPathNode, pos) == 0x0C, "JfgAnimPathNode.pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgAnimPathNode, ang_vel_x) == 0x18, "JfgAnimPathNode.ang_vel_x offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgAnimPathNode, link_tag) == 0x1E, "JfgAnimPathNode.link_tag offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgAnimPathNode, duration) == 0x20, "JfgAnimPathNode.duration offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(sizeof(JfgAnimPathNode) == 0x2C, "JfgAnimPathNode must be 44 bytes");
-STATIC_ASSERT(offsetof(JfgAnimPathNode, prev) == 0x24, "JfgAnimPathNode.prev offset mismatch");
-STATIC_ASSERT(offsetof(JfgAnimPathNode, next) == 0x28, "JfgAnimPathNode.next offset mismatch");
+STATIC_ASSERT(sizeof(Wave3bMenuRenderJfgAnimPathNode) == 0x2C, "JfgAnimPathNode must be 44 bytes");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgAnimPathNode, prev) == 0x24, "JfgAnimPathNode.prev offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgAnimPathNode, next) == 0x28, "JfgAnimPathNode.next offset mismatch");
 #endif
 
 /* Animation path header block stored in animpath[id] (52 bytes on 32-bit N64). */
-typedef struct JfgAnimPathEntry {
+typedef struct Wave3bMenuRenderJfgAnimPathEntry {
     u8 param_00;                    /* 0x00 */
     u8 remaining_nodes;             /* 0x01 */
     s16 param_02;                   /* 0x02 */
@@ -92,19 +92,19 @@ typedef struct JfgAnimPathEntry {
     u8 cur_07;                      /* 0x15 */
     u8 flags_16;                    /* 0x16 */
     u8 node_count;                  /* 0x17 */
-    JfgAnimPathNode *cur_node;      /* 0x18 */
+    Wave3bMenuRenderJfgAnimPathNode *cur_node;      /* 0x18 */
     f32 timer_1C;                   /* 0x1C */
-    JfgAnimPathNode *nodes;         /* 0x20 */
+    Wave3bMenuRenderJfgAnimPathNode *nodes;         /* 0x20 */
     u8 reserved_24[0x10];           /* 0x24..0x33 */
-} JfgAnimPathEntry;
+} Wave3bMenuRenderJfgAnimPathEntry;
 
-STATIC_ASSERT(offsetof(JfgAnimPathEntry, param_04) == 0x04, "JfgAnimPathEntry.param_04 offset mismatch");
-STATIC_ASSERT(offsetof(JfgAnimPathEntry, obj) == 0x08, "JfgAnimPathEntry.obj offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgAnimPathEntry, param_04) == 0x04, "JfgAnimPathEntry.param_04 offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgAnimPathEntry, obj) == 0x08, "JfgAnimPathEntry.obj offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(sizeof(JfgAnimPathEntry) == 0x34, "JfgAnimPathEntry must be 52 bytes");
-STATIC_ASSERT(offsetof(JfgAnimPathEntry, flags_16) == 0x16, "JfgAnimPathEntry.flags_16 offset mismatch");
-STATIC_ASSERT(offsetof(JfgAnimPathEntry, node_count) == 0x17, "JfgAnimPathEntry.node_count offset mismatch");
-STATIC_ASSERT(offsetof(JfgAnimPathEntry, nodes) == 0x20, "JfgAnimPathEntry.nodes offset mismatch");
+STATIC_ASSERT(sizeof(Wave3bMenuRenderJfgAnimPathEntry) == 0x34, "JfgAnimPathEntry must be 52 bytes");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgAnimPathEntry, flags_16) == 0x16, "JfgAnimPathEntry.flags_16 offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgAnimPathEntry, node_count) == 0x17, "JfgAnimPathEntry.node_count offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgAnimPathEntry, nodes) == 0x20, "JfgAnimPathEntry.nodes offset mismatch");
 #endif
 
 /* ROM animation path descriptor header preceding the packed node bitstream. */
@@ -308,17 +308,17 @@ STATIC_ASSERT(offsetof(JfgHitVectorEntry, hit_pos) == 0x10, "JfgHitVectorEntry.h
 #endif
 
 /* Inline ABI adapters bridging game_api.h types without casts in .c files. */
-static inline JfgAnimPathEntry **jfgGetAnimPathTable(void) {
+static inline Wave3bMenuRenderJfgAnimPathEntry **jfgGetAnimPathTable(void) {
     OpaquePtr raw = animpath;
     return raw;
 }
 
-static inline BytePtr jfgAnimPathNodeAsBytes(JfgAnimPathNode *node) {
+static inline BytePtr jfgAnimPathNodeAsBytes(Wave3bMenuRenderJfgAnimPathNode *node) {
     OpaquePtr raw = node;
     return raw;
 }
 
-static inline JfgAnimPathNode *jfgAnimPathTrailNodes(JfgAnimPathEntry *entry) {
+static inline Wave3bMenuRenderJfgAnimPathNode *jfgAnimPathTrailNodes(Wave3bMenuRenderJfgAnimPathEntry *entry) {
     OpaquePtr raw = entry + 1;
     return raw;
 }

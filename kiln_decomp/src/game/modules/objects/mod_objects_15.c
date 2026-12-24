@@ -5,8 +5,8 @@
 #include "subsystems/wave8_mods_objects_b08.h"
 
 void glassControl(OpaquePtr glass_obj_raw, s32 dt) {
-    JfgGlassObj *glass_obj = glass_obj_raw;
-    JfgGlassState *state;
+    Wave8ModsObjectsJfgGlassObj *glass_obj = glass_obj_raw;
+    Wave8ModsObjectsJfgGlassState *state;
     JfgPickupAttackerObj *attacker;
     JfgGlassCamRot *cam;
     s32 hp;
@@ -41,7 +41,7 @@ void glassControl(OpaquePtr glass_obj_raw, s32 dt) {
 
     {
         JfgGlassTexHeader *tex = state->texture;
-        JfgGlassTri *tris = state->pane_tris[glass_obj->buf_idx];
+        Wave8ModsObjectsJfgGlassTri *tris = state->pane_tris[glass_obj->buf_idx];
         s16 ref_rot_x = (s16)(-glass_obj->rot_x);
         s16 ref_rot_y = (s16)(-glass_obj->rot_y);
         u8 tex_w = tex->width_units;
@@ -98,8 +98,8 @@ void glassControl(OpaquePtr glass_obj_raw, s32 dt) {
 }
 
 void glassDraw(BytePtr *dl_cursor, s32 *mtx_cursor, OpaquePtr glass_obj_raw) {
-    JfgGlassObj *glass_obj = glass_obj_raw;
-    JfgGlassState *state;
+    Wave8ModsObjectsJfgGlassObj *glass_obj = glass_obj_raw;
+    Wave8ModsObjectsJfgGlassState *state;
 
     runlinkSetDestructTimer(gMod101_glassdraw_data_2, 2, 2);
     state = glass_obj->state;
@@ -119,8 +119,8 @@ void glassDraw(BytePtr *dl_cursor, s32 *mtx_cursor, OpaquePtr glass_obj_raw) {
         jfgW8EmitGbiCmd(dl_cursor, vtx_cmd_hi, vtx_addr);
         jfgW8EmitGbiCmd(dl_cursor, JFG_GLASS_GBI_PANE_TRI_CMD, tri_addr);
     } else {
-        JfgGlassTri *tri_cursor = state->shard_tris;
-        JfgGlassVtx *vtx_cursor = state->shard_verts[glass_obj->buf_idx];
+        Wave8ModsObjectsJfgGlassTri *tri_cursor = state->shard_tris;
+        Wave8ModsObjectsJfgGlassVtx *vtx_cursor = state->shard_verts[glass_obj->buf_idx];
         s32 remaining_verts = JFG_GLASS_SHARD_TOTAL_VERTS;
 
         while (remaining_verts != 0) {

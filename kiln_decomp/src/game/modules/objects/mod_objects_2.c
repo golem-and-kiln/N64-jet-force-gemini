@@ -5,8 +5,8 @@
 #include "subsystems/wave8_mods_objects_b17.h"
 
 s32 hinttextupdate_step_14(u32 cond_id) {
-    JfgHintPlayerObj *player_obj = jfgHintGetPlayerObj(0);
-    JfgHintPlayerState *player_state = NULL;
+    Wave8ModsObjectsJfgHintPlayerObj *player_obj = jfgHintGetPlayerObj(0);
+    Wave8ModsObjectsJfgHintPlayerState *player_state = NULL;
     JfgHintCharStats *char_stats = NULL;
 
     if (player_obj != NULL) {
@@ -87,8 +87,8 @@ void hinttextupdate_step_15(void) {
 }
 
 void hinttextupdate_step_16(u32 action_id) {
-    JfgHintPlayerObj *player_obj = jfgHintGetPlayerObj(0);
-    JfgHintPlayerState *player_state = NULL;
+    Wave8ModsObjectsJfgHintPlayerObj *player_obj = jfgHintGetPlayerObj(0);
+    Wave8ModsObjectsJfgHintPlayerState *player_state = NULL;
     JfgHintCharStats *char_stats = NULL;
     const JfgHintWeaponDef *weapon_def;
     s32 slot;

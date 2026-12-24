@@ -57,11 +57,11 @@ void player_helper_15(OpaquePtr obj_raw) {
 
     surface_blend_table = jfgSurfaceBlendTable();
     for (batch_idx = 0; (batch_idx < (s32)cube->batch_count) && (found == 0); batch_idx++) {
-        const JfgTrackBatch *batch = &cube->batches[batch_idx];
+        const Wave4aPlayerJfgTrackBatchV2 *batch = &cube->batches[batch_idx];
         u32 batch_flags = batch->flags;
         s32 tri_idx;
         s32 tri_end;
-        JfgTrackVertex *base_verts;
+        Wave4aPlayerJfgTrackVertexV3 *base_verts;
 
         if ((batch_flags & JFG_TRACK_BATCH_SKIP_MASK) != 0U) {
             continue;
@@ -73,7 +73,7 @@ void player_helper_15(OpaquePtr obj_raw) {
 
         for (; (tri_idx < tri_end) && (found == 0); tri_idx++) {
             u32 overlap_mask = cube->tri_masks[tri_idx] & compare_mask;
-            const JfgTrackTri *tri;
+            const Wave4aPlayerJfgTrackTriV3 *tri;
             s16 min_y;
             s16 max_y;
             s32 k;
@@ -141,7 +141,7 @@ s32 player_helper_16(
     s32 batch_idx;
 
     for (batch_idx = 0; batch_idx < (s32)model_def->batch_count; batch_idx++) {
-        const JfgTrackBatch *batch = &model_def->batches[batch_idx];
+        const Wave4aPlayerJfgTrackBatchV2 *batch = &model_def->batches[batch_idx];
         s32 tri_idx;
         s32 tri_end;
         s32 vtx_base;
@@ -164,7 +164,7 @@ s32 player_helper_16(
                 s32 k;
 
                 for (k = 0; k < 3; k++) {
-                    const JfgTrackVertex *vtx = &model_inst->verts[vtx_base + (s32)model_def->tris[tri_idx].v_idx[k]];
+                    const Wave4aPlayerJfgTrackVertexV3 *vtx = &model_inst->verts[vtx_base + (s32)model_def->tris[tri_idx].v_idx[k]];
 
                     mathMtxXFMF(
                         fwd_mtx,

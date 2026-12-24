@@ -123,20 +123,20 @@ STATIC_ASSERT(offsetof(JfgFloydSetupDesc, parent_player) == 0x0C, "JfgFloydSetup
 #endif
 
 /* Level header slice read by objSetupPlayers. */
-typedef struct JfgLevelHeader {
+typedef struct Wave4bObjectsJfgLevelHeader {
     u8 reserved_00[0x6C];       /* 0x00..0x6B */
     s8 level_type;              /* 0x6C */
-} JfgLevelHeader;
+} Wave4bObjectsJfgLevelHeader;
 
-STATIC_ASSERT(offsetof(JfgLevelHeader, level_type) == 0x6C, "JfgLevelHeader.level_type offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgLevelHeader, level_type) == 0x6C, "JfgLevelHeader.level_type offset mismatch");
 
 /* Per-character game save entry read by objSetupPlayers. */
-typedef struct JfgGameCharData {
+typedef struct Wave4bObjectsJfgGameCharData {
     u8 reserved_00[4];          /* 0x00..0x03 */
     u16 flags_04;               /* 0x04 */
-} JfgGameCharData;
+} Wave4bObjectsJfgGameCharData;
 
-STATIC_ASSERT(offsetof(JfgGameCharData, flags_04) == 0x04, "JfgGameCharData.flags_04 offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgGameCharData, flags_04) == 0x04, "JfgGameCharData.flags_04 offset mismatch");
 
 /* 0xC0-byte object ROM definition header loaded by objGetControlNo. */
 typedef struct JfgObjControlRomHeader {
@@ -164,7 +164,7 @@ STATIC_ASSERT(offsetof(JfgPlayerCtrlBlock, floyd_obj) == 0x50C, "JfgPlayerCtrlBl
 #endif
 
 /* Object instance layout for object_table_ops.c. */
-typedef struct JfgTableObject {
+typedef struct Wave4bObjectsJfgTableObject {
     s16 rot_x;                  /* 0x00 */
     s16 rot_y;                  /* 0x02 */
     s16 rot_z;                  /* 0x04 */
@@ -181,14 +181,14 @@ typedef struct JfgTableObject {
     u8 reserved_6C[0x1C];       /* 0x6C..0x87 */
     s32 spawn_player_idx;       /* 0x88 */
     s32 spawn_entrance;         /* 0x8C */
-} JfgTableObject;
+} Wave4bObjectsJfgTableObject;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgTableObject, romdef) == 0x3C, "JfgTableObject.romdef offset mismatch");
-STATIC_ASSERT(offsetof(JfgTableObject, obj_type) == 0x48, "JfgTableObject.obj_type offset mismatch");
-STATIC_ASSERT(offsetof(JfgTableObject, player_state) == 0x68, "JfgTableObject.player_state offset mismatch");
-STATIC_ASSERT(offsetof(JfgTableObject, spawn_player_idx) == 0x88, "JfgTableObject.spawn_player_idx offset mismatch");
-STATIC_ASSERT(offsetof(JfgTableObject, spawn_entrance) == 0x8C, "JfgTableObject.spawn_entrance offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgTableObject, romdef) == 0x3C, "JfgTableObject.romdef offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgTableObject, obj_type) == 0x48, "JfgTableObject.obj_type offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgTableObject, player_state) == 0x68, "JfgTableObject.player_state offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgTableObject, spawn_player_idx) == 0x88, "JfgTableObject.spawn_player_idx offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgTableObject, spawn_entrance) == 0x8C, "JfgTableObject.spawn_entrance offset mismatch");
 #endif
 
 /* Animation event entry (6 bytes) and event table on object mesh data. */

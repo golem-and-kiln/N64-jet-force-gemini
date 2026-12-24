@@ -196,14 +196,14 @@ typedef struct JfgGlassGfxCmd {
 STATIC_ASSERT(sizeof(JfgGlassGfxCmd) == 0x08, "JfgGlassGfxCmd must be 8 bytes");
 
 /* Fish and fishfood structs. */
-typedef struct JfgFishFoodState {
+typedef struct Wave8ModsObjectsJfgFishFoodState {
     Vec3f spawn_pos;            /* 0x00..0x0B */
     s16 lifetime;               /* 0x0C */
     u8 submerged_flag;          /* 0x0E */
     u8 reserved_0F;             /* 0x0F */
-} JfgFishFoodState;
-STATIC_ASSERT(offsetof(JfgFishFoodState, lifetime) == 0x0C, "JfgFishFoodState.lifetime offset mismatch");
-STATIC_ASSERT(offsetof(JfgFishFoodState, submerged_flag) == 0x0E, "JfgFishFoodState.submerged_flag offset mismatch");
+} Wave8ModsObjectsJfgFishFoodState;
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgFishFoodState, lifetime) == 0x0C, "JfgFishFoodState.lifetime offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgFishFoodState, submerged_flag) == 0x0E, "JfgFishFoodState.submerged_flag offset mismatch");
 
 typedef struct JfgFishFoodSetup {
     u8 reserved_00[0x0A];       /* 0x00..0x09 */
@@ -226,7 +226,7 @@ typedef struct JfgFishFoodObj {
     u8 reserved_18[0x04];       /* 0x18..0x1B */
     Vec3f vel;                  /* 0x1C..0x27 */
     u8 reserved_28[0x40];       /* 0x28..0x67 */
-    JfgFishFoodState *state;    /* 0x68 */
+    Wave8ModsObjectsJfgFishFoodState *state;    /* 0x68 */
     u8 reserved_6C[0x10];       /* 0x6C..0x7B */
     u8 *flags_7C;               /* 0x7C */
     u8 reserved_80[0x08];       /* 0x80..0x87 */
@@ -248,7 +248,7 @@ typedef struct JfgFishTargetObj {
 } JfgFishTargetObj;
 STATIC_ASSERT(offsetof(JfgFishTargetObj, pos) == 0x0C, "JfgFishTargetObj.pos offset mismatch");
 
-typedef struct JfgFishState {
+typedef struct Wave8ModsObjectsJfgFishState {
     s16 wander_dir_flags;           /* 0x00 */
     s16 motionless_flag;            /* 0x02 */
     f32 bounding_radius;            /* 0x04 */
@@ -268,25 +268,25 @@ typedef struct JfgFishState {
     s16 bite_cooldown_init;         /* 0x46 */
     s16 bite_timer;                 /* 0x48 */
     s16 interest_timer;             /* 0x4A */
-} JfgFishState;
+} Wave8ModsObjectsJfgFishState;
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgFishState, player_target) == 0x08, "JfgFishState.player_target offset mismatch");
-STATIC_ASSERT(offsetof(JfgFishState, food_target) == 0x0C, "JfgFishState.food_target offset mismatch");
-STATIC_ASSERT(offsetof(JfgFishState, interest_target) == 0x10, "JfgFishState.interest_target offset mismatch");
-STATIC_ASSERT(offsetof(JfgFishState, home_pos) == 0x14, "JfgFishState.home_pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgFishState, wander_range) == 0x20, "JfgFishState.wander_range offset mismatch");
-STATIC_ASSERT(offsetof(JfgFishState, swim_speed) == 0x2C, "JfgFishState.swim_speed offset mismatch");
-STATIC_ASSERT(offsetof(JfgFishState, wave_phase) == 0x32, "JfgFishState.wave_phase offset mismatch");
-STATIC_ASSERT(offsetof(JfgFishState, wave_rate) == 0x38, "JfgFishState.wave_rate offset mismatch");
-STATIC_ASSERT(offsetof(JfgFishState, swim_mode_flag) == 0x3E, "JfgFishState.swim_mode_flag offset mismatch");
-STATIC_ASSERT(offsetof(JfgFishState, in_water) == 0x3F, "JfgFishState.in_water offset mismatch");
-STATIC_ASSERT(offsetof(JfgFishState, water_surface_y) == 0x40, "JfgFishState.water_surface_y offset mismatch");
-STATIC_ASSERT(offsetof(JfgFishState, bite_damage) == 0x44, "JfgFishState.bite_damage offset mismatch");
-STATIC_ASSERT(offsetof(JfgFishState, bite_timer) == 0x48, "JfgFishState.bite_timer offset mismatch");
-STATIC_ASSERT(offsetof(JfgFishState, interest_timer) == 0x4A, "JfgFishState.interest_timer offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgFishState, player_target) == 0x08, "JfgFishState.player_target offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgFishState, food_target) == 0x0C, "JfgFishState.food_target offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgFishState, interest_target) == 0x10, "JfgFishState.interest_target offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgFishState, home_pos) == 0x14, "JfgFishState.home_pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgFishState, wander_range) == 0x20, "JfgFishState.wander_range offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgFishState, swim_speed) == 0x2C, "JfgFishState.swim_speed offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgFishState, wave_phase) == 0x32, "JfgFishState.wave_phase offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgFishState, wave_rate) == 0x38, "JfgFishState.wave_rate offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgFishState, swim_mode_flag) == 0x3E, "JfgFishState.swim_mode_flag offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgFishState, in_water) == 0x3F, "JfgFishState.in_water offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgFishState, water_surface_y) == 0x40, "JfgFishState.water_surface_y offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgFishState, bite_damage) == 0x44, "JfgFishState.bite_damage offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgFishState, bite_timer) == 0x48, "JfgFishState.bite_timer offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgFishState, interest_timer) == 0x4A, "JfgFishState.interest_timer offset mismatch");
 #endif
 
-typedef struct JfgFishObj {
+typedef struct Wave8ModsObjectsJfgFishObj {
     s16 rot_x;                  /* 0x00 */
     s16 rot_y;                  /* 0x02 */
     s16 rot_z;                  /* 0x04 */
@@ -296,12 +296,12 @@ typedef struct JfgFishObj {
     u8 reserved_18[0x04];       /* 0x18..0x1B */
     Vec3f vel;                  /* 0x1C..0x27 */
     u8 reserved_28[0x40];       /* 0x28..0x67 */
-    JfgFishState *state;        /* 0x68 */
-} JfgFishObj;
-STATIC_ASSERT(offsetof(JfgFishObj, pos) == 0x0C, "JfgFishObj.pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgFishObj, vel) == 0x1C, "JfgFishObj.vel offset mismatch");
+    Wave8ModsObjectsJfgFishState *state;        /* 0x68 */
+} Wave8ModsObjectsJfgFishObj;
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgFishObj, pos) == 0x0C, "JfgFishObj.pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgFishObj, vel) == 0x1C, "JfgFishObj.vel offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgFishObj, state) == 0x68, "JfgFishObj.state offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgFishObj, state) == 0x68, "JfgFishObj.state offset mismatch");
 #endif
 
 /* Flagtarget, Flagtrigger, and HitFragment structs. */
@@ -381,7 +381,7 @@ STATIC_ASSERT(offsetof(JfgHitFragSetup, life_timer) == 0x0E, "JfgHitFragSetup.li
 STATIC_ASSERT(offsetof(JfgHitFragSetup, gravity) == 0x18, "JfgHitFragSetup.gravity offset mismatch");
 STATIC_ASSERT(offsetof(JfgHitFragSetup, extra_param) == 0x20, "JfgHitFragSetup.extra_param offset mismatch");
 
-typedef struct JfgHitFragState {
+typedef struct Wave8ModsObjectsJfgHitFragState {
     f32 gravity;                /* 0x00 */
     s16 life_timer;             /* 0x04 */
     u8 spin_rate;               /* 0x06 */
@@ -389,11 +389,11 @@ typedef struct JfgHitFragState {
     s8 frag_type;               /* 0x08 */
     u8 reserved_09[0x03];       /* 0x09..0x0B */
     s32 extra_param;            /* 0x0C */
-} JfgHitFragState;
-STATIC_ASSERT(offsetof(JfgHitFragState, life_timer) == 0x04, "JfgHitFragState.life_timer offset mismatch");
-STATIC_ASSERT(offsetof(JfgHitFragState, extra_param) == 0x0C, "JfgHitFragState.extra_param offset mismatch");
+} Wave8ModsObjectsJfgHitFragState;
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgHitFragState, life_timer) == 0x04, "JfgHitFragState.life_timer offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgHitFragState, extra_param) == 0x0C, "JfgHitFragState.extra_param offset mismatch");
 
-typedef struct JfgHitFragObj {
+typedef struct Wave8ModsObjectsJfgHitFragObj {
     s16 rot_x;                  /* 0x00 */
     s16 rot_y;                  /* 0x02 */
     u8 reserved_04[0x04];       /* 0x04..0x07 */
@@ -405,13 +405,13 @@ typedef struct JfgHitFragObj {
     u8 reserved_44[0x08];       /* 0x44..0x4B */
     JfgPickupHitbox *hitbox;        /* 0x4C */
     u8 reserved_50[0x18];       /* 0x50..0x67 */
-    JfgHitFragState *state;     /* 0x68 */
-} JfgHitFragObj;
-STATIC_ASSERT(offsetof(JfgHitFragObj, vel) == 0x1C, "JfgHitFragObj.vel offset mismatch");
+    Wave8ModsObjectsJfgHitFragState *state;     /* 0x68 */
+} Wave8ModsObjectsJfgHitFragObj;
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgHitFragObj, vel) == 0x1C, "JfgHitFragObj.vel offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgHitFragObj, def_ptr) == 0x40, "JfgHitFragObj.def_ptr offset mismatch");
-STATIC_ASSERT(offsetof(JfgHitFragObj, hitbox) == 0x4C, "JfgHitFragObj.hitbox offset mismatch");
-STATIC_ASSERT(offsetof(JfgHitFragObj, state) == 0x68, "JfgHitFragObj.state offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgHitFragObj, def_ptr) == 0x40, "JfgHitFragObj.def_ptr offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgHitFragObj, hitbox) == 0x4C, "JfgHitFragObj.hitbox offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgHitFragObj, state) == 0x68, "JfgHitFragObj.state offset mismatch");
 #endif
 
 /* Glass structs (mod_objects_15.c). */
@@ -420,7 +420,7 @@ typedef struct JfgGlassTexHeader {
     u8 height_units;            /* 0x01 */
 } JfgGlassTexHeader;
 
-typedef struct JfgGlassTri {
+typedef struct Wave8ModsObjectsJfgGlassTri {
     u8 cmd;                     /* 0x00 */
     u8 v0;                      /* 0x01 */
     u8 v1;                      /* 0x02 */
@@ -431,10 +431,10 @@ typedef struct JfgGlassTri {
     s16 t1;                     /* 0x0A */
     s16 s2;                     /* 0x0C */
     s16 t2;                     /* 0x0E */
-} JfgGlassTri;
-STATIC_ASSERT(sizeof(JfgGlassTri) == 0x10, "JfgGlassTri must be 16 bytes");
+} Wave8ModsObjectsJfgGlassTri;
+STATIC_ASSERT(sizeof(Wave8ModsObjectsJfgGlassTri) == 0x10, "JfgGlassTri must be 16 bytes");
 
-typedef struct JfgGlassVtx {
+typedef struct Wave8ModsObjectsJfgGlassVtx {
     s16 x;                      /* 0x00 */
     s16 y;                      /* 0x02 */
     s16 z;                      /* 0x04 */
@@ -442,26 +442,26 @@ typedef struct JfgGlassVtx {
     u8 g;                       /* 0x07 */
     u8 b;                       /* 0x08 */
     u8 a;                       /* 0x09 */
-} JfgGlassVtx;
-STATIC_ASSERT(sizeof(JfgGlassVtx) == 0x0A, "JfgGlassVtx must be 10 bytes");
+} Wave8ModsObjectsJfgGlassVtx;
+STATIC_ASSERT(sizeof(Wave8ModsObjectsJfgGlassVtx) == 0x0A, "JfgGlassVtx must be 10 bytes");
 
-typedef struct JfgGlassState {
+typedef struct Wave8ModsObjectsJfgGlassState {
     JfgGlassTexHeader *texture; /* 0x00 */
-    JfgGlassTri *pane_tris[2];  /* 0x04, 0x08 */
-    JfgGlassVtx *pane_verts;    /* 0x0C */
+    Wave8ModsObjectsJfgGlassTri *pane_tris[2];  /* 0x04, 0x08 */
+    Wave8ModsObjectsJfgGlassVtx *pane_verts;    /* 0x0C */
     OpaquePtr shards;           /* 0x10 */
-    JfgGlassTri *shard_tris;    /* 0x14 */
-    JfgGlassVtx *shard_verts[2];/* 0x18, 0x1C */
-} JfgGlassState;
+    Wave8ModsObjectsJfgGlassTri *shard_tris;    /* 0x14 */
+    Wave8ModsObjectsJfgGlassVtx *shard_verts[2];/* 0x18, 0x1C */
+} Wave8ModsObjectsJfgGlassState;
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgGlassState, pane_tris) == 0x04, "JfgGlassState.pane_tris offset mismatch");
-STATIC_ASSERT(offsetof(JfgGlassState, pane_verts) == 0x0C, "JfgGlassState.pane_verts offset mismatch");
-STATIC_ASSERT(offsetof(JfgGlassState, shards) == 0x10, "JfgGlassState.shards offset mismatch");
-STATIC_ASSERT(offsetof(JfgGlassState, shard_tris) == 0x14, "JfgGlassState.shard_tris offset mismatch");
-STATIC_ASSERT(offsetof(JfgGlassState, shard_verts) == 0x18, "JfgGlassState.shard_verts offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGlassState, pane_tris) == 0x04, "JfgGlassState.pane_tris offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGlassState, pane_verts) == 0x0C, "JfgGlassState.pane_verts offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGlassState, shards) == 0x10, "JfgGlassState.shards offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGlassState, shard_tris) == 0x14, "JfgGlassState.shard_tris offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGlassState, shard_verts) == 0x18, "JfgGlassState.shard_verts offset mismatch");
 #endif
 
-typedef struct JfgGlassObj {
+typedef struct Wave8ModsObjectsJfgGlassObj {
     s16 rot_x;                  /* 0x00 */
     s16 rot_y;                  /* 0x02 */
     s16 rot_z;                  /* 0x04 */
@@ -475,19 +475,19 @@ typedef struct JfgGlassObj {
     u8 reserved_50[0x0C];       /* 0x50..0x5B */
     JfgPickupAttackerObj *attacker; /* 0x5C */
     u8 reserved_60[0x08];       /* 0x60..0x67 */
-    JfgGlassState *state;       /* 0x68 */
+    Wave8ModsObjectsJfgGlassState *state;       /* 0x68 */
     u8 reserved_6C[0x1C];       /* 0x6C..0x87 */
     s32 hp;                     /* 0x88 */
     s32 buf_idx;                /* 0x8C */
-} JfgGlassObj;
-STATIC_ASSERT(offsetof(JfgGlassObj, pos) == 0x0C, "JfgGlassObj.pos offset mismatch");
+} Wave8ModsObjectsJfgGlassObj;
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGlassObj, pos) == 0x0C, "JfgGlassObj.pos offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgGlassObj, sub_data) == 0x3C, "JfgGlassObj.sub_data offset mismatch");
-STATIC_ASSERT(offsetof(JfgGlassObj, hitbox) == 0x4C, "JfgGlassObj.hitbox offset mismatch");
-STATIC_ASSERT(offsetof(JfgGlassObj, attacker) == 0x5C, "JfgGlassObj.attacker offset mismatch");
-STATIC_ASSERT(offsetof(JfgGlassObj, state) == 0x68, "JfgGlassObj.state offset mismatch");
-STATIC_ASSERT(offsetof(JfgGlassObj, hp) == 0x88, "JfgGlassObj.hp offset mismatch");
-STATIC_ASSERT(offsetof(JfgGlassObj, buf_idx) == 0x8C, "JfgGlassObj.buf_idx offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGlassObj, sub_data) == 0x3C, "JfgGlassObj.sub_data offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGlassObj, hitbox) == 0x4C, "JfgGlassObj.hitbox offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGlassObj, attacker) == 0x5C, "JfgGlassObj.attacker offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGlassObj, state) == 0x68, "JfgGlassObj.state offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGlassObj, hp) == 0x88, "JfgGlassObj.hp offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgGlassObj, buf_idx) == 0x8C, "JfgGlassObj.buf_idx offset mismatch");
 #endif
 
 /* Grub structs. */

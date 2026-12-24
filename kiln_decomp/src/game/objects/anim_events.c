@@ -96,7 +96,7 @@ void objScrollTexture(OpaquePtr obj_raw, s32 dt) {
     }
 
     for (part_idx = part_start; part_idx < part_end; part_idx++) {
-        JfgModelData *model = obj->part_slots[part_idx]->model;
+        Wave4bObjectsJfgModelData *model = obj->part_slots[part_idx]->model;
 
         if ((s32)target_tex_idx < (s32)model->num_textures) {
             const JfgTexScrollHeader *tex = model->textures[target_tex_idx].tex;
@@ -106,13 +106,13 @@ void objScrollTexture(OpaquePtr obj_raw, s32 dt) {
             s32 batch_idx;
 
             for (batch_idx = 0; batch_idx < num_batches; batch_idx++) {
-                const JfgModelBatch *batch = &model->batches[batch_idx];
+                const Wave4bObjectsJfgModelBatch *batch = &model->batches[batch_idx];
 
                 if (batch->tex_idx == target_tex_idx) {
                     s32 tri_idx;
 
                     for (tri_idx = (s32)batch->tri_start; tri_idx < (s32)model->batches[batch_idx + 1].tri_start; tri_idx++) {
-                        JfgModelTri *tri = &model->tris[tri_idx];
+                        Wave4bObjectsJfgModelTri *tri = &model->tris[tri_idx];
 
                         if (scroll_u != 0) {
                             s16 old_u0 = tri->u0;

@@ -5,10 +5,10 @@
 #include "subsystems/wave2_mem_ai_hud_aud_b10.h"
 
 void fontWindowColour(s32 window_id, s8 r, s8 g, s8 b, s32 a) {
-    JfgFontWindow *windows = jfgFontWindows();
+    Wave2MemAiJfgFontWindow *windows = jfgFontWindows();
 
     if ((window_id > 0) && (window_id < JFG_FONT_WINDOW_COUNT)) {
-        JfgFontWindow *win = &windows[window_id];
+        Wave2MemAiJfgFontWindow *win = &windows[window_id];
 
         win->bg_r = (u8)r;
         win->bg_g = (u8)g;
@@ -18,10 +18,10 @@ void fontWindowColour(s32 window_id, s8 r, s8 g, s8 b, s32 a) {
 }
 
 void fontWindowFontColour(s32 window_id, s8 r, s8 g, s8 b, s32 a, s32 flags) {
-    JfgFontWindow *windows = jfgFontWindows();
+    Wave2MemAiJfgFontWindow *windows = jfgFontWindows();
 
     if ((window_id > 0) && (window_id < JFG_FONT_WINDOW_COUNT)) {
-        JfgFontWindow *win = &windows[window_id];
+        Wave2MemAiJfgFontWindow *win = &windows[window_id];
 
         win->fg_r = (u8)r;
         win->fg_g = (u8)g;
@@ -32,10 +32,10 @@ void fontWindowFontColour(s32 window_id, s8 r, s8 g, s8 b, s32 a, s32 flags) {
 }
 
 void fontWindowFontBackground(s32 window_id, s8 r, s8 g, s8 b, s32 a) {
-    JfgFontWindow *windows = jfgFontWindows();
+    Wave2MemAiJfgFontWindow *windows = jfgFontWindows();
 
     if ((window_id > 0) && (window_id < JFG_FONT_WINDOW_COUNT)) {
-        JfgFontWindow *win = &windows[window_id];
+        Wave2MemAiJfgFontWindow *win = &windows[window_id];
 
         win->shadow_r = (u8)r;
         win->shadow_g = (u8)g;
@@ -46,10 +46,10 @@ void fontWindowFontBackground(s32 window_id, s8 r, s8 g, s8 b, s32 a) {
 
 OpaquePtr fontWindowAddStringXY(s32 window_id, s32 x, s32 y, s32 text_addr, s32 number, s32 flags) {
     JfgFontString *pool = jfgFontStrings();
-    JfgFontWindow *windows = jfgFontWindows();
-    JfgFontInfo *fonts = Font;
+    Wave2MemAiJfgFontWindow *windows = jfgFontWindows();
+    Wave2MemAiJfgFontInfo *fonts = Font;
     JfgFontString *free_str = NULL;
-    JfgFontWindow *win;
+    Wave2MemAiJfgFontWindow *win;
     JfgFontString **prev_next;
     JfgFontString *cur;
     BytePtr text_ptr;
@@ -81,7 +81,7 @@ OpaquePtr fontWindowAddStringXY(s32 window_id, s32 x, s32 y, s32 text_addr, s32 
     text_ptr = jfgFontTextFromAddr(text_addr);
     font_id = win->font_id;
     if (font_id != JFG_FONT_NONE) {
-        JfgFontInfo *font = &fonts[font_id];
+        Wave2MemAiJfgFontInfo *font = &fonts[font_id];
 
         if ((flags & (JFG_FONT_ALIGN_RIGHT | JFG_FONT_ALIGN_HCENTER)) != 0) {
             BytePtr comb_buf = combineBuffer;
@@ -134,8 +134,8 @@ OpaquePtr fontWindowAddStringXY(s32 window_id, s32 x, s32 y, s32 text_addr, s32 
 }
 
 void fontWindowFlushStrings(s32 window_id) {
-    JfgFontWindow *windows = jfgFontWindows();
-    JfgFontWindow *win = &windows[window_id];
+    Wave2MemAiJfgFontWindow *windows = jfgFontWindows();
+    Wave2MemAiJfgFontWindow *win = &windows[window_id];
     JfgFontString *cur = win->strings;
 
     if (cur != NULL) {
@@ -148,13 +148,13 @@ void fontWindowFlushStrings(s32 window_id) {
 }
 
 void fontWindowEnable(s32 window_id) {
-    JfgFontWindow *windows = jfgFontWindows();
+    Wave2MemAiJfgFontWindow *windows = jfgFontWindows();
 
     windows[window_id].flags_1E |= JFG_FONT_WINDOW_ENABLED;
 }
 
 void fontWindowDisable(s32 window_id) {
-    JfgFontWindow *windows = jfgFontWindows();
+    Wave2MemAiJfgFontWindow *windows = jfgFontWindows();
 
     windows[window_id].flags_1E &= (u16)(~JFG_FONT_WINDOW_ENABLED);
 }
@@ -193,7 +193,7 @@ void fontStringAddNumber(BytePtr *dst_ptr, s32 value) {
 }
 
 void fontWindowsDraw(BytePtr *dl_cursor, s32 unused1, s32 unused2) {
-    JfgFontWindow *windows = jfgFontWindows();
+    Wave2MemAiJfgFontWindow *windows = jfgFontWindows();
     s32 window_id;
 
     (void)unused1;
@@ -207,8 +207,8 @@ void fontWindowsDraw(BytePtr *dl_cursor, s32 unused1, s32 unused2) {
 }
 
 void fontWindowDraw(BytePtr *dl_cursor, s32 unused1, s32 unused2, s32 window_id) {
-    JfgFontWindow *windows = jfgFontWindows();
-    JfgFontWindow *win = &windows[window_id];
+    Wave2MemAiJfgFontWindow *windows = jfgFontWindows();
+    Wave2MemAiJfgFontWindow *win = &windows[window_id];
     JfgFontString *str;
 
     (void)unused1;

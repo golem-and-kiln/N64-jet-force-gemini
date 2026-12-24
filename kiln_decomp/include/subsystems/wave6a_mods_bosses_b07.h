@@ -118,17 +118,17 @@ typedef struct JfgMizarPlayerState {
 STATIC_ASSERT(offsetof(JfgMizarPlayerState, char_id) == 0x568, "JfgMizarPlayerState.char_id offset mismatch");
 
 /* Minimal player object wrapper exposing state pointer at +0x68. */
-typedef struct JfgMizarPlayerObj {
+typedef struct Wave6aModsBossesJfgMizarPlayerObj {
     u8 reserved_00[0x68];      /* 0x00..0x67 */
     JfgMizarPlayerState *state;/* 0x68 */
-} JfgMizarPlayerObj;
+} Wave6aModsBossesJfgMizarPlayerObj;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgMizarPlayerObj, state) == 0x68, "JfgMizarPlayerObj.state offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarPlayerObj, state) == 0x68, "JfgMizarPlayerObj.state offset mismatch");
 #endif
 
 /* Mizar boss runtime state block (mizar_obj->state at +0x68). */
-typedef struct JfgMizarState {
+typedef struct Wave6aModsBossesJfgMizarStateV3 {
     u8 reserved_00[0x18];      /* 0x00..0x17 */
     f32 timer;                 /* 0x18 */
     s32 trigger_mask;          /* 0x1C */
@@ -153,19 +153,19 @@ typedef struct JfgMizarState {
     u16 attack_mode;           /* 0xB0 */
     u8 reserved_B2[0x16];      /* 0xB2..0xC7 */
     s32 frame_damage;          /* 0xC8 */
-} JfgMizarState;
+} Wave6aModsBossesJfgMizarStateV3;
 
-STATIC_ASSERT(offsetof(JfgMizarState, timer) == 0x18, "JfgMizarState.timer offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, trigger_mask) == 0x1C, "JfgMizarState.trigger_mask offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, state_flags) == 0x48, "JfgMizarState.state_flags offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, action_flags) == 0x50, "JfgMizarState.action_flags offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, control_flags) == 0x60, "JfgMizarState.control_flags offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, prev_rot_x) == 0x90, "JfgMizarState.prev_rot_x offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, body_rot_x) == 0x96, "JfgMizarState.body_rot_x offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, subphase) == 0xA8, "JfgMizarState.subphase offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, phase) == 0xAA, "JfgMizarState.phase offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, attack_mode) == 0xB0, "JfgMizarState.attack_mode offset mismatch");
-STATIC_ASSERT(offsetof(JfgMizarState, frame_damage) == 0xC8, "JfgMizarState.frame_damage offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV3, timer) == 0x18, "JfgMizarState.timer offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV3, trigger_mask) == 0x1C, "JfgMizarState.trigger_mask offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV3, state_flags) == 0x48, "JfgMizarState.state_flags offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV3, action_flags) == 0x50, "JfgMizarState.action_flags offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV3, control_flags) == 0x60, "JfgMizarState.control_flags offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV3, prev_rot_x) == 0x90, "JfgMizarState.prev_rot_x offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV3, body_rot_x) == 0x96, "JfgMizarState.body_rot_x offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV3, subphase) == 0xA8, "JfgMizarState.subphase offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV3, phase) == 0xAA, "JfgMizarState.phase offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV3, attack_mode) == 0xB0, "JfgMizarState.attack_mode offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgMizarStateV3, frame_damage) == 0xC8, "JfgMizarState.frame_damage offset mismatch");
 
 /* Mizar boss object layout matching JfgObject offsets. */
 typedef struct JfgMizarObject {
@@ -181,7 +181,7 @@ typedef struct JfgMizarObject {
     s32 reserved_50;                  /* 0x50 */
     OpaquePtr light_ptr;              /* 0x54 */
     u8 reserved_58[0x10];             /* 0x58..0x67 */
-    JfgMizarState *state;             /* 0x68 */
+    Wave6aModsBossesJfgMizarStateV3 *state;             /* 0x68 */
     JfgMizarModelInst **model_insts;  /* 0x6C */
     u8 reserved_70[0x14];             /* 0x70..0x83 */
     s32 trigger_mask;                 /* 0x84 */
@@ -241,8 +241,8 @@ static inline JfgMizarObject *mizarObjFromOpaque(OpaquePtr raw) {
     return raw;
 }
 
-static inline JfgMizarPlayerObj *mizarGetPlayerObject(s32 player_no) {
-    return (JfgMizarPlayerObj *)(uintptr_t)(u32)objGetPlayerNo(player_no);
+static inline Wave6aModsBossesJfgMizarPlayerObj *mizarGetPlayerObject(s32 player_no) {
+    return (Wave6aModsBossesJfgMizarPlayerObj *)(uintptr_t)(u32)objGetPlayerNo(player_no);
 }
 
 static inline s16 *mizarGetGroundHeightDirtyPtr(void) {
@@ -336,73 +336,73 @@ static inline OpaquePtr mizarF32ToOpaqueBits(f32 val) {
     return (OpaquePtr)(intptr_t)bits;
 }
 
-static inline void mizarCallStep14(JfgMizarObject *obj, JfgMizarState *state, s32 delta_ticks, f32 delta_f) {
+static inline void mizarCallStep14(JfgMizarObject *obj, Wave6aModsBossesJfgMizarStateV3 *state, s32 delta_ticks, f32 delta_f) {
     mizarinit_step_14(obj, state, (f32)delta_ticks, delta_f);
 }
 
-static inline void mizarCallStep16(JfgMizarObject *obj, JfgMizarState *state, s32 delta_ticks, f32 delta_f) {
+static inline void mizarCallStep16(JfgMizarObject *obj, Wave6aModsBossesJfgMizarStateV3 *state, s32 delta_ticks, f32 delta_f) {
     mizarinit_step_16((s32)(intptr_t)obj, state, delta_ticks, mizarF32ToS32Bits(delta_f));
 }
 
-static inline void mizarCallStep17(JfgMizarObject *obj, JfgMizarState *state, s32 delta_ticks, f32 delta_f) {
+static inline void mizarCallStep17(JfgMizarObject *obj, Wave6aModsBossesJfgMizarStateV3 *state, s32 delta_ticks, f32 delta_f) {
     mizarinit_step_17(obj, state, delta_ticks, mizarF32ToS32Bits(delta_f));
 }
 
-static inline void mizarCallStep19(JfgMizarObject *obj, JfgMizarState *state, s32 delta_ticks, f32 delta_f) {
+static inline void mizarCallStep19(JfgMizarObject *obj, Wave6aModsBossesJfgMizarStateV3 *state, s32 delta_ticks, f32 delta_f) {
     mizarinit_step_19(obj, state, (OpaquePtr)(intptr_t)delta_ticks, mizarF32ToS32Bits(delta_f));
 }
 
-static inline void mizarCallStep21(JfgMizarObject *obj, JfgMizarState *state, s32 delta_ticks, f32 delta_f) {
+static inline void mizarCallStep21(JfgMizarObject *obj, Wave6aModsBossesJfgMizarStateV3 *state, s32 delta_ticks, f32 delta_f) {
     mizarinit_step_21(obj, state, (OpaquePtr)(intptr_t)delta_ticks, delta_f);
 }
 
-static inline void mizarCallStep23(JfgMizarObject *obj, JfgMizarState *state, s32 delta_ticks, f32 delta_f) {
+static inline void mizarCallStep23(JfgMizarObject *obj, Wave6aModsBossesJfgMizarStateV3 *state, s32 delta_ticks, f32 delta_f) {
     mizarinit_step_23(obj, state, delta_ticks, mizarF32ToOpaqueBits(delta_f));
 }
 
-static inline void mizarCallStep25(JfgMizarObject *obj, JfgMizarState *state, s32 delta_ticks, f32 delta_f) {
+static inline void mizarCallStep25(JfgMizarObject *obj, Wave6aModsBossesJfgMizarStateV3 *state, s32 delta_ticks, f32 delta_f) {
     mizarinit_step_25(obj, state, delta_ticks, mizarF32ToOpaqueBits(delta_f));
 }
 
-static inline void mizarCallStep26(JfgMizarObject *obj, JfgMizarState *state, s32 delta_ticks, f32 delta_f) {
+static inline void mizarCallStep26(JfgMizarObject *obj, Wave6aModsBossesJfgMizarStateV3 *state, s32 delta_ticks, f32 delta_f) {
     mizarinit_step_26(obj, state, delta_ticks, mizarF32ToS32Bits(delta_f));
 }
 
-static inline void mizarCallStep28(JfgMizarObject *obj, JfgMizarState *state, s32 delta_ticks, f32 delta_f) {
+static inline void mizarCallStep28(JfgMizarObject *obj, Wave6aModsBossesJfgMizarStateV3 *state, s32 delta_ticks, f32 delta_f) {
     mizarinit_step_28(obj, state, (OpaquePtr)(intptr_t)delta_ticks, delta_f);
 }
 
-static inline void mizarCallStep30(JfgMizarObject *obj, JfgMizarState *state, s32 delta_ticks, f32 delta_f) {
+static inline void mizarCallStep30(JfgMizarObject *obj, Wave6aModsBossesJfgMizarStateV3 *state, s32 delta_ticks, f32 delta_f) {
     mizarinit_step_30(obj, state, delta_ticks, mizarF32ToS32Bits(delta_f));
 }
 
-static inline void mizarCallStep31(JfgMizarObject *obj, JfgMizarState *state, s32 delta_ticks, f32 delta_f) {
+static inline void mizarCallStep31(JfgMizarObject *obj, Wave6aModsBossesJfgMizarStateV3 *state, s32 delta_ticks, f32 delta_f) {
     mizarinit_step_31(obj, state, delta_ticks, mizarF32ToS32Bits(delta_f));
 }
 
-static inline void mizarCallStep32(JfgMizarObject *obj, JfgMizarState *state, s32 delta_ticks, f32 delta_f) {
+static inline void mizarCallStep32(JfgMizarObject *obj, Wave6aModsBossesJfgMizarStateV3 *state, s32 delta_ticks, f32 delta_f) {
     mizarinit_step_32(obj, state, delta_ticks, mizarF32ToS32Bits(delta_f));
 }
 
-static inline void mizarCallStep33(JfgMizarObject *obj, JfgMizarState *state, s32 delta_ticks, f32 delta_f) {
+static inline void mizarCallStep33(JfgMizarObject *obj, Wave6aModsBossesJfgMizarStateV3 *state, s32 delta_ticks, f32 delta_f) {
     mizarinit_step_33(obj, state, delta_ticks, mizarF32ToS32Bits(delta_f));
 }
 
-static inline void mizarCallStep34(JfgMizarObject *obj, JfgMizarState *state, s32 delta_ticks, f32 delta_f) {
+static inline void mizarCallStep34(JfgMizarObject *obj, Wave6aModsBossesJfgMizarStateV3 *state, s32 delta_ticks, f32 delta_f) {
     mizarinit_step_34(obj, state, delta_ticks, delta_f);
 }
 
-static inline void mizarCallStep35(JfgMizarState *state, OpaquePtr anim_data, JfgMizarModelInst *model_inst) {
+static inline void mizarCallStep35(Wave6aModsBossesJfgMizarStateV3 *state, OpaquePtr anim_data, JfgMizarModelInst *model_inst) {
     mizarinit_step_35(state, (s32)(intptr_t)anim_data, model_inst);
 }
 
-static inline void mizarCallStep36(JfgMizarObject *obj, JfgMizarState *state, OpaquePtr anim_data, JfgMizarModelInst *model_inst) {
+static inline void mizarCallStep36(JfgMizarObject *obj, Wave6aModsBossesJfgMizarStateV3 *state, OpaquePtr anim_data, JfgMizarModelInst *model_inst) {
     mizarinit_step_36(obj, state, anim_data, (s32)(intptr_t)model_inst);
 }
 
 static inline void mizarCallStep37(
     JfgMizarObject *obj,
-    JfgMizarState *state,
+    Wave6aModsBossesJfgMizarStateV3 *state,
     OpaquePtr anim_data,
     JfgMizarModelInst *model_inst,
     s32 delta_ticks,
@@ -413,7 +413,7 @@ static inline void mizarCallStep37(
 
 static inline void mizarCallStep38(
     JfgMizarObject *obj,
-    JfgMizarState *state,
+    Wave6aModsBossesJfgMizarStateV3 *state,
     OpaquePtr anim_data,
     JfgMizarModelInst *model_inst,
     s32 delta_ticks,
@@ -424,7 +424,7 @@ static inline void mizarCallStep38(
 
 static inline void mizarCallStep39(
     JfgMizarObject *obj,
-    JfgMizarState *state,
+    Wave6aModsBossesJfgMizarStateV3 *state,
     OpaquePtr anim_data,
     JfgMizarModelInst *model_inst,
     f32 delta_f
@@ -434,7 +434,7 @@ static inline void mizarCallStep39(
 
 static inline void mizarCallStep40(
     JfgMizarObject *obj,
-    JfgMizarState *state,
+    Wave6aModsBossesJfgMizarStateV3 *state,
     OpaquePtr anim_data,
     JfgMizarModelInst *model_inst,
     s32 delta_ticks,
@@ -445,7 +445,7 @@ static inline void mizarCallStep40(
 
 static inline void mizarCallStep41(
     JfgMizarObject *obj,
-    JfgMizarState *state,
+    Wave6aModsBossesJfgMizarStateV3 *state,
     OpaquePtr anim_data,
     JfgMizarModelInst *model_inst,
     s32 delta_ticks,
@@ -456,7 +456,7 @@ static inline void mizarCallStep41(
 
 static inline void mizarCallStep42(
     JfgMizarObject *obj,
-    JfgMizarState *state,
+    Wave6aModsBossesJfgMizarStateV3 *state,
     OpaquePtr anim_data,
     JfgMizarModelInst *model_inst,
     f32 delta_f
@@ -465,7 +465,7 @@ static inline void mizarCallStep42(
 }
 
 static inline void mizarCallStep43(
-    JfgMizarState *state,
+    Wave6aModsBossesJfgMizarStateV3 *state,
     OpaquePtr anim_data,
     JfgMizarModelInst *model_inst,
     f32 delta_f
@@ -474,7 +474,7 @@ static inline void mizarCallStep43(
 }
 
 static inline void mizarCallStep44(
-    JfgMizarState *state,
+    Wave6aModsBossesJfgMizarStateV3 *state,
     OpaquePtr anim_data,
     JfgMizarModelInst *model_inst,
     f32 delta_f
@@ -482,13 +482,13 @@ static inline void mizarCallStep44(
     mizarinit_step_44(state, (s32)(intptr_t)anim_data, (s32)(intptr_t)model_inst, delta_f);
 }
 
-static inline void mizarCallStep45(JfgMizarObject *obj, JfgMizarState *state, s32 delta_ticks, f32 delta_f) {
+static inline void mizarCallStep45(JfgMizarObject *obj, Wave6aModsBossesJfgMizarStateV3 *state, s32 delta_ticks, f32 delta_f) {
     mizarinit_step_45((s32)(intptr_t)obj, state, delta_ticks, mizarF32ToS32Bits(delta_f));
 }
 
 static inline void mizarCallStep46(
     JfgMizarObject *obj,
-    JfgMizarState *state,
+    Wave6aModsBossesJfgMizarStateV3 *state,
     OpaquePtr anim_data,
     JfgMizarModelInst *model_inst,
     f32 delta_f
@@ -498,7 +498,7 @@ static inline void mizarCallStep46(
 
 static inline void mizarCallStep47(
     JfgMizarObject *obj,
-    JfgMizarState *state,
+    Wave6aModsBossesJfgMizarStateV3 *state,
     OpaquePtr anim_data,
     JfgMizarModelInst *model_inst,
     s32 delta_ticks
@@ -508,7 +508,7 @@ static inline void mizarCallStep47(
 
 static inline void mizarCallStep50(
     JfgMizarObject *obj,
-    JfgMizarState *state,
+    Wave6aModsBossesJfgMizarStateV3 *state,
     OpaquePtr anim_data,
     JfgMizarModelInst *model_inst,
     s32 delta_ticks
@@ -518,7 +518,7 @@ static inline void mizarCallStep50(
 
 static inline void mizarCallStep51(
     JfgMizarObject *obj,
-    JfgMizarState *state,
+    Wave6aModsBossesJfgMizarStateV3 *state,
     OpaquePtr anim_data,
     JfgMizarModelInst *model_inst,
     f32 delta_f
@@ -528,7 +528,7 @@ static inline void mizarCallStep51(
 
 static inline void mizarCallStep52(
     JfgMizarObject *obj,
-    JfgMizarState *state,
+    Wave6aModsBossesJfgMizarStateV3 *state,
     OpaquePtr anim_data,
     JfgMizarModelInst *model_inst
 ) {
@@ -537,7 +537,7 @@ static inline void mizarCallStep52(
 
 static inline void mizarCallStep53(
     JfgMizarObject *obj,
-    JfgMizarState *state,
+    Wave6aModsBossesJfgMizarStateV3 *state,
     OpaquePtr anim_data,
     JfgMizarModelInst *model_inst
 ) {
@@ -546,7 +546,7 @@ static inline void mizarCallStep53(
 
 static inline void mizarCallStep54(
     JfgMizarObject *obj,
-    JfgMizarState *state,
+    Wave6aModsBossesJfgMizarStateV3 *state,
     OpaquePtr anim_data,
     JfgMizarModelInst *model_inst
 ) {
@@ -555,14 +555,14 @@ static inline void mizarCallStep54(
 
 static inline void mizarCallStep55(
     JfgMizarObject *obj,
-    JfgMizarState *state,
+    Wave6aModsBossesJfgMizarStateV3 *state,
     OpaquePtr anim_data,
     JfgMizarModelInst *model_inst
 ) {
     mizarinit_step_55((s32)(intptr_t)obj, state, (s32)(intptr_t)anim_data, model_inst);
 }
 
-static inline void mizarCallStep57(JfgMizarObject *obj, JfgMizarState *state, s32 delta_ticks, f32 delta_f) {
+static inline void mizarCallStep57(JfgMizarObject *obj, Wave6aModsBossesJfgMizarStateV3 *state, s32 delta_ticks, f32 delta_f) {
     mizarinit_step_57(mizarPtrToF32Bits(obj), state, delta_ticks, delta_f);
 }
 

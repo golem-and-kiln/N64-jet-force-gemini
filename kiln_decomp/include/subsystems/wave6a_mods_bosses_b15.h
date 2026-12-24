@@ -179,19 +179,19 @@ typedef struct JfgWaterBossParentObj {
 } JfgWaterBossParentObj;
 
 /* Water boss object state at boss_obj->state (0x68). */
-typedef struct JfgWaterBossState {
+typedef struct Wave6aModsBossesJfgWaterBossState {
     u8 reserved_00[0x24];           /* 0x00..0x23 */
     JfgWaterBossParentObj *parent;  /* 0x24 */
     u8 reserved_28[0x7C];           /* 0x28..0xA3 */
     u16 part_mask;                  /* 0xA4 */
     u16 pad_A6;                     /* 0xA6 */
     JfgWaterBossWorkspace *ws;      /* 0xA8 */
-} JfgWaterBossState;
+} Wave6aModsBossesJfgWaterBossState;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgWaterBossState, parent) == 0x24, "JfgWaterBossState.parent offset mismatch");
-STATIC_ASSERT(offsetof(JfgWaterBossState, part_mask) == 0xA4, "JfgWaterBossState.part_mask offset mismatch");
-STATIC_ASSERT(offsetof(JfgWaterBossState, ws) == 0xA8, "JfgWaterBossState.ws offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgWaterBossState, parent) == 0x24, "JfgWaterBossState.parent offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgWaterBossState, part_mask) == 0xA4, "JfgWaterBossState.part_mask offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgWaterBossState, ws) == 0xA8, "JfgWaterBossState.ws offset mismatch");
 #endif
 
 /* Water boss / player object layout. */
@@ -201,7 +201,7 @@ typedef struct JfgWaterBossObj {
     u8 reserved_18[0x34];           /* 0x18..0x4B */
     JfgWaterBossMesh *mesh;         /* 0x4C */
     u8 reserved_50[0x18];           /* 0x50..0x67 */
-    JfgWaterBossState *state;       /* 0x68 */
+    Wave6aModsBossesJfgWaterBossState *state;       /* 0x68 */
 } JfgWaterBossObj;
 
 STATIC_ASSERT(offsetof(JfgWaterBossObj, pos) == 0x0C, "JfgWaterBossObj.pos offset mismatch");
@@ -270,17 +270,17 @@ typedef struct JfgSlugPhaseData {
 } JfgSlugPhaseData;
 
 /* SlugBoss state at boss_obj->state (0x68). */
-typedef struct JfgSlugBossState {
+typedef struct Wave6aModsBossesJfgSlugBossState {
     u8 reserved_00[0x5A];           /* 0x00..0x59 */
     u16 part_flags_5A;              /* 0x5A */
     u8 reserved_5C[0x48];           /* 0x5C..0xA3 */
     u16 flash_mask_A4;              /* 0xA4 */
     u16 pad_A6;                     /* 0xA6 */
     JfgSlugPhaseData *slug_data;    /* 0xA8 */
-} JfgSlugBossState;
+} Wave6aModsBossesJfgSlugBossState;
 
-STATIC_ASSERT(offsetof(JfgSlugBossState, part_flags_5A) == 0x5A, "JfgSlugBossState.part_flags_5A offset mismatch");
-STATIC_ASSERT(offsetof(JfgSlugBossState, flash_mask_A4) == 0xA4, "JfgSlugBossState.flash_mask_A4 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgSlugBossState, part_flags_5A) == 0x5A, "JfgSlugBossState.part_flags_5A offset mismatch");
+STATIC_ASSERT(offsetof(Wave6aModsBossesJfgSlugBossState, flash_mask_A4) == 0xA4, "JfgSlugBossState.flash_mask_A4 offset mismatch");
 
 /* FlowerBolt runtime state at bolt_obj->state (0x68). */
 typedef struct JfgFlowerBoltState {
@@ -311,10 +311,10 @@ typedef struct JfgFlowerBoltInitParams {
 } JfgFlowerBoltInitParams;
 
 /* MaggotBomb runtime state at bomb_obj->state (0x68). */
-typedef struct JfgMaggotBombState {
+typedef struct Wave6aModsBossesJfgMaggotBombState {
     s16 detonated;                  /* 0x00 */
     s16 fuse_timer;                 /* 0x02 */
-} JfgMaggotBombState;
+} Wave6aModsBossesJfgMaggotBombState;
 
 /* Shared object header for SlugBoss, FlowerBolt, and MaggotBomb. */
 typedef struct JfgSlugBossObj {

@@ -67,7 +67,7 @@
 #define JFG_ARM_ALT_FRAME_COUNT         8
 
 /* Forward declarations for mutually referencing menu camera structs. */
-struct JfgMenuCamObj;
+struct Wave5ModsSmallJfgMenuCamObj;
 struct JfgMenuCharObj;
 
 /* Menu camera definition record (obj->def at +0x3C). */
@@ -117,7 +117,7 @@ STATIC_ASSERT(offsetof(JfgMenuCharDef, tv_rect_h) == 0x1A, "JfgMenuCharDef.tv_re
 
 /* Selectable menu character runtime state (char_obj->state at +0x68). */
 typedef struct JfgMenuCharState {
-    struct JfgMenuCamObj *look_target_obj; /* 0x00 */
+    struct Wave5ModsSmallJfgMenuCamObj *look_target_obj; /* 0x00 */
 } JfgMenuCharState;
 
 /* Menu character object instance layout. */
@@ -141,7 +141,7 @@ STATIC_ASSERT(offsetof(JfgMenuCharObj, state) == 0x68, "JfgMenuCharObj.state off
 #endif
 
 /* Menu camera runtime state (cam_obj->state at +0x68). */
-typedef struct JfgMenuCamState {
+typedef struct Wave5ModsSmallJfgMenuCamState {
     s32 flags;                  /* 0x00 */
     JfgMenuCharObj *char_objs[8]; /* 0x04..0x23 */
     f32 cam_blend;              /* 0x24 */
@@ -165,25 +165,25 @@ typedef struct JfgMenuCamState {
     s8 fog_flags;               /* 0x55 */
     u8 pan_snd_active;          /* 0x56 */
     u8 reserved_57;             /* 0x57 */
-} JfgMenuCamState;
+} Wave5ModsSmallJfgMenuCamState;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgMenuCamState, cam_blend) == 0x24, "JfgMenuCamState.cam_blend offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuCamState, fov_blend) == 0x28, "JfgMenuCamState.fov_blend offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuCamState, char_blend) == 0x2C, "JfgMenuCamState.char_blend offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuCamState, fog_near_fp20) == 0x30, "JfgMenuCamState.fog_near_fp20 offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuCamState, pan_snd_handle) == 0x44, "JfgMenuCamState.pan_snd_handle offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuCamState, fog_depth) == 0x48, "JfgMenuCamState.fog_depth offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuCamState, cur_yaw) == 0x4A, "JfgMenuCamState.cur_yaw offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuCamState, target_yaw) == 0x4C, "JfgMenuCamState.target_yaw offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuCamState, active_char_idx) == 0x51, "JfgMenuCamState.active_char_idx offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuCamState, idle_timer) == 0x54, "JfgMenuCamState.idle_timer offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuCamState, fog_flags) == 0x55, "JfgMenuCamState.fog_flags offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuCamState, pan_snd_active) == 0x56, "JfgMenuCamState.pan_snd_active offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgMenuCamState, cam_blend) == 0x24, "JfgMenuCamState.cam_blend offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgMenuCamState, fov_blend) == 0x28, "JfgMenuCamState.fov_blend offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgMenuCamState, char_blend) == 0x2C, "JfgMenuCamState.char_blend offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgMenuCamState, fog_near_fp20) == 0x30, "JfgMenuCamState.fog_near_fp20 offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgMenuCamState, pan_snd_handle) == 0x44, "JfgMenuCamState.pan_snd_handle offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgMenuCamState, fog_depth) == 0x48, "JfgMenuCamState.fog_depth offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgMenuCamState, cur_yaw) == 0x4A, "JfgMenuCamState.cur_yaw offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgMenuCamState, target_yaw) == 0x4C, "JfgMenuCamState.target_yaw offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgMenuCamState, active_char_idx) == 0x51, "JfgMenuCamState.active_char_idx offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgMenuCamState, idle_timer) == 0x54, "JfgMenuCamState.idle_timer offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgMenuCamState, fog_flags) == 0x55, "JfgMenuCamState.fog_flags offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgMenuCamState, pan_snd_active) == 0x56, "JfgMenuCamState.pan_snd_active offset mismatch");
 #endif
 
 /* Generic menu camera / active camera object instance layout. */
-typedef struct JfgMenuCamObj {
+typedef struct Wave5ModsSmallJfgMenuCamObj {
     s16 rot_x;                  /* 0x00 */
     s16 rot_y;                  /* 0x02 */
     s16 rot_z;                  /* 0x04 */
@@ -195,14 +195,14 @@ typedef struct JfgMenuCamObj {
     u8 reserved_40[0x08];       /* 0x40..0x47 */
     s16 obj_type;               /* 0x48 */
     u8 reserved_4A[0x1E];       /* 0x4A..0x67 */
-    JfgMenuCamState *state;     /* 0x68 */
-} JfgMenuCamObj;
+    Wave5ModsSmallJfgMenuCamState *state;     /* 0x68 */
+} Wave5ModsSmallJfgMenuCamObj;
 
-STATIC_ASSERT(offsetof(JfgMenuCamObj, pos) == 0x0C, "JfgMenuCamObj.pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgMenuCamObj, pos) == 0x0C, "JfgMenuCamObj.pos offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgMenuCamObj, def) == 0x3C, "JfgMenuCamObj.def offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuCamObj, obj_type) == 0x48, "JfgMenuCamObj.obj_type offset mismatch");
-STATIC_ASSERT(offsetof(JfgMenuCamObj, state) == 0x68, "JfgMenuCamObj.state offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgMenuCamObj, def) == 0x3C, "JfgMenuCamObj.def offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgMenuCamObj, obj_type) == 0x48, "JfgMenuCamObj.obj_type offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgMenuCamObj, state) == 0x68, "JfgMenuCamObj.state offset mismatch");
 #endif
 
 /* Level header slice accessed by menuCamControlStepTail for fog/FOV restore. */
@@ -296,7 +296,7 @@ STATIC_ASSERT(offsetof(JfgCamModelInst, tex_scroll_banks) == 0x78, "JfgCamModelI
 
 /* Menu TV monitor runtime state (tv_obj->state at +0x68). */
 typedef struct JfgMenuTvState {
-    JfgMenuCamObj *cam_obj;     /* 0x00 */
+    Wave5ModsSmallJfgMenuCamObj *cam_obj;     /* 0x00 */
     s16 rect_x;                 /* 0x04 */
     s16 rect_y;                 /* 0x06 */
     s16 rect_h;                 /* 0x08 */
@@ -411,12 +411,12 @@ STATIC_ASSERT(sizeof(JfgMultiCharArmPoseTable) == 0xA8, "JfgMultiCharArmPoseTabl
 
 /* Zero-cast ABI and global access helpers. */
 
-static inline JfgMenuCamObj **jfgCamGetObjList(s32 *start_idx, s32 *end_idx) {
+static inline Wave5ModsSmallJfgMenuCamObj **jfgCamGetObjList(s32 *start_idx, s32 *end_idx) {
     OpaquePtr raw = objGetObjList(start_idx, end_idx);
     return raw;
 }
 
-static inline JfgMenuCamObj *jfgCamGetActiveObj(void) {
+static inline Wave5ModsSmallJfgMenuCamObj *jfgCamGetActiveObj(void) {
     return camGetPtr();
 }
 
@@ -455,7 +455,7 @@ static inline void jfgMenuCamMarkDone(JfgMenuCamControlState *st) {
     st->flow_block = -1;
 }
 
-static inline JfgMenuCamState *jfgMenuCamGetState(const JfgMenuCamControlState *st) {
+static inline Wave5ModsSmallJfgMenuCamState *jfgMenuCamGetState(const JfgMenuCamControlState *st) {
     OpaquePtr raw = st->loc_t1;
     return raw;
 }

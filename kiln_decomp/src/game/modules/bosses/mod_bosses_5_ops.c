@@ -5,7 +5,7 @@
 #include "subsystems/wave6a_mods_bosses_b09.h"
 
 static void mizarUpdateMoveTilt(
-    JfgMizarState *state,
+    Wave6aModsBossesJfgMizarStateV5 *state,
     f32 vel_dir_x,
     f32 vel_dir_z,
     f32 speed,
@@ -27,7 +27,7 @@ static void mizarUpdateMoveTilt(
     state->tilt_roll_96 = mizarinit_step_58(state->tilt_roll_96, roll_target, 0x100, delta_ticks);
 }
 
-static void mizarUpdateJawFlapCmds(JfgMizarState *state) {
+static void mizarUpdateJawFlapCmds(Wave6aModsBossesJfgMizarStateV5 *state) {
     if (state->jaw_flap_active_82 != 0) {
         if (state->jaw_flap_phase_83 != 0) {
             state->jaw_angle_7E = JFG_MIZAR_JAW_OPEN_ANGLE;
@@ -38,7 +38,7 @@ static void mizarUpdateJawFlapCmds(JfgMizarState *state) {
     }
 
     if (state->jaw_angle_7E != 0) {
-        const JfgMizarPartDef *part_defs = jfgMizarPartDefs(&gMod068_mizarinit_data_15);
+        const Wave6aModsBossesJfgMizarPartDef *part_defs = jfgMizarPartDefs(&gMod068_mizarinit_data_15);
         s16 *cmd_cursor = jfgMizarGetAnimCmdCursor();
 
         *cmd_cursor++ = (s16)((part_defs[2].waypt_idx * 6) + 2);
@@ -49,14 +49,14 @@ static void mizarUpdateJawFlapCmds(JfgMizarState *state) {
     }
 }
 
-static JfgMizarObj *mizarFindObjForState(OpaquePtr state_raw) {
+static Wave6aModsBossesJfgMizarObjV3 *mizarFindObjForState(OpaquePtr state_raw) {
     s32 obj_start = 0;
     s32 obj_end = 0;
     BytePtr *obj_list = objGetObjList(&obj_start, &obj_end);
     s32 i;
 
     for (i = obj_start; i < obj_end; i += 1) {
-        JfgMizarObj *obj = jfgMizarObjFromBytes(obj_list[i]);
+        Wave6aModsBossesJfgMizarObjV3 *obj = jfgMizarObjFromBytes(obj_list[i]);
 
         if ((obj->obj_type == JFG_MIZAR_OBJ_TYPE_BOSS) && (obj->state == state_raw)) {
             return obj;
@@ -66,10 +66,10 @@ static JfgMizarObj *mizarFindObjForState(OpaquePtr state_raw) {
 }
 
 void mizarinit_step_28(OpaquePtr mizar_obj_raw, OpaquePtr state_raw, OpaquePtr delta_ticks_raw, f32 unused_f3) {
-    JfgMizarObj *mizar_obj = mizar_obj_raw;
-    JfgMizarState *state = state_raw;
-    JfgMizarObj *player_obj;
-    JfgMizarPlayerState *player_state;
+    Wave6aModsBossesJfgMizarObjV3 *mizar_obj = mizar_obj_raw;
+    Wave6aModsBossesJfgMizarStateV5 *state = state_raw;
+    Wave6aModsBossesJfgMizarObjV3 *player_obj;
+    Wave6aModsBossesJfgMizarPlayerStateV2 *player_state;
     Vec3f *waypoints = jfgMizarVec3Array(&gMod068_mizarinit_bss_81);
     s16 move_state;
 
@@ -161,8 +161,8 @@ s32 mizarinit_step_29(
     s16 target_yaw,
     OpaquePtr delta_ticks_raw
 ) {
-    JfgMizarObj *mizar_obj = mizar_obj_raw;
-    JfgMizarState *state = state_raw;
+    Wave6aModsBossesJfgMizarObjV3 *mizar_obj = mizar_obj_raw;
+    Wave6aModsBossesJfgMizarStateV5 *state = state_raw;
     const Vec3f *target_pos = target_pos_raw;
     s32 delta_ticks = jfgMizarTicksFromOpaque(delta_ticks_raw);
     f32 vx = state->vel_x_2C;
@@ -213,8 +213,8 @@ s32 mizarinit_step_29(
 }
 
 void mizarinit_step_30(OpaquePtr mizar_obj_raw, OpaquePtr state_raw, s32 unused_a2, s32 unused_a3) {
-    JfgMizarObj *mizar_obj = mizar_obj_raw;
-    JfgMizarState *state = state_raw;
+    Wave6aModsBossesJfgMizarObjV3 *mizar_obj = mizar_obj_raw;
+    Wave6aModsBossesJfgMizarStateV5 *state = state_raw;
     s32 anim_events = state->anim_events_4C;
 
     (void)unused_a2;
@@ -227,7 +227,7 @@ void mizarinit_step_30(OpaquePtr mizar_obj_raw, OpaquePtr state_raw, s32 unused_
 
     if (state->hit_flag_B8 != 0) {
         if (state->jaw_flap_active_82 != 0) {
-            JfgMizarObjSetup explosion_setup;
+            Wave6aModsBossesJfgMizarObjSetup explosion_setup;
             Vec3f *spawn_points = jfgMizarVec3Array(&gMod068_mizarinit_bss_74);
             s32 i;
 
@@ -255,7 +255,7 @@ void mizarinit_step_30(OpaquePtr mizar_obj_raw, OpaquePtr state_raw, s32 unused_
             explosion_setup.scale = JFG_MIZAR_DEATH_SCALE;
 
             for (i = 0; i < JFG_MIZAR_DEATH_SPAWN_COUNT; i += 1) {
-                JfgMizarObj *spawned;
+                Wave6aModsBossesJfgMizarObjV3 *spawned;
 
                 explosion_setup.pos_x = (s16)(s32)spawn_points[i].x;
                 explosion_setup.pos_y = (s16)(s32)spawn_points[i].y;
@@ -280,8 +280,8 @@ void mizarinit_step_30(OpaquePtr mizar_obj_raw, OpaquePtr state_raw, s32 unused_
 }
 
 void mizarinit_step_31(OpaquePtr mizar_obj_raw, OpaquePtr state_raw, s32 unused_a2, s32 unused_a3) {
-    JfgMizarObj *mizar_obj = mizar_obj_raw;
-    JfgMizarState *state = state_raw;
+    Wave6aModsBossesJfgMizarObjV3 *mizar_obj = mizar_obj_raw;
+    Wave6aModsBossesJfgMizarStateV5 *state = state_raw;
     s16 phase_flag = state->sub_phase_B4;
 
     (void)unused_a2;
@@ -294,8 +294,8 @@ void mizarinit_step_31(OpaquePtr mizar_obj_raw, OpaquePtr state_raw, s32 unused_
         state->sub_phase_B4 = 1;
         state->timer_10 = 0.0f;
     } else if ((phase_flag == 1) && (state->step_B0 == 0)) {
-        JfgMizarObj *player_obj = jfgMizarObjFromWord(objGetPlayerNo(0));
-        JfgMizarPlayerState *player_state = player_obj->state;
+        Wave6aModsBossesJfgMizarObjV3 *player_obj = jfgMizarObjFromWord(objGetPlayerNo(0));
+        Wave6aModsBossesJfgMizarPlayerStateV2 *player_state = player_obj->state;
 
         if ((player_state->action_568 == JFG_MIZAR_PLAYER_ACT_SPECIAL)
             && !(state->flags_48 & JFG_MIZAR_FLAG_CUTSCENE_LOCK)) {
@@ -310,8 +310,8 @@ void mizarinit_step_31(OpaquePtr mizar_obj_raw, OpaquePtr state_raw, s32 unused_
 }
 
 void mizarinit_step_32(OpaquePtr mizar_obj_raw, OpaquePtr state_raw, s32 unused_a2, s32 unused_a3) {
-    JfgMizarObj *mizar_obj = mizar_obj_raw;
-    JfgMizarState *state = state_raw;
+    Wave6aModsBossesJfgMizarObjV3 *mizar_obj = mizar_obj_raw;
+    Wave6aModsBossesJfgMizarStateV5 *state = state_raw;
 
     (void)unused_a2;
     (void)unused_a3;
@@ -333,7 +333,7 @@ void mizarinit_step_32(OpaquePtr mizar_obj_raw, OpaquePtr state_raw, s32 unused_
         state->sub_state_A8 = 2;
         state->state_timer_80 = JFG_MIZAR_IDLE_TIMER;
     } else {
-        JfgMizarObj *player_obj = jfgMizarObjFromWord(objGetPlayerNo(0));
+        Wave6aModsBossesJfgMizarObjV3 *player_obj = jfgMizarObjFromWord(objGetPlayerNo(0));
 
         state->target_rot_y_9E = player_obj->rot_x;
         mizarinit_step_49(mizar_obj, 2, 1);
@@ -343,8 +343,8 @@ void mizarinit_step_32(OpaquePtr mizar_obj_raw, OpaquePtr state_raw, s32 unused_
 }
 
 void mizarinit_step_33(OpaquePtr mizar_obj_raw, OpaquePtr state_raw, s32 unused_a2, s32 unused_a3) {
-    JfgMizarObj *mizar_obj = mizar_obj_raw;
-    JfgMizarState *state = state_raw;
+    Wave6aModsBossesJfgMizarObjV3 *mizar_obj = mizar_obj_raw;
+    Wave6aModsBossesJfgMizarStateV5 *state = state_raw;
     s16 mode = state->attack_mode_AE;
 
     (void)unused_a2;
@@ -400,8 +400,8 @@ void mizarinit_step_33(OpaquePtr mizar_obj_raw, OpaquePtr state_raw, s32 unused_
 }
 
 void mizarinit_step_34(OpaquePtr mizar_obj_raw, OpaquePtr state_raw, s32 unused_a2, f32 delta_f) {
-    JfgMizarObj *mizar_obj = mizar_obj_raw;
-    JfgMizarState *state = state_raw;
+    Wave6aModsBossesJfgMizarObjV3 *mizar_obj = mizar_obj_raw;
+    Wave6aModsBossesJfgMizarStateV5 *state = state_raw;
     f32 cur_y = mizar_obj->pos.y;
     f32 target_y = state->target_dist_40;
 
@@ -440,8 +440,8 @@ void mizarinit_step_34(OpaquePtr mizar_obj_raw, OpaquePtr state_raw, s32 unused_
 }
 
 void mizarinit_step_35(OpaquePtr state_raw, s32 unused_anim_data, OpaquePtr model_inst_raw) {
-    JfgMizarState *state = state_raw;
-    JfgMizarAnimObj *model_inst = model_inst_raw;
+    Wave6aModsBossesJfgMizarStateV5 *state = state_raw;
+    Wave6aModsBossesJfgMizarAnimObj *model_inst = model_inst_raw;
 
     (void)unused_anim_data;
 
@@ -452,7 +452,7 @@ void mizarinit_step_35(OpaquePtr state_raw, s32 unused_anim_data, OpaquePtr mode
 
     if (state->flags_BC == 0) {
         /* TODO: game_api.h omitted mizar_obj from mizarinit_step_35; recover it by state pointer. */
-        JfgMizarObj *mizar_obj = mizarFindObjForState(state_raw);
+        Wave6aModsBossesJfgMizarObjV3 *mizar_obj = mizarFindObjForState(state_raw);
 
         state->attack_phase_88 = 1;
         if (mizar_obj != NULL) {

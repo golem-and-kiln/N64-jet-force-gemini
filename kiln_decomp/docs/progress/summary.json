@@ -4,7 +4,7 @@
  "platform": "n64",
  "mode": "semantic",
  "verify": "Semantic C99 + Oracle",
- "generated": "2026-12-13",
+ "generated": "2026-12-24",
  "measures": {
   "complete_code": 1411716,
   "complete_code_percent": 100.0,
@@ -21,6 +21,8 @@
   "named_code": 0,
   "named_functions": 2923,
   "oracle_verified_functions": 2631,
+  "oracle_shadow_functions": 28,
+  "oracle_trace_only_functions": 2603,
   "oracle_shadow_calls": 3360,
   "oracle_shadow_mismatches": 0,
   "shadow_verified": true,
@@ -93,7 +95,9 @@
   "unresolved_extern_unique": 0,
   "unresolved_externs_sample": [],
   "lint_findings": 0,
-  "lint_by_rule": {}
+  "lint_by_rule": {},
+  "nul_corrupt_files": 0,
+  "nul_corrupt_sample": []
  },
  "readability": {
   "total_structs": 3212,
@@ -119,6 +123,7 @@
   "raw_float_constants": 0,
   "local_declarations": 0,
   "local_declarations_in_headers": 0,
+  "local_volatile": 2,
   "total_globals": 5425,
   "named_globals": 5425
  },
@@ -134,11 +139,32 @@
   "max_file_lines": 1343,
   "c_file_count": 443,
   "export_ready": true,
-  "export_dir": "<path/to/jet-force-gemini-u-decomp>",
+  "export_dir": "exports/jet-force-gemini-u-decomp",
   "hex_globals_sample": [],
   "shadow_calls": 3360,
   "shadow_mismatches": 0,
   "shadow_verified": true
+ },
+ "standards": {
+  "version": "2026-12-24.1",
+  "refuse_total": 0,
+  "refuse_by_rule": {},
+  "flag_total": 11723,
+  "flag_by_rule": {
+   "todo_fields": 0,
+   "trace_only_overrides": 2603,
+   "untagged_provenance": 8348,
+   "local_volatile": 2,
+   "raw_case_labels": 755,
+   "plain_pointer_casts": 15,
+   "partial_files": 0
+  },
+  "exceptions_applied": 0,
+  "provenance": {
+   "tagged_symbols": 0,
+   "untagged_named_symbols": 8348,
+   "by_source": {}
+  }
  },
  "units": [
   {

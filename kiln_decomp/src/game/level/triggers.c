@@ -219,7 +219,7 @@ void levelInit(s32 level_idx, s32 entry_id, s32 unused_arg, s32 anim_group) {
     s32 start_off;
     s32 size;
     JfgLevelHeader *level;
-    JfgColourCycle *cycles;
+    Wave3aCamLvlJfgColourCycle *cycles;
     s32 *ambient_handles;
     s16 *ambient_ids;
     s32 free_slot = 0;
@@ -471,7 +471,7 @@ void levelTunePlay(f32 tempo_scale) {
 }
 
 void levelUpdateColourCycling(s32 dt) {
-    JfgColourCycle *cycles = lvlGetColourCycles();
+    Wave3aCamLvlJfgColourCycle *cycles = lvlGetColourCycles();
     const JfgLevelHeader *level = lvlGetCurrentLevel();
     s32 i;
 

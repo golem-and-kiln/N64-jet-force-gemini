@@ -5,12 +5,12 @@
 #include "subsystems/wave5_mods_small_b19.h"
 
 void hovershipCamera(OpaquePtr cam_raw, s16 *ship_raw, f32 dt) {
-    JfgHovershipCamObj *cam = cam_raw;
-    JfgHovershipObj *ship = jfgHovershipFromS16(ship_raw);
+    Wave5ModsSmallJfgHovershipCamObj *cam = cam_raw;
+    Wave5ModsSmallJfgHovershipObj *ship = jfgHovershipFromS16(ship_raw);
     JfgHovershipPlayerCtrl *ctrl = ship->ctrl;
     f32 *dist_blend = jfgHovershipDistBlendArray();
     f32 *angle_blend = jfgHovershipAngleBlendArray();
-    JfgHovershipCamObj *active_cam;
+    Wave5ModsSmallJfgHovershipCamObj *active_cam;
     Vec3f desired_pos;
     Vec3f look_offset;
     f32 blend_pos = 1.0f;

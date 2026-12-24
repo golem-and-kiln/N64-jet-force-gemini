@@ -90,7 +90,7 @@ typedef struct JfgGunMtxConfig {
 STATIC_ASSERT(offsetof(JfgGunMtxConfig, mtx_idx) == 0x02, "JfgGunMtxConfig.mtx_idx offset mismatch");
 
 /* Model geometry and animation header (instance->model). */
-typedef struct JfgModelHeader {
+typedef struct Wave4bObjectsJfgModelHeader {
     u8 reserved_00[0x11];       /* 0x00..0x10 */
     u8 has_tex_anim;            /* 0x11 */
     u8 reserved_12[0x1E];       /* 0x12..0x2F */
@@ -103,21 +103,21 @@ typedef struct JfgModelHeader {
     s32 dl_count;               /* 0x7C */
     u8 reserved_80[4];          /* 0x80..0x83 */
     OpaquePtr *dl_list;         /* 0x84 */
-} JfgModelHeader;
+} Wave4bObjectsJfgModelHeader;
 
-STATIC_ASSERT(offsetof(JfgModelHeader, has_tex_anim) == 0x11, "JfgModelHeader.has_tex_anim offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgModelHeader, has_tex_anim) == 0x11, "JfgModelHeader.has_tex_anim offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgModelHeader, gun_cfg) == 0x30, "JfgModelHeader.gun_cfg offset mismatch");
-STATIC_ASSERT(offsetof(JfgModelHeader, has_bones) == 0x4E, "JfgModelHeader.has_bones offset mismatch");
-STATIC_ASSERT(offsetof(JfgModelHeader, opaque_dl) == 0x74, "JfgModelHeader.opaque_dl offset mismatch");
-STATIC_ASSERT(offsetof(JfgModelHeader, translucent_dl) == 0x78, "JfgModelHeader.translucent_dl offset mismatch");
-STATIC_ASSERT(offsetof(JfgModelHeader, dl_count) == 0x7C, "JfgModelHeader.dl_count offset mismatch");
-STATIC_ASSERT(offsetof(JfgModelHeader, dl_list) == 0x84, "JfgModelHeader.dl_list offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgModelHeader, gun_cfg) == 0x30, "JfgModelHeader.gun_cfg offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgModelHeader, has_bones) == 0x4E, "JfgModelHeader.has_bones offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgModelHeader, opaque_dl) == 0x74, "JfgModelHeader.opaque_dl offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgModelHeader, translucent_dl) == 0x78, "JfgModelHeader.translucent_dl offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgModelHeader, dl_count) == 0x7C, "JfgModelHeader.dl_count offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgModelHeader, dl_list) == 0x84, "JfgModelHeader.dl_list offset mismatch");
 #endif
 
 /* Per-object model instance holding double-buffered bone matrices and texture offsets. */
-typedef struct JfgModelInstance {
-    JfgModelHeader *model;      /* 0x00 */
+typedef struct Wave4bObjectsJfgModelInstance {
+    Wave4bObjectsJfgModelHeader *model;      /* 0x00 */
     OpaquePtr vtx_data;         /* 0x04 */
     u8 reserved_08[2];          /* 0x08..0x09 */
     s8 needs_update;            /* 0x0A */
@@ -128,15 +128,15 @@ typedef struct JfgModelInstance {
     Vec3f *gun_offset;          /* 0x68 */
     u8 reserved_6C[0x0C];       /* 0x6C..0x77 */
     OpaquePtr tex_offsets[2];   /* 0x78..0x7F */
-} JfgModelInstance;
+} Wave4bObjectsJfgModelInstance;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgModelInstance, vtx_data) == 0x04, "JfgModelInstance.vtx_data offset mismatch");
-STATIC_ASSERT(offsetof(JfgModelInstance, needs_update) == 0x0A, "JfgModelInstance.needs_update offset mismatch");
-STATIC_ASSERT(offsetof(JfgModelInstance, buf_idx) == 0x0B, "JfgModelInstance.buf_idx offset mismatch");
-STATIC_ASSERT(offsetof(JfgModelInstance, matrices) == 0x10, "JfgModelInstance.matrices offset mismatch");
-STATIC_ASSERT(offsetof(JfgModelInstance, gun_offset) == 0x68, "JfgModelInstance.gun_offset offset mismatch");
-STATIC_ASSERT(offsetof(JfgModelInstance, tex_offsets) == 0x78, "JfgModelInstance.tex_offsets offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgModelInstance, vtx_data) == 0x04, "JfgModelInstance.vtx_data offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgModelInstance, needs_update) == 0x0A, "JfgModelInstance.needs_update offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgModelInstance, buf_idx) == 0x0B, "JfgModelInstance.buf_idx offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgModelInstance, matrices) == 0x10, "JfgModelInstance.matrices offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgModelInstance, gun_offset) == 0x68, "JfgModelInstance.gun_offset offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgModelInstance, tex_offsets) == 0x78, "JfgModelInstance.tex_offsets offset mismatch");
 #endif
 
 /* Sprite frame record read by sprite rendering. */
@@ -215,12 +215,12 @@ typedef struct JfgColorCycleEntry {
 STATIC_ASSERT(sizeof(JfgColorCycleEntry) == 0x10, "JfgColorCycleEntry must be 16 bytes");
 
 /* Forward declaration for attachment link. */
-struct JfgAnimObject;
+struct Wave4bObjectsJfgAnimObject;
 
 /* Weapon/attachment link block (obj->attach_ptr). */
 typedef struct JfgObjAttach {
     u8 reserved_00[4];          /* 0x00..0x03 */
-    struct JfgAnimObject *gun_obj; /* 0x04 */
+    struct Wave4bObjectsJfgAnimObject *gun_obj; /* 0x04 */
 } JfgObjAttach;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
@@ -228,7 +228,7 @@ STATIC_ASSERT(offsetof(JfgObjAttach, gun_obj) == 0x04, "JfgObjAttach.gun_obj off
 #endif
 
 /* Core object instance view used by model and sprite rendering helpers. */
-typedef struct JfgAnimObject {
+typedef struct Wave4bObjectsJfgAnimObject {
     s16 rot_x;                  /* 0x00 */
     s16 rot_y;                  /* 0x02 */
     s16 rot_z;                  /* 0x04 */
@@ -261,28 +261,28 @@ typedef struct JfgAnimObject {
     u8 lockon_mode[4];          /* 0x93..0x96 */
     u8 lockon_part[4];          /* 0x97..0x9A */
     u8 lockon_timer[4];         /* 0x9B..0x9E */
-} JfgAnimObject;
+} Wave4bObjectsJfgAnimObject;
 
-STATIC_ASSERT(offsetof(JfgAnimObject, flags_06) == 0x06, "JfgAnimObject.flags_06 offset mismatch");
-STATIC_ASSERT(offsetof(JfgAnimObject, scale) == 0x08, "JfgAnimObject.scale offset mismatch");
-STATIC_ASSERT(offsetof(JfgAnimObject, pos) == 0x0C, "JfgAnimObject.pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgAnimObject, alpha) == 0x39, "JfgAnimObject.alpha offset mismatch");
-STATIC_ASSERT(offsetof(JfgAnimObject, part_index) == 0x3A, "JfgAnimObject.part_index offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgAnimObject, flags_06) == 0x06, "JfgAnimObject.flags_06 offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgAnimObject, scale) == 0x08, "JfgAnimObject.scale offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgAnimObject, pos) == 0x0C, "JfgAnimObject.pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgAnimObject, alpha) == 0x39, "JfgAnimObject.alpha offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgAnimObject, part_index) == 0x3A, "JfgAnimObject.part_index offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgAnimObject, color_cycle_ptr) == 0x3C, "JfgAnimObject.color_cycle_ptr offset mismatch");
-STATIC_ASSERT(offsetof(JfgAnimObject, obj_header) == 0x40, "JfgAnimObject.obj_header offset mismatch");
-STATIC_ASSERT(offsetof(JfgAnimObject, obj_type) == 0x48, "JfgAnimObject.obj_type offset mismatch");
-STATIC_ASSERT(offsetof(JfgAnimObject, model_id) == 0x4A, "JfgAnimObject.model_id offset mismatch");
-STATIC_ASSERT(offsetof(JfgAnimObject, obj_def) == 0x4C, "JfgAnimObject.obj_def offset mismatch");
-STATIC_ASSERT(offsetof(JfgAnimObject, light_ptr) == 0x54, "JfgAnimObject.light_ptr offset mismatch");
-STATIC_ASSERT(offsetof(JfgAnimObject, attach_ptr) == 0x60, "JfgAnimObject.attach_ptr offset mismatch");
-STATIC_ASSERT(offsetof(JfgAnimObject, state_ptr) == 0x68, "JfgAnimObject.state_ptr offset mismatch");
-STATIC_ASSERT(offsetof(JfgAnimObject, parts) == 0x6C, "JfgAnimObject.parts offset mismatch");
-STATIC_ASSERT(offsetof(JfgAnimObject, variant_id) == 0x88, "JfgAnimObject.variant_id offset mismatch");
-STATIC_ASSERT(offsetof(JfgAnimObject, gun_part_index) == 0x8C, "JfgAnimObject.gun_part_index offset mismatch");
-STATIC_ASSERT(offsetof(JfgAnimObject, lockon_mode) == 0x93, "JfgAnimObject.lockon_mode offset mismatch");
-STATIC_ASSERT(offsetof(JfgAnimObject, lockon_part) == 0x97, "JfgAnimObject.lockon_part offset mismatch");
-STATIC_ASSERT(offsetof(JfgAnimObject, lockon_timer) == 0x9B, "JfgAnimObject.lockon_timer offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgAnimObject, color_cycle_ptr) == 0x3C, "JfgAnimObject.color_cycle_ptr offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgAnimObject, obj_header) == 0x40, "JfgAnimObject.obj_header offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgAnimObject, obj_type) == 0x48, "JfgAnimObject.obj_type offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgAnimObject, model_id) == 0x4A, "JfgAnimObject.model_id offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgAnimObject, obj_def) == 0x4C, "JfgAnimObject.obj_def offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgAnimObject, light_ptr) == 0x54, "JfgAnimObject.light_ptr offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgAnimObject, attach_ptr) == 0x60, "JfgAnimObject.attach_ptr offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgAnimObject, state_ptr) == 0x68, "JfgAnimObject.state_ptr offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgAnimObject, parts) == 0x6C, "JfgAnimObject.parts offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgAnimObject, variant_id) == 0x88, "JfgAnimObject.variant_id offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgAnimObject, gun_part_index) == 0x8C, "JfgAnimObject.gun_part_index offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgAnimObject, lockon_mode) == 0x93, "JfgAnimObject.lockon_mode offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgAnimObject, lockon_part) == 0x97, "JfgAnimObject.lockon_part offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgAnimObject, lockon_timer) == 0x9B, "JfgAnimObject.lockon_timer offset mismatch");
 #endif
 
 /* Player state slice read during model and gun matrix rendering. */
@@ -305,12 +305,12 @@ STATIC_ASSERT(offsetof(JfgPlayerAnimState, is_opening_chest) == 0x1FA, "JfgPlaye
 STATIC_ASSERT(offsetof(JfgPlayerAnimState, gun_override) == 0x53C, "JfgPlayerAnimState.gun_override offset mismatch");
 
 /* Game character profile returned by mainGetGameCharacter(). */
-typedef struct JfgGameCharProfile {
+typedef struct Wave4bObjectsJfgGameCharProfile {
     u8 reserved_00[0x70];       /* 0x00..0x6F */
     u8 gun_part_index;          /* 0x70 */
-} JfgGameCharProfile;
+} Wave4bObjectsJfgGameCharProfile;
 
-STATIC_ASSERT(offsetof(JfgGameCharProfile, gun_part_index) == 0x70, "JfgGameCharProfile.gun_part_index offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgGameCharProfile, gun_part_index) == 0x70, "JfgGameCharProfile.gun_part_index offset mismatch");
 
 /* Squad member state used by bug/tribal lock-on checks. */
 typedef struct JfgSquadMemberState {
@@ -323,7 +323,7 @@ STATIC_ASSERT(offsetof(JfgSquadMemberState, tribal_id) == 0x2C, "JfgSquadMemberS
 /* Enemy/bug object state (obj_type == 0x18). */
 typedef struct JfgBugState {
     u8 reserved_00[0x24];       /* 0x00..0x23 */
-    JfgAnimObject *squad_obj;   /* 0x24 */
+    Wave4bObjectsJfgAnimObject *squad_obj;   /* 0x24 */
     u8 reserved_28[0x7C];       /* 0x28..0xA3 */
     u16 refract_flag;           /* 0xA4 */
     s16 hp;                     /* 0xA6 */
@@ -435,7 +435,7 @@ static inline void jfgTrackGetFogBytes(
     );
 }
 
-static inline void jfgCamPushModelMtxObj(const JfgAnimObject *obj, f32 squash_y, f32 trans_y) {
+static inline void jfgCamPushModelMtxObj(const Wave4bObjectsJfgAnimObject *obj, f32 squash_y, f32 trans_y) {
     camPushModelMtx(
         jfgMainDlCursorPtr(),
         jfgMainMtxCursorPtr(),
@@ -453,7 +453,7 @@ static inline OpaquePtr jfgTexDPInitMainDl(void) {
     return (OpaquePtr)(intptr_t)texDPInit(jfgMainDlCursorPtr());
 }
 
-static inline void jfgCallModelRunlinkObj(const JfgAnimObject *obj) {
+static inline void jfgCallModelRunlinkObj(const Wave4bObjectsJfgAnimObject *obj) {
     /* TODO: binary passes (&gEngineStateVar_80, &gEngineStateVar_81, obj) to runlink stub 0x80054530;
        game_api.h types TrapDanglingJump(OpaquePtr, s32 *, f32). */
     u32 obj_bits = (u32)(uintptr_t)obj;
@@ -462,7 +462,7 @@ static inline void jfgCallModelRunlinkObj(const JfgAnimObject *obj) {
     TrapDanglingJump(&gEngineStateVar_80, (s32 *)(void *)&gEngineStateVar_81, obj_arg);
 }
 
-static inline void jfgCallSpriteRunlinkA3(const JfgAnimObject *obj) {
+static inline void jfgCallSpriteRunlinkA3(const Wave4bObjectsJfgAnimObject *obj) {
     /* TODO: binary passes (&gEngineStateVar_80, &gEngineStateVar_81, &gEngineStateVar_82, obj)
        to runlink stub 0x80054530; game_api.h types TrapDanglingJump(OpaquePtr, s32 *, f32). */
     u32 vtx_bits = (u32)(uintptr_t)&gEngineStateVar_82;
@@ -473,7 +473,7 @@ static inline void jfgCallSpriteRunlinkA3(const JfgAnimObject *obj) {
 }
 
 static inline void jfgCallSpriteRunlinkRefract(
-    const JfgAnimObject *obj,
+    const Wave4bObjectsJfgAnimObject *obj,
     OpaquePtr sprite_frame,
     s32 sprite_flags,
     s32 alpha,

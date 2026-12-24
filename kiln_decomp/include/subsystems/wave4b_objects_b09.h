@@ -161,7 +161,7 @@ typedef struct JfgCompactVtx {
 STATIC_ASSERT(sizeof(JfgCompactVtx) == 0x0A, "JfgCompactVtx must be 10 bytes");
 
 /* Rareware 16-byte triangle entry emitted into gEngineStateVar_112 / track blocks. */
-typedef struct JfgTrackTri {
+typedef struct Wave4bObjectsJfgTrackTri {
     u8 flags;               /* 0x00 */
     u8 v0;                  /* 0x01 */
     u8 v1;                  /* 0x02 */
@@ -172,9 +172,9 @@ typedef struct JfgTrackTri {
     s16 t1;                 /* 0x0A */
     s16 s2;                 /* 0x0C */
     s16 t2;                 /* 0x0E */
-} JfgTrackTri;
+} Wave4bObjectsJfgTrackTri;
 
-STATIC_ASSERT(sizeof(JfgTrackTri) == 0x10, "JfgTrackTri must be 16 bytes");
+STATIC_ASSERT(sizeof(Wave4bObjectsJfgTrackTri) == 0x10, "JfgTrackTri must be 16 bytes");
 
 /* Track polygon group (16 bytes per entry in block->groups). */
 typedef struct JfgTrackPolyGroup {
@@ -191,9 +191,9 @@ STATIC_ASSERT(offsetof(JfgTrackPolyGroup, tex_frame) == 0x0A, "JfgTrackPolyGroup
 STATIC_ASSERT(offsetof(JfgTrackPolyGroup, flags) == 0x0C, "JfgTrackPolyGroup.flags offset mismatch");
 
 /* Track geometry block (0x48 bytes per entry in track->blocks). */
-typedef struct JfgTrackBlock {
+typedef struct Wave4bObjectsJfgTrackBlock {
     u8 reserved_00[4];          /* 0x00..0x03 */
-    JfgTrackTri *tris;          /* 0x04 */
+    Wave4bObjectsJfgTrackTri *tris;          /* 0x04 */
     u8 reserved_08[4];          /* 0x08..0x0B */
     JfgTrackPolyGroup *groups;  /* 0x0C */
     u8 reserved_10[0x18];       /* 0x10..0x27 */
@@ -201,29 +201,29 @@ typedef struct JfgTrackBlock {
     u8 reserved_2A[6];          /* 0x2A..0x2F */
     s16 env_id;                 /* 0x30 */
     u8 reserved_32[0x16];       /* 0x32..0x47 */
-} JfgTrackBlock;
+} Wave4bObjectsJfgTrackBlock;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(sizeof(JfgTrackBlock) == 0x48, "JfgTrackBlock must be 72 bytes");
-STATIC_ASSERT(offsetof(JfgTrackBlock, tris) == 0x04, "JfgTrackBlock.tris offset mismatch");
-STATIC_ASSERT(offsetof(JfgTrackBlock, groups) == 0x0C, "JfgTrackBlock.groups offset mismatch");
-STATIC_ASSERT(offsetof(JfgTrackBlock, group_count) == 0x28, "JfgTrackBlock.group_count offset mismatch");
-STATIC_ASSERT(offsetof(JfgTrackBlock, env_id) == 0x30, "JfgTrackBlock.env_id offset mismatch");
+STATIC_ASSERT(sizeof(Wave4bObjectsJfgTrackBlock) == 0x48, "JfgTrackBlock must be 72 bytes");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgTrackBlock, tris) == 0x04, "JfgTrackBlock.tris offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgTrackBlock, groups) == 0x0C, "JfgTrackBlock.groups offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgTrackBlock, group_count) == 0x28, "JfgTrackBlock.group_count offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgTrackBlock, env_id) == 0x30, "JfgTrackBlock.env_id offset mismatch");
 #endif
 
 /* Active level track header pointed to by global `track`. */
-typedef struct JfgTrackData {
+typedef struct Wave4bObjectsJfgTrackData {
     JfgTrackTexSlot *textures;  /* 0x00 */
-    JfgTrackBlock *blocks;      /* 0x04 */
+    Wave4bObjectsJfgTrackBlock *blocks;      /* 0x04 */
     u8 reserved_08[0x12];       /* 0x08..0x19 */
     s16 block_count;            /* 0x1A */
     s16 reserved_1C;            /* 0x1C */
     s16 tex_anim_count;         /* 0x1E */
-} JfgTrackData;
+} Wave4bObjectsJfgTrackData;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgTrackData, block_count) == 0x1A, "JfgTrackData.block_count offset mismatch");
-STATIC_ASSERT(offsetof(JfgTrackData, tex_anim_count) == 0x1E, "JfgTrackData.tex_anim_count offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgTrackData, block_count) == 0x1A, "JfgTrackData.block_count offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgTrackData, tex_anim_count) == 0x1E, "JfgTrackData.tex_anim_count offset mismatch");
 #endif
 
 /* Active level state header pointed to by global `level`. */
@@ -317,20 +317,20 @@ STATIC_ASSERT(offsetof(JfgSkyObj, model_id) == 0x4A, "JfgSkyObj.model_id offset 
 /* Static sky triangle index table + ortho quad triangles rooted at gEngineDataVar_72 (0x800A0D90..0x800A0DC7). */
 typedef struct JfgSkyDataBlock {
     u8 tri_vtx_indices[4][6];       /* 0x00..0x17: gEngineDataVar_72 */
-    JfgTrackTri ortho_quad_tris[2]; /* 0x18..0x37: splitscreen sky quad triangles */
+    Wave4bObjectsJfgTrackTri ortho_quad_tris[2]; /* 0x18..0x37: splitscreen sky quad triangles */
 } JfgSkyDataBlock;
 
 STATIC_ASSERT(sizeof(JfgSkyDataBlock) == 0x38, "JfgSkyDataBlock must be 56 bytes");
 STATIC_ASSERT(offsetof(JfgSkyDataBlock, ortho_quad_tris) == 0x18, "JfgSkyDataBlock.ortho_quad_tris offset mismatch");
 
 /* Fixed-point 16.16 view normal vector rooted at gEngineStateVar_130. */
-typedef struct JfgViewNormalFixed {
+typedef struct Wave4bObjectsJfgViewNormalFixed {
     s32 x;
     s32 y;
     s32 z;
-} JfgViewNormalFixed;
+} Wave4bObjectsJfgViewNormalFixed;
 
-STATIC_ASSERT(sizeof(JfgViewNormalFixed) == 0x0C, "JfgViewNormalFixed must be 12 bytes");
+STATIC_ASSERT(sizeof(Wave4bObjectsJfgViewNormalFixed) == 0x0C, "JfgViewNormalFixed must be 12 bytes");
 
 /* Camera animation node referenced by animcamera[cam_idx]. */
 typedef struct JfgAnimCameraNode {
@@ -348,16 +348,16 @@ STATIC_ASSERT(offsetof(JfgAnimCameraNode, pos) == 0x0C, "JfgAnimCameraNode.pos o
 STATIC_ASSERT(offsetof(JfgAnimCameraNode, block_idx) == 0x2E, "JfgAnimCameraNode.block_idx offset mismatch");
 
 /* Linked animation path node in an animpath entry. */
-typedef struct JfgAnimPathNode {
+typedef struct Wave4bObjectsJfgAnimPathNode {
     u8 reserved_00[0x0C];           /* 0x00..0x0B */
     Vec3f pos;                      /* 0x0C..0x17 */
     u8 reserved_18[0x10];           /* 0x18..0x27 */
-    struct JfgAnimPathNode *next;   /* 0x28 */
-} JfgAnimPathNode;
+    struct Wave4bObjectsJfgAnimPathNode *next;   /* 0x28 */
+} Wave4bObjectsJfgAnimPathNode;
 
-STATIC_ASSERT(offsetof(JfgAnimPathNode, pos) == 0x0C, "JfgAnimPathNode.pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgAnimPathNode, pos) == 0x0C, "JfgAnimPathNode.pos offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgAnimPathNode, next) == 0x28, "JfgAnimPathNode.next offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgAnimPathNode, next) == 0x28, "JfgAnimPathNode.next offset mismatch");
 #endif
 
 /* Animation path header stored in animpath[path_idx]. */
@@ -365,7 +365,7 @@ typedef struct JfgAnimPathHeader {
     u8 reserved_00[0x08];       /* 0x00..0x07 */
     s32 obj_id;                 /* 0x08 */
     u8 reserved_0C[0x14];       /* 0x0C..0x1F */
-    JfgAnimPathNode *head;      /* 0x20 */
+    Wave4bObjectsJfgAnimPathNode *head;      /* 0x20 */
 } JfgAnimPathHeader;
 
 STATIC_ASSERT(offsetof(JfgAnimPathHeader, obj_id) == 0x08, "JfgAnimPathHeader.obj_id offset mismatch");
@@ -438,16 +438,16 @@ static inline void jfgSetVtxCursorPtr(const JfgCompactVtx *vtx) {
     gEngineStateVar_111 = (u32)(uintptr_t)vtx;
 }
 
-static inline JfgTrackTri *jfgTriCursorPtr(void) {
-    return (JfgTrackTri *)(uintptr_t)gEngineStateVar_112;
+static inline Wave4bObjectsJfgTrackTri *jfgTriCursorPtr(void) {
+    return (Wave4bObjectsJfgTrackTri *)(uintptr_t)gEngineStateVar_112;
 }
 
-static inline void jfgSetTriCursorPtr(const JfgTrackTri *tri) {
+static inline void jfgSetTriCursorPtr(const Wave4bObjectsJfgTrackTri *tri) {
     gEngineStateVar_112 = (u32)(uintptr_t)tri;
 }
 
-static inline JfgTrackData *jfgTrackHeader(void) {
-    return (JfgTrackData *)(void *)track;
+static inline Wave4bObjectsJfgTrackData *jfgTrackHeader(void) {
+    return (Wave4bObjectsJfgTrackData *)(void *)track;
 }
 
 static inline JfgLevelState *jfgLevelState(void) {
@@ -458,8 +458,8 @@ static inline const JfgSkyDataBlock *jfgSkyData(void) {
     return (const JfgSkyDataBlock *)(const void *)&gEngineDataVar_72;
 }
 
-static inline const JfgViewNormalFixed *jfgViewNormalFixed(void) {
-    return (const JfgViewNormalFixed *)(const void *)&gEngineStateVar_130;
+static inline const Wave4bObjectsJfgViewNormalFixed *jfgViewNormalFixed(void) {
+    return (const Wave4bObjectsJfgViewNormalFixed *)(const void *)&gEngineStateVar_130;
 }
 
 static inline s32 *jfgTexScrollQueue(void) {

@@ -5,7 +5,7 @@
 #include "subsystems/wave2_mem_ai_hud_aud_b17.h"
 
 void audio_helper_9(OpaquePtr evtq_raw, s32 *item_raw) {
-    JfgAlEventQueue *evtq = evtq_raw;
+    Wave2MemAiJfgAlEventQueue *evtq = evtq_raw;
     OpaquePtr item_opaque = item_raw;
     JfgAlEventListItem *item = item_opaque;
     s32 prev_mask = osSetIntMask(1);

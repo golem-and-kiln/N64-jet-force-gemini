@@ -218,7 +218,7 @@ STATIC_ASSERT(offsetof(JfgHovershipPlayerCtrl, boost_timer) == 0x58C, "boost_tim
 STATIC_ASSERT(offsetof(JfgHovershipPlayerCtrl, gravity_damp) == 0x594, "gravity_damp offset mismatch");
 
 /* Hovership object layout (extends JfgObject up to ctrl at 0x68). */
-typedef struct JfgHovershipObj {
+typedef struct Wave5ModsSmallJfgHovershipObj {
     Vec3s rot;                        /* 0x00..0x05 */
     s16 flags_06;                     /* 0x06 */
     f32 scale;                        /* 0x08 */
@@ -236,26 +236,26 @@ typedef struct JfgHovershipObj {
     JfgHovershipEmitter *emitter_58;  /* 0x58 */
     u8 reserved_5C[0x0C];             /* 0x5C..0x67 */
     JfgHovershipPlayerCtrl *ctrl;     /* 0x68 */
-} JfgHovershipObj;
+} Wave5ModsSmallJfgHovershipObj;
 
-STATIC_ASSERT(offsetof(JfgHovershipObj, pos) == 0x0C, "JfgHovershipObj.pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgHovershipObj, vel_x) == 0x1C, "JfgHovershipObj.vel_x offset mismatch");
-STATIC_ASSERT(offsetof(JfgHovershipObj, anim_phase) == 0x28, "JfgHovershipObj.anim_phase offset mismatch");
-STATIC_ASSERT(offsetof(JfgHovershipObj, anim_id) == 0x3B, "JfgHovershipObj.anim_id offset mismatch");
-STATIC_ASSERT(sizeof(OpaquePtr) != 4 || offsetof(JfgHovershipObj, mesh_ptr) == 0x4C, "JfgHovershipObj.mesh_ptr offset mismatch");
-STATIC_ASSERT(sizeof(OpaquePtr) != 4 || offsetof(JfgHovershipObj, emitter_58) == 0x58, "JfgHovershipObj.emitter_58 offset mismatch");
-STATIC_ASSERT(sizeof(OpaquePtr) != 4 || offsetof(JfgHovershipObj, ctrl) == 0x68, "JfgHovershipObj.ctrl offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgHovershipObj, pos) == 0x0C, "JfgHovershipObj.pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgHovershipObj, vel_x) == 0x1C, "JfgHovershipObj.vel_x offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgHovershipObj, anim_phase) == 0x28, "JfgHovershipObj.anim_phase offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgHovershipObj, anim_id) == 0x3B, "JfgHovershipObj.anim_id offset mismatch");
+STATIC_ASSERT(sizeof(OpaquePtr) != 4 || offsetof(Wave5ModsSmallJfgHovershipObj, mesh_ptr) == 0x4C, "JfgHovershipObj.mesh_ptr offset mismatch");
+STATIC_ASSERT(sizeof(OpaquePtr) != 4 || offsetof(Wave5ModsSmallJfgHovershipObj, emitter_58) == 0x58, "JfgHovershipObj.emitter_58 offset mismatch");
+STATIC_ASSERT(sizeof(OpaquePtr) != 4 || offsetof(Wave5ModsSmallJfgHovershipObj, ctrl) == 0x68, "JfgHovershipObj.ctrl offset mismatch");
 
 /* Camera object controlled by hovershipCamera / controlcam. */
-typedef struct JfgHovershipCamObj {
+typedef struct Wave5ModsSmallJfgHovershipCamObj {
     Vec3s rot;          /* 0x00..0x05 */
     u8 reserved_06[6];  /* 0x06..0x0B */
     Vec3f pos;          /* 0x0C..0x17 */
     Vec3f prev_pos;     /* 0x18..0x23 */
-} JfgHovershipCamObj;
+} Wave5ModsSmallJfgHovershipCamObj;
 
-STATIC_ASSERT(offsetof(JfgHovershipCamObj, pos) == 0x0C, "JfgHovershipCamObj.pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgHovershipCamObj, prev_pos) == 0x18, "JfgHovershipCamObj.prev_pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgHovershipCamObj, pos) == 0x0C, "JfgHovershipCamObj.pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgHovershipCamObj, prev_pos) == 0x18, "JfgHovershipCamObj.prev_pos offset mismatch");
 
 /* Raycast result struct populated by trackNearestIntersection. */
 typedef struct JfgHovershipTrackHit {
@@ -327,13 +327,13 @@ typedef struct JfgTransformerBeamState {
 STATIC_ASSERT(offsetof(JfgTransformerBeamState, alpha) == 0x02, "JfgTransformerBeamState.alpha offset mismatch");
 
 /* Zero-cast inline adapters for engine ABI mismatches and overlay data tables. */
-static inline JfgHovershipObj *jfgHovershipFromS16(s16 *raw) {
+static inline Wave5ModsSmallJfgHovershipObj *jfgHovershipFromS16(s16 *raw) {
     OpaquePtr opaque = raw;
     return opaque;
 }
 
-static inline JfgHovershipCamObj *jfgGetControlCamObj(void) {
-    return (JfgHovershipCamObj *)(uintptr_t)controlcam;
+static inline Wave5ModsSmallJfgHovershipCamObj *jfgGetControlCamObj(void) {
+    return (Wave5ModsSmallJfgHovershipCamObj *)(uintptr_t)controlcam;
 }
 
 static inline f32 *jfgHovershipDistBlendArray(void) {

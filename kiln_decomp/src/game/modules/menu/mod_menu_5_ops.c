@@ -12,7 +12,7 @@ static void menuUpdateCharacterSwitch(
     s32 prev_char,
     s32 next_char
 ) {
-    JfgMenuFrontSlot *slots = jfgMenuCurrentSlots();
+    Wave6bModsMenuJfgMenuFrontSlot *slots = jfgMenuCurrentSlots();
     const JfgMod018CharAnimData *anim_data = jfgMod018CharAnimData();
     s8 pending_char = gMod018_frontmenupodiumgettiltli_bss_59;
     s32 fade_step = delta * 8;
@@ -27,7 +27,7 @@ static void menuUpdateCharacterSwitch(
                 freeFrontEndItem((s16)jfgMod018GetCharModelId());
                 gMod018_frontmenupodiumgettiltli_bss_60 = 1;
             } else {
-                JfgMenuGameState *game_state = mainGetGame();
+                Wave6bModsMenuJfgMenuGameState *game_state = mainGetGame();
                 u8 model_id;
                 JfgMenuObj *char_obj;
 
@@ -468,7 +468,7 @@ static void menuDrawLabelsAndSavePrompt(s8 delta, s32 label_fade_step, s32 prev_
         gMod018_frontmenupodiumgettiltli_bss_66 =
             (s16)(gMod018_frontmenupodiumgettiltli_bss_66 - delta);
         if (gMod018_frontmenupodiumgettiltli_bss_66 <= 0) {
-            const JfgMenuGameState *game_state = mainGetGame();
+            const Wave6bModsMenuJfgMenuGameState *game_state = mainGetGame();
 
             mainSaveGame((s32)game_state->save_slot);
             gMod018_frontmenupodiumgettiltli_bss_66 = -1;
@@ -580,7 +580,7 @@ static void menuHandleConfirmExit(JfgMenuPlayerState *player_state) {
 void menuScreen(s8 delta) {
     JfgMenuObj *player_obj = jfgMenuPlayerObj(0);
     JfgMenuPlayerState *player_state = player_obj->state_68;
-    JfgMenuFrontSlot *slots = jfgMenuCurrentSlots();
+    Wave6bModsMenuJfgMenuFrontSlot *slots = jfgMenuCurrentSlots();
     JfgMenuObj *podium_obj;
     JfgMenuSubState *podium_sub;
     s32 armor_flag = (s32)player_state->char_flags & JFG_MENU_CHAR_ARMOR_BIT;

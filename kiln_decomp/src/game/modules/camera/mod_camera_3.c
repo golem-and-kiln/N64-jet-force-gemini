@@ -5,9 +5,9 @@
 #include "subsystems/wave5_mods_small_b20.h"
 
 void transformerControl(OpaquePtr obj_raw, s32 dt_frames) {
-    JfgTransformerObj *obj = obj_raw;
+    Wave5ModsSmallJfgTransformerObj *obj = obj_raw;
     JfgTransformerPlayerObj *player_obj = jfgTransformerPlayerFromS32(objGetPlayerNo(0));
-    JfgTransformerState *state;
+    Wave5ModsSmallJfgTransformerState *state;
     JfgTransformerPlayerCtrl *player_ctrl;
     JfgTransformerGameChar *game_char;
     u16 pressed;
@@ -155,7 +155,7 @@ OpaquePtr transformerinit_step_6(void) {
     s32 idx;
 
     for (idx = start_idx; idx < end_idx; idx++) {
-        JfgTransformerObj *obj = jfgTransformerObjFromBytePtr(obj_list[idx]);
+        Wave5ModsSmallJfgTransformerObj *obj = jfgTransformerObjFromBytePtr(obj_list[idx]);
         if (obj->obj_type == JFG_XFORM_OBJ_TYPE_PAD) {
             found_obj = obj;
         }
@@ -203,7 +203,7 @@ void transformerinit_step_7(OpaquePtr target_raw, s32 yaw_init, s32 has_initial_
 
 void transformerCamera(OpaquePtr cam_raw, s32 dt_frames) {
     JfgTransformerCamObj *cam = cam_raw;
-    JfgTransformerObj *transformer_obj;
+    Wave5ModsSmallJfgTransformerObj *transformer_obj;
     f32 dist_blend;
     f32 rot_blend;
     f32 radius_xz;
@@ -270,7 +270,7 @@ void transformerCamera(OpaquePtr cam_raw, s32 dt_frames) {
 void transformerMovePlayer(OpaquePtr player_obj_raw, OpaquePtr player_ctrl_raw, s32 dt_frames) {
     JfgTransformerPlayerObj *player_obj = player_obj_raw;
     JfgTransformerPlayerCtrl *player_ctrl = player_ctrl_raw;
-    JfgTransformerObj *transformer_obj = transformerinit_step_6();
+    Wave5ModsSmallJfgTransformerObj *transformer_obj = transformerinit_step_6();
     f32 damp;
     f32 height_blend;
     f32 move_blend;

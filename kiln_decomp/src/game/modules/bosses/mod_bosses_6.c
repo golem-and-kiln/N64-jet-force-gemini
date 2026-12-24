@@ -5,8 +5,8 @@
 #include "subsystems/wave6a_mods_bosses_b09.h"
 
 static void mizarAimAndBeginAttack(
-    JfgMizarObj *mizar_obj,
-    JfgMizarState *state,
+    Wave6aModsBossesJfgMizarObjV3 *mizar_obj,
+    Wave6aModsBossesJfgMizarStateV5 *state,
     const Vec3f *aim_origin,
     f32 target_x,
     f32 target_y,
@@ -34,10 +34,10 @@ static void mizarAimAndBeginAttack(
 }
 
 static void mizarUpdateBeamBarrage(
-    JfgMizarObj *mizar_obj,
-    JfgMizarState *state,
-    const JfgMizarAnimObj *model_inst,
-    const JfgMizarObj *player_obj,
+    Wave6aModsBossesJfgMizarObjV3 *mizar_obj,
+    Wave6aModsBossesJfgMizarStateV5 *state,
+    const Wave6aModsBossesJfgMizarAnimObj *model_inst,
+    const Wave6aModsBossesJfgMizarObjV3 *player_obj,
     s32 beam_count,
     f32 delta_f,
     s32 end_anim_id
@@ -66,7 +66,7 @@ static void mizarUpdateBeamBarrage(
 
     for (i = 0; i < beam_count; i += 1) {
         f32 offset = (f32)i * beam_setup.step_dist;
-        JfgMizarObj *spawned;
+        Wave6aModsBossesJfgMizarObjV3 *spawned;
 
         beam_setup.pos_x = (s16)(s32)(origin->x + (dir_x * offset));
         beam_setup.pos_y = (s16)(s32)(origin->y + (dir_y * offset));
@@ -91,10 +91,10 @@ static void mizarUpdateBeamBarrage(
 }
 
 static void mizarUpdateOrbBarrage(
-    JfgMizarObj *mizar_obj,
-    JfgMizarState *state,
-    const JfgMizarAnimObj *model_inst,
-    const JfgMizarObj *player_obj,
+    Wave6aModsBossesJfgMizarObjV3 *mizar_obj,
+    Wave6aModsBossesJfgMizarStateV5 *state,
+    const Wave6aModsBossesJfgMizarAnimObj *model_inst,
+    const Wave6aModsBossesJfgMizarObjV3 *player_obj,
     s32 use_player_y,
     f32 cooldown_secs,
     s16 max_shots,
@@ -113,7 +113,7 @@ static void mizarUpdateOrbBarrage(
         Vec3f *hand_origins = model_inst->anim_base_68;
         Vec3f *fire_origin;
         JfgMizarOrbSetup orb_setup;
-        JfgMizarObj *spawned;
+        Wave6aModsBossesJfgMizarObjV3 *spawned;
         f32 target_y;
 
         if (player_obj == NULL) {
@@ -178,8 +178,8 @@ static void mizarUpdateOrbBarrage(
 }
 
 void mizarinit_step_36(OpaquePtr mizar_obj_raw, OpaquePtr state_raw, OpaquePtr anim_data_raw, s32 unused_a3) {
-    JfgMizarObj *mizar_obj = mizar_obj_raw;
-    JfgMizarState *state = state_raw;
+    Wave6aModsBossesJfgMizarObjV3 *mizar_obj = mizar_obj_raw;
+    Wave6aModsBossesJfgMizarStateV5 *state = state_raw;
     JfgMizarAnimData *anim_data = anim_data_raw;
     s16 flags_bc;
 
@@ -241,9 +241,9 @@ void mizarinit_step_37(
     s32 beam_count,
     f32 delta_f
 ) {
-    JfgMizarObj *mizar_obj = mizar_obj_raw;
-    JfgMizarState *state = state_raw;
-    JfgMizarAnimObj *model_inst = model_inst_raw;
+    Wave6aModsBossesJfgMizarObjV3 *mizar_obj = mizar_obj_raw;
+    Wave6aModsBossesJfgMizarStateV5 *state = state_raw;
+    Wave6aModsBossesJfgMizarAnimObj *model_inst = model_inst_raw;
 
     (void)unused_anim_data;
 
@@ -265,7 +265,7 @@ void mizarinit_step_37(
         state->timer_10 = 1.0f;
     }
     if (state->timer_10 > 0.0f) {
-        const JfgMizarObj *player_obj = jfgMizarObjFromWord(objGetPlayerNo(0));
+        const Wave6aModsBossesJfgMizarObjV3 *player_obj = jfgMizarObjFromWord(objGetPlayerNo(0));
 
         mizarUpdateBeamBarrage(
             mizar_obj,
@@ -287,11 +287,11 @@ void mizarinit_step_38(
     s32 delta_ticks,
     f32 delta_f
 ) {
-    JfgMizarObj *mizar_obj = mizar_obj_raw;
-    JfgMizarState *state = state_raw;
-    JfgMizarAnimObj *model_inst = model_inst_raw;
-    const JfgMizarObj *player_obj;
-    const JfgMizarPartDef *part_defs;
+    Wave6aModsBossesJfgMizarObjV3 *mizar_obj = mizar_obj_raw;
+    Wave6aModsBossesJfgMizarStateV5 *state = state_raw;
+    Wave6aModsBossesJfgMizarAnimObj *model_inst = model_inst_raw;
+    const Wave6aModsBossesJfgMizarObjV3 *player_obj;
+    const Wave6aModsBossesJfgMizarPartDef *part_defs;
     const Vec3f *bone_positions;
     const Vec3f *aim_origin;
     f32 aim_y;
@@ -348,9 +348,9 @@ void mizarinit_step_39(
     OpaquePtr model_inst_raw,
     f32 delta_f
 ) {
-    JfgMizarObj *mizar_obj = mizar_obj_raw;
-    JfgMizarState *state = state_raw;
-    JfgMizarAnimObj *model_inst = model_inst_raw;
+    Wave6aModsBossesJfgMizarObjV3 *mizar_obj = mizar_obj_raw;
+    Wave6aModsBossesJfgMizarStateV5 *state = state_raw;
+    Wave6aModsBossesJfgMizarAnimObj *model_inst = model_inst_raw;
 
     (void)unused_anim_data;
 
@@ -391,10 +391,10 @@ void mizarinit_step_40(
     s32 delta_ticks,
     f32 delta_f
 ) {
-    JfgMizarObj *mizar_obj = mizar_obj_raw;
-    JfgMizarState *state = state_raw;
-    JfgMizarAnimObj *model_inst = model_inst_raw;
-    const JfgMizarObj *player_obj;
+    Wave6aModsBossesJfgMizarObjV3 *mizar_obj = mizar_obj_raw;
+    Wave6aModsBossesJfgMizarStateV5 *state = state_raw;
+    Wave6aModsBossesJfgMizarAnimObj *model_inst = model_inst_raw;
+    const Wave6aModsBossesJfgMizarObjV3 *player_obj;
     const Vec3f *bone_positions;
     const Vec3f *aim_origin;
 

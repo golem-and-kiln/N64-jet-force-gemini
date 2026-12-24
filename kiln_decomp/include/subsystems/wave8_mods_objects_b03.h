@@ -248,7 +248,7 @@ typedef struct JfgAnimseqModelData {
 STATIC_ASSERT(offsetof(JfgAnimseqModelData, attach_count_2D) == 0x2D, "JfgAnimseqModelData.attach_count_2D mismatch");
 
 /* Animseq model instance slice. */
-typedef struct JfgAnimseqModelInst {
+typedef struct Wave8ModsObjectsJfgAnimseqModelInst {
     JfgAnimseqModelData *model_data_00; /* 0x00 */
 #if UINTPTR_MAX <= 0xFFFFFFFFU
     u8 reserved_04[0x64];       /* 0x04..0x67 */
@@ -256,10 +256,10 @@ typedef struct JfgAnimseqModelInst {
     u8 reserved_04[0x60];
 #endif
     Vec3f *attach_points_68;    /* 0x68 */
-} JfgAnimseqModelInst;
+} Wave8ModsObjectsJfgAnimseqModelInst;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgAnimseqModelInst, attach_points_68) == 0x68, "JfgAnimseqModelInst.attach_points_68 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgAnimseqModelInst, attach_points_68) == 0x68, "JfgAnimseqModelInst.attach_points_68 mismatch");
 #endif
 
 /* Special actor extra attachment transform at actor->extra_68. */
@@ -287,7 +287,7 @@ typedef struct JfgAnimseqActor {
     u8 reserved_58[0x0C];
 #endif
     JfgAnimseqExtraBonePos *extra_68; /* 0x68 */
-    JfgAnimseqModelInst **model_insts_6C; /* 0x6C */
+    Wave8ModsObjectsJfgAnimseqModelInst **model_insts_6C; /* 0x6C */
 } JfgAnimseqActor;
 
 STATIC_ASSERT(offsetof(JfgAnimseqActor, pos) == 0x0C, "JfgAnimseqActor.pos mismatch");
@@ -395,12 +395,12 @@ STATIC_ASSERT(offsetof(JfgAnimseqTransform, scale) == 0x08, "JfgAnimseqTransform
 STATIC_ASSERT(offsetof(JfgAnimseqTransform, pos) == 0x0C, "JfgAnimseqTransform.pos mismatch");
 
 /* Animation path entry referenced by animpath[path_idx]. */
-typedef struct JfgAnimPathEntry {
+typedef struct Wave8ModsObjectsJfgAnimPathEntry {
     u8 reserved_00[0x08];       /* 0x00..0x07 */
     JfgAnimseqActor *actor_08;  /* 0x08 */
-} JfgAnimPathEntry;
+} Wave8ModsObjectsJfgAnimPathEntry;
 
-STATIC_ASSERT(offsetof(JfgAnimPathEntry, actor_08) == 0x08, "JfgAnimPathEntry.actor_08 mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgAnimPathEntry, actor_08) == 0x08, "JfgAnimPathEntry.actor_08 mismatch");
 
 /* 12-byte caption overlay slot in gMod047_animseqmuzzleflash_bss_1..9. */
 typedef struct JfgAnimseqCaption {
@@ -458,8 +458,8 @@ static inline u32 *jfgB03BlobPixelWords(JfgBlobTexHeader *hdr) {
 }
 
 /* Zero-cast ABI helpers for animseq operations. */
-static inline JfgAnimPathEntry *jfgB03GetAnimPathEntry(s32 path_idx) {
-    return (JfgAnimPathEntry *)(uintptr_t)animpath[path_idx];
+static inline Wave8ModsObjectsJfgAnimPathEntry *jfgB03GetAnimPathEntry(s32 path_idx) {
+    return (Wave8ModsObjectsJfgAnimPathEntry *)(uintptr_t)animpath[path_idx];
 }
 
 static inline JfgAnimseqSpawnedObj *jfgB03SetupObject(OpaquePtr setup_raw) {

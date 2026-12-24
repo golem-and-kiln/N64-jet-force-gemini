@@ -89,7 +89,7 @@ OpaquePtr __n_lookupVoice(OpaquePtr seqp_raw, s32 key, s32 channel) {
 
 s32 __n_lookupSoundQuick(OpaquePtr seqp_raw, s32 key, s32 velocity, s32 channel) {
     JfgAlCSPlayer *seqp = seqp_raw;
-    JfgAlInstrument *inst;
+    Wave2MemAiJfgAlInstrument *inst;
     s32 low;
     s32 high;
 
@@ -102,8 +102,8 @@ s32 __n_lookupSoundQuick(OpaquePtr seqp_raw, s32 key, s32 velocity, s32 channel)
 
     while (high >= low) {
         s32 mid = (low + high) / 2;
-        JfgAlSound *sound = inst->sound_array[mid - 1];
-        JfgAlKeyMap *km = sound->key_map;
+        Wave2MemAiJfgAlSound *sound = inst->sound_array[mid - 1];
+        Wave2MemAiJfgAlKeyMap *km = sound->key_map;
 
         if ((key >= (s32)km->key_min) && (key <= (s32)km->key_max) &&
             (velocity >= (s32)km->velocity_min) && (velocity <= (s32)km->velocity_max)) {
@@ -180,8 +180,8 @@ u8 __n_vsPan(OpaquePtr vs_raw, OpaquePtr seqp_raw) {
 
 void __n_initFromBank(OpaquePtr seqp_raw, OpaquePtr bank_raw) {
     JfgAlCSPlayer *seqp = seqp_raw;
-    JfgAlBank *bank = bank_raw;
-    JfgAlInstrument *inst = NULL;
+    Wave2MemAiJfgAlBank *bank = bank_raw;
+    Wave2MemAiJfgAlInstrument *inst = NULL;
     s32 ch = 0;
 
     while (inst == NULL) {
@@ -235,9 +235,9 @@ void __n_resetPerfChanState(OpaquePtr seqp_raw, s32 channel) {
 
 void __n_setInstChanState(OpaquePtr seqp_raw, OpaquePtr inst_raw, s32 channel) {
     JfgAlCSPlayer *seqp = seqp_raw;
-    JfgAlInstrument *inst = inst_raw;
+    Wave2MemAiJfgAlInstrument *inst = inst_raw;
     JfgAlChanState *chan = &seqp->chan_state[channel];
-    JfgAlSound *first_sound;
+    Wave2MemAiJfgAlSound *first_sound;
 
     chan->instrument = inst;
     chan->pan = inst->pan;

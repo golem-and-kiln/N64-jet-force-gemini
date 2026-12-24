@@ -103,7 +103,7 @@ STATIC_ASSERT(offsetof(JfgB11ColourCycle, table) == 0x0C, "JfgB11ColourCycle.tab
 #endif
 
 /* 44-byte 2D sprite descriptor passed to camDo2DSprite. */
-typedef struct JfgMultiStatsSpriteInst {
+typedef struct Wave6bModsMenuJfgMultiStatsSpriteInst {
     s16 rot_x;                  /* 0x00 */
     s16 rot_y;                  /* 0x02 */
     s16 rot_z;                  /* 0x04 */
@@ -112,12 +112,12 @@ typedef struct JfgMultiStatsSpriteInst {
     Vec3f pos;                  /* 0x0C..0x17 */
     u8 reserved_18[16];         /* 0x18..0x27 */
     f32 sprite_param;           /* 0x28 */
-} JfgMultiStatsSpriteInst;
+} Wave6bModsMenuJfgMultiStatsSpriteInst;
 
-STATIC_ASSERT(sizeof(JfgMultiStatsSpriteInst) == 0x2C, "JfgMultiStatsSpriteInst must be 44 bytes");
-STATIC_ASSERT(offsetof(JfgMultiStatsSpriteInst, scale) == 0x08, "JfgMultiStatsSpriteInst.scale offset mismatch");
-STATIC_ASSERT(offsetof(JfgMultiStatsSpriteInst, pos) == 0x0C, "JfgMultiStatsSpriteInst.pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgMultiStatsSpriteInst, sprite_param) == 0x28, "JfgMultiStatsSpriteInst.sprite_param offset mismatch");
+STATIC_ASSERT(sizeof(Wave6bModsMenuJfgMultiStatsSpriteInst) == 0x2C, "JfgMultiStatsSpriteInst must be 44 bytes");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMultiStatsSpriteInst, scale) == 0x08, "JfgMultiStatsSpriteInst.scale offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMultiStatsSpriteInst, pos) == 0x0C, "JfgMultiStatsSpriteInst.pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMultiStatsSpriteInst, sprite_param) == 0x28, "JfgMultiStatsSpriteInst.sprite_param offset mismatch");
 
 /* Cube tilt-list entry stored at gMod040_frontmultistatsbargettil_bss_8. */
 typedef struct JfgMultiStatsTilt {
@@ -131,7 +131,7 @@ STATIC_ASSERT(offsetof(JfgMultiStatsTilt, angle) == 0x02, "JfgMultiStatsTilt.ang
 STATIC_ASSERT(offsetof(JfgMultiStatsTilt, scale) == 0x04, "JfgMultiStatsTilt.scale offset mismatch");
 
 /* Multiplayer scoreboard entry referenced by orderedPlayers[]. */
-typedef struct JfgMultiStatsPlayer {
+typedef struct Wave6bModsMenuJfgMultiStatsPlayer {
     u8 reserved_00[0x10];       /* 0x00..0x0F */
     s16 net_score;              /* 0x10 */
     u8 reserved_12[0x02];       /* 0x12..0x13 */
@@ -143,14 +143,14 @@ typedef struct JfgMultiStatsPlayer {
     u16 place_counts[4];        /* 0x94..0x9B */
     u16 total_points;           /* 0x9C */
     u8 reserved_9E[0x02];       /* 0x9E..0x9F */
-} JfgMultiStatsPlayer;
+} Wave6bModsMenuJfgMultiStatsPlayer;
 
-STATIC_ASSERT(offsetof(JfgMultiStatsPlayer, net_score) == 0x10, "JfgMultiStatsPlayer.net_score offset mismatch");
-STATIC_ASSERT(offsetof(JfgMultiStatsPlayer, rank) == 0x14, "JfgMultiStatsPlayer.rank offset mismatch");
-STATIC_ASSERT(offsetof(JfgMultiStatsPlayer, player_id) == 0x8C, "JfgMultiStatsPlayer.player_id offset mismatch");
-STATIC_ASSERT(offsetof(JfgMultiStatsPlayer, place_counts) == 0x94, "JfgMultiStatsPlayer.place_counts offset mismatch");
-STATIC_ASSERT(offsetof(JfgMultiStatsPlayer, total_points) == 0x9C, "JfgMultiStatsPlayer.total_points offset mismatch");
-STATIC_ASSERT(sizeof(JfgMultiStatsPlayer) == 0xA0, "JfgMultiStatsPlayer must be 160 bytes");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMultiStatsPlayer, net_score) == 0x10, "JfgMultiStatsPlayer.net_score offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMultiStatsPlayer, rank) == 0x14, "JfgMultiStatsPlayer.rank offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMultiStatsPlayer, player_id) == 0x8C, "JfgMultiStatsPlayer.player_id offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMultiStatsPlayer, place_counts) == 0x94, "JfgMultiStatsPlayer.place_counts offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMultiStatsPlayer, total_points) == 0x9C, "JfgMultiStatsPlayer.total_points offset mismatch");
+STATIC_ASSERT(sizeof(Wave6bModsMenuJfgMultiStatsPlayer) == 0xA0, "JfgMultiStatsPlayer must be 160 bytes");
 
 /* Animated cube mesh sub-part descriptor referenced by JfgMultiStatsMesh. */
 typedef struct JfgMultiStatsMeshPart {
@@ -287,8 +287,8 @@ static inline const s8 *jfgMod040RankPoints(void) {
     return (const s8 *)(const void *)&gMod040_frontmultistatsbargettil_data_5;
 }
 
-static inline JfgMultiStatsPlayer **jfgMod040OrderedPlayers(void) {
-    return (JfgMultiStatsPlayer **)(void *)&orderedPlayers;
+static inline Wave6bModsMenuJfgMultiStatsPlayer **jfgMod040OrderedPlayers(void) {
+    return (Wave6bModsMenuJfgMultiStatsPlayer **)(void *)&orderedPlayers;
 }
 
 static inline JfgMultiStatsObj *jfgMod040CubeObj(void) {

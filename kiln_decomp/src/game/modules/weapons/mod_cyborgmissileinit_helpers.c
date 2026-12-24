@@ -34,7 +34,7 @@ void weaponPickupControl(OpaquePtr obj_raw, s32 delta_ticks) {
         JfgWeaponObj *player_obj = hit_player_raw;
         JfgWeaponPlayerState *player_state = player_obj->state_ptr;
         JfgGameCharWeapons *char_data = mainGetGameCharacter(player_state->char_id, player_state->player_index);
-        const JfgWeaponDef *weapon_def = controlGetWeaponDef(pickup->weapon_id);
+        const Wave5ModsSmallJfgWeaponDef *weapon_def = controlGetWeaponDef(pickup->weapon_id);
         s16 weapon_id = pickup->weapon_id;
         u16 owned_mask = char_data->owned_weapons_mask;
         u16 weapon_bit = (u16)(1U << (weapon_id & 31));

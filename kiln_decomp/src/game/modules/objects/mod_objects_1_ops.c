@@ -226,8 +226,8 @@ void hinttextupdate_step_12(s32 delta_ticks) {
 }
 
 s32 hinttextupdate_step_13(u32 cond_id) {
-    JfgHintPlayerObj *player_obj = jfgHintGetPlayerObj(0);
-    JfgHintPlayerState *player_state = NULL;
+    Wave8ModsObjectsJfgHintPlayerObj *player_obj = jfgHintGetPlayerObj(0);
+    Wave8ModsObjectsJfgHintPlayerState *player_state = NULL;
     JfgHintCharStats *char_stats = NULL;
 
     if (player_obj != NULL) {

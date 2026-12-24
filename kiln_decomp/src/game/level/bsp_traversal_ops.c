@@ -25,7 +25,7 @@ s32 level_helper_24(OpaquePtr obj_raw, s16 *control_raw_s16, OpaquePtr weapon_de
     JfgPlayerControl *control = control_opaque;
     const JfgWeaponShotDef *weapon_def = weapon_def_raw;
     OpaquePtr char_raw = mainGetGameCharacter((s32)control->player_id, (s32)control->char_slot);
-    JfgCharWeaponState *char_state = char_raw;
+    Wave3aCamLvlJfgCharWeaponState *char_state = char_raw;
     f32 barrel_x = 0.0f;
     f32 barrel_y = 0.0f;
     f32 barrel_z = 0.0f;
@@ -364,7 +364,7 @@ void level_helper_26(
     OpaquePtr control_opaque = control_raw_s16;
     JfgPlayerControl *control = control_opaque;
     OpaquePtr char_raw = mainGetGameCharacter((s32)control->player_id, (s32)control->char_slot);
-    const JfgCharWeaponState *char_state = char_raw;
+    const Wave3aCamLvlJfgCharWeaponState *char_state = char_raw;
     u8 weapon_idx = char_state->weapon_id;
     JfgProjSetup26 setup = {0};
     OpaquePtr spawned_raw;

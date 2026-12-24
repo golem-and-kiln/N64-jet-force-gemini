@@ -5,12 +5,12 @@
 #include "subsystems/wave6a_mods_bosses_b14.h"
 
 void MaggotBombControl(OpaquePtr obj_raw, s32 dt) {
-    JfgBossActorObj *obj = obj_raw;
+    Wave6aModsBossesJfgBossActorObj *obj = obj_raw;
     JfgMaggotBombState *bomb = obj->state;
 
     if (bomb->state_00 == 0U) {
         Vec3f prev_pos = obj->pos;
-        JfgTrackHitResult hit;
+        Wave6aModsBossesJfgTrackHitResult hit;
         s32 step;
 
         for (step = 0; step < dt; step++) {
@@ -38,7 +38,7 @@ void MaggotBombControl(OpaquePtr obj_raw, s32 dt) {
 
     if (dt >= (s32)bomb->fuse_02) {
         JfgMaggotExplosionSetup setup;
-        JfgBossActorObj *spawned;
+        Wave6aModsBossesJfgBossActorObj *spawned;
 
         setup.type_id = JFG_MAGGOT_EXPLOSION_TYPE;
         setup.reserved_02 = 0;
@@ -80,7 +80,7 @@ void MaggotBombControl(OpaquePtr obj_raw, s32 dt) {
 }
 
 void SlugBossMover(OpaquePtr obj_raw, f32 dt) {
-    JfgBossActorObj *obj = obj_raw;
+    Wave6aModsBossesJfgBossActorObj *obj = obj_raw;
     JfgSlugBossState *boss = obj->state;
     JfgSlugMoveState *move = boss->move_A8;
 
@@ -163,7 +163,7 @@ void SlugBossMover(OpaquePtr obj_raw, f32 dt) {
 }
 
 void GetWaveAboutPosition(OpaquePtr boss_obj_raw, f32 *segment_raw, s32 idx, f32 *out_x, f32 *out_y, f32 *out_z) {
-    JfgBossActorObj *boss_obj = boss_obj_raw;
+    Wave6aModsBossesJfgBossActorObj *boss_obj = boss_obj_raw;
     JfgWaterBossBss *wb = jfgBossWaterBss();
     JfgWaterBossSeg *seg = jfgBossWaterSegFromF32(segment_raw);
     s32 seg_index = (s32)(seg - wb->segments);
@@ -194,12 +194,12 @@ void GetWaveAboutPosition(OpaquePtr boss_obj_raw, f32 *segment_raw, s32 idx, f32
 }
 
 void GetPushPosition(OpaquePtr boss_obj_raw, f32 *segment_raw, s32 idx, f32 *out_x, f32 *out_y, f32 *out_z) {
-    JfgBossActorObj *boss_obj = boss_obj_raw;
+    Wave6aModsBossesJfgBossActorObj *boss_obj = boss_obj_raw;
     JfgWaterBossState *boss_state = boss_obj->state;
     JfgWaterBossInnerState *inner_state = boss_state->inner_obj_24->state;
     JfgWaterBossBss *wb = jfgBossWaterBss();
     JfgWaterBossSeg *seg = jfgBossWaterSegFromF32(segment_raw);
-    JfgBossActorObj *target_obj = gMod152_waterbossdrawsprites_bss_16;
+    Wave6aModsBossesJfgBossActorObj *target_obj = gMod152_waterbossdrawsprites_bss_16;
     s16 base_yaw = (s16)(inner_state->yaw_byte_1B << 8);
     s16 perp_yaw = (s16)(base_yaw + 0x4000);
     f32 dx = (Sinf((u32)(s32)perp_yaw) * 0.0f) + (target_obj->pos.x - boss_obj->pos.x);

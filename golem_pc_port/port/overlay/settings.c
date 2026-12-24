@@ -169,6 +169,8 @@ bool port_settings_load(const char *path, JfgPortSettings *out) {
             if (f > 90.0f) f = 90.0f;
             out->video.fov = f;
         }
+        cJSON *fp = cJSON_GetObjectItemCaseSensitive(disp, "first_person");
+        if (cJSON_IsBool(fp)) out->video.first_person = cJSON_IsTrue(fp) != 0;
     }
 
     cJSON *aud = cJSON_GetObjectItemCaseSensitive(root, "audio");
@@ -220,12 +222,15 @@ bool port_settings_load(const char *path, JfgPortSettings *out) {
         cJSON *tt = cJSON_GetObjectItemCaseSensitive(ctl, "trigger_threshold");
         if (cJSON_IsNumber(tt)) out->controls.trigger_threshold = (float)tt->valuedouble;
         cJSON *tss = cJSON_GetObjectItemCaseSensitive(ctl, "twin_stick_sensitivity");
+        if (!cJSON_IsNumber(tss)) tss = cJSON_GetObjectItemCaseSensitive(ctl, "stick_sensitivity");
         if (cJSON_IsNumber(tss)) out->controls.twin_stick_sensitivity = (float)tss->valuedouble;
         cJSON *ms = cJSON_GetObjectItemCaseSensitive(ctl, "mouse_sensitivity");
         if (cJSON_IsNumber(ms)) out->controls.mouse_sensitivity = (float)ms->valuedouble;
         cJSON *ilx = cJSON_GetObjectItemCaseSensitive(ctl, "invert_look_x");
+        if (!cJSON_IsBool(ilx)) ilx = cJSON_GetObjectItemCaseSensitive(ctl, "invert_x");
         if (cJSON_IsBool(ilx)) out->controls.invert_look_x = cJSON_IsTrue(ilx) != 0;
         cJSON *ily = cJSON_GetObjectItemCaseSensitive(ctl, "invert_look_y");
+        if (!cJSON_IsBool(ily)) ily = cJSON_GetObjectItemCaseSensitive(ctl, "invert_y");
         if (cJSON_IsBool(ily)) out->controls.invert_look_y = cJSON_IsTrue(ily) != 0;
 
         cJSON *cbs = cJSON_GetObjectItemCaseSensitive(ctl, "custom_bindings");
@@ -286,6 +291,7 @@ bool port_settings_save(const char *path, const JfgPortSettings *in) {
     cJSON_AddStringToObject(disp, "scaling", (in->video.texture_filter == 1) ? "sharp" : "smooth");
     cJSON_AddNumberToObject(disp, "sharpen", in->video.sharpen);
     cJSON_AddNumberToObject(disp, "fov", (double)((int)(in->video.fov * 10.0f + 0.5f)) / 10.0);
+    cJSON_AddBoolToObject(disp, "first_person", in->video.first_person);
 
     cJSON *aud = cJSON_AddObjectToObject(root, "audio");
     cJSON_AddNumberToObject(aud, "volume", in->audio.master_volume);

@@ -207,15 +207,15 @@ STATIC_ASSERT(sizeof(JfgParticle) == 0x78, "JfgParticle must be 120 bytes");
 #endif
 
 /* Particle list container passed to render_helper_25 and render_helper_26. */
-typedef struct JfgParticleList {
+typedef struct Wave3bMenuRenderJfgParticleList {
     u8 reserved_00[0x14];
     JfgParticle *particles;
     s32 count;
-} JfgParticleList;
+} Wave3bMenuRenderJfgParticleList;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgParticleList, particles) == 0x14, "JfgParticleList.particles offset mismatch");
-STATIC_ASSERT(offsetof(JfgParticleList, count) == 0x18, "JfgParticleList.count offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgParticleList, particles) == 0x14, "JfgParticleList.particles offset mismatch");
+STATIC_ASSERT(offsetof(Wave3bMenuRenderJfgParticleList, count) == 0x18, "JfgParticleList.count offset mismatch");
 #endif
 
 /* Particle trigger definition table entry pointed to by PartTrigTab[]. */

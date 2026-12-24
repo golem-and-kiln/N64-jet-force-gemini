@@ -168,7 +168,7 @@ STATIC_ASSERT(offsetof(JfgHooverObj, phys_state) == 0x7C, "JfgHooverObj.phys_sta
 #endif
 
 /* Hoovertank state block referenced via tank_obj->state_ptr (+0x68). */
-typedef struct JfgHooverTankState {
+typedef struct Wave5ModsSmallJfgHooverTankState {
     u8 mode;                    /* 0x00 */
     u8 thrust_flags;            /* 0x01 */
     s16 fuel;                   /* 0x02 */
@@ -193,31 +193,31 @@ typedef struct JfgHooverTankState {
     s32 engine_snd_handle;      /* 0x44 */
     s32 turn_snd_handle;        /* 0x48 */
     s32 thruster_snd_handle;    /* 0x4C */
-} JfgHooverTankState;
+} Wave5ModsSmallJfgHooverTankState;
 
-STATIC_ASSERT(offsetof(JfgHooverTankState, fuel) == 0x02, "JfgHooverTankState.fuel offset mismatch");
-STATIC_ASSERT(offsetof(JfgHooverTankState, intake_pos) == 0x04, "JfgHooverTankState.intake_pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgHooverTankState, intake_dir) == 0x10, "JfgHooverTankState.intake_dir offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgHooverTankState, fuel) == 0x02, "JfgHooverTankState.fuel offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgHooverTankState, intake_pos) == 0x04, "JfgHooverTankState.intake_pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgHooverTankState, intake_dir) == 0x10, "JfgHooverTankState.intake_dir offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgHooverTankState, charge_effect) == 0x1C, "JfgHooverTankState.charge_effect offset mismatch");
-STATIC_ASSERT(offsetof(JfgHooverTankState, charge_power) == 0x20, "JfgHooverTankState.charge_power offset mismatch");
-STATIC_ASSERT(offsetof(JfgHooverTankState, cockpit_obj) == 0x24, "JfgHooverTankState.cockpit_obj offset mismatch");
-STATIC_ASSERT(offsetof(JfgHooverTankState, displayed_fuel) == 0x28, "JfgHooverTankState.displayed_fuel offset mismatch");
-STATIC_ASSERT(offsetof(JfgHooverTankState, takeoff_timer) == 0x2A, "JfgHooverTankState.takeoff_timer offset mismatch");
-STATIC_ASSERT(offsetof(JfgHooverTankState, horiz_speed) == 0x2C, "JfgHooverTankState.horiz_speed offset mismatch");
-STATIC_ASSERT(offsetof(JfgHooverTankState, vert_speed) == 0x30, "JfgHooverTankState.vert_speed offset mismatch");
-STATIC_ASSERT(offsetof(JfgHooverTankState, landed) == 0x34, "JfgHooverTankState.landed offset mismatch");
-STATIC_ASSERT(offsetof(JfgHooverTankState, turn_rate) == 0x35, "JfgHooverTankState.turn_rate offset mismatch");
-STATIC_ASSERT(offsetof(JfgHooverTankState, boost_timer) == 0x36, "JfgHooverTankState.boost_timer offset mismatch");
-STATIC_ASSERT(offsetof(JfgHooverTankState, too_high) == 0x37, "JfgHooverTankState.too_high offset mismatch");
-STATIC_ASSERT(offsetof(JfgHooverTankState, thruster_level) == 0x38, "JfgHooverTankState.thruster_level offset mismatch");
-STATIC_ASSERT(offsetof(JfgHooverTankState, left_cone_spin) == 0x3A, "JfgHooverTankState.left_cone_spin offset mismatch");
-STATIC_ASSERT(offsetof(JfgHooverTankState, right_cone_spin) == 0x3B, "JfgHooverTankState.right_cone_spin offset mismatch");
-STATIC_ASSERT(offsetof(JfgHooverTankState, cone_left) == 0x3C, "JfgHooverTankState.cone_left offset mismatch");
-STATIC_ASSERT(offsetof(JfgHooverTankState, cone_right) == 0x40, "JfgHooverTankState.cone_right offset mismatch");
-STATIC_ASSERT(offsetof(JfgHooverTankState, engine_snd_handle) == 0x44, "JfgHooverTankState.engine_snd_handle offset mismatch");
-STATIC_ASSERT(offsetof(JfgHooverTankState, turn_snd_handle) == 0x48, "JfgHooverTankState.turn_snd_handle offset mismatch");
-STATIC_ASSERT(offsetof(JfgHooverTankState, thruster_snd_handle) == 0x4C, "JfgHooverTankState.thruster_snd_handle offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgHooverTankState, charge_effect) == 0x1C, "JfgHooverTankState.charge_effect offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgHooverTankState, charge_power) == 0x20, "JfgHooverTankState.charge_power offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgHooverTankState, cockpit_obj) == 0x24, "JfgHooverTankState.cockpit_obj offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgHooverTankState, displayed_fuel) == 0x28, "JfgHooverTankState.displayed_fuel offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgHooverTankState, takeoff_timer) == 0x2A, "JfgHooverTankState.takeoff_timer offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgHooverTankState, horiz_speed) == 0x2C, "JfgHooverTankState.horiz_speed offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgHooverTankState, vert_speed) == 0x30, "JfgHooverTankState.vert_speed offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgHooverTankState, landed) == 0x34, "JfgHooverTankState.landed offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgHooverTankState, turn_rate) == 0x35, "JfgHooverTankState.turn_rate offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgHooverTankState, boost_timer) == 0x36, "JfgHooverTankState.boost_timer offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgHooverTankState, too_high) == 0x37, "JfgHooverTankState.too_high offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgHooverTankState, thruster_level) == 0x38, "JfgHooverTankState.thruster_level offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgHooverTankState, left_cone_spin) == 0x3A, "JfgHooverTankState.left_cone_spin offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgHooverTankState, right_cone_spin) == 0x3B, "JfgHooverTankState.right_cone_spin offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgHooverTankState, cone_left) == 0x3C, "JfgHooverTankState.cone_left offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgHooverTankState, cone_right) == 0x40, "JfgHooverTankState.cone_right offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgHooverTankState, engine_snd_handle) == 0x44, "JfgHooverTankState.engine_snd_handle offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgHooverTankState, turn_snd_handle) == 0x48, "JfgHooverTankState.turn_snd_handle offset mismatch");
+STATIC_ASSERT(offsetof(Wave5ModsSmallJfgHooverTankState, thruster_snd_handle) == 0x4C, "JfgHooverTankState.thruster_snd_handle offset mismatch");
 #endif
 
 /* 4-argument pointListRPY implementation from camera_spline_7_ops.c (omitted in game_api.h). */

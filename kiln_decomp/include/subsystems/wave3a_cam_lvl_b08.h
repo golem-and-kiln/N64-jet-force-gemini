@@ -217,7 +217,7 @@ STATIC_ASSERT(offsetof(JfgCamPlayerState, char_mode) == 0x568, "JfgCamPlayerStat
 STATIC_ASSERT(offsetof(JfgCamPlayerState, snap_cam_flag) == 0x574, "JfgCamPlayerState.snap_cam_flag offset mismatch");
 
 /* Sidekick (Floyd) runtime state block referenced by sidekick->state_ptr (+0x68). */
-typedef struct JfgSidekickState {
+typedef struct Wave3aCamLvlJfgSidekickState {
     Vec3f target_pos;               /* 0x00 */
     Vec3f pos;                      /* 0x0C */
     s16 rot_x;                      /* 0x18 */
@@ -236,18 +236,18 @@ typedef struct JfgSidekickState {
     u8 reserved_60[0x32];           /* 0x60..0x91 */
     s16 blink_timer;                /* 0x92 */
     u8 flags_94;                    /* 0x94 */
-} JfgSidekickState;
+} Wave3aCamLvlJfgSidekickState;
 
-STATIC_ASSERT(offsetof(JfgSidekickState, target_pos) == 0x00, "JfgSidekickState.target_pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgSidekickState, pos) == 0x0C, "JfgSidekickState.pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgSidekickState, rot_x) == 0x18, "JfgSidekickState.rot_x offset mismatch");
+STATIC_ASSERT(offsetof(Wave3aCamLvlJfgSidekickState, target_pos) == 0x00, "JfgSidekickState.target_pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave3aCamLvlJfgSidekickState, pos) == 0x0C, "JfgSidekickState.pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave3aCamLvlJfgSidekickState, rot_x) == 0x18, "JfgSidekickState.rot_x offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgSidekickState, target_obj) == 0x24, "JfgSidekickState.target_obj offset mismatch");
-STATIC_ASSERT(offsetof(JfgSidekickState, cursor_x) == 0x48, "JfgSidekickState.cursor_x offset mismatch");
-STATIC_ASSERT(offsetof(JfgSidekickState, locked_target) == 0x50, "JfgSidekickState.locked_target offset mismatch");
-STATIC_ASSERT(offsetof(JfgSidekickState, lock_progress) == 0x5C, "JfgSidekickState.lock_progress offset mismatch");
-STATIC_ASSERT(offsetof(JfgSidekickState, blink_timer) == 0x92, "JfgSidekickState.blink_timer offset mismatch");
-STATIC_ASSERT(offsetof(JfgSidekickState, flags_94) == 0x94, "JfgSidekickState.flags_94 offset mismatch");
+STATIC_ASSERT(offsetof(Wave3aCamLvlJfgSidekickState, target_obj) == 0x24, "JfgSidekickState.target_obj offset mismatch");
+STATIC_ASSERT(offsetof(Wave3aCamLvlJfgSidekickState, cursor_x) == 0x48, "JfgSidekickState.cursor_x offset mismatch");
+STATIC_ASSERT(offsetof(Wave3aCamLvlJfgSidekickState, locked_target) == 0x50, "JfgSidekickState.locked_target offset mismatch");
+STATIC_ASSERT(offsetof(Wave3aCamLvlJfgSidekickState, lock_progress) == 0x5C, "JfgSidekickState.lock_progress offset mismatch");
+STATIC_ASSERT(offsetof(Wave3aCamLvlJfgSidekickState, blink_timer) == 0x92, "JfgSidekickState.blink_timer offset mismatch");
+STATIC_ASSERT(offsetof(Wave3aCamLvlJfgSidekickState, flags_94) == 0x94, "JfgSidekickState.flags_94 offset mismatch");
 #endif
 
 /* Sidekick init parameter block passed in setup_raw to sidekickInit. */
@@ -298,7 +298,7 @@ typedef struct JfgProjectileObj {
 STATIC_ASSERT(offsetof(JfgProjectileObj, link_3C) == 0x3C, "JfgProjectileObj.link_3C offset mismatch");
 
 /* Raycast result struct populated by trackNearestIntersection (44 bytes). */
-typedef struct JfgTrackHitResult {
+typedef struct Wave3aCamLvlJfgTrackHitResult {
     s32 hit_flags;          /* 0x00 */
     Vec3f hit_pos;          /* 0x04 */
     Vec3f normal;           /* 0x10 */
@@ -306,10 +306,10 @@ typedef struct JfgTrackHitResult {
     f32 hit_dist;           /* 0x20 */
     s32 tri_id;             /* 0x24 */
     s32 surface_flags;      /* 0x28 */
-} JfgTrackHitResult;
+} Wave3aCamLvlJfgTrackHitResult;
 
-STATIC_ASSERT(offsetof(JfgTrackHitResult, hit_dist) == 0x20, "JfgTrackHitResult.hit_dist offset mismatch");
-STATIC_ASSERT(sizeof(JfgTrackHitResult) == 0x2C, "JfgTrackHitResult must be 44 bytes");
+STATIC_ASSERT(offsetof(Wave3aCamLvlJfgTrackHitResult, hit_dist) == 0x20, "JfgTrackHitResult.hit_dist offset mismatch");
+STATIC_ASSERT(sizeof(Wave3aCamLvlJfgTrackHitResult) == 0x2C, "JfgTrackHitResult must be 44 bytes");
 
 /* Raycast query struct passed to hitVectorCheck. */
 typedef struct JfgHitRayQuery {

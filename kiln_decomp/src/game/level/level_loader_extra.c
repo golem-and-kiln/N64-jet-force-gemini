@@ -9,7 +9,7 @@ void level_helper_12(s16 *sidekick_obj_raw, s32 *sidekick_state_raw, u8 skip_rot
     OpaquePtr obj_raw = sidekick_obj_raw;
     OpaquePtr state_raw = sidekick_state_raw;
     JfgActorObj *sidekick = obj_raw;
-    JfgSidekickState *state = state_raw;
+    Wave3aCamLvlJfgSidekickState *state = state_raw;
     JfgCamControl *cam = camGetPtr();
     s32 screen_w = 0;
     s32 screen_h = 0;
@@ -33,7 +33,7 @@ void level_helper_12(s16 *sidekick_obj_raw, s32 *sidekick_state_raw, u8 skip_rot
     Vec3f ray_start;
     Vec3f ray_end;
     s16 neg_cam_rot[3];
-    JfgTrackHitResult track_hit = {0};
+    Wave3aCamLvlJfgTrackHitResult track_hit = {0};
     s32 track_hit_flag;
     s32 obj_hit_count;
     f32 obj_hit_dist = 0.0f;
@@ -228,7 +228,7 @@ void level_helper_13(s16 *sidekick_obj_raw, s32 *sidekick_state_raw, BytePtr pla
     OpaquePtr state_raw = sidekick_state_raw;
     OpaquePtr pstate_raw = player_state_raw;
     JfgActorObj *sidekick = obj_raw;
-    JfgSidekickState *state = state_raw;
+    Wave3aCamLvlJfgSidekickState *state = state_raw;
     JfgCamPlayerState *player_state = pstate_raw;
     JfgModelInstance *model_inst;
     JfgModelHeader *header;
@@ -261,7 +261,7 @@ s32 level_helper_14(s16 *sidekick_obj_raw, f32 *ray_start_raw, f32 *ray_end_raw,
     OpaquePtr start_raw = ray_start_raw;
     OpaquePtr end_raw = ray_end_raw;
     JfgActorObj *sidekick = obj_raw;
-    JfgSidekickState *state = sidekick->state_ptr;
+    Wave3aCamLvlJfgSidekickState *state = sidekick->state_ptr;
     const Vec3f *ray_start = start_raw;
     const Vec3f *ray_end = end_raw;
     JfgHitRayQuery query;
@@ -338,7 +338,7 @@ s32 level_helper_14(s16 *sidekick_obj_raw, f32 *ray_start_raw, f32 *ray_end_raw,
 void level_helper_15(s16 *sidekick_obj_raw, f32 *out_x, f32 *out_y, f32 *out_z) {
     OpaquePtr obj_raw = sidekick_obj_raw;
     JfgActorObj *sidekick = obj_raw;
-    JfgSidekickState *state = sidekick->state_ptr;
+    Wave3aCamLvlJfgSidekickState *state = sidekick->state_ptr;
     JfgActorObj *target_obj = state->target_obj;
     u16 surface_mask = sidekick->type_info->surface_info->surface_mask;
     Vec3f *probe_offsets = jfgGetSidekickProbeOffsets();

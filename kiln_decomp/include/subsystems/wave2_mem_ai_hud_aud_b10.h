@@ -64,7 +64,7 @@
 typedef struct JfgFontString JfgFontString;
 
 /* 40-byte HUD text window descriptor (8 windows starting at Window). */
-typedef struct JfgFontWindow {
+typedef struct Wave2MemAiJfgFontWindow {
     s16 cursor_x;            /* 0x00 */
     s16 cursor_y;            /* 0x02 */
     s16 x1;                  /* 0x04 */
@@ -90,18 +90,18 @@ typedef struct JfgFontWindow {
     u16 flags_1E;            /* 0x1E */
     u32 reserved_20;         /* 0x20 */
     JfgFontString *strings;  /* 0x24 */
-} JfgFontWindow;
+} Wave2MemAiJfgFontWindow;
 
-STATIC_ASSERT(offsetof(JfgFontWindow, x1) == 0x04, "JfgFontWindow.x1 offset mismatch");
-STATIC_ASSERT(offsetof(JfgFontWindow, width) == 0x0C, "JfgFontWindow.width offset mismatch");
-STATIC_ASSERT(offsetof(JfgFontWindow, bg_r) == 0x10, "JfgFontWindow.bg_r offset mismatch");
-STATIC_ASSERT(offsetof(JfgFontWindow, fg_r) == 0x14, "JfgFontWindow.fg_r offset mismatch");
-STATIC_ASSERT(offsetof(JfgFontWindow, shadow_r) == 0x18, "JfgFontWindow.shadow_r offset mismatch");
-STATIC_ASSERT(offsetof(JfgFontWindow, font_id) == 0x1D, "JfgFontWindow.font_id offset mismatch");
-STATIC_ASSERT(offsetof(JfgFontWindow, flags_1E) == 0x1E, "JfgFontWindow.flags_1E offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgFontWindow, x1) == 0x04, "JfgFontWindow.x1 offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgFontWindow, width) == 0x0C, "JfgFontWindow.width offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgFontWindow, bg_r) == 0x10, "JfgFontWindow.bg_r offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgFontWindow, fg_r) == 0x14, "JfgFontWindow.fg_r offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgFontWindow, shadow_r) == 0x18, "JfgFontWindow.shadow_r offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgFontWindow, font_id) == 0x1D, "JfgFontWindow.font_id offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgFontWindow, flags_1E) == 0x1E, "JfgFontWindow.flags_1E offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgFontWindow, strings) == 0x24, "JfgFontWindow.strings offset mismatch");
-STATIC_ASSERT(sizeof(JfgFontWindow) == 0x28, "JfgFontWindow must be 40 bytes on N64");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgFontWindow, strings) == 0x24, "JfgFontWindow.strings offset mismatch");
+STATIC_ASSERT(sizeof(Wave2MemAiJfgFontWindow) == 0x28, "JfgFontWindow must be 40 bytes on N64");
 #endif
 
 /* 32-byte pooled HUD window string entry (32 entries starting at String). */
@@ -138,7 +138,7 @@ STATIC_ASSERT(offsetof(JfgFontString, next) == 0x1C, "JfgFontString.next offset 
 #endif
 
 /* 16-byte font descriptor entry (array pointed to by Font). */
-typedef struct JfgFontInfo {
+typedef struct Wave2MemAiJfgFontInfo {
     u8 width;                /* 0x00 */
     u8 height;               /* 0x01 */
     u8 x_spacing;            /* 0x02 */
@@ -147,13 +147,13 @@ typedef struct JfgFontInfo {
     s16 char_data_size;      /* 0x08 */
     u16 format;              /* 0x0A */
     JfgGfxCommand *dl_cmds;  /* 0x0C */
-} JfgFontInfo;
+} Wave2MemAiJfgFontInfo;
 
-STATIC_ASSERT(offsetof(JfgFontInfo, rom_offset) == 0x04, "JfgFontInfo.rom_offset offset mismatch");
-STATIC_ASSERT(offsetof(JfgFontInfo, format) == 0x0A, "JfgFontInfo.format offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgFontInfo, rom_offset) == 0x04, "JfgFontInfo.rom_offset offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgFontInfo, format) == 0x0A, "JfgFontInfo.format offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgFontInfo, dl_cmds) == 0x0C, "JfgFontInfo.dl_cmds offset mismatch");
-STATIC_ASSERT(sizeof(JfgFontInfo) == 0x10, "JfgFontInfo must be 16 bytes on N64");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgFontInfo, dl_cmds) == 0x0C, "JfgFontInfo.dl_cmds offset mismatch");
+STATIC_ASSERT(sizeof(Wave2MemAiJfgFontInfo) == 0x10, "JfgFontInfo must be 16 bytes on N64");
 #endif
 
 /* 5-byte gradient/noise band descriptor in gEngineDataVar_475 (terminated by x_offset < 0). */
@@ -168,15 +168,15 @@ typedef struct JfgFontBgBand {
 STATIC_ASSERT(sizeof(JfgFontBgBand) == 5, "JfgFontBgBand must be 5 bytes");
 
 /* Paired 16-byte RDP snippet block around gEngineDataVar_470. */
-typedef struct JfgFontBgGfxBlock {
+typedef struct Wave2MemAiJfgFontBgGfxBlock {
     JfgGfxCommand snippet_00[2]; /* 0x00..0x0F: gEngineDataVar_470 */
     JfgGfxCommand bg_rect[2];    /* 0x10..0x1F: background fill snippet */
-} JfgFontBgGfxBlock;
+} Wave2MemAiJfgFontBgGfxBlock;
 
-STATIC_ASSERT(sizeof(JfgFontBgGfxBlock) == 0x20, "JfgFontBgGfxBlock must be 32 bytes");
+STATIC_ASSERT(sizeof(Wave2MemAiJfgFontBgGfxBlock) == 0x20, "JfgFontBgGfxBlock must be 32 bytes");
 
-static inline JfgFontWindow *jfgFontWindows(void) {
-    return (JfgFontWindow *)(void *)&Window;
+static inline Wave2MemAiJfgFontWindow *jfgFontWindows(void) {
+    return (Wave2MemAiJfgFontWindow *)(void *)&Window;
 }
 
 static inline JfgFontString *jfgFontStrings(void) {
@@ -200,8 +200,8 @@ static inline const u8 *jfgFontAsciiToGlyphMap(void) {
     return (const u8 *)(const void *)&gEngineDataVar_476;
 }
 
-static inline const JfgFontBgGfxBlock *jfgFontBgGfxBlock(void) {
-    return (const JfgFontBgGfxBlock *)(const void *)&gEngineDataVar_470;
+static inline const Wave2MemAiJfgFontBgGfxBlock *jfgFontBgGfxBlock(void) {
+    return (const Wave2MemAiJfgFontBgGfxBlock *)(const void *)&gEngineDataVar_470;
 }
 
 static inline u32 jfgFontKseg0ToPhys(const void *ptr) {
@@ -216,7 +216,7 @@ static inline BytePtr jfgFontTextFromAddr(s32 addr) {
     return (BytePtr)(uintptr_t)(u32)addr;
 }
 
-static inline void jfgFontPrintCombined(BytePtr *dl_cursor, JfgFontWindow *win) {
+static inline void jfgFontPrintCombined(BytePtr *dl_cursor, Wave2MemAiJfgFontWindow *win) {
     ai_helper_22(dl_cursor, win, (s32)(intptr_t)combineBuffer, 0);
 }
 

@@ -115,17 +115,17 @@ STATIC_ASSERT(offsetof(JfgMenuGameState, weapon_kills) == 0x4F4, "JfgMenuGameSta
 STATIC_ASSERT(offsetof(JfgMenuGameState, quick_weapons) == 0x534, "JfgMenuGameState.quick_weapons mismatch");
 
 /* Per-character weapon stats returned by mainGetGameCharacter(). */
-typedef struct JfgMenuCharState {
+typedef struct Wave6bModsMenuJfgMenuCharState {
     u8 reserved_00[0x0A];       /* 0x00..0x09 */
     u16 weapon_mask;            /* 0x0A */
     u8 reserved_0C[0x08];       /* 0x0C..0x13 */
     u16 ammo_count[16];         /* 0x14..0x33 */
     u16 ammo_max[16];           /* 0x34..0x53 */
-} JfgMenuCharState;
+} Wave6bModsMenuJfgMenuCharState;
 
-STATIC_ASSERT(offsetof(JfgMenuCharState, weapon_mask) == 0x0A, "JfgMenuCharState.weapon_mask mismatch");
-STATIC_ASSERT(offsetof(JfgMenuCharState, ammo_count) == 0x14, "JfgMenuCharState.ammo_count mismatch");
-STATIC_ASSERT(offsetof(JfgMenuCharState, ammo_max) == 0x34, "JfgMenuCharState.ammo_max mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMenuCharState, weapon_mask) == 0x0A, "JfgMenuCharState.weapon_mask mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMenuCharState, ammo_count) == 0x14, "JfgMenuCharState.ammo_count mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMenuCharState, ammo_max) == 0x34, "JfgMenuCharState.ammo_max mismatch");
 
 /* Player controller prefix stored at player->ctrl (+0x68). */
 typedef struct JfgMenuPlayerCtrl {
@@ -231,7 +231,7 @@ typedef struct JfgMenuLightState {
 STATIC_ASSERT(offsetof(JfgMenuLightState, target_10) == 0x10, "JfgMenuLightState.target_10 mismatch");
 
 /* Frontend/menu actor object layout. */
-typedef struct JfgMenuObject {
+typedef struct Wave6bModsMenuJfgMenuObject {
     u8 reserved_00[0x28];               /* 0x00..0x27 */
     f32 anim_time;                      /* 0x28 */
     u8 reserved_2C[0x0E];               /* 0x2C..0x39 */
@@ -249,18 +249,18 @@ typedef struct JfgMenuObject {
     s32 state_8c;                       /* 0x8C */
     u8 reserved_90[0x11];               /* 0x90..0xA0 */
     s8 light_enabled_a1;                /* 0xA1 */
-} JfgMenuObject;
+} Wave6bModsMenuJfgMenuObject;
 
-STATIC_ASSERT(offsetof(JfgMenuObject, anim_time) == 0x28, "JfgMenuObject.anim_time mismatch");
-STATIC_ASSERT(offsetof(JfgMenuObject, model_idx) == 0x3A, "JfgMenuObject.model_idx mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMenuObject, anim_time) == 0x28, "JfgMenuObject.anim_time mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMenuObject, model_idx) == 0x3A, "JfgMenuObject.model_idx mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgMenuObject, light_cfg_40) == 0x40, "JfgMenuObject.light_cfg_40 mismatch");
-STATIC_ASSERT(offsetof(JfgMenuObject, light_state) == 0x54, "JfgMenuObject.light_state mismatch");
-STATIC_ASSERT(offsetof(JfgMenuObject, ctrl) == 0x68, "JfgMenuObject.ctrl mismatch");
-STATIC_ASSERT(offsetof(JfgMenuObject, model_slots) == 0x6C, "JfgMenuObject.model_slots mismatch");
-STATIC_ASSERT(offsetof(JfgMenuObject, active_flag_84) == 0x84, "JfgMenuObject.active_flag_84 mismatch");
-STATIC_ASSERT(offsetof(JfgMenuObject, state_8c) == 0x8C, "JfgMenuObject.state_8c mismatch");
-STATIC_ASSERT(offsetof(JfgMenuObject, light_enabled_a1) == 0xA1, "JfgMenuObject.light_enabled_a1 mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMenuObject, light_cfg_40) == 0x40, "JfgMenuObject.light_cfg_40 mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMenuObject, light_state) == 0x54, "JfgMenuObject.light_state mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMenuObject, ctrl) == 0x68, "JfgMenuObject.ctrl mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMenuObject, model_slots) == 0x6C, "JfgMenuObject.model_slots mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMenuObject, active_flag_84) == 0x84, "JfgMenuObject.active_flag_84 mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMenuObject, state_8c) == 0x8C, "JfgMenuObject.state_8c mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgMenuObject, light_enabled_a1) == 0xA1, "JfgMenuObject.light_enabled_a1 mismatch");
 #endif
 
 /* 32-byte frontend object slot in currentobjects[]. */
@@ -424,11 +424,11 @@ static inline s8 jfgMenuFrontJoyDx(s32 player_idx) {
     return dx_table[player_idx];
 }
 
-static inline JfgMenuObject *jfgMenuPlayerObj(s32 idx) {
-    return (JfgMenuObject *)(uintptr_t)(u32)objGetPlayerNo(idx);
+static inline Wave6bModsMenuJfgMenuObject *jfgMenuPlayerObj(s32 idx) {
+    return (Wave6bModsMenuJfgMenuObject *)(uintptr_t)(u32)objGetPlayerNo(idx);
 }
 
-static inline JfgMenuObject *jfgMenuShipWorldObj(void) {
+static inline Wave6bModsMenuJfgMenuObject *jfgMenuShipWorldObj(void) {
     return gMainExtData_207;
 }
 

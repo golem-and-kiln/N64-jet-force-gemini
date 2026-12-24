@@ -6,8 +6,8 @@
 OpaquePtr trackGetNearestPoly(f32 x, f32 y, f32 z, f32 *out_height, BytePtr *out_plane, s32 exclude_flags) {
     s16 block_idx = trackGetBlock(x, y, z);
     JfgTrack *trk;
-    JfgTrackBlock *block;
-    JfgTrackTri *best_tri = NULL;
+    Wave4aPlayerJfgTrackBlock *block;
+    Wave4aPlayerJfgTrackTri *best_tri = NULL;
     f32 best_dist = JFG_TRACK_NEAREST_INIT_DIST;
     s32 x_i;
     s32 y_i;
@@ -36,7 +36,7 @@ OpaquePtr trackGetNearestPoly(f32 x, f32 y, f32 z, f32 *out_height, BytePtr *out
 
     for (batch_idx = 0; batch_idx < block->num_batches; batch_idx++) {
         JfgTrackBatch *batch = &block->batches[batch_idx];
-        JfgTrackVertex *vtx_base;
+        Wave4aPlayerJfgTrackVertex *vtx_base;
         s16 tri_idx;
         s16 tri_end;
 
@@ -50,7 +50,7 @@ OpaquePtr trackGetNearestPoly(f32 x, f32 y, f32 z, f32 *out_height, BytePtr *out
         for (tri_idx = batch->tri_start; tri_idx < tri_end; tri_idx++) {
             u32 tri_xz = block->tri_xz_masks[tri_idx] & xz_mask;
             u8 tri_y = block->tri_y_masks[tri_idx] & y_mask;
-            JfgTrackTri *tri;
+            Wave4aPlayerJfgTrackTri *tri;
             Vec4f *plane;
 
             if (((tri_xz & 0xFFFFU) == 0U) || ((tri_xz >> 16) == 0U) || (tri_y == 0U)) {
@@ -102,7 +102,7 @@ s32 trackGetHeights(f32 x, f32 z, s32 exclude_flags, BytePtr *out_hits) {
 
     for (block_pos = 0; (block_pos < block_count) && (stop_search == 0); block_pos++) {
         s16 block_idx = block_list[block_pos];
-        JfgTrackBlock *block = &trk->blocks[block_idx];
+        Wave4aPlayerJfgTrackBlock *block = &trk->blocks[block_idx];
         u32 xz_mask = jfgTrackXZCompareMask(
             &trk->block_boxes[block_idx],
             (s16)x_i,
@@ -114,7 +114,7 @@ s32 trackGetHeights(f32 x, f32 z, s32 exclude_flags, BytePtr *out_hits) {
 
         for (batch_idx = 0; (batch_idx < block->num_batches) && (stop_search == 0); batch_idx++) {
             JfgTrackBatch *batch = &block->batches[batch_idx];
-            JfgTrackVertex *vtx_base = &block->vertices[batch->vtx_base];
+            Wave4aPlayerJfgTrackVertex *vtx_base = &block->vertices[batch->vtx_base];
             s16 tri_idx = batch->tri_start;
             s16 tri_end = block->batches[batch_idx + 1].tri_start;
             s8 surface_type;
@@ -132,7 +132,7 @@ s32 trackGetHeights(f32 x, f32 z, s32 exclude_flags, BytePtr *out_hits) {
             for (; (tri_idx < tri_end) && (stop_search == 0); tri_idx++) {
                 u32 tri_xz = block->tri_xz_masks[tri_idx] & xz_mask;
                 Vec4f *plane = &block->planes[block->tri_plane_refs[tri_idx].plane_idx];
-                JfgTrackTri *tri;
+                Wave4aPlayerJfgTrackTri *tri;
 
                 if (((tri_xz >> 16) == 0U) || ((tri_xz & 0xFFFFU) == 0U) || (plane->y <= 0.0f)) {
                     continue;
@@ -247,7 +247,7 @@ void player_helper_4(OpaquePtr obj_raw, OpaquePtr shadow_raw) {
     s32 tri_buf_word = 0;
     s32 batch_buf_word = 0;
     JfgShadowVtx *verts;
-    JfgShadowBatch *batches;
+    Wave4aPlayerJfgShadowBatch *batches;
     s32 pass_idx;
 
     if (shadow->buf_mode == 0U) {
@@ -262,7 +262,7 @@ void player_helper_4(OpaquePtr obj_raw, OpaquePtr shadow_raw) {
         s16 batch_start = shadow->batch_indices[pass_idx];
         s16 batch_end;
         s16 batch_idx;
-        JfgShadowBatch *batch;
+        Wave4aPlayerJfgShadowBatch *batch;
         s32 alpha;
         JfgGfxCommand *dl;
 

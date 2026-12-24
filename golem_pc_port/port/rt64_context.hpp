@@ -8,6 +8,8 @@
 #include <vector>
 
 void JfgRenderer_SetVideoSettings(const JfgVideoSettings *vs);
+void JfgRenderer_SetFastForward(bool enabled);
+void JfgRenderer_GetLiveClientSize(int *out_w, int *out_h);
 void JfgRenderer_SetDataDir(const char *dir);
 const char *JfgRenderer_GetChosenApiName(void);
 uint64_t JfgRenderer_GetDlCount(void);

@@ -105,7 +105,7 @@ s32 frontcleanupoptionspage_step_1(s32 slider_val, s32 unused_y, s32 screen_y) {
 
 void frontInitMultiStats(void) {
     s16 *page_titles = jfgMod040PageTitles();
-    JfgMultiStatsPlayer **ordered = jfgMod040OrderedPlayers();
+    Wave6bModsMenuJfgMultiStatsPlayer **ordered = jfgMod040OrderedPlayers();
     const s8 *rank_points = jfgMod040RankPoints();
     s32 player_count;
     s32 i;
@@ -138,7 +138,7 @@ void frontInitMultiStats(void) {
 
     player_count = (s32)numberOfPlayers;
     for (i = 0; i < player_count; i++) {
-        JfgMultiStatsPlayer *player = ordered[i];
+        Wave6bModsMenuJfgMultiStatsPlayer *player = ordered[i];
         s32 rank_idx = ((s32)player->rank - 1) & 3;
         s32 new_points = (s32)rank_points[rank_idx] + (s32)player->total_points;
 
@@ -342,11 +342,11 @@ void frontCleanupMultiStats(void) {
 }
 
 void frontmultistatsbargettiltlist_step_1(s32 delta) {
-    JfgMultiStatsSpriteInst sprite;
+    Wave6bModsMenuJfgMultiStatsSpriteInst sprite;
     s16 *page_titles = jfgMod040PageTitles();
     u16 *bar_counts = jfgMod040BarCounts();
     const s8 *rank_points = jfgMod040RankPoints();
-    JfgMultiStatsPlayer **ordered = jfgMod040OrderedPlayers();
+    Wave6bModsMenuJfgMultiStatsPlayer **ordered = jfgMod040OrderedPlayers();
     s32 mode = (s32)frontGetMode();
     s8 cur_page = jfgMod040GetCurPage();
     s8 next_page = jfgMod040GetNextPage();
@@ -418,7 +418,7 @@ void frontmultistatsbargettiltlist_step_1(s32 delta) {
     player_count = (s32)numberOfPlayers;
     row_y = JFG_MSTATS_ROW_START_Y;
     for (i = 0; i < player_count; i++) {
-        JfgMultiStatsPlayer *player = ordered[i];
+        Wave6bModsMenuJfgMultiStatsPlayer *player = ordered[i];
         s32 net_score = (s32)player->net_score;
         s32 rank_idx = ((s32)player->rank - 1) & 3;
         s32 spr_x = (s32)jfgMod040GetPanelX(i);

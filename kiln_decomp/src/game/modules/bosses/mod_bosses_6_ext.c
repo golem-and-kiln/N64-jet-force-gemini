@@ -4,7 +4,7 @@
 #include "game_api.h"
 #include "subsystems/wave6a_mods_bosses_b10.h"
 
-static void mizarSpawnShieldDebris(JfgMizarObj *mizar_obj) {
+static void mizarSpawnShieldDebris(Wave6aModsBossesJfgMizarObjV4 *mizar_obj) {
     static const JfgMizarDebrisSpec kDebrisSpecs[JFG_MIZAR_DEBRIS_COUNT] = {
         { 7,  0x0000, -0x8000,  0x0800, -0x0800, 0x1000, -0x1000, &gMod068_mizarinit_data_8  },
         { 8,  0x4000, -0x4000,  0x0400, -0x0400, 0x1000, -0x1000, &gMod068_mizarinit_data_9  },
@@ -24,7 +24,7 @@ static void mizarSpawnShieldDebris(JfgMizarObj *mizar_obj) {
     setup.owner_0C = mizar_obj;
 
     for (i = 0; i < JFG_MIZAR_DEBRIS_COUNT; i += 1) {
-        JfgMizarObj *spawned;
+        Wave6aModsBossesJfgMizarObjV4 *spawned;
 
         setup.rot_x_min = kDebrisSpecs[i].rot_x_min;
         setup.rot_x_max = kDebrisSpecs[i].rot_x_max;
@@ -49,9 +49,9 @@ void mizarinit_step_51(
     OpaquePtr model_inst_raw,
     f32 delta_f
 ) {
-    JfgMizarState *state = state_raw;
-    const JfgMizarAnimData *anim_data = anim_data_raw;
-    const JfgMizarModelInst *model_inst = model_inst_raw;
+    Wave6aModsBossesJfgMizarStateV6 *state = state_raw;
+    const Wave6aModsBossesJfgMizarAnimData *anim_data = anim_data_raw;
+    const Wave6aModsBossesJfgMizarModelInst *model_inst = model_inst_raw;
     const Vec3f *shield_bone;
     s16 tex_frame;
     s32 tex_idx;
@@ -135,8 +135,8 @@ void mizarinit_step_51(
 }
 
 void mizarinit_step_52(OpaquePtr mizar_obj_raw, OpaquePtr state_raw, s32 unused_a2, s32 unused_a3) {
-    JfgMizarObj *mizar_obj = mizar_obj_raw;
-    JfgMizarState *state = state_raw;
+    Wave6aModsBossesJfgMizarObjV4 *mizar_obj = mizar_obj_raw;
+    Wave6aModsBossesJfgMizarStateV6 *state = state_raw;
     const Vec3f *waypoints = jfgMizarVec3Array(&gMod068_mizarinit_bss_70);
 
     (void)unused_a2;
@@ -149,7 +149,7 @@ void mizarinit_step_52(OpaquePtr mizar_obj_raw, OpaquePtr state_raw, s32 unused_
             const Vec3f *pos_b = &waypoints[gMod068_mizarinit_data_17];
             Vec3f dir = jfgMizarNormalizedDir(pos_b, pos_a);
             JfgMizarHandBitInitParams shield_params;
-            JfgMizarObj *shield_obj;
+            Wave6aModsBossesJfgMizarObjV4 *shield_obj;
 
             shield_params.type_id = JFG_MIZAR_OBJ_SHIELD;
             shield_params.reserved_02 = 0;

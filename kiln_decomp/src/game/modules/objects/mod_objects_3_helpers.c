@@ -5,8 +5,8 @@
 #include "subsystems/wave8_mods_objects_b20.h"
 
 s32 girlCanFire(OpaquePtr player_obj_raw, OpaquePtr ctrl_raw) {
-    JfgGirlActorObj *player_obj = player_obj_raw;
-    JfgGirlPlayerControl *ctrl = ctrl_raw;
+    Wave8ModsObjectsJfgGirlActorObj *player_obj = player_obj_raw;
+    Wave8ModsObjectsJfgGirlPlayerControl *ctrl = ctrl_raw;
     JfgGirlModelInst *primary_model;
     s8 anim_id;
     u8 base_move_state;
@@ -46,7 +46,7 @@ s32 girlCanFire(OpaquePtr player_obj_raw, OpaquePtr ctrl_raw) {
 u8 girlcontrol_step_1(OpaquePtr model_data_raw, OpaquePtr model_inst_raw, OpaquePtr ctrl_raw, s8 tex_step) {
     JfgGirlModelData *model_data = model_data_raw;
     JfgGirlModelInst *model_inst = model_inst_raw;
-    JfgGirlPlayerControl *ctrl = ctrl_raw;
+    Wave8ModsObjectsJfgGirlPlayerControl *ctrl = ctrl_raw;
     JfgGirlTexAnimSlot *slot = model_inst->tex_slots;
     s16 *frame_out = model_inst->tex_frame_ptrs[model_inst->active_buf_idx];
     s32 count = (s32)model_data->tex_anim_count;
@@ -81,8 +81,8 @@ u8 girlcontrol_step_1(OpaquePtr model_data_raw, OpaquePtr model_inst_raw, Opaque
 }
 
 void girlcontrol_step_2(OpaquePtr player_obj_raw, OpaquePtr ctrl_raw, s32 dt) {
-    JfgGirlActorObj *player_obj = player_obj_raw;
-    JfgGirlPlayerControl *ctrl = ctrl_raw;
+    Wave8ModsObjectsJfgGirlActorObj *player_obj = player_obj_raw;
+    Wave8ModsObjectsJfgGirlPlayerControl *ctrl = ctrl_raw;
     const JfgGirlModelInst *model_inst = player_obj->model_insts[player_obj->lod_idx];
     const Vec3f *head_pos = &model_inst->joint_positions[1];
     f32 surface_y = ctrl->water_level_5c + JFG_GIRL_SPLASH_SURFACE_OFFSET;
@@ -147,8 +147,8 @@ void girlcontrol_step_2(OpaquePtr player_obj_raw, OpaquePtr ctrl_raw, s32 dt) {
 }
 
 void girlcontrol_step_3(OpaquePtr player_obj_raw, OpaquePtr ctrl_raw, s32 dt) {
-    JfgGirlActorObj *player_obj = player_obj_raw;
-    JfgGirlPlayerControl *ctrl = ctrl_raw;
+    Wave8ModsObjectsJfgGirlActorObj *player_obj = player_obj_raw;
+    Wave8ModsObjectsJfgGirlPlayerControl *ctrl = ctrl_raw;
     s32 dive_vol = (s32)(-ctrl->vel_y_74 * JFG_GIRL_SPLASH_VOL_SCALE);
 
     if (dive_vol >= JFG_GIRL_SPLASH_VOL_CAP) {
@@ -160,7 +160,7 @@ void girlcontrol_step_3(OpaquePtr player_obj_raw, OpaquePtr ctrl_raw, s32 dt) {
 
     if (ctrl->vel_y_74 < JFG_GIRL_SPLASH_MIN_VEL_Y) {
         JfgGirlSplashSetup setup;
-        JfgGirlActorObj *spawned;
+        Wave8ModsObjectsJfgGirlActorObj *spawned;
         f32 intensity = -(ctrl->vel_y_74 + (-JFG_GIRL_SPLASH_MIN_VEL_Y));
 
         if (intensity > JFG_GIRL_SPLASH_INTENSITY_MAX) {
@@ -200,8 +200,8 @@ void girlcontrol_step_3(OpaquePtr player_obj_raw, OpaquePtr ctrl_raw, s32 dt) {
 }
 
 void girlcontrol_step_4(OpaquePtr player_obj_raw, OpaquePtr ctrl_raw, f32 prev_anim_time, f32 anim_speed) {
-    JfgGirlActorObj *player_obj = player_obj_raw;
-    JfgGirlPlayerControl *ctrl = ctrl_raw;
+    Wave8ModsObjectsJfgGirlActorObj *player_obj = player_obj_raw;
+    Wave8ModsObjectsJfgGirlPlayerControl *ctrl = ctrl_raw;
     f32 t_min;
     f32 t_max;
     f32 thresh_left;
@@ -279,8 +279,8 @@ void girlcontrol_step_4(OpaquePtr player_obj_raw, OpaquePtr ctrl_raw, f32 prev_a
 }
 
 void girlcontrol_step_5(OpaquePtr player_obj_raw, OpaquePtr ctrl_raw, s32 dt) {
-    JfgGirlActorObj *player_obj = player_obj_raw;
-    JfgGirlPlayerControl *ctrl = ctrl_raw;
+    Wave8ModsObjectsJfgGirlActorObj *player_obj = player_obj_raw;
+    Wave8ModsObjectsJfgGirlPlayerControl *ctrl = ctrl_raw;
     JfgGirlHitbox *hitbox = player_obj->hitbox;
     JfgGirlHitPart *part = hitbox->parts;
     s16 part_count = hitbox->part_count;

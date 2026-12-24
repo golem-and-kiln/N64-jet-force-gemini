@@ -5,7 +5,7 @@
 
 void render_helper_7(BytePtr *dl_cursor, OpaquePtr tex_raw, s32 tile_offset, s32 tmem_addr) {
     JfgGfxCommand *dl = jfgTexBeginGfxCursor(dl_cursor);
-    JfgTextureHeader *tex = tex_raw;
+    Wave3bMenuRenderJfgTextureHeader *tex = tex_raw;
     u32 tex_format = (u32)(tex->format_info & 0xFU);
     s32 tex_subfmt = (s32)((tex->format_info >> 4) & 0xFU);
     u8 height = tex->height;
@@ -210,7 +210,7 @@ s32 texAnimateSprite(
 ) {
     s32 flags = *flags_ptr;
     JfgSprite *spr;
-    JfgTextureHeader *first_tex;
+    Wave3bMenuRenderJfgTextureHeader *first_tex;
     f32 cur_frame;
     f32 min_frame;
     f32 max_frame;
@@ -287,7 +287,7 @@ s32 texAnimateSprite(
 }
 
 void texAnimateTexSprite(OpaquePtr tex_raw, s32 *flags_ptr) {
-    JfgTextureHeader *tex = tex_raw;
+    Wave3bMenuRenderJfgTextureHeader *tex = tex_raw;
     JfgSprite sprite_proxy;
 
     memset(&sprite_proxy, 0, sizeof(sprite_proxy));
@@ -297,7 +297,7 @@ void texAnimateTexSprite(OpaquePtr tex_raw, s32 *flags_ptr) {
 }
 
 void texAnimateTexture(OpaquePtr tex_raw, s32 *flags_ptr, s32 *frame_ptr, s32 delta_ticks) {
-    JfgTextureHeader *tex = tex_raw;
+    Wave3bMenuRenderJfgTextureHeader *tex = tex_raw;
     s32 flags = *flags_ptr;
     s32 frame = *frame_ptr;
     s32 limit = (s32)tex->anim_limit;
@@ -374,15 +374,15 @@ void texAnimateTexture(OpaquePtr tex_raw, s32 *flags_ptr, s32 *frame_ptr, s32 de
 }
 
 void initColourCycle(OpaquePtr cycle_raw, s32 table_id) {
-    JfgColourCycle *cycle = cycle_raw;
+    Wave3bMenuRenderJfgColourCycle *cycle = cycle_raw;
 
     cycle->table = jfgTexGetColourCycleTable(table_id);
     resetColourCycle(cycle);
 }
 
 void resetColourCycle(OpaquePtr cycle_raw) {
-    JfgColourCycle *cycle = cycle_raw;
-    JfgColourCycleTable *table = cycle->table;
+    Wave3bMenuRenderJfgColourCycle *cycle = cycle_raw;
+    Wave3bMenuRenderJfgColourCycleTable *table = cycle->table;
     s32 ch;
 
     cycle->step_idx = 0;
@@ -393,8 +393,8 @@ void resetColourCycle(OpaquePtr cycle_raw) {
 }
 
 void updateColourCycle(OpaquePtr cycle_raw, s32 delta_ticks) {
-    JfgColourCycle *cycle = cycle_raw;
-    JfgColourCycleTable *table = cycle->table;
+    Wave3bMenuRenderJfgColourCycle *cycle = cycle_raw;
+    Wave3bMenuRenderJfgColourCycleTable *table = cycle->table;
 
     if (table->count >= 2) {
         s32 timer = cycle->timer + delta_ticks;

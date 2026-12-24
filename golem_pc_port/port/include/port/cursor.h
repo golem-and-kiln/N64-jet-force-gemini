@@ -11,7 +11,7 @@ void JfgCursor_Init(int desktop_h);
 void JfgCursor_NoteActivity(void);
 void JfgCursor_HideImmediate(void);
 void JfgCursor_Reapply(void);
-void JfgCursor_Update(void *sdl_window, bool mouse_aim_profile, bool overlay_open, bool in_menu);
+void JfgCursor_Update(void *sdl_window, bool want_relative, bool wake_cursor_on_release);
 void JfgCursor_Shutdown(void);
 
 #ifdef __cplusplus

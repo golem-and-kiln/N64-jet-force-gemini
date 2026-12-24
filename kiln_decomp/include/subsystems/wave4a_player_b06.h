@@ -54,23 +54,23 @@ typedef struct JfgTrackBlockBox {
 STATIC_ASSERT(sizeof(JfgTrackBlockBox) == 0x0C, "JfgTrackBlockBox must be 12 bytes");
 
 /* 10-byte track vertex record (x, y, z + 4 attribute bytes). */
-typedef struct JfgTrackVertex {
+typedef struct Wave4aPlayerJfgTrackVertex {
     s16 x;
     s16 y;
     s16 z;
     u8 attr[4];
-} JfgTrackVertex;
-STATIC_ASSERT(sizeof(JfgTrackVertex) == 0x0A, "JfgTrackVertex must be 10 bytes");
+} Wave4aPlayerJfgTrackVertex;
+STATIC_ASSERT(sizeof(Wave4aPlayerJfgTrackVertex) == 0x0A, "JfgTrackVertex must be 10 bytes");
 
 /* 16-byte track triangle record (vertex indices at bytes 1..3). */
-typedef struct JfgTrackTri {
+typedef struct Wave4aPlayerJfgTrackTri {
     u8 flags_00;
     u8 v0;
     u8 v1;
     u8 v2;
     u8 reserved_04[0x0C];
-} JfgTrackTri;
-STATIC_ASSERT(sizeof(JfgTrackTri) == 0x10, "JfgTrackTri must be 16 bytes");
+} Wave4aPlayerJfgTrackTri;
+STATIC_ASSERT(sizeof(Wave4aPlayerJfgTrackTri) == 0x10, "JfgTrackTri must be 16 bytes");
 
 /* 8-byte per-triangle plane reference record. */
 typedef struct JfgTrackTriPlaneRef {
@@ -105,9 +105,9 @@ STATIC_ASSERT(sizeof(JfgTrackTextureEntry) == 0x08, "JfgTrackTextureEntry must b
 #endif
 
 /* 72-byte track block descriptor. */
-typedef struct JfgTrackBlock {
-    JfgTrackVertex *vertices;
-    JfgTrackTri *tris;
+typedef struct Wave4aPlayerJfgTrackBlock {
+    Wave4aPlayerJfgTrackVertex *vertices;
+    Wave4aPlayerJfgTrackTri *tris;
     OpaquePtr reserved_08;
     JfgTrackBatch *batches;
     u32 *tri_xz_masks;
@@ -119,22 +119,22 @@ typedef struct JfgTrackBlock {
     u8 reserved_2A[10];
     OpaquePtr extra_mem;
     u8 reserved_38[0x10];
-} JfgTrackBlock;
+} Wave4aPlayerJfgTrackBlock;
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgTrackBlock, batches) == 0x0C, "JfgTrackBlock.batches offset mismatch");
-STATIC_ASSERT(offsetof(JfgTrackBlock, tri_xz_masks) == 0x10, "JfgTrackBlock.tri_xz_masks offset mismatch");
-STATIC_ASSERT(offsetof(JfgTrackBlock, tri_y_masks) == 0x14, "JfgTrackBlock.tri_y_masks offset mismatch");
-STATIC_ASSERT(offsetof(JfgTrackBlock, tri_plane_refs) == 0x18, "JfgTrackBlock.tri_plane_refs offset mismatch");
-STATIC_ASSERT(offsetof(JfgTrackBlock, planes) == 0x1C, "JfgTrackBlock.planes offset mismatch");
-STATIC_ASSERT(offsetof(JfgTrackBlock, num_batches) == 0x28, "JfgTrackBlock.num_batches offset mismatch");
-STATIC_ASSERT(offsetof(JfgTrackBlock, extra_mem) == 0x34, "JfgTrackBlock.extra_mem offset mismatch");
-STATIC_ASSERT(sizeof(JfgTrackBlock) == 0x48, "JfgTrackBlock must be 72 bytes");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrackBlock, batches) == 0x0C, "JfgTrackBlock.batches offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrackBlock, tri_xz_masks) == 0x10, "JfgTrackBlock.tri_xz_masks offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrackBlock, tri_y_masks) == 0x14, "JfgTrackBlock.tri_y_masks offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrackBlock, tri_plane_refs) == 0x18, "JfgTrackBlock.tri_plane_refs offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrackBlock, planes) == 0x1C, "JfgTrackBlock.planes offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrackBlock, num_batches) == 0x28, "JfgTrackBlock.num_batches offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrackBlock, extra_mem) == 0x34, "JfgTrackBlock.extra_mem offset mismatch");
+STATIC_ASSERT(sizeof(Wave4aPlayerJfgTrackBlock) == 0x48, "JfgTrackBlock must be 72 bytes");
 #endif
 
 /* Root level track geometry structure pointed to by `track`. */
 typedef struct JfgTrack {
     JfgTrackTextureEntry *textures;
-    JfgTrackBlock *blocks;
+    Wave4aPlayerJfgTrackBlock *blocks;
     JfgTrackBlockBox *block_boxes;
     u8 reserved_0C[0x0C];
     s16 num_textures;
@@ -200,14 +200,14 @@ STATIC_ASSERT(offsetof(JfgShadowRenderInfo, active_shadows) == 0x0F, "JfgShadowR
 STATIC_ASSERT(offsetof(JfgShadowRenderInfo, batch_indices) == 0x10, "JfgShadowRenderInfo.batch_indices offset mismatch");
 
 /* 8-byte shadow batch entry in the shadow batch buffer. */
-typedef struct JfgShadowBatch {
+typedef struct Wave4aPlayerJfgShadowBatch {
     s32 texture;
     s16 tri_offset;
     s16 vtx_offset;
-} JfgShadowBatch;
-STATIC_ASSERT(offsetof(JfgShadowBatch, tri_offset) == 0x04, "JfgShadowBatch.tri_offset offset mismatch");
-STATIC_ASSERT(offsetof(JfgShadowBatch, vtx_offset) == 0x06, "JfgShadowBatch.vtx_offset offset mismatch");
-STATIC_ASSERT(sizeof(JfgShadowBatch) == 0x08, "JfgShadowBatch must be 8 bytes");
+} Wave4aPlayerJfgShadowBatch;
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgShadowBatch, tri_offset) == 0x04, "JfgShadowBatch.tri_offset offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgShadowBatch, vtx_offset) == 0x06, "JfgShadowBatch.vtx_offset offset mismatch");
+STATIC_ASSERT(sizeof(Wave4aPlayerJfgShadowBatch) == 0x08, "JfgShadowBatch must be 8 bytes");
 
 /* 10-byte shadow vertex entry (alpha byte at +0x09). */
 typedef struct JfgShadowVtx {
@@ -341,8 +341,8 @@ static inline JfgShadowVtx *jfgShadowVtxFromWord(s32 word_addr) {
     return (JfgShadowVtx *)(uintptr_t)(u32)word_addr;
 }
 
-static inline JfgShadowBatch *jfgShadowBatchFromWord(s32 word_addr) {
-    return (JfgShadowBatch *)(uintptr_t)(u32)word_addr;
+static inline Wave4aPlayerJfgShadowBatch *jfgShadowBatchFromWord(s32 word_addr) {
+    return (Wave4aPlayerJfgShadowBatch *)(uintptr_t)(u32)word_addr;
 }
 
 static inline JfgGfxCommand *jfgGfxCursorFromWord(u32 word_addr) {

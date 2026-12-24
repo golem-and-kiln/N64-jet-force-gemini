@@ -77,7 +77,7 @@ typedef struct JfgTrackBounds {
 STATIC_ASSERT(sizeof(JfgTrackBounds) == 0x0C, "JfgTrackBounds must be 12 bytes");
 
 /* 10-byte compressed track / model vertex. */
-typedef struct JfgTrackVertex {
+typedef struct Wave4aPlayerJfgTrackVertexV3 {
     s16 x;
     s16 y;
     s16 z;
@@ -85,36 +85,36 @@ typedef struct JfgTrackVertex {
     u8 g;
     u8 b;
     u8 a;
-} JfgTrackVertex;
-STATIC_ASSERT(sizeof(JfgTrackVertex) == 0x0A, "JfgTrackVertex must be 10 bytes");
+} Wave4aPlayerJfgTrackVertexV3;
+STATIC_ASSERT(sizeof(Wave4aPlayerJfgTrackVertexV3) == 0x0A, "JfgTrackVertex must be 10 bytes");
 
 /* 16-byte track / model triangle entry. */
-typedef struct JfgTrackTri {
+typedef struct Wave4aPlayerJfgTrackTriV3 {
     u8 flags;
     u8 v_idx[3];
     u8 reserved_04[0x0C];
-} JfgTrackTri;
-STATIC_ASSERT(sizeof(JfgTrackTri) == 0x10, "JfgTrackTri must be 16 bytes");
+} Wave4aPlayerJfgTrackTriV3;
+STATIC_ASSERT(sizeof(Wave4aPlayerJfgTrackTriV3) == 0x10, "JfgTrackTri must be 16 bytes");
 
 /* 16-byte triangle batch entry (batches[i + 1].tri_start serves as tri_end). */
-typedef struct JfgTrackBatch {
+typedef struct Wave4aPlayerJfgTrackBatchV2 {
     u8 reserved_00[0x06];
     s16 vtx_base;
     s16 tri_start;
     u8 reserved_0A[0x02];
     u32 flags;
-} JfgTrackBatch;
-STATIC_ASSERT(sizeof(JfgTrackBatch) == 0x10, "JfgTrackBatch must be 16 bytes");
-STATIC_ASSERT(offsetof(JfgTrackBatch, vtx_base) == 0x06, "JfgTrackBatch.vtx_base mismatch");
-STATIC_ASSERT(offsetof(JfgTrackBatch, tri_start) == 0x08, "JfgTrackBatch.tri_start mismatch");
-STATIC_ASSERT(offsetof(JfgTrackBatch, flags) == 0x0C, "JfgTrackBatch.flags mismatch");
+} Wave4aPlayerJfgTrackBatchV2;
+STATIC_ASSERT(sizeof(Wave4aPlayerJfgTrackBatchV2) == 0x10, "JfgTrackBatch must be 16 bytes");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrackBatchV2, vtx_base) == 0x06, "JfgTrackBatch.vtx_base mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrackBatchV2, tri_start) == 0x08, "JfgTrackBatch.tri_start mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgTrackBatchV2, flags) == 0x0C, "JfgTrackBatch.flags mismatch");
 
 /* 72-byte (0x48) track cube descriptor. */
 typedef struct JfgTrackCube {
-    JfgTrackVertex *verts;          /* 0x00 */
-    JfgTrackTri *tris;              /* 0x04 */
+    Wave4aPlayerJfgTrackVertexV3 *verts;          /* 0x00 */
+    Wave4aPlayerJfgTrackTriV3 *tris;              /* 0x04 */
     u32 reserved_08;                /* 0x08 */
-    JfgTrackBatch *batches;         /* 0x0C */
+    Wave4aPlayerJfgTrackBatchV2 *batches;         /* 0x0C */
     u32 *tri_masks;                 /* 0x10 */
     u8 reserved_14[0x14];           /* 0x14..0x27 */
     s16 batch_count;                /* 0x28 */
@@ -158,8 +158,8 @@ typedef struct JfgJetpackModelDef {
     u8 reserved_00[0x16];           /* 0x00..0x15 */
     s16 batch_count;                /* 0x16 */
     u8 reserved_18[0x08];           /* 0x18..0x1F */
-    JfgTrackTri *tris;              /* 0x20 */
-    JfgTrackBatch *batches;         /* 0x24 */
+    Wave4aPlayerJfgTrackTriV3 *tris;              /* 0x20 */
+    Wave4aPlayerJfgTrackBatchV2 *batches;         /* 0x24 */
     u8 reserved_28[0x05];           /* 0x28..0x2C */
     u8 joint_count;                 /* 0x2D */
     u8 reserved_2E[0x32];           /* 0x2E..0x5F */
@@ -176,7 +176,7 @@ STATIC_ASSERT(offsetof(JfgJetpackModelDef, default_plane_src) == 0x60, "JfgJetpa
 /* Model instance slot referenced by obj->model_slots[idx]. */
 typedef struct JfgJetpackModelInst {
     JfgJetpackModelDef *model_def;  /* 0x00 */
-    JfgTrackVertex *verts;          /* 0x04 */
+    Wave4aPlayerJfgTrackVertexV3 *verts;          /* 0x04 */
     u32 reserved_08;                /* 0x08 */
     JfgModelPlaneSource *plane_src; /* 0x0C */
     u8 reserved_10[0x58];           /* 0x10..0x67 */

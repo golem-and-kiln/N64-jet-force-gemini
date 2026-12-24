@@ -120,7 +120,7 @@ typedef struct JfgHudStreamVtx {
 STATIC_ASSERT(sizeof(JfgHudStreamVtx) == 0x0A, "JfgHudStreamVtx must be 10 bytes");
 
 /* 32-byte frontend object slot in currentobjects[]. */
-typedef struct JfgHudObjSlot {
+typedef struct Wave6bModsMenuJfgHudObjSlot {
     s16 rot_x;
     s16 rot_y;
     s16 rot_z;
@@ -129,12 +129,12 @@ typedef struct JfgHudObjSlot {
     Vec3f pos;
     f32 extra;
     u32 reserved_1C;
-} JfgHudObjSlot;
+} Wave6bModsMenuJfgHudObjSlot;
 
-STATIC_ASSERT(sizeof(JfgHudObjSlot) == 0x20, "JfgHudObjSlot must be 32 bytes");
-STATIC_ASSERT(offsetof(JfgHudObjSlot, def_idx) == 0x06, "JfgHudObjSlot.def_idx offset mismatch");
-STATIC_ASSERT(offsetof(JfgHudObjSlot, pos) == 0x0C, "JfgHudObjSlot.pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgHudObjSlot, extra) == 0x18, "JfgHudObjSlot.extra offset mismatch");
+STATIC_ASSERT(sizeof(Wave6bModsMenuJfgHudObjSlot) == 0x20, "JfgHudObjSlot must be 32 bytes");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgHudObjSlot, def_idx) == 0x06, "JfgHudObjSlot.def_idx offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgHudObjSlot, pos) == 0x0C, "JfgHudObjSlot.pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgHudObjSlot, extra) == 0x18, "JfgHudObjSlot.extra offset mismatch");
 
 /* Global game save header slice returned by mainGetGame(). */
 typedef struct JfgHudGameState {
@@ -155,7 +155,7 @@ STATIC_ASSERT(sizeof(JfgHudMsgQueue) == 0x50, "JfgHudMsgQueue must be 80 bytes")
 STATIC_ASSERT(offsetof(JfgHudMsgQueue, text_id) == 0x02, "JfgHudMsgQueue.text_id offset mismatch");
 
 /* Player runtime state slice at player_obj->state (0x68). */
-typedef struct JfgHudPlayerState {
+typedef struct Wave6bModsMenuJfgHudPlayerState {
     s8 player_idx;              /* 0x00 */
     s8 character_id;            /* 0x01 */
     u8 pad_02[0x53C];      /* 0x02..0x53D: unreferenced padding */
@@ -164,16 +164,16 @@ typedef struct JfgHudPlayerState {
     u8 weapon_heat_542;         /* 0x542 */
     u8 pad_543[0x42];      /* 0x543..0x584: unreferenced padding */
     u8 weapon_585;              /* 0x585 */
-} JfgHudPlayerState;
+} Wave6bModsMenuJfgHudPlayerState;
 
-STATIC_ASSERT(offsetof(JfgHudPlayerState, weapon_charge_53E) == 0x53E, "JfgHudPlayerState.weapon_charge_53E offset mismatch");
-STATIC_ASSERT(offsetof(JfgHudPlayerState, weapon_heat_542) == 0x542, "JfgHudPlayerState.weapon_heat_542 offset mismatch");
-STATIC_ASSERT(offsetof(JfgHudPlayerState, weapon_585) == 0x585, "JfgHudPlayerState.weapon_585 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgHudPlayerState, weapon_charge_53E) == 0x53E, "JfgHudPlayerState.weapon_charge_53E offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgHudPlayerState, weapon_heat_542) == 0x542, "JfgHudPlayerState.weapon_heat_542 offset mismatch");
+STATIC_ASSERT(offsetof(Wave6bModsMenuJfgHudPlayerState, weapon_585) == 0x585, "JfgHudPlayerState.weapon_585 offset mismatch");
 
 /* Player object header slice returned via objGetPlayerlist / objGetPlayerNo. */
 typedef struct JfgHudPlayerObj {
     u8 pad_00[0x68];       /* 0x00..0x67: unreferenced padding */
-    JfgHudPlayerState *state;   /* 0x68 */
+    Wave6bModsMenuJfgHudPlayerState *state;   /* 0x68 */
 } JfgHudPlayerObj;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
@@ -212,8 +212,8 @@ static inline void jfgHudEmitGlobalGfxCmd(u32 word0, u32 word1) {
     cmd->word1 = word1;
 }
 
-static inline JfgHudObjSlot *jfgHudObjSlots(void) {
-    return (JfgHudObjSlot *)(void *)&currentobjects;
+static inline Wave6bModsMenuJfgHudObjSlot *jfgHudObjSlots(void) {
+    return (Wave6bModsMenuJfgHudObjSlot *)(void *)&currentobjects;
 }
 
 static inline OpaquePtr *jfgHudFrontendPtrs(void) {
@@ -236,11 +236,11 @@ static inline JfgHudPlayerObj *jfgHudGetPlayerNo(s32 idx) {
     return (JfgHudPlayerObj *)(uintptr_t)(u32)objGetPlayerNo(idx);
 }
 
-static inline JfgHudPlayerState *jfgHudPlayerStateFromBytes(BytePtr raw) {
-    return (JfgHudPlayerState *)(void *)raw;
+static inline Wave6bModsMenuJfgHudPlayerState *jfgHudPlayerStateFromBytes(BytePtr raw) {
+    return (Wave6bModsMenuJfgHudPlayerState *)(void *)raw;
 }
 
-static inline BytePtr jfgHudPlayerStateAsBytes(JfgHudPlayerState *state) {
+static inline BytePtr jfgHudPlayerStateAsBytes(Wave6bModsMenuJfgHudPlayerState *state) {
     return (BytePtr)(void *)state;
 }
 

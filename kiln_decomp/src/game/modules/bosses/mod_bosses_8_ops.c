@@ -4,15 +4,15 @@
 #include "subsystems/wave6a_mods_bosses_b16.h"
 
 static void slugBossInitPhaseCtrl(
-    JfgSlugBossObj *boss_obj,
-    JfgSlugBossState *state,
+    Wave6aModsBossesJfgSlugBossObj *boss_obj,
+    Wave6aModsBossesJfgSlugBossStateV2 *state,
     JfgSlugBossPhaseCtrl **phase_ctrl_out
 ) {
     s32 list_start = 0;
     s32 list_end = 0;
     BytePtr *obj_list = objGetObjList(&list_start, &list_end);
     JfgSlugBossPhaseCtrl *phase_ctrl = jfgSlugPhaseCtrlGlobal();
-    JfgSlugBossMesh *mesh = boss_obj->mesh;
+    Wave6aModsBossesJfgSlugBossMesh *mesh = boss_obj->mesh;
     s32 part_idx;
     s32 obj_idx;
 
@@ -30,7 +30,7 @@ static void slugBossInitPhaseCtrl(
     }
 
     for (obj_idx = list_start; obj_idx < list_end; obj_idx++) {
-        JfgSlugBossObj *candidate = jfgSlugObjFromBytes(obj_list[obj_idx]);
+        Wave6aModsBossesJfgSlugBossObj *candidate = jfgSlugObjFromBytes(obj_list[obj_idx]);
         if (candidate->obj_type == JFG_SLUG_TRIGGER_OBJ_TYPE) {
             gMod149_maggotbombinit_bss_3 = candidate;
             break;
@@ -39,11 +39,11 @@ static void slugBossInitPhaseCtrl(
 }
 
 static u16 slugBossUpdatePhaseDamage(
-    JfgSlugBossObj *boss_obj,
-    JfgSlugBossState *state,
+    Wave6aModsBossesJfgSlugBossObj *boss_obj,
+    Wave6aModsBossesJfgSlugBossStateV2 *state,
     JfgSlugBossPhaseCtrl *phase_ctrl
 ) {
-    JfgSlugBossMeshPart *parts = boss_obj->mesh->parts;
+    Wave6aModsBossesJfgSlugBossMeshPart *parts = boss_obj->mesh->parts;
     u16 active_flags = state->active_flags;
 
     switch ((s32)(phase_ctrl->phase & JFG_SLUG_PHASE_MASK)) {
@@ -119,7 +119,7 @@ static u16 slugBossUpdatePhaseDamage(
     return active_flags;
 }
 
-static s32 slugBossSelectPhase1Anim(JfgSlugBossState *state, JfgSlugBossPhaseCtrl *phase_ctrl) {
+static s32 slugBossSelectPhase1Anim(Wave6aModsBossesJfgSlugBossStateV2 *state, JfgSlugBossPhaseCtrl *phase_ctrl) {
     s32 anim_index = JFG_SLUG_ANIM_SHELL_BREAK;
     u8 attack_step = phase_ctrl->attack_step;
 
@@ -160,7 +160,7 @@ static s32 slugBossSelectPhase1Anim(JfgSlugBossState *state, JfgSlugBossPhaseCtr
     return anim_index;
 }
 
-static s32 slugBossSelectPhase23Anim(JfgSlugBossState *state) {
+static s32 slugBossSelectPhase23Anim(Wave6aModsBossesJfgSlugBossStateV2 *state) {
     u16 active_flags = state->active_flags;
 
     if (gMod149_maggotbombinit_bss_2 != 0) {
@@ -179,12 +179,12 @@ static s32 slugBossSelectPhase23Anim(JfgSlugBossState *state) {
 }
 
 void BTSBSlugBoss(OpaquePtr obj_raw) {
-    JfgSlugBossObj *boss_obj = obj_raw;
-    JfgSlugBossState *state = boss_obj->state;
+    Wave6aModsBossesJfgSlugBossObj *boss_obj = obj_raw;
+    Wave6aModsBossesJfgSlugBossStateV2 *state = boss_obj->state;
     JfgSlugBossChildState *child_state = state->child_obj->state;
-    JfgSlugBossObj *closest_player = jfgSlugGetClosestPlayer();
+    Wave6aModsBossesJfgSlugBossObj *closest_player = jfgSlugGetClosestPlayer();
     JfgSlugBossPhaseCtrl *phase_ctrl = state->phase_ctrl;
-    JfgSlugBossMeshPart *parts;
+    Wave6aModsBossesJfgSlugBossMeshPart *parts;
     u16 active_flags;
     s32 runtime_flags;
     s32 anim_index;

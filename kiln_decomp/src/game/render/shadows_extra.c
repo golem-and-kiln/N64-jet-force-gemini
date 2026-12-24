@@ -7,7 +7,7 @@
 void partUpdateParticles(s32 dt) {
     JfgPartCollisionEntry *collision_entries = partGetCollisionEntries();
     JfgPartLine *line_entries = partGetLines();
-    JfgPartPointStream *stream_entries = partGetPointStreams();
+    Wave3bMenuRenderJfgPartPointStream *stream_entries = partGetPointStreams();
     s32 i;
     s32 list_idx;
 
@@ -45,7 +45,7 @@ void partUpdateParticles(s32 dt) {
     }
 
     for (i = 0; i < JFG_PART_COLLISION_SLOT_COUNT; i++) {
-        JfgParticle *particle = collision_entries[i].particle;
+        Wave3bMenuRenderJfgParticleV2 *particle = collision_entries[i].particle;
 
         if (particle != NULL) {
             f32 radius = JFG_PART_COLLIDE_RADIUS;
@@ -124,7 +124,7 @@ void partNullifyCircularParticleParents(OpaquePtr parent_raw) {
         }
 
         for (i = 0; i < list->capacity; i++) {
-            JfgParticle *particle = &list->particles[i];
+            Wave3bMenuRenderJfgParticleV2 *particle = &list->particles[i];
 
             if ((particle->list_type != JFG_PART_LIST_TYPE_FREE) &&
                 (particle->motion_mode == JFG_PART_MOTION_CIRCLE)) {

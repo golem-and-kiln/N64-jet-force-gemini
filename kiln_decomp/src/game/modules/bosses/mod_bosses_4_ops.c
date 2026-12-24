@@ -24,7 +24,7 @@ static void mizarSpawnSubObjects(JfgMizarObjSetup *setup, s16 type_id, s32 *out_
 
     setup->type_id = type_id;
     for (i = 0; i < count; i += 1) {
-        JfgMizarObj *spawned = jfgMizarObjFromOpaque(objSetupObject(jfgMizarSetupAsS16(setup), 1));
+        Wave6aModsBossesJfgMizarObjV2 *spawned = jfgMizarObjFromOpaque(objSetupObject(jfgMizarSetupAsS16(setup), 1));
 
         if (spawned != NULL) {
             out_slots[i] = jfgMizarWordFromObj(spawned);
@@ -35,11 +35,11 @@ static void mizarSpawnSubObjects(JfgMizarObjSetup *setup, s16 type_id, s32 *out_
 }
 
 void mizarInit(OpaquePtr trigger_raw) {
-    JfgMizarObj *trigger = trigger_raw;
+    Wave6aModsBossesJfgMizarObjV2 *trigger = trigger_raw;
     JfgMizarObjSetup boss_setup;
     JfgMizarObjSetup sub_setup;
-    JfgMizarObj *mizar_obj;
-    JfgMizarState *state;
+    Wave6aModsBossesJfgMizarObjV2 *mizar_obj;
+    Wave6aModsBossesJfgMizarStateV4 *state;
     JfgMizarSpawnParams *spawn_params;
     JfgMizarObjDef *obj_def;
     JfgMizarAnimObj *anim_obj;
@@ -169,7 +169,7 @@ void mizarInit(OpaquePtr trigger_raw) {
 
     sub_setup.type_id = JFG_MIZAR_SUBOBJ_SHIELD;
     {
-        JfgMizarObj *shield_obj = jfgMizarObjFromOpaque(objSetupObject(jfgMizarSetupAsS16(&sub_setup), 1));
+        Wave6aModsBossesJfgMizarObjV2 *shield_obj = jfgMizarObjFromOpaque(objSetupObject(jfgMizarSetupAsS16(&sub_setup), 1));
 
         if (shield_obj != NULL) {
             gMod068_mizarinit_bss_14 = shield_obj;
@@ -200,7 +200,7 @@ void mizarInit(OpaquePtr trigger_raw) {
 
     obj_list = objGetObjList(&obj_start, &obj_end);
     for (i = obj_start; i < obj_end; i += 1) {
-        JfgMizarObj *cur_obj = jfgMizarObjFromBytes(obj_list[i]);
+        Wave6aModsBossesJfgMizarObjV2 *cur_obj = jfgMizarObjFromBytes(obj_list[i]);
 
         if (cur_obj->obj_type == JFG_MIZAR_OBJ_TYPE_MARKER) {
             JfgMizarInitSubData *marker = cur_obj->sub_data;
@@ -263,8 +263,8 @@ void mizarInit(OpaquePtr trigger_raw) {
 }
 
 void mizarFree(OpaquePtr mizar_obj_raw) {
-    JfgMizarObj *mizar_obj = mizar_obj_raw;
-    JfgMizarState *state = mizar_obj->state;
+    Wave6aModsBossesJfgMizarObjV2 *mizar_obj = mizar_obj_raw;
+    Wave6aModsBossesJfgMizarStateV4 *state = mizar_obj->state;
 
     if (state->snd_handle_6C != 0) {
         amSndStopXYZ(state->snd_handle_6C);

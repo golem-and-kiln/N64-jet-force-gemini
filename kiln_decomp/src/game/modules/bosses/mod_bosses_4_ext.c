@@ -29,7 +29,7 @@ static void mizarBeginCutsceneLock(OpaquePtr obj_raw, s16 waypoint_idx) {
     mizarinit_step_49(obj_raw, JFG_MIZAR_PART_6, 0);
 }
 
-static void mizarStartRetreatPhase(OpaquePtr obj_raw, JfgMizarState *state, s16 waypoint_idx, s16 phase_id, s32 anim_id) {
+static void mizarStartRetreatPhase(OpaquePtr obj_raw, Wave6aModsBossesJfgMizarStateV2 *state, s16 waypoint_idx, s16 phase_id, s32 anim_id) {
     mizarBeginCutsceneLock(obj_raw, waypoint_idx);
     state->mode_A8 = JFG_MIZAR_MODE_CUTSCENE;
     state->phase_AA = phase_id;
@@ -39,7 +39,7 @@ static void mizarStartRetreatPhase(OpaquePtr obj_raw, JfgMizarState *state, s16 
     }
 }
 
-static void mizarStartDefeatPhase(OpaquePtr obj_raw, JfgMizarState *state, s16 phase_id, s32 anim_id) {
+static void mizarStartDefeatPhase(OpaquePtr obj_raw, Wave6aModsBossesJfgMizarStateV2 *state, s16 phase_id, s32 anim_id) {
     gMod068_mizarinit_data_48 = JFG_MIZAR_CAM_DIST_DEFEAT;
     mizarBeginCutsceneLock(obj_raw, gMod068_mizarinit_data_22);
     state->sub_phase_14 = 0;
@@ -53,7 +53,7 @@ static void mizarStartDefeatPhase(OpaquePtr obj_raw, JfgMizarState *state, s16 p
     state->state_flags_50 |= JFG_MIZAR_STATE_FLAG_FALLING;
 }
 
-static void mizarFinishPartCutscene(OpaquePtr obj_raw, JfgMizarState *state, s32 dt_frames, s32 secondary_part, s32 skip_flag) {
+static void mizarFinishPartCutscene(OpaquePtr obj_raw, Wave6aModsBossesJfgMizarStateV2 *state, s32 dt_frames, s32 secondary_part, s32 skip_flag) {
     mizarinit_step_49(obj_raw, JFG_MIZAR_PART_4, 1);
     if ((state->flags_48 & skip_flag) == 0) {
         mizarinit_step_49(obj_raw, secondary_part, 1);
@@ -74,7 +74,7 @@ static void mizarAdvancePartFade(f32 *fade_val, f32 damp_base, f32 clamp_thresho
 }
 
 void mizarinit_step_3(OpaquePtr obj_raw, OpaquePtr state_raw, s32 dt_frames, f32 dt_frames_f) {
-    JfgMizarState *state = state_raw;
+    Wave6aModsBossesJfgMizarStateV2 *state = state_raw;
 
     (void)dt_frames_f;
 
@@ -91,7 +91,7 @@ void mizarinit_step_3(OpaquePtr obj_raw, OpaquePtr state_raw, s32 dt_frames, f32
 }
 
 void mizarinit_step_4(OpaquePtr obj_raw, OpaquePtr state_raw, s32 dt_frames, f32 dt_frames_f) {
-    JfgMizarState *state = state_raw;
+    Wave6aModsBossesJfgMizarStateV2 *state = state_raw;
     JfgMizarPlayerObj *player_obj = jfgMizarPlayerObjFromS32(objGetPlayerNo(0));
     Vec3f *waypoints = jfgMizarWaypoints();
     Vec3f *target_wp = &waypoints[gMod068_mizarinit_data_17];
@@ -153,13 +153,13 @@ void mizarinit_step_4(OpaquePtr obj_raw, OpaquePtr state_raw, s32 dt_frames, f32
 }
 
 void mizarinit_step_5(OpaquePtr obj_raw, OpaquePtr state_raw) {
-    JfgMizarState *state = state_raw;
+    Wave6aModsBossesJfgMizarStateV2 *state = state_raw;
 
     mizarStartRetreatPhase(obj_raw, state, gMod068_mizarinit_data_26, JFG_MIZAR_PHASE_RETREAT_A, JFG_MIZAR_ANIM_RETREAT_A);
 }
 
 void mizarinit_step_6(OpaquePtr obj_raw, OpaquePtr state_raw, s32 dt_frames, f32 dt_frames_f) {
-    JfgMizarState *state = state_raw;
+    Wave6aModsBossesJfgMizarStateV2 *state = state_raw;
     s32 anim_flags;
 
     (void)dt_frames_f;
@@ -174,13 +174,13 @@ void mizarinit_step_6(OpaquePtr obj_raw, OpaquePtr state_raw, s32 dt_frames, f32
 }
 
 void mizarinit_step_7(OpaquePtr obj_raw, OpaquePtr state_raw) {
-    JfgMizarState *state = state_raw;
+    Wave6aModsBossesJfgMizarStateV2 *state = state_raw;
 
     mizarStartRetreatPhase(obj_raw, state, gMod068_mizarinit_data_24, JFG_MIZAR_PHASE_RETREAT_B, JFG_MIZAR_ANIM_RETREAT_B);
 }
 
 void mizarinit_step_8(OpaquePtr obj_raw, OpaquePtr state_raw, s32 dt_frames, f32 dt_frames_f) {
-    JfgMizarState *state = state_raw;
+    Wave6aModsBossesJfgMizarStateV2 *state = state_raw;
     s32 anim_flags;
 
     (void)dt_frames_f;
@@ -195,14 +195,14 @@ void mizarinit_step_8(OpaquePtr obj_raw, OpaquePtr state_raw, s32 dt_frames, f32
 }
 
 void mizarinit_step_9(OpaquePtr obj_raw, OpaquePtr state_raw) {
-    JfgMizarState *state = state_raw;
+    Wave6aModsBossesJfgMizarStateV2 *state = state_raw;
 
     mizarStartDefeatPhase(obj_raw, state, JFG_MIZAR_PHASE_DEFEAT_A, JFG_MIZAR_ANIM_DEFEAT_A);
 }
 
 void mizarinit_step_10(OpaquePtr obj_raw, OpaquePtr state_raw, s32 dt_frames, f32 dt_frames_f) {
-    JfgMizarObj *obj = obj_raw;
-    JfgMizarState *state = state_raw;
+    Wave6aModsBossesJfgMizarObj *obj = obj_raw;
+    Wave6aModsBossesJfgMizarStateV2 *state = state_raw;
     Vec3f *waypoints = jfgMizarWaypoints();
 
     gMod068_mizarinit_bss_31 = 0;
@@ -280,13 +280,13 @@ void mizarinit_step_10(OpaquePtr obj_raw, OpaquePtr state_raw, s32 dt_frames, f3
 }
 
 void mizarinit_step_11(OpaquePtr obj_raw, OpaquePtr state_raw) {
-    JfgMizarState *state = state_raw;
+    Wave6aModsBossesJfgMizarStateV2 *state = state_raw;
 
     mizarStartDefeatPhase(obj_raw, state, JFG_MIZAR_PHASE_DEFEAT_B, JFG_MIZAR_ANIM_DEFEAT_B);
 }
 
 void mizarinit_step_12(OpaquePtr obj_raw, OpaquePtr state_raw, s32 dt_frames, f32 dt_frames_f) {
-    JfgMizarState *state = state_raw;
+    Wave6aModsBossesJfgMizarStateV2 *state = state_raw;
 
     (void)obj_raw;
     (void)dt_frames;
@@ -300,7 +300,7 @@ void mizarinit_step_12(OpaquePtr obj_raw, OpaquePtr state_raw, s32 dt_frames, f3
 }
 
 void mizarinit_step_13(OpaquePtr obj_raw, OpaquePtr state_raw) {
-    JfgMizarState *state = state_raw;
+    Wave6aModsBossesJfgMizarStateV2 *state = state_raw;
     JfgMizarPlayerObj *player_obj = jfgMizarPlayerObjFromS32(objGetPlayerNo(0));
     JfgMizarPlayerCtrl *player_ctrl = player_obj->control;
     Vec3f *waypoints = jfgMizarWaypoints();
@@ -340,7 +340,7 @@ void mizarinit_step_14(OpaquePtr obj_raw, OpaquePtr state_raw, f32 dt_frames_f, 
 }
 
 void mizarinit_step_15(OpaquePtr obj_raw, OpaquePtr state_raw) {
-    JfgMizarState *state = state_raw;
+    Wave6aModsBossesJfgMizarStateV2 *state = state_raw;
     JfgMizarPlayerObj *player_obj = jfgMizarPlayerObjFromS32(objGetPlayerNo(0));
     JfgMizarPlayerCtrl *player_ctrl = player_obj->control;
 

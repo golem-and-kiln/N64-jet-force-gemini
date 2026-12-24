@@ -84,12 +84,12 @@ void setupWeather(
     }
 
     vtx_count = particle_count * JFG_WEATHER_VTX_PER_PARTICLE;
-    vtx_bytes = vtx_count * (s32)sizeof(JfgWeatherVtx);
+    vtx_bytes = vtx_count * (s32)sizeof(Wave3bMenuRenderJfgWeatherVtx);
     vtx_bufs[0] = jfgSpriteOpaqueWord(mmAlloc(vtx_bytes, JFG_WEATHER_ALLOC_TAG));
     vtx_bufs[1] = jfgSpriteOpaqueWord(mmAlloc(vtx_bytes, JFG_WEATHER_ALLOC_TAG));
 
     for (buf_idx = 0; buf_idx < 2; buf_idx += 1) {
-        JfgWeatherVtx *vtx = jfgWeatherVtxBufPtr(vtx_bufs[buf_idx]);
+        Wave3bMenuRenderJfgWeatherVtx *vtx = jfgWeatherVtxBufPtr(vtx_bufs[buf_idx]);
 
         for (idx = 0; idx < vtx_count; idx += 1) {
             vtx[idx].r = JFG_WEATHER_VTX_ALPHA_OPAQUE;

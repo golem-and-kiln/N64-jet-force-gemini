@@ -26,7 +26,7 @@ OpaquePtr hitSquashCheck(OpaquePtr pos_raw, f32 radius, s32 ignore_obj_word, f32
         s32 axis;
         s32 overlaps;
         JfgCollModelInst *model_inst;
-        JfgModelData *model_data;
+        Wave3bMenuRenderJfgModelData *model_data;
         JfgHitMesh *hit_mesh;
         JfgHitPlane *planes;
         Mtx44 *inv_mtx;
@@ -99,7 +99,7 @@ OpaquePtr hitSquashCheck(OpaquePtr pos_raw, f32 radius, s32 ignore_obj_word, f32
 
         batch_count = model_data->batch_count;
         for (batch_idx = 0; batch_idx < batch_count; batch_idx++) {
-            JfgModelBatch *batch = &model_data->batches[batch_idx];
+            Wave3bMenuRenderJfgModelBatch *batch = &model_data->batches[batch_idx];
             s16 tri_start = batch->tri_start;
             s16 tri_end = model_data->batches[batch_idx + 1].tri_start;
             s32 tri_idx;

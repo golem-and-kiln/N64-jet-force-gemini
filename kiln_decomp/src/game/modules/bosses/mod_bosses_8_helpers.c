@@ -16,7 +16,7 @@ static void slugBossDisablePartFlash(JfgSlugBossMeshPart *parts, s32 part_idx) {
 
 void SlugBossPhaseChange(OpaquePtr boss_obj_raw, s32 phase_event) {
     JfgSlugBossObj *boss_obj = boss_obj_raw;
-    JfgSlugBossState *boss_state = boss_obj->state;
+    Wave6aModsBossesJfgSlugBossState *boss_state = boss_obj->state;
     JfgSlugPhaseData *slug_data = boss_state->slug_data;
     JfgSlugBossMeshPart *parts = boss_obj->mesh->parts;
     JfgSlugBossObj *closest_player = jfgSlugBossObjFromWord(squadsGetClosestPlayer());
@@ -343,7 +343,7 @@ void FlowerBoltControl(OpaquePtr bolt_obj_raw, s32 delta_ticks) {
 
 void MaggotBombInit(OpaquePtr bomb_obj_raw, s32 unused_param) {
     JfgSlugBossObj *bomb_obj = bomb_obj_raw;
-    JfgMaggotBombState *bomb_state = bomb_obj->state;
+    Wave6aModsBossesJfgMaggotBombState *bomb_state = bomb_obj->state;
     s16 fuse_ticks;
     s32 scale_angle;
     f32 hit_radius;

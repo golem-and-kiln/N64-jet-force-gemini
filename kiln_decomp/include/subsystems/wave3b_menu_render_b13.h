@@ -64,9 +64,9 @@ typedef struct JfgPartVertex {
 STATIC_ASSERT(sizeof(JfgPartVertex) == 10, "JfgPartVertex must be 10 bytes");
 
 /* Texture header slice inspected for format byte (+0x00). */
-typedef struct JfgPartTexture {
+typedef struct Wave3bMenuRenderJfgPartTexture {
     u8 format;
-} JfgPartTexture;
+} Wave3bMenuRenderJfgPartTexture;
 
 /* 120-byte (0x78) active particle item in a particle batch. */
 typedef struct JfgPartItem {
@@ -78,7 +78,7 @@ typedef struct JfgPartItem {
     f32 anim_frame;         /* 0x28..0x2B */
     s16 kind;               /* 0x2C..0x2D */
     u8 reserved_2E[0x1E];   /* 0x2E..0x4B */
-    JfgPartTexture *tex;    /* 0x4C..0x4F */
+    Wave3bMenuRenderJfgPartTexture *tex;    /* 0x4C..0x4F */
     s32 flags_50;           /* 0x50..0x53 */
     s32 rot_mode_flags;     /* 0x54..0x57 */
     u8 reserved_58[0x0C];   /* 0x58..0x63 */

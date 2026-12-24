@@ -78,7 +78,7 @@ STATIC_ASSERT(offsetof(JfgWakeVertex, z) == 0x04, "JfgWakeVertex.z offset mismat
 STATIC_ASSERT(offsetof(JfgWakeVertex, alpha) == 0x09, "JfgWakeVertex.alpha offset mismatch");
 
 /* Rareware 16-byte triangle descriptor with S10.5 texture coordinates. */
-typedef struct JfgWakeTri {
+typedef struct Wave2MemAiJfgWakeTri {
     u8 flags;
     s8 v0;
     s8 v1;
@@ -89,16 +89,16 @@ typedef struct JfgWakeTri {
     s16 t1;
     s16 s2;
     s16 t2;
-} JfgWakeTri;
+} Wave2MemAiJfgWakeTri;
 
-STATIC_ASSERT(sizeof(JfgWakeTri) == 0x10, "JfgWakeTri must be 16 bytes");
-STATIC_ASSERT(offsetof(JfgWakeTri, v0) == 0x01, "JfgWakeTri.v0 offset mismatch");
-STATIC_ASSERT(offsetof(JfgWakeTri, s0) == 0x04, "JfgWakeTri.s0 offset mismatch");
-STATIC_ASSERT(offsetof(JfgWakeTri, s1) == 0x08, "JfgWakeTri.s1 offset mismatch");
-STATIC_ASSERT(offsetof(JfgWakeTri, s2) == 0x0C, "JfgWakeTri.s2 offset mismatch");
+STATIC_ASSERT(sizeof(Wave2MemAiJfgWakeTri) == 0x10, "JfgWakeTri must be 16 bytes");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgWakeTri, v0) == 0x01, "JfgWakeTri.v0 offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgWakeTri, s0) == 0x04, "JfgWakeTri.s0 offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgWakeTri, s1) == 0x08, "JfgWakeTri.s1 offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgWakeTri, s2) == 0x0C, "JfgWakeTri.s2 offset mismatch");
 
 /* Ring-buffer sample node for an active wake ribbon trail (20 bytes). */
-typedef struct JfgWakeNode {
+typedef struct Wave2MemAiJfgWakeNode {
     u8 lifetime;
     u8 alpha_flags;
     s16 angle;
@@ -107,33 +107,33 @@ typedef struct JfgWakeNode {
     f32 pos_x;
     f32 pos_z;
     f32 width;
-} JfgWakeNode;
+} Wave2MemAiJfgWakeNode;
 
-STATIC_ASSERT(sizeof(JfgWakeNode) == 0x14, "JfgWakeNode must be 20 bytes");
-STATIC_ASSERT(offsetof(JfgWakeNode, alpha_flags) == 0x01, "JfgWakeNode.alpha_flags offset mismatch");
-STATIC_ASSERT(offsetof(JfgWakeNode, t_coord) == 0x04, "JfgWakeNode.t_coord offset mismatch");
-STATIC_ASSERT(offsetof(JfgWakeNode, pos_x) == 0x08, "JfgWakeNode.pos_x offset mismatch");
-STATIC_ASSERT(offsetof(JfgWakeNode, width) == 0x10, "JfgWakeNode.width offset mismatch");
+STATIC_ASSERT(sizeof(Wave2MemAiJfgWakeNode) == 0x14, "JfgWakeNode must be 20 bytes");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgWakeNode, alpha_flags) == 0x01, "JfgWakeNode.alpha_flags offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgWakeNode, t_coord) == 0x04, "JfgWakeNode.t_coord offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgWakeNode, pos_x) == 0x08, "JfgWakeNode.pos_x offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgWakeNode, width) == 0x10, "JfgWakeNode.width offset mismatch");
 
 /* Contiguous draw batch describing one unbroken ribbon segment (16 bytes). */
-typedef struct JfgWakeSegment {
+typedef struct Wave2MemAiJfgWakeSegment {
     JfgWakeVertex *vtx_main;
     JfgWakeVertex *vtx_center;
-    JfgWakeTri *tris;
+    Wave2MemAiJfgWakeTri *tris;
     s16 vtx_count;
     s16 tri_count;
-} JfgWakeSegment;
+} Wave2MemAiJfgWakeSegment;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(sizeof(JfgWakeSegment) == 0x10, "JfgWakeSegment must be 16 bytes");
-STATIC_ASSERT(offsetof(JfgWakeSegment, vtx_center) == 0x04, "JfgWakeSegment.vtx_center offset mismatch");
-STATIC_ASSERT(offsetof(JfgWakeSegment, tris) == 0x08, "JfgWakeSegment.tris offset mismatch");
-STATIC_ASSERT(offsetof(JfgWakeSegment, vtx_count) == 0x0C, "JfgWakeSegment.vtx_count offset mismatch");
-STATIC_ASSERT(offsetof(JfgWakeSegment, tri_count) == 0x0E, "JfgWakeSegment.tri_count offset mismatch");
+STATIC_ASSERT(sizeof(Wave2MemAiJfgWakeSegment) == 0x10, "JfgWakeSegment must be 16 bytes");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgWakeSegment, vtx_center) == 0x04, "JfgWakeSegment.vtx_center offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgWakeSegment, tris) == 0x08, "JfgWakeSegment.tris offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgWakeSegment, vtx_count) == 0x0C, "JfgWakeSegment.vtx_count offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgWakeSegment, tri_count) == 0x0E, "JfgWakeSegment.tri_count offset mismatch");
 #endif
 
 /* Double-buffered wake ribbon trail state (60 bytes). */
-typedef struct JfgWakeTrail {
+typedef struct Wave2MemAiJfgWakeTrail {
     u8 flags;
     u8 max_nodes;
     u8 buf_idx;
@@ -142,11 +142,11 @@ typedef struct JfgWakeTrail {
     s16 intensity;
     s16 t_scroll_speed;
     f32 width_growth;
-    JfgWakeSegment *segments;
-    JfgWakeNode *nodes;
+    Wave2MemAiJfgWakeSegment *segments;
+    Wave2MemAiJfgWakeNode *nodes;
     JfgWakeVertex *vtx_main_bufs[2];
     JfgWakeVertex *vtx_center_bufs[2];
-    JfgWakeTri *tri_bufs[2];
+    Wave2MemAiJfgWakeTri *tri_bufs[2];
     JfgWakeTexture *texture;
     s16 anim_timer;
     s16 anim_speed;
@@ -154,24 +154,24 @@ typedef struct JfgWakeTrail {
     u8 head_idx;
     u8 tail_idx;
     u8 node_count;
-} JfgWakeTrail;
+} Wave2MemAiJfgWakeTrail;
 
-STATIC_ASSERT(offsetof(JfgWakeTrail, initial_width) == 0x04, "JfgWakeTrail.initial_width offset mismatch");
-STATIC_ASSERT(offsetof(JfgWakeTrail, intensity) == 0x08, "JfgWakeTrail.intensity offset mismatch");
-STATIC_ASSERT(offsetof(JfgWakeTrail, segments) == 0x10, "JfgWakeTrail.segments offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgWakeTrail, initial_width) == 0x04, "JfgWakeTrail.initial_width offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgWakeTrail, intensity) == 0x08, "JfgWakeTrail.intensity offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgWakeTrail, segments) == 0x10, "JfgWakeTrail.segments offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(sizeof(JfgWakeTrail) == 0x3C, "JfgWakeTrail must be 60 bytes");
-STATIC_ASSERT(offsetof(JfgWakeTrail, vtx_main_bufs) == 0x18, "JfgWakeTrail.vtx_main_bufs offset mismatch");
-STATIC_ASSERT(offsetof(JfgWakeTrail, vtx_center_bufs) == 0x20, "JfgWakeTrail.vtx_center_bufs offset mismatch");
-STATIC_ASSERT(offsetof(JfgWakeTrail, tri_bufs) == 0x28, "JfgWakeTrail.tri_bufs offset mismatch");
-STATIC_ASSERT(offsetof(JfgWakeTrail, texture) == 0x30, "JfgWakeTrail.texture offset mismatch");
-STATIC_ASSERT(offsetof(JfgWakeTrail, segment_count) == 0x38, "JfgWakeTrail.segment_count offset mismatch");
-STATIC_ASSERT(offsetof(JfgWakeTrail, node_count) == 0x3B, "JfgWakeTrail.node_count offset mismatch");
+STATIC_ASSERT(sizeof(Wave2MemAiJfgWakeTrail) == 0x3C, "JfgWakeTrail must be 60 bytes");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgWakeTrail, vtx_main_bufs) == 0x18, "JfgWakeTrail.vtx_main_bufs offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgWakeTrail, vtx_center_bufs) == 0x20, "JfgWakeTrail.vtx_center_bufs offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgWakeTrail, tri_bufs) == 0x28, "JfgWakeTrail.tri_bufs offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgWakeTrail, texture) == 0x30, "JfgWakeTrail.texture offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgWakeTrail, segment_count) == 0x38, "JfgWakeTrail.segment_count offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgWakeTrail, node_count) == 0x3B, "JfgWakeTrail.node_count offset mismatch");
 #endif
 
 /* Water ripple quad + optional trailing wake descriptor attached to JfgObject::state_ptr (136 bytes). */
-typedef struct JfgWakeRipple {
-    JfgWakeTri quad_tris[2];
+typedef struct Wave2MemAiJfgWakeRipple {
+    Wave2MemAiJfgWakeTri quad_tris[2];
     JfgWakeVertex quad_verts[2][4];
     JfgWakeTexture *texture;
     u8 buf_idx;
@@ -181,18 +181,18 @@ typedef struct JfgWakeRipple {
     s16 anim_speed;
     f32 radius;
     f32 height_y;
-    JfgWakeTrail *trail;
-} JfgWakeRipple;
+    Wave2MemAiJfgWakeTrail *trail;
+} Wave2MemAiJfgWakeRipple;
 
-STATIC_ASSERT(offsetof(JfgWakeRipple, quad_verts) == 0x20, "JfgWakeRipple.quad_verts offset mismatch");
-STATIC_ASSERT(offsetof(JfgWakeRipple, texture) == 0x70, "JfgWakeRipple.texture offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgWakeRipple, quad_verts) == 0x20, "JfgWakeRipple.quad_verts offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgWakeRipple, texture) == 0x70, "JfgWakeRipple.texture offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(sizeof(JfgWakeRipple) == 0x88, "JfgWakeRipple must be 136 bytes");
-STATIC_ASSERT(offsetof(JfgWakeRipple, buf_idx) == 0x74, "JfgWakeRipple.buf_idx offset mismatch");
-STATIC_ASSERT(offsetof(JfgWakeRipple, intensity) == 0x76, "JfgWakeRipple.intensity offset mismatch");
-STATIC_ASSERT(offsetof(JfgWakeRipple, radius) == 0x7C, "JfgWakeRipple.radius offset mismatch");
-STATIC_ASSERT(offsetof(JfgWakeRipple, height_y) == 0x80, "JfgWakeRipple.height_y offset mismatch");
-STATIC_ASSERT(offsetof(JfgWakeRipple, trail) == 0x84, "JfgWakeRipple.trail offset mismatch");
+STATIC_ASSERT(sizeof(Wave2MemAiJfgWakeRipple) == 0x88, "JfgWakeRipple must be 136 bytes");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgWakeRipple, buf_idx) == 0x74, "JfgWakeRipple.buf_idx offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgWakeRipple, intensity) == 0x76, "JfgWakeRipple.intensity offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgWakeRipple, radius) == 0x7C, "JfgWakeRipple.radius offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgWakeRipple, height_y) == 0x80, "JfgWakeRipple.height_y offset mismatch");
+STATIC_ASSERT(offsetof(Wave2MemAiJfgWakeRipple, trail) == 0x84, "JfgWakeRipple.trail offset mismatch");
 #endif
 
 /* Queued HUD digital number / overlay primitive entry stored in gEngineStateVar_542 (8 bytes). */

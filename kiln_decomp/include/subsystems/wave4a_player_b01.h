@@ -64,16 +64,16 @@ typedef struct JfgPlayerInputInfo {
 
 STATIC_ASSERT(sizeof(JfgPlayerInputInfo) == 2, "JfgPlayerInputInfo must be 2 bytes");
 
-typedef struct JfgGameCharStats {
+typedef struct Wave4aPlayerJfgGameCharStats {
     s16 state_00;
     u8 reserved_02[0x12];
     u16 health;
     u8 reserved_16[0x1E];
     u16 max_health;
-} JfgGameCharStats;
+} Wave4aPlayerJfgGameCharStats;
 
-STATIC_ASSERT(offsetof(JfgGameCharStats, health) == 0x14, "JfgGameCharStats.health offset mismatch");
-STATIC_ASSERT(offsetof(JfgGameCharStats, max_health) == 0x34, "JfgGameCharStats.max_health offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgGameCharStats, health) == 0x14, "JfgGameCharStats.health offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgGameCharStats, max_health) == 0x34, "JfgGameCharStats.max_health offset mismatch");
 
 typedef struct JfgPlayerObjDef {
     u8 reserved_00[0x06];
@@ -131,16 +131,16 @@ typedef struct JfgFadeWeapon {
 
 STATIC_ASSERT(offsetof(JfgFadeWeapon, weapon_type) == 0x70, "JfgFadeWeapon.weapon_type offset mismatch");
 
-typedef struct JfgHitObjState {
+typedef struct Wave4aPlayerJfgHitObjState {
     u8 reserved_00[0x12C];
     s16 crush_flag;
-} JfgHitObjState;
+} Wave4aPlayerJfgHitObjState;
 
-STATIC_ASSERT(offsetof(JfgHitObjState, crush_flag) == 0x12C, "JfgHitObjState.crush_flag offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgHitObjState, crush_flag) == 0x12C, "JfgHitObjState.crush_flag offset mismatch");
 
 typedef struct JfgGroundHitObj {
     u8 reserved_00[0x5C];
-    JfgHitObjState *state;
+    Wave4aPlayerJfgHitObjState *state;
 } JfgGroundHitObj;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
@@ -192,7 +192,7 @@ STATIC_ASSERT(offsetof(JfgControlRig, active_mask) == 0x04, "JfgControlRig.activ
 STATIC_ASSERT(offsetof(JfgControlRig, transition_frames) == 0x08, "JfgControlRig.transition_frames offset mismatch");
 #endif
 
-typedef struct JfgPlayerControl {
+typedef struct Wave4aPlayerJfgPlayerControl {
     s8 char_id;
     s8 mode;
     u8 reserved_002[0x02];
@@ -269,38 +269,38 @@ typedef struct JfgPlayerControl {
     u8 jet_alphas[JFG_JET_FLAME_COUNT];
     u8 reserved_5B0[0x08];
     u8 jet_states[JFG_JET_FLAME_COUNT];
-} JfgPlayerControl;
+} Wave4aPlayerJfgPlayerControl;
 
-STATIC_ASSERT(offsetof(JfgPlayerControl, forward_vel) == 0x04, "JfgPlayerControl.forward_vel offset mismatch");
-STATIC_ASSERT(offsetof(JfgPlayerControl, side_vel) == 0x10, "JfgPlayerControl.side_vel offset mismatch");
-STATIC_ASSERT(offsetof(JfgPlayerControl, slide_vel_x) == 0x6C, "JfgPlayerControl.slide_vel_x offset mismatch");
-STATIC_ASSERT(offsetof(JfgPlayerControl, facing_yaw) == 0x11C, "JfgPlayerControl.facing_yaw offset mismatch");
-STATIC_ASSERT(offsetof(JfgPlayerControl, breath_timer) == 0x12E, "JfgPlayerControl.breath_timer offset mismatch");
-STATIC_ASSERT(offsetof(JfgPlayerControl, breath_phase) == 0x130, "JfgPlayerControl.breath_phase offset mismatch");
-STATIC_ASSERT(offsetof(JfgPlayerControl, half_turn_target_yaw) == 0x13C, "JfgPlayerControl.half_turn_target_yaw offset mismatch");
-STATIC_ASSERT(offsetof(JfgPlayerControl, slide_timer) == 0x149, "JfgPlayerControl.slide_timer offset mismatch");
-STATIC_ASSERT(offsetof(JfgPlayerControl, wall_slide_lock) == 0x16C, "JfgPlayerControl.wall_slide_lock offset mismatch");
-STATIC_ASSERT(offsetof(JfgPlayerControl, grounded_flag) == 0x184, "JfgPlayerControl.grounded_flag offset mismatch");
-STATIC_ASSERT(offsetof(JfgPlayerControl, zero_gravity) == 0x194, "JfgPlayerControl.zero_gravity offset mismatch");
-STATIC_ASSERT(offsetof(JfgPlayerControl, fade_alpha) == 0x19C, "JfgPlayerControl.fade_alpha offset mismatch");
-STATIC_ASSERT(offsetof(JfgPlayerControl, target_lock_flag) == 0x1F4, "JfgPlayerControl.target_lock_flag offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgPlayerControl, forward_vel) == 0x04, "JfgPlayerControl.forward_vel offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgPlayerControl, side_vel) == 0x10, "JfgPlayerControl.side_vel offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgPlayerControl, slide_vel_x) == 0x6C, "JfgPlayerControl.slide_vel_x offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgPlayerControl, facing_yaw) == 0x11C, "JfgPlayerControl.facing_yaw offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgPlayerControl, breath_timer) == 0x12E, "JfgPlayerControl.breath_timer offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgPlayerControl, breath_phase) == 0x130, "JfgPlayerControl.breath_phase offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgPlayerControl, half_turn_target_yaw) == 0x13C, "JfgPlayerControl.half_turn_target_yaw offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgPlayerControl, slide_timer) == 0x149, "JfgPlayerControl.slide_timer offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgPlayerControl, wall_slide_lock) == 0x16C, "JfgPlayerControl.wall_slide_lock offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgPlayerControl, grounded_flag) == 0x184, "JfgPlayerControl.grounded_flag offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgPlayerControl, zero_gravity) == 0x194, "JfgPlayerControl.zero_gravity offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgPlayerControl, fade_alpha) == 0x19C, "JfgPlayerControl.fade_alpha offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgPlayerControl, target_lock_flag) == 0x1F4, "JfgPlayerControl.target_lock_flag offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgPlayerControl, rig) == 0x360, "JfgPlayerControl.rig offset mismatch");
-STATIC_ASSERT(offsetof(JfgPlayerControl, part_base_pos) == 0x364, "JfgPlayerControl.part_base_pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgPlayerControl, part_world_pos) == 0x3C4, "JfgPlayerControl.part_world_pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgPlayerControl, part_vel) == 0x424, "JfgPlayerControl.part_vel offset mismatch");
-STATIC_ASSERT(offsetof(JfgPlayerControl, part_prev_pos) == 0x484, "JfgPlayerControl.part_prev_pos offset mismatch");
-STATIC_ASSERT(offsetof(JfgPlayerControl, part_surface_types) == 0x4E4, "JfgPlayerControl.part_surface_types offset mismatch");
-STATIC_ASSERT(offsetof(JfgPlayerControl, part_surface_flags) == 0x4EC, "JfgPlayerControl.part_surface_flags offset mismatch");
-STATIC_ASSERT(offsetof(JfgPlayerControl, hit_obj_510) == 0x510, "JfgPlayerControl.hit_obj_510 offset mismatch");
-STATIC_ASSERT(offsetof(JfgPlayerControl, part_count) == 0x530, "JfgPlayerControl.part_count offset mismatch");
-STATIC_ASSERT(offsetof(JfgPlayerControl, state_flags_540) == 0x540, "JfgPlayerControl.state_flags_540 offset mismatch");
-STATIC_ASSERT(offsetof(JfgPlayerControl, move_state) == 0x568, "JfgPlayerControl.move_state offset mismatch");
-STATIC_ASSERT(offsetof(JfgPlayerControl, gravity_table_idx) == 0x575, "JfgPlayerControl.gravity_table_idx offset mismatch");
-STATIC_ASSERT(offsetof(JfgPlayerControl, jet_cones) == 0x598, "JfgPlayerControl.jet_cones offset mismatch");
-STATIC_ASSERT(offsetof(JfgPlayerControl, jet_phases) == 0x5A8, "JfgPlayerControl.jet_phases offset mismatch");
-STATIC_ASSERT(offsetof(JfgPlayerControl, jet_alphas) == 0x5AC, "JfgPlayerControl.jet_alphas offset mismatch");
-STATIC_ASSERT(offsetof(JfgPlayerControl, jet_states) == 0x5B8, "JfgPlayerControl.jet_states offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgPlayerControl, rig) == 0x360, "JfgPlayerControl.rig offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgPlayerControl, part_base_pos) == 0x364, "JfgPlayerControl.part_base_pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgPlayerControl, part_world_pos) == 0x3C4, "JfgPlayerControl.part_world_pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgPlayerControl, part_vel) == 0x424, "JfgPlayerControl.part_vel offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgPlayerControl, part_prev_pos) == 0x484, "JfgPlayerControl.part_prev_pos offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgPlayerControl, part_surface_types) == 0x4E4, "JfgPlayerControl.part_surface_types offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgPlayerControl, part_surface_flags) == 0x4EC, "JfgPlayerControl.part_surface_flags offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgPlayerControl, hit_obj_510) == 0x510, "JfgPlayerControl.hit_obj_510 offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgPlayerControl, part_count) == 0x530, "JfgPlayerControl.part_count offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgPlayerControl, state_flags_540) == 0x540, "JfgPlayerControl.state_flags_540 offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgPlayerControl, move_state) == 0x568, "JfgPlayerControl.move_state offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgPlayerControl, gravity_table_idx) == 0x575, "JfgPlayerControl.gravity_table_idx offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgPlayerControl, jet_cones) == 0x598, "JfgPlayerControl.jet_cones offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgPlayerControl, jet_phases) == 0x5A8, "JfgPlayerControl.jet_phases offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgPlayerControl, jet_alphas) == 0x5AC, "JfgPlayerControl.jet_alphas offset mismatch");
+STATIC_ASSERT(offsetof(Wave4aPlayerJfgPlayerControl, jet_states) == 0x5B8, "JfgPlayerControl.jet_states offset mismatch");
 #endif
 
 static inline s32 jfgPtrToS32Word(const void *ptr) {

@@ -132,12 +132,12 @@ STATIC_ASSERT(offsetof(JfgObjDefHeader, model_count) == 0x1F, "JfgObjDefHeader.m
 STATIC_ASSERT(offsetof(JfgObjDefHeader, scroll_tex_idx) == 0xA2, "JfgObjDefHeader.scroll_tex_idx offset mismatch");
 
 /* Object hit-state block referenced at obj->hit_state (+0x4C). */
-typedef struct JfgObjHitState {
+typedef struct Wave4bObjectsJfgObjHitState {
     u8 reserved_00[0x09];       /* 0x00..0x08 */
     u8 flags_09;                /* 0x09 */
-} JfgObjHitState;
+} Wave4bObjectsJfgObjHitState;
 
-STATIC_ASSERT(offsetof(JfgObjHitState, flags_09) == 0x09, "JfgObjHitState.flags_09 offset mismatch");
+STATIC_ASSERT(offsetof(Wave4bObjectsJfgObjHitState, flags_09) == 0x09, "JfgObjHitState.flags_09 offset mismatch");
 
 /* Object animated-texture controller referenced at obj->anim_tex_ctrl (+0x50). */
 typedef struct JfgObjAnimTexCtrl {
@@ -200,7 +200,7 @@ typedef struct JfgTickObject {
     u8 reserved_44[0x04];                   /* 0x44..0x47 */
     s16 obj_type;                           /* 0x48 */
     s16 model_id;                           /* 0x4A */
-    JfgObjHitState *hit_state;              /* 0x4C */
+    Wave4bObjectsJfgObjHitState *hit_state;              /* 0x4C */
     JfgObjAnimTexCtrl *anim_tex_ctrl;       /* 0x50 */
     u8 reserved_54[0x04];                   /* 0x54..0x57 */
     OpaquePtr wake_ripple;                  /* 0x58 */

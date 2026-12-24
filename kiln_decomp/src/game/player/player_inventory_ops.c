@@ -203,7 +203,7 @@ void severedLimbControl(OpaquePtr limb_obj_raw, s32 dt) {
         }
 
         if (weapon_idx != -1) {
-            const JfgWeaponDef *wdef = controlGetWeaponDef(weapon_idx);
+            const Wave4aPlayerJfgWeaponDef *wdef = controlGetWeaponDef(weapon_idx);
             u16 max_ammo = gchar->max_ammo[weapon_idx];
             u16 new_ammo = (u16)(gchar->ammo[weapon_idx] + (u16)wdef->pickup_ammo);
 
@@ -339,7 +339,7 @@ void splashControl(OpaquePtr splash_obj_raw, s32 dt) {
 void waterbubbleInit(OpaquePtr bubble_obj_raw, OpaquePtr spawn_desc_raw) {
     JfgPlayerObj *bubble_obj = bubble_obj_raw;
     const JfgWaterBubbleSpawnDesc *desc = spawn_desc_raw;
-    JfgWaterBubbleState *state = bubble_obj->state_ptr;
+    Wave4aPlayerJfgWaterBubbleState *state = bubble_obj->state_ptr;
     f32 rnd_scale;
 
     bubble_obj->vel.y = 0.0f;

@@ -201,7 +201,7 @@ s32 hitPolyPlaneTest(
     const s16 *batch_indices = hitGetBatchIndexTable();
     JfgHitColObj *cur_obj = NULL;
     JfgHitObjState *cur_state = NULL;
-    JfgHitModelDef *cur_model_def = NULL;
+    Wave3bMenuRenderJfgHitModelDef *cur_model_def = NULL;
     JfgHitCollisionData *cur_col_data = NULL;
     Mtx44 *cur_inv_mtx = NULL;
     f32 cur_obj_scale = 1.0f;
@@ -223,7 +223,7 @@ s32 hitPolyPlaneTest(
         f32 t = 0.0f;
 
         if (hitIsPolyListObjMarker(raw_entry) != 0) {
-            JfgHitModelInst *model_inst = NULL;
+            Wave3bMenuRenderJfgHitModelInst *model_inst = NULL;
 
             cur_obj = hitDecodePolyListObj(raw_entry);
             cur_state = cur_obj->state;

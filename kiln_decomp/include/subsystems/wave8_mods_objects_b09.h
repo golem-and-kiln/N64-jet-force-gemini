@@ -200,7 +200,7 @@ STATIC_ASSERT(offsetof(JfgShieldDef, owner_obj) == 0x54, "JfgShieldDef.owner_obj
 #endif
 
 /* Invincibility shield runtime state (obj->state at +0x68). */
-typedef struct JfgShieldState {
+typedef struct Wave8ModsObjectsJfgShieldState {
     JfgShieldVtx rings_vtx[2][3][18]; /* 0x000..0x437 */
     s16 height;                 /* 0x438 */
     s16 y_offset;               /* 0x43A */
@@ -229,17 +229,17 @@ typedef struct JfgShieldState {
     s16 vtx_buf_idx;            /* 0x4F6 */
     OpaquePtr ring_lights[3];   /* 0x4F8 */
     s32 sound_handle;           /* 0x504 */
-} JfgShieldState;
+} Wave8ModsObjectsJfgShieldState;
 
-STATIC_ASSERT(offsetof(JfgShieldState, height) == 0x438, "JfgShieldState.height offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgShieldState, height) == 0x438, "JfgShieldState.height offset mismatch");
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(offsetof(JfgShieldState, owner_obj) == 0x454, "JfgShieldState.owner_obj offset mismatch");
-STATIC_ASSERT(offsetof(JfgShieldState, ring_angle) == 0x458, "JfgShieldState.ring_angle offset mismatch");
-STATIC_ASSERT(offsetof(JfgShieldState, ring_cycles) == 0x488, "JfgShieldState.ring_cycles offset mismatch");
-STATIC_ASSERT(offsetof(JfgShieldState, target_scale_xz) == 0x4B8, "JfgShieldState.target_scale_xz offset mismatch");
-STATIC_ASSERT(offsetof(JfgShieldState, vtx_buf_idx) == 0x4F6, "JfgShieldState.vtx_buf_idx offset mismatch");
-STATIC_ASSERT(offsetof(JfgShieldState, sound_handle) == 0x504, "JfgShieldState.sound_handle offset mismatch");
-STATIC_ASSERT(sizeof(JfgShieldState) == 0x508, "JfgShieldState must be 1288 bytes");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgShieldState, owner_obj) == 0x454, "JfgShieldState.owner_obj offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgShieldState, ring_angle) == 0x458, "JfgShieldState.ring_angle offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgShieldState, ring_cycles) == 0x488, "JfgShieldState.ring_cycles offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgShieldState, target_scale_xz) == 0x4B8, "JfgShieldState.target_scale_xz offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgShieldState, vtx_buf_idx) == 0x4F6, "JfgShieldState.vtx_buf_idx offset mismatch");
+STATIC_ASSERT(offsetof(Wave8ModsObjectsJfgShieldState, sound_handle) == 0x504, "JfgShieldState.sound_handle offset mismatch");
+STATIC_ASSERT(sizeof(Wave8ModsObjectsJfgShieldState) == 0x508, "JfgShieldState must be 1288 bytes");
 #endif
 
 /* Invincibility shield object view. */
@@ -255,7 +255,7 @@ typedef struct JfgShieldObj {
     u8 pad_3A[0x06];            /* 0x3A..0x3F */
     JfgObjModelDefSlice *model_def; /* 0x40 */
     u8 pad_44[0x24];            /* 0x44..0x67 */
-    JfgShieldState *state;      /* 0x68 */
+    Wave8ModsObjectsJfgShieldState *state;      /* 0x68 */
 } JfgShieldObj;
 
 STATIC_ASSERT(offsetof(JfgShieldObj, alpha) == 0x39, "JfgShieldObj.alpha offset mismatch");

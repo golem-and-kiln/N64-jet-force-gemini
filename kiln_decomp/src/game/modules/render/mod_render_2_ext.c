@@ -4,7 +4,7 @@
 #include "subsystems/wave5_mods_small_b09.h"
 
 void fireExplosionControl(OpaquePtr obj_raw, s32 delta_time) {
-    JfgRenderObject *obj = obj_raw;
+    Wave5ModsSmallJfgRenderObject *obj = obj_raw;
     JfgFireExplosionState *state = obj->state_ptr;
     BytePtr *sprite_slot = obj->link_6C;
     s32 anim_dir = 1;
@@ -21,7 +21,7 @@ void fireExplosionControl(OpaquePtr obj_raw, s32 delta_time) {
     }
 
     if ((obj->shadow_slot != NULL) && (*obj->shadow_slot != NULL)) {
-        JfgRenderObject *shadow = *obj->shadow_slot;
+        Wave5ModsSmallJfgRenderObject *shadow = *obj->shadow_slot;
         s32 alpha = (s32)shadow->shadow_alpha_3B - (delta_time * JFG_FIRE_EXP_SHADOW_ALPHA_DECAY);
 
         if (alpha < 0) {
@@ -152,7 +152,7 @@ void fireExplosionControl(OpaquePtr obj_raw, s32 delta_time) {
 
                 child_raw = objSetupObject(&fb_setup.type_id, 1);
                 if (child_raw != NULL) {
-                    JfgRenderObject *child = child_raw;
+                    Wave5ModsSmallJfgRenderObject *child = child_raw;
                     child->timer_3C = 0;
                 }
             }
@@ -177,7 +177,7 @@ void fireExplosionControl(OpaquePtr obj_raw, s32 delta_time) {
 
                 smoke_raw = objSetupObject(&smoke_setup.type_id, 1);
                 if (smoke_raw != NULL) {
-                    JfgRenderObject *smoke = smoke_raw;
+                    Wave5ModsSmallJfgRenderObject *smoke = smoke_raw;
                     smoke->timer_3C = 0;
                 }
             }
@@ -212,7 +212,7 @@ void fireExplosionControl(OpaquePtr obj_raw, s32 delta_time) {
 
             ring_raw = objSetupObject(&ring_setup.type_id, 1);
             if (ring_raw != NULL) {
-                JfgRenderObject *ring = ring_raw;
+                Wave5ModsSmallJfgRenderObject *ring = ring_raw;
                 ring->timer_3C = 0;
             }
         }
@@ -312,9 +312,9 @@ void fireringControl(OpaquePtr obj_raw, s32 delta_time) {
 }
 
 u16 shardClusterInit(OpaquePtr obj_raw, OpaquePtr def_raw) {
-    JfgRenderObject *obj = obj_raw;
+    Wave5ModsSmallJfgRenderObject *obj = obj_raw;
     const JfgShardClusterDef *def = def_raw;
-    JfgRenderObject *src_obj = def->src_obj;
+    Wave5ModsSmallJfgRenderObject *src_obj = def->src_obj;
     JfgShardClusterState *state = obj->state_ptr;
     JfgShardModelRef **models = src_obj->link_6C;
     JfgShardModel *model = models[src_obj->model_idx]->model;

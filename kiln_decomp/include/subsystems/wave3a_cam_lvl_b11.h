@@ -147,15 +147,15 @@ STATIC_ASSERT(offsetof(JfgModelTextureHeader, anim_limit) == 0x12, "JfgModelText
 STATIC_ASSERT(offsetof(JfgModelTextureHeader, loop_flag) == 0x18, "JfgModelTextureHeader.loop_flag offset mismatch");
 
 /* 8-byte model texture entry (ROM tex_id at 0x06, runtime texture ptr at 0x00). */
-typedef struct JfgModelTexEntry {
+typedef struct Wave3aCamLvlJfgModelTexEntry {
     OpaquePtr tex_ptr;          /* 0x00 */
     u16 reserved_04;            /* 0x04 */
     s16 tex_id;                 /* 0x06 */
-} JfgModelTexEntry;
+} Wave3aCamLvlJfgModelTexEntry;
 
 #if UINTPTR_MAX == 0xFFFFFFFFU
-STATIC_ASSERT(sizeof(JfgModelTexEntry) == 0x08, "JfgModelTexEntry must be 8 bytes");
-STATIC_ASSERT(offsetof(JfgModelTexEntry, tex_id) == 0x06, "JfgModelTexEntry.tex_id offset mismatch");
+STATIC_ASSERT(sizeof(Wave3aCamLvlJfgModelTexEntry) == 0x08, "JfgModelTexEntry must be 8 bytes");
+STATIC_ASSERT(offsetof(Wave3aCamLvlJfgModelTexEntry, tex_id) == 0x06, "JfgModelTexEntry.tex_id offset mismatch");
 #endif
 
 /* 16-byte model draw batch descriptor. */
@@ -198,7 +198,7 @@ typedef struct JfgModel {
     s16 num_vertices;           /* 0x12 */
     s16 reserved_14;            /* 0x14 */
     s16 num_batches;            /* 0x16 */
-    JfgModelTexEntry *textures; /* 0x18 */
+    Wave3aCamLvlJfgModelTexEntry *textures; /* 0x18 */
     u16 *vertices;              /* 0x1C */
     BytePtr triangles;          /* 0x20 */
     JfgModelBatch *batches;     /* 0x24 */

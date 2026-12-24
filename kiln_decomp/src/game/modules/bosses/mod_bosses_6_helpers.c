@@ -76,15 +76,15 @@ void mizarinit_step_47(
     s32 unused_model_inst,
     s32 delta_ticks
 ) {
-    JfgMizarObj *mizar_obj = mizar_obj_raw;
-    JfgMizarState *state = state_raw;
+    Wave6aModsBossesJfgMizarObjV5 *mizar_obj = mizar_obj_raw;
+    Wave6aModsBossesJfgMizarStateV7 *state = state_raw;
     JfgMizarColourCycle *cycle = mizarGetColourCycleById(state->colour_cycle_id_88);
 
     (void)unused_anim_data;
     (void)unused_model_inst;
 
     if (cycle != NULL) {
-        JfgMizarModelInst *model_inst;
+        Wave6aModsBossesJfgMizarModelInstV2 *model_inst;
         s16 mat_idx;
 
         if (mizar_obj->colour_cycle_flag_9F == 0U) {
@@ -112,13 +112,13 @@ void mizarinit_step_47(
 }
 
 void mizarinit_step_48(OpaquePtr mizar_obj_raw, s32 limb_idx) {
-    JfgMizarObj *mizar_obj = mizar_obj_raw;
-    JfgMizarLimbState *limb_states = mizarGetLimbStates();
-    const JfgMizarLimbConfig *limb_configs = mizarGetLimbConfigs();
+    Wave6aModsBossesJfgMizarObjV5 *mizar_obj = mizar_obj_raw;
+    Wave6aModsBossesJfgMizarLimbState *limb_states = mizarGetLimbStates();
+    const Wave6aModsBossesJfgMizarLimbConfig *limb_configs = mizarGetLimbConfigs();
     const f32 *part_base_scales = mizarGetPartBaseScales();
-    JfgMizarLimbState *limb = &limb_states[limb_idx];
-    const JfgMizarLimbConfig *config = &limb_configs[limb_idx];
-    JfgMizarMesh *mesh = mizar_obj->mesh_ptr;
+    Wave6aModsBossesJfgMizarLimbState *limb = &limb_states[limb_idx];
+    const Wave6aModsBossesJfgMizarLimbConfig *config = &limb_configs[limb_idx];
+    Wave6aModsBossesJfgMizarMesh *mesh = mizar_obj->mesh_ptr;
     s16 part_idx;
 
     limb->cur_rot_x = 0;
@@ -131,7 +131,7 @@ void mizarinit_step_48(OpaquePtr mizar_obj_raw, s32 limb_idx) {
     limb->scale = gMod068_mizarinit_data_90;
 
     for (part_idx = config->hit_part_start; part_idx <= config->hit_part_end; part_idx += 1) {
-        JfgMizarMeshPart *part = &mesh->parts_40[part_idx];
+        Wave6aModsBossesJfgMizarMeshPartV2 *part = &mesh->parts_40[part_idx];
 
         part->alpha_2F = 0;
         part->flags_30 |= (u8)JFG_MIZAR_MESH_FLAG_HIDDEN;
@@ -140,11 +140,11 @@ void mizarinit_step_48(OpaquePtr mizar_obj_raw, s32 limb_idx) {
 }
 
 void mizarinit_step_49(OpaquePtr mizar_obj_raw, s32 limb_idx, s32 enable) {
-    JfgMizarObj *mizar_obj = mizar_obj_raw;
-    const JfgMizarLimbConfig *limb_configs = mizarGetLimbConfigs();
-    JfgMizarLimbState *limb_states = mizarGetLimbStates();
-    const JfgMizarLimbConfig *config = &limb_configs[limb_idx];
-    JfgMizarMesh *mesh = mizar_obj->mesh_ptr;
+    Wave6aModsBossesJfgMizarObjV5 *mizar_obj = mizar_obj_raw;
+    const Wave6aModsBossesJfgMizarLimbConfig *limb_configs = mizarGetLimbConfigs();
+    Wave6aModsBossesJfgMizarLimbState *limb_states = mizarGetLimbStates();
+    const Wave6aModsBossesJfgMizarLimbConfig *config = &limb_configs[limb_idx];
+    Wave6aModsBossesJfgMizarMesh *mesh = mizar_obj->mesh_ptr;
     s8 part_alpha;
     u8 hidden_bit;
     s16 part_idx;
@@ -160,7 +160,7 @@ void mizarinit_step_49(OpaquePtr mizar_obj_raw, s32 limb_idx, s32 enable) {
     }
 
     for (part_idx = config->hit_part_start; part_idx <= config->hit_part_end; part_idx += 1) {
-        JfgMizarMeshPart *part = &mesh->parts_40[part_idx];
+        Wave6aModsBossesJfgMizarMeshPartV2 *part = &mesh->parts_40[part_idx];
 
         part->alpha_2F = part_alpha;
         part->flags_30 = (u8)(hidden_bit | (part->flags_30 & (u8)(~JFG_MIZAR_MESH_FLAG_HIDDEN)));
@@ -174,9 +174,9 @@ void mizarinit_step_50(
     OpaquePtr model_inst_raw,
     s32 delta_ticks
 ) {
-    JfgMizarObj *mizar_obj = mizar_obj_raw;
-    JfgMizarState *state = state_raw;
-    JfgMizarModelInst *model_inst = model_inst_raw;
+    Wave6aModsBossesJfgMizarObjV5 *mizar_obj = mizar_obj_raw;
+    Wave6aModsBossesJfgMizarStateV7 *state = state_raw;
+    Wave6aModsBossesJfgMizarModelInstV2 *model_inst = model_inst_raw;
     const Vec3f *bone_positions = mizarGetBonePositions();
     const Vec3f *bone_pts = model_inst->anim_base_68;
 
@@ -313,7 +313,7 @@ void mizarinit_step_50(
 
         if (fx_mask & JFG_MIZAR_FX_DEBRIS) {
             const Vec3f *target_pt = &bone_positions[gMod068_mizarinit_data_17];
-            JfgMizarDebrisSetup debris;
+            Wave6aModsBossesJfgMizarDebrisSetup debris;
             s16 angle_z = 0;
             s32 i;
 
@@ -331,7 +331,7 @@ void mizarinit_step_50(
                 f32 dy = src->y - target_pt->y;
                 f32 dz = src->z - target_pt->z;
                 f32 dist = sqrtf((dx * dx) + (dy * dy) + (dz * dz));
-                JfgMizarObj *spawned;
+                Wave6aModsBossesJfgMizarObjV5 *spawned;
 
                 debris.rot_z = angle_z;
                 debris.dir.x = dx / dist;
@@ -351,7 +351,7 @@ void mizarinit_step_50(
         }
 
         if (fx_mask & JFG_MIZAR_FX_WING_BITS) {
-            const JfgMizarLimbConfig *limb_configs = mizarGetLimbConfigs();
+            const Wave6aModsBossesJfgMizarLimbConfig *limb_configs = mizarGetLimbConfigs();
 
             mizarDetachWingGroup(
                 JFG_MIZAR_SUBOBJ_WING_A,

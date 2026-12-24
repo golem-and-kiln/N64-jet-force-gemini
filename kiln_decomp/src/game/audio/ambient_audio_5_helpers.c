@@ -3,7 +3,7 @@
 #include "game_api.h"
 #include "subsystems/wave2_mem_ai_hud_aud_b16.h"
 
-static void cseqUpdateFadeStep(JfgCSeqPlayer *seqp, JfgSeqEvent *event, u8 chan, JfgSeqChanState *chan_state) {
+static void cseqUpdateFadeStep(JfgCSeqPlayer *seqp, Wave2MemAiJfgSeqEvent *event, u8 chan, Wave2MemAiJfgSeqChanState *chan_state) {
     u8 cur_vol = chan_state->fade_vol;
     u8 target_vol = chan_state->fade_target;
     u8 rate = chan_state->fade_rate;
@@ -36,8 +36,8 @@ static void cseqUpdateFadeStep(JfgCSeqPlayer *seqp, JfgSeqEvent *event, u8 chan,
     audio_helper_5(seqp, chan);
 }
 
-static void cseqApplyChanFxMix(JfgCSeqPlayer *seqp, u8 chan, const JfgSeqChanState *chan_state) {
-    JfgSeqVoiceState *voice;
+static void cseqApplyChanFxMix(JfgCSeqPlayer *seqp, u8 chan, const Wave2MemAiJfgSeqChanState *chan_state) {
+    Wave2MemAiJfgSeqVoiceState *voice;
 
     for (voice = seqp->voice_head; voice != NULL; voice = voice->next) {
         if (voice->channel == chan) {
@@ -46,8 +46,8 @@ static void cseqApplyChanFxMix(JfgCSeqPlayer *seqp, u8 chan, const JfgSeqChanSta
     }
 }
 
-static void cseqHandleSustainPedal(JfgCSeqPlayer *seqp, u8 chan, JfgSeqChanState *chan_state, u8 val) {
-    JfgSeqVoiceState *voice;
+static void cseqHandleSustainPedal(JfgCSeqPlayer *seqp, u8 chan, Wave2MemAiJfgSeqChanState *chan_state, u8 val) {
+    Wave2MemAiJfgSeqVoiceState *voice;
 
     chan_state->sustain = val;
     for (voice = seqp->voice_head; voice != NULL; voice = voice->next) {
@@ -78,7 +78,7 @@ static void cseqHandleSustainPedal(JfgCSeqPlayer *seqp, u8 chan, JfgSeqChanState
 
 static void cseqHandleModWheel(JfgCSeqPlayer *seqp, u8 chan, u8 val) {
     u8 scaled_depth = (u8)(val * 2U);
-    JfgSeqVoiceState *voice;
+    Wave2MemAiJfgSeqVoiceState *voice;
 
     for (voice = seqp->voice_head; voice != NULL; voice = voice->next) {
         if ((voice->channel == chan) && (voice->vib_osc != NULL)) {
@@ -106,9 +106,9 @@ static void cseqHandleModWheel(JfgCSeqPlayer *seqp, u8 chan, u8 val) {
     }
 }
 
-static void cseqHandleControlChange(JfgCSeqPlayer *seqp, JfgSeqEvent *event, u8 chan, u8 ctrl, u8 val) {
-    JfgSeqChanState *chan_state = &seqp->chan_state[chan];
-    JfgSeqVoiceState *voice;
+static void cseqHandleControlChange(JfgCSeqPlayer *seqp, Wave2MemAiJfgSeqEvent *event, u8 chan, u8 ctrl, u8 val) {
+    Wave2MemAiJfgSeqChanState *chan_state = &seqp->chan_state[chan];
+    Wave2MemAiJfgSeqVoiceState *voice;
 
     switch (ctrl) {
     case JFG_CC_MOD_WHEEL:
@@ -274,11 +274,11 @@ static void cseqHandleControlChange(JfgCSeqPlayer *seqp, JfgSeqEvent *event, u8 
 }
 
 static void cseqHandlePitchBend(JfgCSeqPlayer *seqp, u8 chan, u8 lsb, u8 msb) {
-    JfgSeqChanState *chan_state = &seqp->chan_state[chan];
+    Wave2MemAiJfgSeqChanState *chan_state = &seqp->chan_state[chan];
     s32 bend_raw = (((s32)msb << 7) + (s32)lsb) - 0x2000;
     s32 cents = ((s32)chan_state->bend_range * bend_raw) / 8192;
     f32 ratio = cseqCents2Ratio(cents);
-    JfgSeqVoiceState *voice;
+    Wave2MemAiJfgSeqVoiceState *voice;
 
     chan_state->pitch_bend = ratio;
     for (voice = seqp->voice_head; voice != NULL; voice = voice->next) {
@@ -296,7 +296,7 @@ static void cseqHandlePitchBend(JfgCSeqPlayer *seqp, u8 chan, u8 lsb, u8 msb) {
 void audio_helper_7StepTail(OpaquePtr seqp_raw, s16 *event_raw, JfgAudio_helper_7State *st) {
     JfgCSeqPlayer *seqp = seqp_raw;
     OpaquePtr evt_ptr = event_raw;
-    JfgSeqEvent *event = evt_ptr;
+    Wave2MemAiJfgSeqEvent *event = evt_ptr;
     u8 status = event->msg.midi.status & 0xF0U;
     u8 chan = event->msg.midi.status & 0x0FU;
     u8 byte1 = event->msg.midi.byte1;
@@ -309,7 +309,7 @@ void audio_helper_7StepTail(OpaquePtr seqp_raw, s16 *event_raw, JfgAudio_helper_
         cseqHandleControlChange(seqp, event, chan, byte1, byte2);
         break;
     case JFG_MIDI_PROG_CHANGE: {
-        JfgSeqChanState *chan_state = &seqp->chan_state[chan];
+        Wave2MemAiJfgSeqChanState *chan_state = &seqp->chan_state[chan];
         s32 inst_idx = ((s32)chan_state->bank_select << 7) + (s32)byte1;
 
         if (inst_idx < (s32)seqp->bank->inst_count) {
